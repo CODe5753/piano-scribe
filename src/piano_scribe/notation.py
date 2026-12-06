@@ -180,6 +180,7 @@ def write_score(
                 data, prediction, candidate, title=title, bpm=bpm, meter=meter, summary=summary,
                 frames_path=score_dir / "frames.csv",
                 readable_path=score_dir / "score.musicxml" if summary else None,
+                infer_opening=not scaled,
             )
             observed, details = _audit(candidate)
             if observed != expected:

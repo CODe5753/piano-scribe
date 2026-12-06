@@ -97,19 +97,24 @@ def write_pdf(xml_path: Path, pdf_path: Path, *, title: str) -> int:
         raise ValueError(f"MusicXML을 조판할 수 없습니다. {toolkit.getLog()}")
 
     page_count = toolkit.getPageCount()
+    credit_line = score.findtext("identification/miscellaneous/miscellaneous-field[@name='edition-credit']")
+    rights = [el.text for el in score.findall("identification/rights") if el.text]
+    source = score.findtext("identification/source")
     with TemporaryDirectory(prefix=".piano-pdf-", dir=pdf_path.parent) as directory:
         native = Path(directory) / "quartz.pdf"
         normalized = Path(directory) / "score.pdf"
-        _write_pages(toolkit, native, title, page_count)
+        _write_pages(toolkit, native, title, page_count, credit_line)
         # Quartz can mark unused font objects as live at byte zero. Rebuild the
         # cross-reference table before publishing the document to other readers.
         with pikepdf.open(native) as document:
+            if rights:
+                document.docinfo["/Subject"] = "\n".join(dict.fromkeys(rights + ([source] if source else [])))
             document.save(normalized)
         normalized.replace(pdf_path)
     return page_count
 
 
-def _write_pages(toolkit, path, title, page_count):
+def _write_pages(toolkit, path, title, page_count, credit_line):
     url = AppKit.NSURL.fileURLWithPath_(str(path.resolve()))
     page_box = Quartz.CGRectMake(0, 0, A4_WIDTH, A4_HEIGHT)
     context = Quartz.CGPDFContextCreateWithURL(url, page_box, {Quartz.kCGPDFContextTitle: title})
@@ -119,12 +124,12 @@ def _write_pages(toolkit, path, title, page_count):
         with _music_font(toolkit):
             for number in range(1, page_count + 1):
                 with objc.autorelease_pool():
-                    _draw_page(toolkit, context, title, number, page_count)
+                    _draw_page(toolkit, context, title, number, page_count, credit_line)
     finally:
         Quartz.CGPDFContextClose(context)
 
 
-def _draw_page(toolkit, context, title, number, page_count):
+def _draw_page(toolkit, context, title, number, page_count, credit_line):
     svg = toolkit.renderToSVG(number)
     page_bytes = cairosvg.svg2pdf(bytestring=svg.encode("utf-8"))
     provider = Quartz.CGDataProviderCreateWithCFData(page_bytes)
@@ -139,6 +144,8 @@ def _draw_page(toolkit, context, title, number, page_count):
         if number == 1:
             _draw_text(title, ((32, A4_HEIGHT - 60), (A4_WIDTH - 64, 45)),
                        AppKit.NSFont.fontWithName_size_("Times-Roman", 16))
+            if credit_line:
+                _draw_text(credit_line, ((32, 24), (A4_WIDTH - 64, 12)), AppKit.NSFont.systemFontOfSize_(7))
         if page_count > 1:
             _draw_text(f"{number} / {page_count}", ((32, 13), (A4_WIDTH - 64, 15)),
                        AppKit.NSFont.systemFontOfSize_(9))

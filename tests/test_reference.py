@@ -9,7 +9,7 @@ import pretty_midi
 
 from piano_scribe import cli
 from piano_scribe.notation import _audit
-from piano_scribe.reference import Guide, _nearby, _unfold, reference_score
+from piano_scribe.reference import Decoration, Guide, _decorated_attacks, _nearby, _unfold, reference_score
 from piano_scribe.score_grid import _grand_staff, _Measure
 
 
@@ -80,7 +80,7 @@ def test_wrong_reference_or_an_unrelated_ending_is_rejected(tmp_path):
     assert result is None and not audit["accepted"] and not output.exists()
 
 
-def test_conflicting_editions_with_the_same_keys_do_not_pick_an_arbitrary_meter(tmp_path):
+def test_equivalent_cut_and_common_time_editions_keep_barlines_and_report_spelling(tmp_path):
     midi, source, _, _ = make_piece(tmp_path)
     tree = ElementTree.parse(source)
     for sig in tree.findall(".//time"):
@@ -88,6 +88,22 @@ def test_conflicting_editions_with_the_same_keys_do_not_pick_an_arbitrary_meter(
         sig.find("beat-type").text = "2"
     other = source.with_name("other-meter.musicxml")
     tree.write(other, encoding="utf-8")
+    result, audit = reference_score(midi, source.parent, tmp_path / "out.musicxml", "Untitled")
+    assert result and audit["accepted"]
+    assert {result["meter"], audit["equivalent_meter_editions"][0]["first_meter"]} == {"4/4", "2/2"}
+
+
+def test_an_alternative_with_different_barlines_is_ambiguous(tmp_path):
+    midi, source, _, _ = make_piece(tmp_path)
+    import music21
+
+    score = music21.converter.parse(str(source))
+    from piano_scribe.reference import read_guide
+    guide = read_guide(score)
+    bars = [_Measure(96 * i, 96, "2/4", 0) for i in range(8)]
+    other = source.with_name("two-quarter-bars.musicxml")
+    _grand_staff(other, "B", 120, bars, (guide.onsets * 48).astype(int), (guide.ends * 48).astype(int),
+                 guide.pitches, guide.staves, [])
     result, audit = reference_score(midi, source.parent, tmp_path / "out.musicxml", "Untitled")
     assert result is None
     assert set(audit["ambiguous_files"]) == {source.name, other.name}
@@ -106,3 +122,80 @@ def test_rapid_reattacks_of_one_key_keep_their_written_order():
     pitches = np.array([60, 60])
     guide = Guide(pitches, np.array([0.0, 0.19]), np.array([0.15, 0.4]), np.zeros(2, dtype=int), [])
     assert _nearby(pitches, np.array([0.18, 0.21]), guide) == {0: 0, 1: 1}
+
+
+def test_only_played_grace_pitches_and_rapid_alternations_become_ornaments():
+    marks = (Decoration(1., 1.5, 65, 0, "ornament"), Decoration(3., 3., 69, 0, "grace"))
+    guide = Guide(np.array([65, 72]), np.array([1., 3.]), np.array([1.5, 4.]), np.array([0, 0]), [],
+                  decorations=marks)
+    time = np.array([0.9, 0.96, 1., 1.18, 2.1, 2.88, 3.])
+    pitch = np.array([65, 67, 65, 58, 69, 69, 72])
+    matched = {2: 0, 6: 1}
+    actual = _decorated_attacks(pitch, time, guide, matched, (np.array([0., 4.]), np.array([0., 4.])))
+    assert actual == {0: marks[0], 1: marks[0], 5: marks[1]}
+
+
+def test_repeat_signs_require_the_same_engraved_visits_including_pedal(tmp_path):
+    from piano_scribe.reference_repeats import fold_equivalent_repeats
+    from music21 import converter, repeat
+
+    route = (0, 1, 0, 1, 2)
+    bars = [_Measure(i * 192, 192, "4/4", 0) for i in range(5)]
+    attacks = [(i * 192 + 48 * beat, 48, [60, 62, 64, 65][beat] + 12 * src, 0)
+               for i, src in enumerate(route) for beat in range(4)]
+    attacks += [(i * 192, 192, [43, 48, 55][src], 1) for i, src in enumerate(route)]
+    starts, durations, pitches, staves = np.array(attacks).T
+    path = tmp_path / "test.musicxml"
+    _grand_staff(path, "Repeat", 120, bars, starts, starts + durations, pitches, staves, [])
+    result = fold_equivalent_repeats(path, route)
+    assert result["folded"]
+    score = converter.parse(str(path), forceSource=True)
+    assert repeat.Expander(score.parts[0]).measureMap() == list(route)
+    assert _audit(path)[1]["measures"] == 3
+    assert ElementTree.parse(path).find(".//repeat[@direction='backward']") is not None
+
+    _grand_staff(path, "Repeat", 120, bars, starts, starts + durations, pitches, staves, [(384, 432)])
+    result = fold_equivalent_repeats(path, route)
+    assert not result["folded"]
+    assert {"source_measure_index": 0, "differences": ["pedal"]} in result["different_written_bars"]
+    assert _audit(path)[1]["measures"] == 5
+
+
+def test_reference_preserves_tie_into_a_written_septuplet(tmp_path):
+    from music21 import duration, meter, note, stream, tie
+    from piano_scribe.reference import _write, read_guide
+
+    piece = stream.Score()
+    top = stream.PartStaff()
+    bar = stream.Measure(number=1)
+    bar.insert(0, meter.TimeSignature("4/4"))
+    principal = note.Note("C5", quarterLength=1)
+    principal.tie = tie.Tie("start")
+    bar.append(principal)
+    for i in range(7):
+        value = note.Note(72 + i, type="eighth")
+        value.duration.appendTuplet(duration.Tuplet(7, 4, "eighth", "eighth"))
+        if i == 0:
+            value.tie = tie.Tie("stop")
+        bar.append(value)
+    bar.append(note.Rest(quarterLength=1))
+    top.append(bar)
+    bass = stream.PartStaff()
+    bass_bar = stream.Measure(number=1)
+    bass_bar.append(note.Note("C3", quarterLength=4))
+    bass.append(bass_bar)
+    piece.insert(0, top)
+    piece.insert(0, bass)
+    guide = read_guide(piece)
+    assert guide.ticks % 7 == 0
+    matched = {i: i for i in range(len(guide.pitches))}
+    data = dict(ref_pitch=guide.pitches, ref_onset=guide.onsets, ref_offset=guide.ends,
+                pedal_value=np.array([]), pedal_time=np.array([]), midi_input_cleanup={})
+    path = tmp_path / "septuplet.musicxml"
+    _write(data, guide, (matched, (np.array([0., 4.]), np.array([0., 4.])), {}), path, "Test")
+    printed = ElementTree.parse(path)
+    septuplet = [n for n in printed.findall(".//note") if n.findtext("time-modification/actual-notes") == "7"]
+    assert len(septuplet) == 7
+    assert all(n.findtext("time-modification/normal-notes") == "4" for n in septuplet)
+    assert septuplet[0].find("tie[@type='stop']") is not None
+    assert _audit(path)[0] == Counter(guide.pitches)

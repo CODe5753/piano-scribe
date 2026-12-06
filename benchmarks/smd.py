@@ -443,11 +443,24 @@ if __name__ == "__main__":
     run.add_argument("--check-spacers", action="store_true", help="cross-check a pinned Humdrum edition with its rhythm-only tokens encoded as explicit invisible rests")
     combined = commands.add_parser("aggregate", help="pool raw counts and average per-work F1 from full score reports")
     combined.add_argument("reports", nargs="+", type=Path)
+    compare = commands.add_parser("compare-scores", help="measure written notes for a recording with an edition but no sensor MIDI")
+    compare.add_argument("edition", type=Path)
+    compare.add_argument("draft", type=Path)
+    compare.add_argument("--check-spacers", action="store_true")
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args.piece, args.directory)
     elif args.command == "aggregate":
         print(json.dumps(aggregate(args.reports), indent=2))
+    elif args.command == "compare-scores":
+        original, _ = written_events(args.edition, full_edition=True)
+        predicted, _ = written_events(args.draft, full_edition=True)
+        comparison = {"musicxml_entire_as_written": score_prefix(original, predicted, None)}
+        if args.check_spacers:
+            if args.edition.name not in RHYTHMIC_SPACERS:
+                parser.error("This edition has no registered rhythm-only spacer check.")
+            comparison["supplementary_explicit_spacers"] = explicit_spacer_check(args.edition, original, predicted)
+        print(json.dumps(comparison, indent=2))
     else:
         if (args.playback_order or args.diagnostic_scale is not None or args.check_spacers) and (not args.full or not args.output.is_dir()):
             parser.error("Supplementary score diagnostics require --full and an output folder containing score.musicxml")

@@ -2,8 +2,10 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
+from fractions import Fraction
 from hashlib import file_digest
 from itertools import groupby
+from math import lcm
 from pathlib import Path
 from statistics import median
 from xml.etree import ElementTree
@@ -17,6 +19,15 @@ from .notation import _audit
 from .score_grid import _TICKS, _assign_staves, _grand_staff, _Measure, _sustain_spans
 
 
+@dataclass(frozen=True)
+class Decoration:
+    onset: float
+    end: float
+    pitch: int
+    staff: int
+    kind: str
+
+
 @dataclass
 class Guide:
     pitches: np.ndarray
@@ -25,35 +36,67 @@ class Guide:
     staves: np.ndarray
     bars: list[_Measure]
     credits: dict[str, str] = field(default_factory=dict)
+    decorations: tuple[Decoration, ...] = ()
+    measure_map: tuple[int, ...] = ()
+    rhythms: dict = field(default_factory=dict)
+
+    @property
+    def ticks(self):
+        return self.bars[0].ticks_per_quarter
 
 
 def read_guide(score):
-    from music21 import chord, key, meter, note, stream
+    from music21 import chord, expressions, harmony, key, meter, note, stream
 
     if len(score.parts) != 2:
         raise ValueError("양손 보표 두 개로 구성된 피아노 악보가 필요합니다.")
-    rows = []
+    rows, decorations, segments = [], [], []
     for staff, part in enumerate(score.parts):
         tied = {}
-        for obj in part.flatten().notes:
-            if (not isinstance(obj, (note.Note, chord.Chord)) or obj.duration.isGrace
-                    or obj.quarterLength <= 0):
+        for obj in part.recurse().notes:
+            if not isinstance(obj, (note.Note, chord.Chord)) or isinstance(obj, harmony.Harmony):
                 continue
-            start = float(obj.offset)
+            start = float(obj.getOffsetInHierarchy(part))
             end = start + float(obj.quarterLength)
+            if obj.duration.isGrace:
+                decorations.extend(Decoration(start, start, p.midi, staff, "grace") for p in obj.pitches)
+                continue
+            if end <= start:
+                continue
+            for mark in obj.expressions:
+                if isinstance(mark, (expressions.Trill, expressions.GeneralMordent, expressions.Turn)):
+                    # The upper head carries the ornament sign on a chord.
+                    decorations.append(Decoration(start, end, max(p.midi for p in obj.pitches), staff, "ornament"))
+            voice = obj.activeSite.id if isinstance(obj.activeSite, stream.Voice) else None
             for member in obj.notes if isinstance(obj, chord.Chord) else (obj,):
                 pitch = member.pitch.midi
+                identity = (pitch, voice)
                 kind = member.tie.type if member.tie else None
-                if kind in {"continue", "stop"} and pitch in tied:
-                    rows[tied[pitch]][1] = end
-                    if kind == "stop":
-                        del tied[pitch]
+                if kind in {"continue", "stop"}:
+                    if identity in tied:
+                        rows[tied[identity]][1] = end
+                        segments[tied[identity]].append((start, end, obj.duration))
+                        if kind == "stop":
+                            del tied[identity]
                     continue
                 if kind == "start":
-                    tied[pitch] = len(rows)
+                    tied[identity] = len(rows)
                 rows.append([start, end, pitch, staff])
+                segments.append([(start, end, obj.duration)])
     if not rows:
         raise ValueError("참조 악보에 박 위치가 있는 음표가 없습니다.")
+    # A binary/triplet grid rounds real septuplets to unreadable 48:31 ratios.
+    # Bounded rational recovery also tolerates imprecisely exported source files.
+    ticks = _TICKS
+    denominators = Counter()
+    for q in {x for row in rows for x in row[:2]}:
+        value = Fraction(q).limit_denominator(96)
+        if abs(float(value) - q) <= 1e-7:
+            denominators[value.denominator] += 1
+    for denominator, _ in denominators.most_common():
+        candidate = lcm(ticks, denominator)
+        if candidate <= 65520:
+            ticks = candidate
     measures = list(score.parts[0].getElementsByClass(stream.Measure))
     bars = []
     ratio, fifths = "4/4", 0
@@ -64,54 +107,66 @@ def read_guide(score):
             ratio = signature.ratioString
         if tonality:
             fifths = tonality.sharps or 0
-        start = round(float(measure.offset) * _TICKS)
+        start = round(float(measure.offset) * ticks)
         if index + 1 < len(measures):
-            end = round(float(measures[index + 1].offset) * _TICKS)
+            end = round(float(measures[index + 1].offset) * ticks)
         else:
-            end = round(max(float(measure.offset + measure.duration.quarterLength), max(r[1] for r in rows)) * _TICKS)
+            end = round(max(float(measure.offset + measure.duration.quarterLength), max(r[1] for r in rows)) * ticks)
         if end > start:
-            bars.append(_Measure(start, end - start, ratio, fifths))
+            bars.append(_Measure(start, end - start, ratio, fifths, ticks))
     if not bars or bars[0].start != 0:
         raise ValueError("참조 악보의 마디 경계를 읽을 수 없습니다.")
-    ordered = np.asarray(sorted(rows, key=lambda row: (row[0], row[2])))
+    order = sorted(range(len(rows)), key=lambda i: (rows[i][0], rows[i][2]))
+    ordered = np.asarray([rows[i] for i in order])
+    rhythms = {g: segments[i] for g, i in enumerate(order) if len(segments[i]) > 1 or
+               any(t.numberNotesActual not in (2, 3) for t in segments[i][0][2].tuplets)}
     credits = {}
     for name in ("title", "composer", "copyright"):
         value = getattr(score.metadata, name, None)
         if value:
             credits[name] = str(value)
-    return Guide(ordered[:, 2].astype(int), ordered[:, 0], ordered[:, 1], ordered[:, 3].astype(int), bars, credits)
+    return Guide(ordered[:, 2].astype(int), ordered[:, 0], ordered[:, 1], ordered[:, 3].astype(int),
+                 bars, credits, tuple(decorations), rhythms=rhythms)
 
 
 def _unfold(guide, measure_map):
     # music21's stream expansion can close trailing staff-specific silence and
     # move one staff ahead of the other. Unfold both against original barlines.
+    measure_map = tuple(measure_map)
     cursor = 0
-    bars, pitches, starts, ends, staves = [], [], [], [], []
+    bars, pitches, starts, ends, staves, decorations = [], [], [], [], [], []
+    rhythms = {}
     for _, sequence in groupby(enumerate(measure_map), key=lambda pair: pair[1] - pair[0]):
         indices = [bar_index for _, bar_index in sequence]
         first, last = guide.bars[indices[0]], guide.bars[indices[-1]]
-        stop = (last.start + last.length) / _TICKS
-        origin = first.start / _TICKS
+        stop = (last.start + last.length) / guide.ticks
+        origin = first.start / guide.ticks
         take = slice(*guide.onsets.searchsorted([origin, stop]))
-        shift = cursor / _TICKS - origin
+        shift = cursor / guide.ticks - origin
+        for i, parts in guide.rhythms.items():
+            if take.start <= i < take.stop and parts[-1][1] <= stop:
+                rhythms[len(starts) + i - take.start] = [(a + shift, b + shift, dur) for a, b, dur in parts]
         pitches.extend(guide.pitches[take])
         starts.extend(guide.onsets[take] + shift)
         ends.extend(np.minimum(guide.ends[take], stop) + shift)
         staves.extend(guide.staves[take])
+        decorations.extend(replace(d, onset=d.onset + shift, end=min(d.end, stop) + shift)
+                           for d in guide.decorations if origin <= d.onset < stop)
         for i in indices:
             bars.append(replace(guide.bars[i], start=cursor))
             cursor += guide.bars[i].length
-    return Guide(np.asarray(pitches), np.asarray(starts), np.asarray(ends), np.asarray(staves), bars, guide.credits)
+    return Guide(np.asarray(pitches), np.asarray(starts), np.asarray(ends), np.asarray(staves),
+                 bars, guide.credits, tuple(decorations), tuple(measure_map), rhythms)
 
 
-def _chord_order(seconds, pitches):
+def _chord_order(seconds, pitches, span=0.03):
     """Flatten performed chords in pitch order despite a few milliseconds of finger spread."""
     order = np.argsort(seconds, kind="stable")
     result = []
     i = 0
     while i < len(order):
         j = i + 1
-        while j < len(order) and seconds[order[j]] - seconds[order[i]] <= 0.03:
+        while j < len(order) and seconds[order[j]] - seconds[order[i]] <= span:
             j += 1
         result.extend(sorted(order[i:j], key=pitches.__getitem__))
         i = j
@@ -144,43 +199,118 @@ def _warp(values, anchors):
 
 
 def _nearby(pitches, estimated, guide):
-    """One-to-one same-key matches nearest to the local performance tempo map."""
-    candidates = []
-    for key in np.unique(pitches):
-        targets = np.flatnonzero(guide.pitches == key)
+    """Find an ordered matching per key, scoring each edge by attack-time agreement."""
+    matched = {}
+    for pitch in np.unique(pitches):
+        targets = np.flatnonzero(guide.pitches == pitch)
+        if not len(targets):
+            continue
+        hits = np.flatnonzero(pitches == pitch)
+        hits = hits[np.argsort(estimated[hits], kind="stable")]
         beats = guide.onsets[targets]
-        for i in np.flatnonzero(pitches == key):
-            low, high = beats.searchsorted([estimated[i] - 0.49, estimated[i] + 0.49])
-            candidates.extend((abs(estimated[i] - guide.onsets[g]), int(i), int(g)) for g in targets[low:high])
-    matched, used = {}, set()
-    for _, i, g in sorted(candidates):
-        if i not in matched and g not in used:
-            matched[i] = g
-            used.add(g)
-    # Nearby repeats can compete for the same closest head. Ordering the
-    # selected pairs on one key keeps each reattack after its predecessor.
-    by_key = defaultdict(list)
-    for i in matched:
-        by_key[pitches[i]].append(i)
-    for hits in by_key.values():
-        hits.sort(key=lambda i: (estimated[i], i))
-        targets = sorted(matched[i] for i in hits)
-        matched.update(zip(hits, targets))
+        # A Fenwick tree stores the best path ending before each score head.
+        # The number of edges follows the local time window, even in long trills.
+        tree = [(0., -1)] * (len(targets) + 1)
+        edges = []
+
+        def best_before(index):
+            best = (0., -1)
+            while index:
+                if tree[index][0] > best[0]:
+                    best = tree[index]
+                index -= index & -index
+            return best
+
+        for hit in hits:
+            position = estimated[hit]
+            low, high = beats.searchsorted([position - 0.49, position + 0.49])
+            candidates = []
+            for col in range(low, high):
+                score, predecessor = best_before(col)
+                score += 4 - ((beats[col] - position) / 0.49) ** 2
+                candidates.append((col + 1, (score, len(edges))))
+                edges.append((int(hit), int(targets[col]), predecessor))
+            # Defer updates until every candidate for this finger strike is scored.
+            for index, candidate in candidates:
+                while index < len(tree):
+                    if candidate[0] > tree[index][0]:
+                        tree[index] = candidate
+                    index += index & -index
+        _, edge = best_before(len(targets))
+        while edge != -1:
+            hit, target, edge = edges[edge]
+            matched[hit] = target
     return matched
+
+
+def _decorated_attacks(pitches, seconds, guide, matched, anchors):
+    """Match only measured attacks to a written grace pitch or a realized ornament."""
+    if not guide.decorations:
+        return {}
+    extras = np.array(sorted(set(range(len(pitches))) - matched.keys()), dtype=int)
+    if not len(extras):
+        return {}
+    positions = _warp(seconds, anchors)
+    times, quarters = anchors
+    # Written grace runs can occupy part of the preceding beat in an expressive
+    # performance. The attachment must also lie close in physical time.
+    nearby = []
+    for mark_index, mark in enumerate(guide.decorations):
+        if mark.kind != "grace":
+            continue
+        delta = np.abs(positions[extras] - mark.onset)
+        time = np.interp(mark.onset, quarters, times)
+        for index in np.flatnonzero((pitches[extras] == mark.pitch) & (delta <= 1.)
+                                    & (np.abs(seconds[extras] - time) <= 0.65)):
+            nearby.append((delta[index], int(extras[index]), mark_index, mark))
+    classified, used = {}, set()
+    for _, hit, index, mark in sorted(nearby, key=lambda row: row[:2]):
+        if hit not in classified and index not in used:
+            classified[hit] = mark
+            used.add(index)
+
+    for mark in guide.decorations:
+        if mark.kind != "ornament":
+            continue
+        main = [i for i, g in matched.items() if guide.onsets[g] == mark.onset and pitches[i] == mark.pitch]
+        if not main:
+            continue
+        # Require a real, rapid alternation involving the written principal.
+        # Repeated notes of accompaniment on other keys cannot license an ornament.
+        hits = [int(i) for i in extras if i not in classified and abs(pitches[i] - mark.pitch) <= 2
+                and mark.onset - 0.40 <= positions[i] <= mark.end + 0.12]
+        for neighbor in sorted({int(pitches[i]) for i in hits} - {mark.pitch}):
+            sequence = sorted([i for i in hits if pitches[i] in (mark.pitch, neighbor)] + main,
+                              key=seconds.__getitem__)
+            runs = [[]]
+            for i in sequence:
+                if runs[-1]:
+                    prev = runs[-1][-1]
+                    if pitches[i] == pitches[prev] or seconds[i] - seconds[prev] > 0.21:
+                        runs.append([])
+                runs[-1].append(i)
+            for run in runs:
+                if len(run) >= 3 and any(i in main for i in run):
+                    classified.update((i, mark) for i in run if i not in matched)
+    return classified
 
 
 def _covered(ids, size):
     mask = np.zeros(size, dtype=bool)
     mask[list(ids)] = True
-    # A shared opening cannot qualify an unrelated ending or a cut arrangement.
-    return all(np.mean(block) >= 0.78 for block in np.array_split(mask, max(1, size // 48)))
+    # Use local evidence at both ends: a shared exposition alone cannot approve
+    # a cut. Larger interior windows tolerate a brief cadenza or edition variant.
+    edges = min(24, size)
+    return (min(np.mean(mask[:edges]), np.mean(mask[-edges:])) >= 0.72
+            and all(np.mean(block) >= 0.73 for block in np.array_split(mask, max(1, size // 96))))
 
 
 def align(data, guide):
     pitches, seconds = data["ref_pitch"], data["ref_onset"]
     size = len(guide.pitches)
-    shared = sum((Counter(guide.pitches) & Counter(pitches)).values())
-    if min(size, len(pitches)) < 12 or shared < 0.90 * max(size, len(pitches)):
+    sounding = set(zip(guide.onsets, guide.pitches))
+    shared = sum((Counter(p for _, p in sounding) & Counter(pitches)).values())
+    if min(len(sounding), len(pitches)) < 12 or shared < 0.86 * max(len(sounding), len(pitches)):
         return None
     order = _chord_order(seconds, pitches)
     # A global minimum-edit alignment keeps similar repetitions in sequence,
@@ -194,55 +324,164 @@ def align(data, guide):
         return None
     for _ in range(2):
         matched = _nearby(pitches, _warp(seconds, anchors), guide)
-        if len(matched) < 0.90 * max(size, len(pitches)):
+        if len(matched) < 0.84 * max(len(sounding), len(pitches)):
             return None
         anchors = _anchors(matched.items(), seconds, guide.onsets)
         if len(anchors[0]) < 4:
             return None
-    if not _covered(matched.keys(), len(pitches)) or not _covered(matched.values(), size):
+    decorations = _decorated_attacks(pitches, seconds, guide, matched, anchors)
+    measured = {(guide.onsets[g], guide.pitches[g]) for g in matched.values()}
+    accounted = matched.keys() | decorations.keys()
+    if min(len(accounted) / len(pitches), len(measured) / len(sounding)) < 0.90:
         return None
-    return matched, anchors
+    if not _covered(accounted, len(pitches)) or not _covered(
+            (i for i, key in enumerate(zip(guide.onsets, guide.pitches)) if key in measured), size):
+        return None
+    return matched, anchors, decorations
+
+
+def _rank(data, guide, aligned):
+    matched, (times, quarters), decorated = aligned
+    # Give rare keys more influence than accompaniment notes repeated throughout
+    # a movement. Leave each beat out when measuring attack-time agreement.
+    sounding = sorted(set(zip(guide.onsets, guide.pitches)))
+    frequencies = Counter(p for _, p in sounding)
+    weights = {p: 1 / np.sqrt(n) for p, n in frequencies.items()}
+    pids = np.array(list(matched), dtype=int)
+    gids = np.array(list(matched.values()), dtype=int)
+    mass = np.array([weights[p] for p in guide.pitches[gids]])
+    expected = times.copy()
+    expected[1:-1] = times[:-2] + (times[2:] - times[:-2]) * (quarters[1:-1] - quarters[:-2]) / (quarters[2:] - quarters[:-2])
+    residual = abs(np.interp(guide.onsets[gids], quarters, expected) - data["ref_onset"][pids])
+    timing = np.average(1 / (1 + (residual / 0.08) ** 2), weights=mass)
+    precision = (len(matched) + len(decorated)) / len(data["ref_pitch"])
+    covered = {(guide.onsets[g], guide.pitches[g]) for g in gids}
+    recall = sum(weights[p] for _, p in covered) / sum(weights[p] for _, p in sounding)
+    return float(2 * precision * recall / (precision + recall) * (0.95 + 0.05 * timing))
+
+
+def _write_graces(tree, data, guide, aligned):
+    """Place each observed grace in played order, keeping its principal chord intact."""
+    from duet.readable.spelling import Speller
+
+    matched, _, decorated = aligned
+    by_staff = defaultdict(list)
+    measures = tree.findall("part/measure")
+    divisions = 1
+    steps = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+    for bar_index, measure in enumerate(measures):
+        cursor = last_start = 0
+        for child in measure:
+            if child.tag == "attributes":
+                divisions = int(child.findtext("divisions", str(divisions)))
+            elif child.tag == "backup":
+                cursor -= int(child.findtext("duration"))
+            elif child.tag == "forward":
+                cursor += int(child.findtext("duration"))
+            elif child.tag == "note":
+                if child.find("chord") is None:
+                    last_start = cursor
+                    first = child
+                    cursor += int(child.findtext("duration", "0"))
+                pitch = child.find("pitch")
+                if pitch is None or child.find("tie[@type='stop']") is not None:
+                    continue
+                key = 12 * (int(pitch.findtext("octave")) + 1) + steps[pitch.findtext("step")] + int(pitch.findtext("alter", "0"))
+                tick = guide.bars[bar_index].start + round(last_start * guide.ticks / divisions)
+                staff = int(child.findtext("staff", "1")) - 1
+                by_staff[staff].append((tick, key, bar_index, first, child.findtext("voice", "1")))
+
+    principal_times = {(guide.onsets[g], guide.pitches[g], guide.staves[g]): data["ref_onset"][i]
+                       for i, g in matched.items()}
+    groups = defaultdict(list)
+    for i, mark in decorated.items():
+        tick = round(mark.onset * guide.ticks)
+        heads = by_staff[mark.staff]
+        if not heads:
+            raise ValueError("꾸밈음을 연결할 연주 음표를 찾을 수 없습니다.")
+        _, _, bar_index, first, voice = min(heads, key=lambda row: (
+            abs(row[0] - tick), row[1] != mark.pitch if mark.kind == "ornament" else row[0] < tick,
+            abs(row[1] - mark.pitch)))
+        principal = principal_times.get((mark.onset, mark.pitch, mark.staff))
+        after = mark.kind == "ornament" and principal is not None and data["ref_onset"][i] > principal
+        groups[bar_index, first, voice, mark.staff, after].append(i)
+    for (bar_index, head, voice, staff, after), hits in groups.items():
+        measure = measures[bar_index]
+        members = list(measure)
+        index = members.index(head)
+        if after:
+            index += 1
+            while index < len(members) and members[index].find("chord") is not None:
+                index += 1
+        speller = Speller(guide.bars[bar_index].fifths)
+        for i in sorted(hits, key=data["ref_onset"].__getitem__):
+            step, alter, octave = speller.spell(int(data["ref_pitch"][i]))
+            grace = ElementTree.Element("note")
+            ElementTree.SubElement(grace, "grace", {"slash": "yes"})
+            pitch = ElementTree.SubElement(grace, "pitch")
+            ElementTree.SubElement(pitch, "step").text = step
+            if alter:
+                ElementTree.SubElement(pitch, "alter").text = str(alter)
+            ElementTree.SubElement(pitch, "octave").text = str(octave)
+            ElementTree.SubElement(grace, "voice").text = voice
+            ElementTree.SubElement(grace, "type").text = "eighth"
+            ElementTree.SubElement(grace, "staff").text = str(staff + 1)
+            measure.insert(index, grace)
+            index += 1
 
 
 def _write(data, guide, aligned, xml, title):
-    matched, anchors = aligned
+    matched, anchors, decorated = aligned
     pitches = data["ref_pitch"]
     limit = guide.bars[-1].start + guide.bars[-1].length
     # Preserve extra performed attacks. A local sixteenth grid supplies a written
     # position for extras while matched events inherit their source subdivisions.
-    starts = np.rint(_warp(data["ref_onset"], anchors) * 4).astype(int) * (_TICKS // 4)
-    ends = np.rint(_warp(data["ref_offset"], anchors) * 4).astype(int) * (_TICKS // 4)
+    position = _warp(data["ref_onset"], anchors)
+    ticks = guide.ticks
+    starts = np.rint(position * 4).astype(int) * (ticks // 4)
+    chord_beats = np.unique(guide.onsets)
+    for i in set(range(len(pitches))) - matched.keys() - decorated.keys():
+        # A played variant can coincide with an existing triplet or chord.
+        index = chord_beats.searchsorted(position[i])
+        near = chord_beats[max(0, index - 1):index + 1]
+        nearest = min(near, key=lambda q: abs(q - position[i]))
+        if abs(nearest - position[i]) <= 0.10:
+            starts[i] = round(nearest * ticks)
+    ends = np.rint(_warp(data["ref_offset"], anchors) * 4).astype(int) * (ticks // 4)
     starts = np.clip(starts, 0, limit - 1)
     staves = _assign_staves(starts, pitches)
     for i, g in matched.items():
-        starts[i] = round(guide.onsets[g] * _TICKS)
-        ends[i] = round(guide.ends[g] * _TICKS)
+        starts[i] = round(guide.onsets[g] * ticks)
+        ends[i] = round(guide.ends[g] * ticks)
         staves[i] = guide.staves[g]
     # Two scored voices can share one piano key at the same instant. Add a
     # second head only where this particular edition actually distinguishes it.
     occupied = set(matched.values())
-    simultaneous = defaultdict(set)
-    for g in occupied:
-        simultaneous[guide.onsets[g], guide.pitches[g]].add((guide.staves[g], guide.ends[g]))
-    unisons = []
-    for g, (q, pitch) in enumerate(zip(guide.onsets, guide.pitches)):
-        voices = simultaneous.get((q, pitch))
-        identity = (guide.staves[g], guide.ends[g])
-        if g not in occupied and voices and identity not in voices:
-            unisons.append(g)
-            voices.add(identity)
+    simultaneous = {(guide.onsets[g], guide.pitches[g]) for g in occupied}
+    unisons = [g for g, head in enumerate(zip(guide.onsets, guide.pitches))
+               if g not in occupied and head in simultaneous]
     if unisons:
-        starts = np.append(starts, np.rint(guide.onsets[unisons] * _TICKS).astype(int))
-        ends = np.append(ends, np.rint(guide.ends[unisons] * _TICKS).astype(int))
+        starts = np.append(starts, np.rint(guide.onsets[unisons] * ticks).astype(int))
+        ends = np.append(ends, np.rint(guide.ends[unisons] * ticks).astype(int))
         staves = np.append(staves, guide.staves[unisons])
         pitches = np.append(pitches, guide.pitches[unisons])
-    ends = np.clip(np.maximum(starts + 1, ends), 1, limit)
-    pedal = _sustain_spans(data, _warp(data["pedal_time"], anchors), limit - 1)
+    ends = np.clip(np.maximum(starts + ticks // _TICKS, ends), 1, limit)
+    pedal = _sustain_spans(data, _warp(data["pedal_time"], anchors) * (ticks / _TICKS), limit - 1)
     times, quarters = anchors
     bpm = round(float(60 * (quarters[-1] - quarters[0]) / (times[-1] - times[0])), 1)
-    _grand_staff(xml, title, bpm, guide.bars, starts, ends, pitches, staves, pedal)
-    if "composer" in guide.credits or "copyright" in guide.credits:
+    measured = np.ones(len(pitches), dtype=bool)
+    measured[list(decorated)] = False
+    written_rhythm = {}
+    for g in occupied.union(unisons):
+        if g in guide.rhythms:
+            group = (round(guide.onsets[g] * ticks), round(guide.ends[g] * ticks), guide.staves[g])
+            written_rhythm[group] = {round(a * ticks): (round(b * ticks), dur) for a, b, dur in guide.rhythms[g]}
+    _grand_staff(xml, title, bpm, guide.bars, starts[measured], ends[measured], pitches[measured], staves[measured],
+                 pedal, written_rhythm=written_rhythm)
+    if decorated or "composer" in guide.credits or "copyright" in guide.credits:
         tree = ElementTree.parse(xml)
+        if decorated:
+            _write_graces(tree, data, guide, aligned)
         identification = tree.find("identification")
         if "composer" in guide.credits:
             composer = ElementTree.Element("creator", {"type": "composer"})
@@ -256,8 +495,16 @@ def _write(data, guide, aligned, xml, title):
     observed, details = _audit(xml)
     if observed != Counter(pitches):
         raise ValueError("참조 악보 정렬 중 연주 타건 수가 달라졌습니다.")
+    if guide.measure_map:
+        from .reference_repeats import fold_equivalent_repeats
+
+        repeat_layout = fold_equivalent_repeats(xml, guide.measure_map)
+        if repeat_layout["folded"]:
+            _, details = _audit(xml)
+        details["repeat_layout"] = repeat_layout
+        details["playback_score_heads"] = observed.total()
     return dict(details, engine="performance + reference MusicXML", input_notes=len(data["ref_pitch"]),
-                shared_key_heads=len(unisons),
+                shared_key_heads=len(unisons), grace_attacks=len(decorated),
                 meter=guide.bars[0].signature, bpm=bpm, sustain_spans=len(pedal),
                 midi_input_cleanup=data["midi_input_cleanup"], warnings=[])
 
@@ -302,12 +549,13 @@ def reference_score(midi, path: Path, xml, title):
             except (repeat.ExpanderException, ValueError):
                 pass
         if aligned:
-            rank = 2 * len(aligned[0]) / (len(data["ref_pitch"]) + len(guide.pitches))
+            rank = _rank(data, guide, aligned)
             choices.append((rank, file, guide, aligned, expanded, digest))
     audit = {"examined": examined, "unreadable": unreadable, "accepted": False}
     if not choices:
         return None, audit
-    choices.sort(key=lambda item: item[0], reverse=True)
+    # A digest tiebreak is independent of directory traversal and filenames.
+    choices.sort(key=lambda item: (-item[0], item[-1]))
     rank, source, guide, aligned, expanded, digest = choices[0]
     for other_rank, other_file, other, alignment, _, _digest in choices[1:]:
         if rank - other_rank > 0.003:
@@ -315,13 +563,29 @@ def reference_score(midi, path: Path, xml, title):
         indices = sorted(aligned[0].keys() & alignment[0].keys())
         q = np.array([guide.onsets[aligned[0][i]] for i in indices])
         r = np.array([other.onsets[alignment[0][i]] for i in indices])
-        if guide.bars[0].signature != other.bars[0].signature or np.mean(abs((q - q[0]) - (r - r[0])) > 1 / 16) > 0.02:
+        bars = [round(b.start / guide.ticks - q[0], 6) for b in guide.bars]
+        other_bars = [round(b.start / other.ticks - r[0], 6) for b in other.bars]
+        if bars != other_bars or np.mean(abs((q - q[0]) - (r - r[0])) > 1 / 16) > 0.02:
             audit["ambiguous_files"] = [source.name, other_file.name]
             return None, audit
+        if any(a.signature != b.signature for a, b in zip(guide.bars, other.bars)):
+            audit.setdefault("equivalent_meter_editions", []).append({
+                "file": other_file.name, "first_meter": other.bars[0].signature,
+                "matching_score": round(other_rank, 5),
+            })
     details = _write(data, guide, aligned, xml, title)
     count = len(aligned[0])
+    matched, (times, quarters), decorated = aligned
+    sounding = {(guide.onsets[g], guide.pitches[g]) for g in matched.values()}
+    omitted = [dict(quarter=round(float(q), 4), pitch=int(p), staff=int(s) + 1,
+                    projected_seconds=round(float(np.interp(q, quarters, times)), 4))
+               for q, p, s in zip(guide.onsets, guide.pitches, guide.staves) if (q, p) not in sounding]
+    variants = [dict(seconds=round(float(data["ref_onset"][i]), 4), pitch=int(p), velocity=int(data["ref_vel"][i]),
+                     notation=decorated[i].kind if i in decorated else "measured")
+                for i, p in enumerate(data["ref_pitch"]) if i not in matched]
     audit.update(accepted=True, file=str(source.resolve()), matched_attacks=count,
                  performance_only=len(data["ref_pitch"]) - count, reference_only=len(guide.pitches) - count,
                  omitted_reference_heads=len(guide.pitches) - count - details["shared_key_heads"],
+                 performed_variants=variants, unconfirmed_edition_heads=omitted, matching_score=round(rank, 5),
                  repeats_expanded=expanded, credits=guide.credits, sha256=digest)
     return details, audit

@@ -114,11 +114,24 @@ def _work(args) -> Path:
         if reference is not None:
             from .reference import reference_score
             diagnostics, match = reference_score(midi, reference, xml, title)
+        catalogue = None
+        if (diagnostics is None and args.reference is None and not args.no_reference and not explicit_timing
+                and not (match and match.get("ambiguous_files"))):
+            from .catalogue import catalogue_score
+            diagnostics, catalogue = catalogue_score(midi, xml, title, workspace)
         if diagnostics is None:
             diagnostics = write_score(midi, xml, title=title, bpm=args.bpm, meter=args.meter, beat_scale=args.beat_scale)
         diagnostics["mode"] = "hinted" if explicit_timing else "blind"
         if match and match["accepted"]:
             diagnostics["mode"] = "reference-assisted"
+        if catalogue is not None:
+            diagnostics["catalogue"] = catalogue
+            if catalogue["accepted"]:
+                diagnostics["mode"] = "catalogue-assisted"
+            elif catalogue.get("ambiguous_files"):
+                diagnostics["warnings"].append("공개 판본끼리 박 위치가 달라 연주에서 직접 박자를 추정했습니다.")
+            elif catalogue["unavailable"]:
+                diagnostics["warnings"].append("후보 공개 악보를 사용할 수 없어 연주에서 직접 박자를 추정했습니다.")
         if match is not None:
             diagnostics["reference"] = match
             if match.get("ambiguous_files"):
@@ -165,7 +178,7 @@ def main(argv=None) -> int:
     parser.add_argument("--beat-scale", type=_beat_scale, help="추정한 악보의 박 길이 배율 (2, 1/2, 2/3 등). 루바토를 유지합니다.")
     refs = parser.add_mutually_exclusive_group()
     refs.add_argument("--reference", type=Path, help="음열을 대조할 참조 MusicXML 파일 또는 폴더")
-    refs.add_argument("--no-reference", action="store_true", help="이 Mac의 참조 악보 보관함을 사용하지 않고 자동 채보")
+    refs.add_argument("--no-reference", action="store_true", help="로컬 보관함과 공개 악보 검색을 끄고 연주만으로 채보")
     parser.add_argument("--start", type=_seconds, default=0.0, help="시작 시각, 초 또는 분:초")
     parser.add_argument("--duration", type=_seconds, help="변환할 구간의 길이, 초 또는 분:초")
     parser.add_argument("--open", action="store_true", help="완료 후 macOS에서 PDF 열기")

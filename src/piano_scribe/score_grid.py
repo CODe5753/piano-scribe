@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from bisect import bisect_right
 from collections import Counter, defaultdict
+from copy import deepcopy
 from dataclasses import dataclass, replace
 from fractions import Fraction
 from itertools import groupby
@@ -190,7 +191,8 @@ def _sustain_spans(data, quarters, last_tick):
     return spans
 
 
-def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_spans, *, preserve_rests=False) -> None:
+def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_spans, *, preserve_rests=False,
+                 written_rhythm=None) -> None:
     from duet.readable.spelling import Speller
     from music21 import (
         chord,
@@ -233,6 +235,7 @@ def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_sp
         for start, end, chord_pitches, voice in _staff_voices(starts, ends, pitches, staves, staff):
             cursor = start
             index = bisect_right(boundaries, start) - 1
+            segments = written_rhythm.get((start, end, staff), {}) if written_rhythm else {}
             names = [pitch_name(value, bars[index].fifths) for value in chord_pitches]
             if start == end:
                 grace = (note.Note(names[0]) if len(names) == 1 else chord.Chord(names)).getGrace()
@@ -241,11 +244,16 @@ def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_sp
             while cursor < end:
                 bar = bars[index]
                 boundary = min(end, bar.start + bar.length)
+                segment = segments.get(cursor)
+                if segment is not None and cursor < segment[0]:
+                    boundary = min(boundary, segment[0])
                 length = Fraction(boundary - cursor, ticks_per_quarter)
                 if len(names) == 1:
                     symbol = note.Note(names[0], quarterLength=length)
                 else:
                     symbol = chord.Chord(names, quarterLength=length)
+                if segment is not None and length == segment[1].quarterLength:
+                    symbol.duration = deepcopy(segment[1])
                 if start < cursor or end > boundary:
                     if start < cursor and end > boundary:
                         kind = "continue"
@@ -254,7 +262,8 @@ def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_sp
                     symbol.tie = tie.Tie(kind)
                 voices[index][voice].append((cursor - bar.start, boundary - bar.start, symbol))
                 cursor = boundary
-                index += 1
+                if cursor == bar.start + bar.length:
+                    index += 1
         measures = []
         for index, (bar, by_voice) in enumerate(zip(bars, voices)):
             measure = stream.Measure(number=index + (0 if pickup else 1))
@@ -339,6 +348,7 @@ def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_sp
 def write_grid_score(
     data: dict, prediction: dict | None, xml: Path, *, title: str, bpm: float | None, meter: str | None,
     summary: dict, frames_path: Path, readable_path: Path | None = None, beat_scale: float | None = None,
+    infer_opening: bool = True,
 ) -> dict:
     if beat_scale not in (None, 1):
         from tempfile import TemporaryDirectory
@@ -350,7 +360,8 @@ def write_grid_score(
         with TemporaryDirectory(dir=xml.parent) as temporary:
             original = Path(temporary) / "original.musicxml"
             source = write_grid_score(data, prediction, original, title=title, bpm=None, meter=None,
-                                      summary=summary, frames_path=frames_path, readable_path=readable_path)
+                                      summary=summary, frames_path=frames_path, readable_path=readable_path,
+                                      infer_opening=False)
             scaled = Path(temporary) / "scaled.musicxml"
             result = rescale_score(original, scaled, title=title, beat_scale=beat_scale,
                                    target_meter=meter, diagnostics=source)
@@ -371,6 +382,8 @@ def write_grid_score(
         meter = meter or "4/4"
     rhythm_notes = 0
     repeat_notes = 0
+    pulse = None
+    compound = None
     if locked or prediction is None:
         origin = float(data["ref_onset"].min())
         onsets = (data["ref_onset"] - origin) * bpm / 60
@@ -415,6 +428,23 @@ def write_grid_score(
                     onsets, ends, actual, pitches, prediction["notes"][:, 3], 4 * int(beats) / int(unit)
                 )
                 timing = "DuET-local-beats"
+                if keep_model_meter and infer_opening:
+                    from .score_blind_compound import recover_compound_pulse
+
+                    compound = recover_compound_pulse(data, prediction, onsets, ends, pedal_quarters, grid)
+                    if compound:
+                        onsets, ends, pedal_quarters = compound.onsets, compound.ends, compound.pedal_quarters
+                        prediction, meter = compound.prediction, compound.meter
+                        bpm *= compound.tempo_factor
+                        meter_source = "performance"
+        if keep_model_meter and infer_opening and not compound:
+            from .score_blind_pulse import detect_opening_pulse
+
+            pulse = detect_opening_pulse(data, prediction)
+            if pulse:
+                onsets, ends = pulse.quarters(onsets), pulse.quarters(ends)
+                pedal_quarters = pulse.quarters(pedal_quarters)
+                prediction = pulse.bars(prediction)
     if prediction is not None:
         staves = prediction["notes"][:, 3].astype(int)
     else:
@@ -437,7 +467,12 @@ def write_grid_score(
     bars = _measures(last_tick, meter, fifths, prediction, keep_model_meter)
     markings = None
     annotations = {}
-    if keep_model_meter and not locked and readable_path is not None:
+    if pulse:
+        annotations["opening_pulse"] = {"from_quarter": pulse.origin, "until_quarter": pulse.boundary,
+                                        "factor": pulse.factor, "supporting_reprises": pulse.repetitions}
+    if compound:
+        annotations["compound_pulse"] = compound.evidence
+    if keep_model_meter and not (locked or pulse or compound) and readable_path is not None:
         from .score_markings import aligned_markings, copy_directions
 
         # The upstream engraver may move otherwise identical barlines by
