@@ -1,0 +1,18 @@
+{
+  "editions_in_order": [
+    "NIFC Paris first edition Etude Op10 #3 fixed repo 95dfb105c1669c72d10b04088566154f12d3dc1c",
+    "NIFC Breitkopf first edition Prelude Op28 #4 same commit",
+    "Noctave-Mutopia BWV875 MXL if available, otherwise independently published licensed Humdrum or LilyPond WTC II",
+    "DCML Beethoven piano sonatas complete note table from its independently encoded score",
+    "Neue Mozart-Ausgabe digital K265, otherwise independently licensed edition if public digital encoding exists; mark unscorable explicitly if unavailable"
+  ],
+  "predeclared_kst": "2026-12-07 prior to catalogue candidate, registration before any lockbox output",
+  "protocol": "full anonymized stereo WAV to PDF. First aligned pitched attack only, exact MIDI pitch +/- 1/16 quarter; all as-written measures once. Whole micro plus per-work macro. Separately report ex-ante playback expansion diagnostic. Native title available only to normal acquisition if separate unblinded run. Frozen 6fc1a31 blind baseline vs frozen catalogue candidate. Treat guide and evaluation edition with shared ancestry (even another format) as coverage only; do not count towards independent generalisation. Missing evidence classified openly. No piece replacement, window selection or metric change. Full WAV and sensor-midi independent of editions. No tune or stop based on scores.",
+  "works": [
+    "Chopin_Op010-03_007_20100611-SMD",
+    "Chopin_Op028-04_003_20100611-SMD",
+    "Bach_BWV875-02_002_20090916-SMD",
+    "Beethoven_Op031No2-02_002_20090916-SMD",
+    "Mozart_KV265_006_20110315-SMD"
+  ]
+}

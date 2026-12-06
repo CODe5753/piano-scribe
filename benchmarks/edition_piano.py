@@ -6,12 +6,12 @@ two-staff MusicXML wrapper. This adapter has no access to performance or other e
 """
 
 import argparse
+import re
+import subprocess
 from bisect import bisect_right
 from collections import defaultdict, deque
 from fractions import Fraction
 from pathlib import Path
-import re
-import subprocess
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
@@ -28,7 +28,14 @@ def child(parent, tag, value=None, **attrs):
 
 def compile_voices(archive, bwv, executable, directory):
     with ZipFile(archive) as zipped:
-        sources = [p for p in zipped.namelist() if p.startswith("book") and re.search(rf"_{bwv}(?:/|_)", p) and Path(p).name.startswith("fugue") and p.endswith(".ly")]
+        sources = [
+            p
+            for p in zipped.namelist()
+            if p.startswith("book")
+            and re.search(rf"_{bwv}(?:/|_)", p)
+            and Path(p).name.startswith("fugue")
+            and p.endswith(".ly")
+        ]
         if len(sources) != 1:
             raise ValueError(f"Expected a single LilyPond source for BWV {bwv} in {archive}.")
         source = zipped.read(sources[0]).decode("utf-8-sig")
@@ -40,7 +47,9 @@ def compile_voices(archive, bwv, executable, directory):
     final = source.rindex("}")
     source_path = directory / "voices.ly"
     source_path.write_text(source[:final] + "\\midi { }\n" + source[final:])
-    subprocess.run([str(executable), "-dno-print-pages", "-o", str(directory / "score"), str(source_path)], check=True)
+    subprocess.run(
+        [str(executable), "-dno-print-pages", "-o", str(directory / "score"), str(source_path)], check=True
+    )
     partials = set(re.findall(r"\\partial\s+(\d+)(\.*)", source))
     if len(partials) > 1:
         raise ValueError("The source contains more than one pickup length.")
@@ -68,8 +77,20 @@ def track_attacks(track):
 
 
 def pitch_element(parent, midi):
-    step, alter = [("C", 0), ("C", 1), ("D", 0), ("E", -1), ("E", 0), ("F", 0),
-                   ("F", 1), ("G", 0), ("A", -1), ("A", 0), ("B", -1), ("B", 0)][midi % 12]
+    step, alter = [
+        ("C", 0),
+        ("C", 1),
+        ("D", 0),
+        ("E", -1),
+        ("E", 0),
+        ("F", 0),
+        ("F", 1),
+        ("G", 0),
+        ("A", -1),
+        ("A", 0),
+        ("B", -1),
+        ("B", 0),
+    ][midi % 12]
     pitch = child(parent, "pitch")
     child(pitch, "step", step)
     if alter:
@@ -81,7 +102,12 @@ def wrap_midi(midi, bwv, output, pickup=0):
     from music21.key import Key
 
     voices = [n for track in midi.tracks if (n := track_attacks(track))]
-    metadata = [(msg.type, msg) for track in midi.tracks for msg in track if msg.type in {"time_signature", "key_signature"}]
+    metadata = [
+        (msg.type, msg)
+        for track in midi.tracks
+        for msg in track
+        if msg.type in {"time_signature", "key_signature"}
+    ]
     times = {(m.numerator, m.denominator) for k, m in metadata if k == "time_signature"}
     keys = {m.key for k, m in metadata if k == "key_signature"}
     if len(times) != 1 or len(keys) != 1:
@@ -105,7 +131,11 @@ def wrap_midi(midi, bwv, output, pickup=0):
     child(child(root, "work"), "work-title", f"Fugue BWV {bwv}")
     ident = child(root, "identification")
     child(ident, "creator", "Kyle Rother (University of Cape Town)", type="editor")
-    child(ident, "rights", "Kyle Rother, UCT. Open score, CC BY 4.0; LilyPond source dedicated to the public domain. Two-staff adaptation.")
+    child(
+        ident,
+        "rights",
+        "Kyle Rother, UCT. Open score, CC BY 4.0; LilyPond source dedicated to the public domain. Two-staff adaptation.",
+    )
     child(ident, "source", "https://open.uct.ac.za/items/d2a6887b-7196-4fbe-8b56-a469bf557f93")
     child(child(child(root, "part-list"), "score-part", id="P1"), "part-name", "Piano")
     part = child(root, "part", id="P1")
@@ -114,21 +144,31 @@ def wrap_midi(midi, bwv, output, pickup=0):
         if i == 0 and pickup:
             measure.set("implicit", "yes")
         if i == 0:
-            a = child(measure, "attributes"); child(a, "divisions", divisions)
+            a = child(measure, "attributes")
+            child(a, "divisions", divisions)
             child(child(a, "key"), "fifths", fifths)
-            time = child(a, "time"); child(time, "beats", num); child(time, "beat-type", den)
+            time = child(a, "time")
+            child(time, "beats", num)
+            child(time, "beat-type", den)
             child(a, "staves", 2)
             for staff, clef, line in ((1, "G", 2), (2, "F", 4)):
-                c = child(a, "clef", number=str(staff)); child(c, "sign", clef); child(c, "line", line)
+                c = child(a, "clef", number=str(staff))
+                child(c, "sign", clef)
+                child(c, "line", line)
         cursor = 0
-        for l, r, pitch, voice, staff, stop, start in sorted(bars[i], key=lambda row: (row[3], row[0], row[2])):
+        for l, r, pitch, voice, staff, stop, start in sorted(
+            bars[i], key=lambda row: (row[3], row[0], row[2])
+        ):
             if l != cursor:
                 child(child(measure, "forward" if l > cursor else "backup"), "duration", abs(l - cursor))
-            n = child(measure, "note"); pitch_element(n, pitch); child(n, "duration", r - l)
+            n = child(measure, "note")
+            pitch_element(n, pitch)
+            child(n, "duration", r - l)
             ties = [kind for kind, applies in (("stop", stop), ("start", start)) if applies]
             for kind in ties:
                 child(n, "tie", type=kind)
-            child(n, "voice", voice); child(n, "staff", staff)
+            child(n, "voice", voice)
+            child(n, "staff", staff)
             if ties:
                 notation = child(n, "notations")
                 for kind in ties:
@@ -152,7 +192,9 @@ def wrap_midi(midi, bwv, output, pickup=0):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path); parser.add_argument("bwv", type=int); parser.add_argument("output", type=Path)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("bwv", type=int)
+    parser.add_argument("output", type=Path)
     parser.add_argument("--lilypond", default="lilypond")
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:

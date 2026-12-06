@@ -1,0 +1,181 @@
+{
+  "release": "6af31beed1cd37cdd6e9d341fd9e5be1626ea3af",
+  "cases": [
+    {
+      "case": 1,
+      "default": {
+        "as_written": {
+          "reference": 1925,
+          "predicted": 1846,
+          "matched": 1792,
+          "precision": 0.9707,
+          "recall": 0.9309,
+          "f1": 0.9504
+        },
+        "mode": "catalogue-assisted",
+        "pages": 4,
+        "measures": 78,
+        "edition_sha256": "55e93fedc14e0fd70557d71b81e679a05188955800456e3a3cd88283f9114001"
+      },
+      "performance_midi_sha256": "3b229f10bbc2044e0ad2e69b216d8d321f5eb0280576eb1dc4857591fd306021",
+      "gold_sha256": "a374d83beaf5353e851f2cb054655c015a382f1458b091c86ae93514eef155c9",
+      "masked": {
+        "as_written": {
+          "reference": 1925,
+          "predicted": 1846,
+          "matched": 1792,
+          "precision": 0.9707,
+          "recall": 0.9309,
+          "f1": 0.9504
+        },
+        "mode": "catalogue-assisted",
+        "pages": 4,
+        "measures": 78,
+        "edition_sha256": "55e93fedc14e0fd70557d71b81e679a05188955800456e3a3cd88283f9114001"
+      }
+    },
+    {
+      "case": 2,
+      "default": {
+        "as_written": {
+          "reference": 598,
+          "predicted": 595,
+          "matched": 577,
+          "precision": 0.9697,
+          "recall": 0.9649,
+          "f1": 0.9673
+        },
+        "mode": "catalogue-assisted",
+        "pages": 1,
+        "measures": 26,
+        "edition_sha256": "6040f22accb203a5e45ff25e4a62c47800a38447787a1c387e4764d57f6e1c0e"
+      },
+      "performance_midi_sha256": "6f103dadc74c381865e92b02f4619661680ed6ac7c5cb3ff1ad7c3fe036127ca",
+      "gold_sha256": "1b206f9adbcb8f8b82219fb64ac0e79f8886d9e8be01bc5a69eb3784af21e011",
+      "masked": {
+        "as_written": {
+          "reference": 598,
+          "predicted": 595,
+          "matched": 577,
+          "precision": 0.9697,
+          "recall": 0.9649,
+          "f1": 0.9673
+        },
+        "mode": "catalogue-assisted",
+        "pages": 1,
+        "measures": 26,
+        "edition_sha256": "6040f22accb203a5e45ff25e4a62c47800a38447787a1c387e4764d57f6e1c0e"
+      }
+    },
+    {
+      "case": 3,
+      "default": {
+        "as_written": {
+          "reference": 800,
+          "predicted": 800,
+          "matched": 796,
+          "precision": 0.995,
+          "recall": 0.995,
+          "f1": 0.995
+        },
+        "mode": "catalogue-assisted",
+        "pages": 2,
+        "measures": 27,
+        "edition_sha256": "c4e504b1c005552e807e9ac350577f98b4a594ec62eafadfcff3b1db008c6bef"
+      },
+      "performance_midi_sha256": "a9c4a95c2761bfd05fe7add48e902571c73d05a233aa4e60f11a399dd0764f7a",
+      "gold_sha256": "f38d1fdd5b0f1bb04f92a282be8b8a8e65bd4026461f26e214e653a4a3fc01c3",
+      "masked": {
+        "as_written": {
+          "reference": 800,
+          "predicted": 800,
+          "matched": 796,
+          "precision": 0.995,
+          "recall": 0.995,
+          "f1": 0.995
+        },
+        "mode": "catalogue-assisted",
+        "pages": 2,
+        "measures": 27,
+        "edition_sha256": "c4e504b1c005552e807e9ac350577f98b4a594ec62eafadfcff3b1db008c6bef"
+      }
+    },
+    {
+      "case": 4,
+      "default": {
+        "as_written": {
+          "reference": 1599,
+          "predicted": 1648,
+          "matched": 1541,
+          "precision": 0.9351,
+          "recall": 0.9637,
+          "f1": 0.9492
+        },
+        "mode": "catalogue-assisted",
+        "pages": 6,
+        "measures": 103,
+        "edition_sha256": "5b1d060ac85f3ad8576f6c0d3123f615b98f5eb752f1e1740d31132f73cb809c"
+      },
+      "performance_midi_sha256": "ac77d6649185f2b485fc2c13a3f076f6454e87e82f509b94d513c3bc318e14f8",
+      "gold_sha256": "4b68619c6fe12cbe27f30528a1b26e5a848ebc0dda6c1d096fc69cb6c95e0d78",
+      "masked": {
+        "as_written": {
+          "reference": 1599,
+          "predicted": 1648,
+          "matched": 1541,
+          "precision": 0.9351,
+          "recall": 0.9637,
+          "f1": 0.9492
+        },
+        "mode": "catalogue-assisted",
+        "pages": 6,
+        "measures": 103,
+        "edition_sha256": "5b1d060ac85f3ad8576f6c0d3123f615b98f5eb752f1e1740d31132f73cb809c"
+      }
+    },
+    {
+      "case": 5,
+      "default": {
+        "as_written": {
+          "reference": 3174,
+          "predicted": 4119,
+          "matched": 229,
+          "precision": 0.0556,
+          "recall": 0.0721,
+          "f1": 0.0628
+        },
+        "mode": "catalogue-assisted",
+        "pages": 11,
+        "measures": 427,
+        "edition_sha256": "e82399bf868a9d8f93e1d9b5999bb231591e03257a7e2971cc379d3690b74112",
+        "first_visits": {
+          "reference": 3174,
+          "predicted": 3187,
+          "matched": 2895,
+          "precision": 0.9084,
+          "recall": 0.9121,
+          "f1": 0.9102
+        }
+      },
+      "performance_midi_sha256": "47433b54fa8ec775eba6c0c50780ed652bc37eeabb15ce31b9efb6f78cee4ac7",
+      "gold_sha256": "caa7a05e7c6127d329e596b1a0bca51b2d56a9729a719897c2466f64c832c608",
+      "masked": {
+        "as_written": {
+          "reference": 3174,
+          "predicted": 4172,
+          "matched": 235,
+          "precision": 0.0563,
+          "recall": 0.074,
+          "f1": 0.064
+        },
+        "mode": "blind",
+        "pages": 12,
+        "measures": 251,
+        "edition_sha256": null
+      },
+      "additional_mask": [
+        "e82399bf868a9d8f93e1d9b5999bb231591e03257a7e2971cc379d3690b74112"
+      ]
+    }
+  ]
+}

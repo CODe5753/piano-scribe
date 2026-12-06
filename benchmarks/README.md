@@ -1,5 +1,7 @@
 # 실제 피아노 녹음 검증
 
+0.3 계열 전곡 시험은 채점용 판본의 검색 여부, 시험 전 공개됐던 곡, 실제 YouTube 실행을 구분해 기록했다. [다섯 곡 독립 시험](catalogue-validation.md) · [네 곡 독립 시험](structure-validation.md) · [YouTube 및 개발곡 재측정](accuracy-upgrade.md)
+
 버전 0.2의 결과는 실제 독주 일곱 곡의 개발·독립 검증과 YouTube 링크 실험으로 확인할 수 있다. 아래에는 버전 0.1에서 비교한 모델과 초판 발췌 수치를 보관했다. [일곱 곡의 전곡 검증](score-validation.md) · [YouTube 전곡과 독립 참조 판본](recording-experiments.md)
 
 Saarland Music Data(SMD)의 피아니스트 두 명이 Yamaha Disklavier 그랜드피아노로 연주한 쇼팽 두 곡을 사용했다. 스튜디오 마이크 녹음으로 악보를 생성한 뒤, 건반 센서에 기록된 MIDI로 음 검출을 측정했다. 생성된 MusicXML의 박 위치·보표·음가는 쇼팽 연구소의 디지털 초판과 별도로 대조했다. 두 곡 모두 프로그램에 템포나 박자표를 입력하지 않았다. [SMD 녹음 및 동기화 방법](https://www.audiolabs-erlangen.de/resources/MIR/SMD/midi) · [쇼팽 연구소 초판](https://github.com/pl-wnifc/humdrum-chopin-first-editions)

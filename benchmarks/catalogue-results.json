@@ -1,0 +1,707 @@
+{
+  "snapshot": "539c552",
+  "registration_sha256": "42884538bae503b778cb37d79e3654e45fe61863d2415e93fa3e86b96be05777",
+  "cases": [
+    {
+      "case": 1,
+      "audio_seconds": 287.0,
+      "acoustic": {
+        "reference": 1849,
+        "predicted": 1801,
+        "matched": 1796,
+        "precision": 0.9972,
+        "recall": 0.9713,
+        "f1": 0.9841
+      },
+      "sensor_pitch_ceiling": {
+        "printed": 1925,
+        "played": 1849,
+        "maximum_same_key_matches": 1826,
+        "surplus_printed": 99,
+        "surplus_played": 23,
+        "maximum_f1_ignoring_all_times": 0.967674
+      },
+      "detected_pitch_ceiling": {
+        "printed": 1925,
+        "played": 1801,
+        "maximum_same_key_matches": 1781,
+        "surplus_printed": 144,
+        "surplus_played": 20,
+        "maximum_f1_ignoring_all_times": 0.955985
+      },
+      "reference_sha256": "a374d83beaf5353e851f2cb054655c015a382f1458b091c86ae93514eef155c9",
+      "identical_detected_midi_sha256": "3b229f10bbc2044e0ad2e69b216d8d321f5eb0280576eb1dc4857591fd306021",
+      "default_seconds": {
+        "input": 0.15,
+        "transcription": 64.83,
+        "notation": 5.31,
+        "pdf": 2.61
+      },
+      "runs": {
+        "baseline": {
+          "mode": "blind",
+          "pages": 3,
+          "strict": {
+            "reference": 1925,
+            "predicted": 1801,
+            "matched": 1050,
+            "precision": 0.583,
+            "recall": 0.5455,
+            "f1": 0.5636
+          },
+          "playback_order": {
+            "reference": 1925,
+            "predicted": 1801,
+            "matched": 1050,
+            "precision": 0.583,
+            "recall": 0.5455,
+            "f1": 0.5636
+          },
+          "lookup_candidates": null,
+          "edition": null
+        },
+        "blind": {
+          "mode": "blind",
+          "pages": 3,
+          "strict": {
+            "reference": 1925,
+            "predicted": 1801,
+            "matched": 1050,
+            "precision": 0.583,
+            "recall": 0.5455,
+            "f1": 0.5636
+          },
+          "playback_order": {
+            "reference": 1925,
+            "predicted": 1801,
+            "matched": 1050,
+            "precision": 0.583,
+            "recall": 0.5455,
+            "f1": 0.5636
+          },
+          "lookup_candidates": null,
+          "edition": null
+        },
+        "default": {
+          "mode": "catalogue-assisted",
+          "pages": 4,
+          "strict": {
+            "reference": 1925,
+            "predicted": 1846,
+            "matched": 1792,
+            "precision": 0.9707,
+            "recall": 0.9309,
+            "f1": 0.9504
+          },
+          "playback_order": {
+            "reference": 1925,
+            "predicted": 1846,
+            "matched": 1792,
+            "precision": 0.9707,
+            "recall": 0.9309,
+            "f1": 0.9504
+          },
+          "lookup_candidates": 2,
+          "edition": {
+            "collection": "ASAP",
+            "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Chopin/Etudes_op_10/3/xml_score.musicxml",
+            "sha256": "55e93fedc14e0fd70557d71b81e679a05188955800456e3a3cd88283f9114001"
+          }
+        },
+        "masked": {
+          "mode": "catalogue-assisted",
+          "pages": 4,
+          "strict": {
+            "reference": 1925,
+            "predicted": 1846,
+            "matched": 1792,
+            "precision": 0.9707,
+            "recall": 0.9309,
+            "f1": 0.9504
+          },
+          "playback_order": {
+            "reference": 1925,
+            "predicted": 1846,
+            "matched": 1792,
+            "precision": 0.9707,
+            "recall": 0.9309,
+            "f1": 0.9504
+          },
+          "lookup_candidates": 1,
+          "edition": {
+            "collection": "ASAP",
+            "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Chopin/Etudes_op_10/3/xml_score.musicxml",
+            "sha256": "55e93fedc14e0fd70557d71b81e679a05188955800456e3a3cd88283f9114001"
+          }
+        }
+      }
+    },
+    {
+      "case": 2,
+      "audio_seconds": 119.0,
+      "acoustic": {
+        "reference": 600,
+        "predicted": 597,
+        "matched": 597,
+        "precision": 1.0,
+        "recall": 0.995,
+        "f1": 0.9975
+      },
+      "sensor_pitch_ceiling": {
+        "printed": 598,
+        "played": 600,
+        "maximum_same_key_matches": 587,
+        "surplus_printed": 11,
+        "surplus_played": 13,
+        "maximum_f1_ignoring_all_times": 0.979967
+      },
+      "detected_pitch_ceiling": {
+        "printed": 598,
+        "played": 597,
+        "maximum_same_key_matches": 584,
+        "surplus_printed": 14,
+        "surplus_played": 13,
+        "maximum_f1_ignoring_all_times": 0.977406
+      },
+      "reference_sha256": "1b206f9adbcb8f8b82219fb64ac0e79f8886d9e8be01bc5a69eb3784af21e011",
+      "identical_detected_midi_sha256": "6f103dadc74c381865e92b02f4619661680ed6ac7c5cb3ff1ad7c3fe036127ca",
+      "default_seconds": {
+        "input": 0.11,
+        "transcription": 33.61,
+        "notation": 1.18,
+        "pdf": 1.69
+      },
+      "runs": {
+        "baseline": {
+          "mode": "blind",
+          "pages": 1,
+          "strict": {
+            "reference": 598,
+            "predicted": 595,
+            "matched": 583,
+            "precision": 0.9798,
+            "recall": 0.9749,
+            "f1": 0.9774
+          },
+          "playback_order": {
+            "reference": 598,
+            "predicted": 595,
+            "matched": 583,
+            "precision": 0.9798,
+            "recall": 0.9749,
+            "f1": 0.9774
+          },
+          "lookup_candidates": null,
+          "edition": null
+        },
+        "blind": {
+          "mode": "blind",
+          "pages": 1,
+          "strict": {
+            "reference": 598,
+            "predicted": 595,
+            "matched": 583,
+            "precision": 0.9798,
+            "recall": 0.9749,
+            "f1": 0.9774
+          },
+          "playback_order": {
+            "reference": 598,
+            "predicted": 595,
+            "matched": 583,
+            "precision": 0.9798,
+            "recall": 0.9749,
+            "f1": 0.9774
+          },
+          "lookup_candidates": null,
+          "edition": null
+        },
+        "default": {
+          "mode": "catalogue-assisted",
+          "pages": 1,
+          "strict": {
+            "reference": 598,
+            "predicted": 595,
+            "matched": 577,
+            "precision": 0.9697,
+            "recall": 0.9649,
+            "f1": 0.9673
+          },
+          "playback_order": {
+            "reference": 598,
+            "predicted": 595,
+            "matched": 577,
+            "precision": 0.9697,
+            "recall": 0.9649,
+            "f1": 0.9673
+          },
+          "lookup_candidates": 1,
+          "edition": {
+            "collection": "Noctave",
+            "url": "https://noctavepiano.com/partitions/chopin-prelude-op28-4/chopin-prelude-op28-4.mxl",
+            "sha256": "6040f22accb203a5e45ff25e4a62c47800a38447787a1c387e4764d57f6e1c0e"
+          }
+        },
+        "masked": {
+          "mode": "catalogue-assisted",
+          "pages": 1,
+          "strict": {
+            "reference": 598,
+            "predicted": 595,
+            "matched": 577,
+            "precision": 0.9697,
+            "recall": 0.9649,
+            "f1": 0.9673
+          },
+          "playback_order": {
+            "reference": 598,
+            "predicted": 595,
+            "matched": 577,
+            "precision": 0.9697,
+            "recall": 0.9649,
+            "f1": 0.9673
+          },
+          "lookup_candidates": 1,
+          "edition": {
+            "collection": "Noctave",
+            "url": "https://noctavepiano.com/partitions/chopin-prelude-op28-4/chopin-prelude-op28-4.mxl",
+            "sha256": "6040f22accb203a5e45ff25e4a62c47800a38447787a1c387e4764d57f6e1c0e"
+          }
+        }
+      }
+    },
+    {
+      "case": 3,
+      "audio_seconds": 119.0,
+      "acoustic": {
+        "reference": 803,
+        "predicted": 802,
+        "matched": 802,
+        "precision": 1.0,
+        "recall": 0.9988,
+        "f1": 0.9994
+      },
+      "sensor_pitch_ceiling": {
+        "printed": 800,
+        "played": 803,
+        "maximum_same_key_matches": 788,
+        "surplus_printed": 12,
+        "surplus_played": 15,
+        "maximum_f1_ignoring_all_times": 0.983157
+      },
+      "detected_pitch_ceiling": {
+        "printed": 800,
+        "played": 802,
+        "maximum_same_key_matches": 788,
+        "surplus_printed": 12,
+        "surplus_played": 14,
+        "maximum_f1_ignoring_all_times": 0.98377
+      },
+      "reference_sha256": "f38d1fdd5b0f1bb04f92a282be8b8a8e65bd4026461f26e214e653a4a3fc01c3",
+      "identical_detected_midi_sha256": "a9c4a95c2761bfd05fe7add48e902571c73d05a233aa4e60f11a399dd0764f7a",
+      "default_seconds": {
+        "input": 0.16,
+        "transcription": 33.48,
+        "notation": 1.6,
+        "pdf": 1.42
+      },
+      "runs": {
+        "baseline": {
+          "mode": "blind",
+          "pages": 3,
+          "strict": {
+            "reference": 800,
+            "predicted": 801,
+            "matched": 28,
+            "precision": 0.035,
+            "recall": 0.035,
+            "f1": 0.035
+          },
+          "playback_order": {
+            "reference": 800,
+            "predicted": 801,
+            "matched": 28,
+            "precision": 0.035,
+            "recall": 0.035,
+            "f1": 0.035
+          },
+          "lookup_candidates": null,
+          "edition": null
+        },
+        "blind": {
+          "mode": "blind",
+          "pages": 3,
+          "strict": {
+            "reference": 800,
+            "predicted": 801,
+            "matched": 28,
+            "precision": 0.035,
+            "recall": 0.035,
+            "f1": 0.035
+          },
+          "playback_order": {
+            "reference": 800,
+            "predicted": 801,
+            "matched": 28,
+            "precision": 0.035,
+            "recall": 0.035,
+            "f1": 0.035
+          },
+          "lookup_candidates": null,
+          "edition": null
+        },
+        "default": {
+          "mode": "catalogue-assisted",
+          "pages": 2,
+          "strict": {
+            "reference": 800,
+            "predicted": 800,
+            "matched": 796,
+            "precision": 0.995,
+            "recall": 0.995,
+            "f1": 0.995
+          },
+          "playback_order": {
+            "reference": 800,
+            "predicted": 800,
+            "matched": 796,
+            "precision": 0.995,
+            "recall": 0.995,
+            "f1": 0.995
+          },
+          "lookup_candidates": 2,
+          "edition": {
+            "collection": "ASAP",
+            "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_875/xml_score.musicxml",
+            "sha256": "c4e504b1c005552e807e9ac350577f98b4a594ec62eafadfcff3b1db008c6bef"
+          }
+        },
+        "masked": {
+          "mode": "catalogue-assisted",
+          "pages": 2,
+          "strict": {
+            "reference": 800,
+            "predicted": 800,
+            "matched": 796,
+            "precision": 0.995,
+            "recall": 0.995,
+            "f1": 0.995
+          },
+          "playback_order": {
+            "reference": 800,
+            "predicted": 800,
+            "matched": 796,
+            "precision": 0.995,
+            "recall": 0.995,
+            "f1": 0.995
+          },
+          "lookup_candidates": 1,
+          "edition": {
+            "collection": "ASAP",
+            "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_875/xml_score.musicxml",
+            "sha256": "c4e504b1c005552e807e9ac350577f98b4a594ec62eafadfcff3b1db008c6bef"
+          }
+        }
+      }
+    },
+    {
+      "case": 4,
+      "audio_seconds": 507.06,
+      "acoustic": {
+        "reference": 1676,
+        "predicted": 1658,
+        "matched": 1656,
+        "precision": 0.9988,
+        "recall": 0.9881,
+        "f1": 0.9934
+      },
+      "sensor_pitch_ceiling": {
+        "printed": 1599,
+        "played": 1676,
+        "maximum_same_key_matches": 1580,
+        "surplus_printed": 19,
+        "surplus_played": 96,
+        "maximum_f1_ignoring_all_times": 0.964885
+      },
+      "detected_pitch_ceiling": {
+        "printed": 1599,
+        "played": 1658,
+        "maximum_same_key_matches": 1567,
+        "surplus_printed": 32,
+        "surplus_played": 91,
+        "maximum_f1_ignoring_all_times": 0.962235
+      },
+      "reference_sha256": "4b68619c6fe12cbe27f30528a1b26e5a848ebc0dda6c1d096fc69cb6c95e0d78",
+      "identical_detected_midi_sha256": "ac77d6649185f2b485fc2c13a3f076f6454e87e82f509b94d513c3bc318e14f8",
+      "default_seconds": {
+        "input": 0.25,
+        "transcription": 122.34,
+        "notation": 55.31,
+        "pdf": 2.86
+      },
+      "runs": {
+        "baseline": {
+          "mode": "blind",
+          "pages": 6,
+          "strict": {
+            "reference": 1599,
+            "predicted": 1658,
+            "matched": 303,
+            "precision": 0.1828,
+            "recall": 0.1895,
+            "f1": 0.1861
+          },
+          "playback_order": {
+            "reference": 1599,
+            "predicted": 1658,
+            "matched": 303,
+            "precision": 0.1828,
+            "recall": 0.1895,
+            "f1": 0.1861
+          },
+          "lookup_candidates": null,
+          "edition": null
+        },
+        "blind": {
+          "mode": "blind",
+          "pages": 6,
+          "strict": {
+            "reference": 1599,
+            "predicted": 1658,
+            "matched": 303,
+            "precision": 0.1828,
+            "recall": 0.1895,
+            "f1": 0.1861
+          },
+          "playback_order": {
+            "reference": 1599,
+            "predicted": 1658,
+            "matched": 303,
+            "precision": 0.1828,
+            "recall": 0.1895,
+            "f1": 0.1861
+          },
+          "lookup_candidates": null,
+          "edition": null
+        },
+        "default": {
+          "mode": "blind",
+          "pages": 6,
+          "strict": {
+            "reference": 1599,
+            "predicted": 1658,
+            "matched": 303,
+            "precision": 0.1828,
+            "recall": 0.1895,
+            "f1": 0.1861
+          },
+          "playback_order": {
+            "reference": 1599,
+            "predicted": 1658,
+            "matched": 303,
+            "precision": 0.1828,
+            "recall": 0.1895,
+            "f1": 0.1861
+          },
+          "lookup_candidates": 3,
+          "edition": null
+        },
+        "masked": {
+          "mode": "blind",
+          "pages": 6,
+          "strict": {
+            "reference": 1599,
+            "predicted": 1658,
+            "matched": 303,
+            "precision": 0.1828,
+            "recall": 0.1895,
+            "f1": 0.1861
+          },
+          "playback_order": {
+            "reference": 1599,
+            "predicted": 1658,
+            "matched": 303,
+            "precision": 0.1828,
+            "recall": 0.1895,
+            "f1": 0.1861
+          },
+          "lookup_candidates": 3,
+          "edition": null
+        }
+      }
+    },
+    {
+      "case": 5,
+      "audio_seconds": 479.02,
+      "acoustic": {
+        "reference": 4187,
+        "predicted": 4172,
+        "matched": 4165,
+        "precision": 0.9983,
+        "recall": 0.9947,
+        "f1": 0.9965
+      },
+      "sensor_pitch_ceiling": {
+        "printed": 3174,
+        "played": 4187,
+        "maximum_same_key_matches": 3173,
+        "surplus_printed": 1,
+        "surplus_played": 1014,
+        "maximum_f1_ignoring_all_times": 0.862111
+      },
+      "detected_pitch_ceiling": {
+        "printed": 3174,
+        "played": 4172,
+        "maximum_same_key_matches": 3173,
+        "surplus_printed": 1,
+        "surplus_played": 999,
+        "maximum_f1_ignoring_all_times": 0.863871
+      },
+      "reference_sha256": "caa7a05e7c6127d329e596b1a0bca51b2d56a9729a719897c2466f64c832c608",
+      "identical_detected_midi_sha256": "47433b54fa8ec775eba6c0c50780ed652bc37eeabb15ce31b9efb6f78cee4ac7",
+      "default_seconds": {
+        "input": 0.2,
+        "transcription": 80.78,
+        "notation": 62.64,
+        "pdf": 4.66
+      },
+      "runs": {
+        "baseline": {
+          "mode": "blind",
+          "pages": 12,
+          "strict": {
+            "reference": 3174,
+            "predicted": 4172,
+            "matched": 235,
+            "precision": 0.0563,
+            "recall": 0.074,
+            "f1": 0.064
+          },
+          "playback_order": {
+            "reference": 6145,
+            "predicted": 4172,
+            "matched": 336,
+            "precision": 0.0805,
+            "recall": 0.0547,
+            "f1": 0.0651
+          },
+          "lookup_candidates": null,
+          "edition": null
+        },
+        "blind": {
+          "mode": "blind",
+          "pages": 12,
+          "strict": {
+            "reference": 3174,
+            "predicted": 4172,
+            "matched": 235,
+            "precision": 0.0563,
+            "recall": 0.074,
+            "f1": 0.064
+          },
+          "playback_order": {
+            "reference": 6145,
+            "predicted": 4172,
+            "matched": 336,
+            "precision": 0.0805,
+            "recall": 0.0547,
+            "f1": 0.0651
+          },
+          "lookup_candidates": null,
+          "edition": null
+        },
+        "default": {
+          "mode": "blind",
+          "pages": 12,
+          "strict": {
+            "reference": 3174,
+            "predicted": 4172,
+            "matched": 235,
+            "precision": 0.0563,
+            "recall": 0.074,
+            "f1": 0.064
+          },
+          "playback_order": {
+            "reference": 6145,
+            "predicted": 4172,
+            "matched": 336,
+            "precision": 0.0805,
+            "recall": 0.0547,
+            "f1": 0.0651
+          },
+          "lookup_candidates": 1,
+          "edition": null
+        },
+        "masked": {
+          "mode": "blind",
+          "pages": 12,
+          "strict": {
+            "reference": 3174,
+            "predicted": 4172,
+            "matched": 235,
+            "precision": 0.0563,
+            "recall": 0.074,
+            "f1": 0.064
+          },
+          "playback_order": {
+            "reference": 6145,
+            "predicted": 4172,
+            "matched": 336,
+            "precision": 0.0805,
+            "recall": 0.0547,
+            "f1": 0.0651
+          },
+          "lookup_candidates": 0,
+          "edition": null
+        }
+      }
+    }
+  ],
+  "groups": {
+    "baseline": {
+      "works": 5,
+      "macro_f1": 0.36519887870548834,
+      "micro_f1": 0.25684751503825265,
+      "reference": 8096,
+      "predicted": 9027,
+      "matched": 2199,
+      "above_or_equal_99": 0
+    },
+    "blind": {
+      "works": 5,
+      "macro_f1": 0.36519887870548834,
+      "micro_f1": 0.25684751503825265,
+      "reference": 8096,
+      "predicted": 9027,
+      "matched": 2199,
+      "above_or_equal_99": 0
+    },
+    "default": {
+      "works": 5,
+      "macro_f1": 0.6325523050933589,
+      "micro_f1": 0.4314090988524495,
+      "reference": 8096,
+      "predicted": 9071,
+      "matched": 3703,
+      "above_or_equal_99": 1
+    },
+    "masked": {
+      "works": 5,
+      "macro_f1": 0.6325523050933589,
+      "micro_f1": 0.4314090988524495,
+      "reference": 8096,
+      "predicted": 9071,
+      "matched": 3703,
+      "above_or_equal_99": 1
+    },
+    "acoustic": {
+      "works": 5,
+      "macro_f1": 0.9941824551284363,
+      "micro_f1": 0.993772389087903,
+      "reference": 9115,
+      "predicted": 9030,
+      "matched": 9016,
+      "above_or_equal_99": 4
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "file_prefix": "f",
+  "smd_archive": "https://zenodo.org/api/records/24585449/files/SMD-piano_v2-1.zip/content",
+  "registration_sha256": "fb8912306507664c0939a7593c35646a85e4f3d02dc7a82bd17dffd6a18b4439",
+  "cases": [
+    {
+      "case": 1,
+      "recording": "Chopin_Op026No1_003_20100611-SMD",
+      "wav_sha256": "ef3f57c97d7edc1ee9a73e89f1d1bdc767c3cec79a3fe2d2e0a64b2aa5650b6c",
+      "mid_sha256": "70e9951c384d74d4eb965022fb37befc1ffec118cb8309af5a65131774255fdd",
+      "gold_files": [
+        {
+          "filename": "f1.krn",
+          "sha256": "115d17475b6b074cf3389ca4921185df84836aaf4cff9dd8dbaf3703536b416d",
+          "url": "https://raw.githubusercontent.com/pl-wnifc/humdrum-chopin-first-editions/95dfb105c1669c72d10b04088566154f12d3dc1c/kern/026-1a-Sm-001.krn"
+        }
+      ],
+      "catalogue_mask": []
+    },
+    {
+      "case": 2,
+      "recording": "Haydn_HobXVINo52-01_008_20110315-SMD",
+      "wav_sha256": "9582374c41bfbb81e282e717767f682f9257eb8eccca48383b722a60f72e21ca",
+      "mid_sha256": "7186e466df8d87375b7ee8ddb30b2fb6aff8fb99ef6c4aaa543507d39e8d458f",
+      "gold_files": [
+        {
+          "filename": "f2.krn",
+          "sha256": "7596b0b004e63952659a5bb844ac5fa7a680949e078b078ddb324aea31175ca4",
+          "url": "https://raw.githubusercontent.com/craigsapp/haydn-piano-sonatas/299abc8f11eed4982f9fcddf2fc519b7b50b6214/kern/sonata62-1.krn"
+        }
+      ],
+      "catalogue_mask": []
+    },
+    {
+      "case": 3,
+      "recording": "Bach_BWV888-02_008_20110315-SMD",
+      "wav_sha256": "17d6f1eea2d8044d2402a0a1467e1e529f98c0ca06f422317e5651ce9b85c4af",
+      "mid_sha256": "75875b713ae88d4f25f167e078a5fcf2326b24de9d28c1763775e23f82cf4885",
+      "gold_files": [
+        {
+          "filename": "f3.mxl",
+          "sha256": "ac847c98ee384ebe5bcbb7eec94248d390c2086f0c7ee27680ec5b32c26b28be",
+          "url": "https://open.uct.ac.za/server/api/core/bitstreams/30a7b504-7756-4cc9-b10f-ef4a5b2f4409/content",
+          "zip_member": "bwv0888.mxl"
+        }
+      ],
+      "catalogue_mask": [
+        "ac847c98ee384ebe5bcbb7eec94248d390c2086f0c7ee27680ec5b32c26b28be"
+      ]
+    },
+    {
+      "case": 4,
+      "recording": "Ravel_JeuxDEau_008_20110315-SMD",
+      "wav_sha256": "80c389f13d050397b733fd6154c4a27e88a749c38f26087bce13b41642f20182",
+      "mid_sha256": "1eb5f8228054b3ab0f80f60447858046fb9285b0600dd99305899057ed51a9c7",
+      "gold_files": [
+        {
+          "filename": "f4.mxl",
+          "sha256": "e8f09cb4154df1d54e4a7bfca999539f59a020801156aad19f8837987b8e3187",
+          "url": "https://pianosoloist.app/library/ravel-jeux-deau.mxl"
+        }
+      ],
+      "catalogue_mask": []
+    }
+  ],
+  "baseline": "539c552",
+  "candidate": "e34aaac9927d385c5efd4858a9e2f0fe68ec0f7c",
+  "candidate_catalogue_sha256": "5774f84d3987650875377fa2754831edb6ac63ce77e603ab7fcd7031a1619504",
+  "verification_release": "6af31beed1cd37cdd6e9d341fd9e5be1626ea3af"
+}

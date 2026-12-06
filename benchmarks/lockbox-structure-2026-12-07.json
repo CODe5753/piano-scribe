@@ -1,0 +1,16 @@
+{
+  "registered_at": "2026-12-07T01:12:00+09:00 before access to any predictions for these performances",
+  "works": [
+    "Chopin_Op026No1_003_20100611-SMD",
+    "Haydn_HobXVINo52-01_008_20110315-SMD",
+    "Bach_BWV888-02_008_20110315-SMD",
+    "Ravel_JeuxDEau_008_20110315-SMD"
+  ],
+  "gold_priority": [
+    "NIFC Paris Schlesinger first edition, op.26 no.1, pinned commit 95dfb105c1669c72d10b04088566154f12d3dc1c; if absent use the German first edition of the same corpus.",
+    "DCML Haydn keyboard-sonata original note table when present; otherwise licensed Mutopia, and then a publicly licensed MusicXML with origin, in this order.",
+    "Kyle Rother/University of Cape Town WTC II, printed 1866 BGA and pinned 2015 archive, exclude this guide and derivatives.",
+    "Independent publicly released licensed digital encoding of complete Jeux d'eau; use a known source if it transcribes an identified published piano edition. Priority explicit IMSLP MusicXML/LilyPond, Mutopia, then a public-rights PDMX score. If no eligible symbolic material, retain the case and mark the score ungraded."
+  ],
+  "protocol": "Entire anonymized independent SMD acoustic WAV, no supplied titles or reference/beat hints. For the frozen 18-file v0.3 snapshot 0569b742b0e6d71a27491a251d24ad3b5c8d8c2bcb40eaec7a3b929e2907ff97 and a subsequent release freeze, compare operational default and ex-ante lineage-masked catalogue. Same performance MIDI reuse is allowed for duplicate notation comparisons after SHA-256 verification. Exact pitch and written onset within 1/16 quarter after the first attack; literal full score. Report all four with macro, micro, individual counts, PDF status, missing labels and repeat authenticity. No work replacement, crop selection, numerator changes or tuning on this lockbox. Match historical/digital source lineage as in the prior locked set. These are new works, not new studio or guaranteed unseen model-training players."
+}

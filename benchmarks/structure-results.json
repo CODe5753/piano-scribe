@@ -1,0 +1,797 @@
+{
+  "baseline": "539c552",
+  "candidate": "e34aaac9927d385c5efd4858a9e2f0fe68ec0f7c",
+  "registration_sha256": "fb8912306507664c0939a7593c35646a85e4f3d02dc7a82bd17dffd6a18b4439",
+  "cases": [
+    {
+      "case": 1,
+      "duration": 462.0,
+      "acoustic": {
+        "reference": 3585,
+        "predicted": 3543,
+        "matched": 3540,
+        "precision": 0.9992,
+        "recall": 0.9874,
+        "f1": 0.9933
+      },
+      "sensor_pitch_ceiling": {
+        "printed": 1910,
+        "played": 3585,
+        "maximum_same_key_matches": 1908,
+        "surplus_printed": 2,
+        "surplus_played": 1677,
+        "maximum_f1_ignoring_all_times": 0.694449
+      },
+      "detected_pitch_ceiling": {
+        "printed": 1910,
+        "played": 3543,
+        "maximum_same_key_matches": 1908,
+        "surplus_printed": 2,
+        "surplus_played": 1635,
+        "maximum_f1_ignoring_all_times": 0.699798
+      },
+      "edition_sha256": "115d17475b6b074cf3389ca4921185df84836aaf4cff9dd8dbaf3703536b416d",
+      "runs": {
+        "v03-freeze:default": {
+          "mode": "failed",
+          "pages": 0,
+          "strict": {
+            "reference": 1910,
+            "predicted": 0,
+            "matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "error": "KeyError: 98"
+        },
+        "v03-freeze:masked": {
+          "mode": "failed",
+          "pages": 0,
+          "strict": {
+            "reference": 1910,
+            "predicted": 0,
+            "matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "error": "KeyError: 98"
+        },
+        "v031-freeze:default": {
+          "mode": "blind",
+          "pages": 9,
+          "strict": {
+            "reference": 1910,
+            "predicted": 3543,
+            "matched": 247,
+            "precision": 0.0697,
+            "recall": 0.1293,
+            "f1": 0.0906
+          },
+          "midi_sha256": "fd9a05d4bac042f0c2bb1402057edf9c40361780653634efcb7939089332e504",
+          "source": null,
+          "catalogue_candidates": 2,
+          "playback_order": {
+            "reference": 2682,
+            "predicted": 3543,
+            "matched": 662,
+            "precision": 0.1868,
+            "recall": 0.2468,
+            "f1": 0.2127
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.27,
+            "transcription": 250.26,
+            "notation": 120.7,
+            "pdf": 6.81
+          }
+        },
+        "v031-freeze:masked": {
+          "mode": "blind",
+          "pages": 9,
+          "strict": {
+            "reference": 1910,
+            "predicted": 3543,
+            "matched": 247,
+            "precision": 0.0697,
+            "recall": 0.1293,
+            "f1": 0.0906
+          },
+          "midi_sha256": "fd9a05d4bac042f0c2bb1402057edf9c40361780653634efcb7939089332e504",
+          "source": null,
+          "catalogue_candidates": 2,
+          "playback_order": {
+            "reference": 2682,
+            "predicted": 3543,
+            "matched": 662,
+            "precision": 0.1868,
+            "recall": 0.2468,
+            "f1": 0.2127
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 271.82,
+            "pdf": 7.67
+          }
+        },
+        "v032-freeze:default-replay": {
+          "mode": "blind",
+          "pages": 9,
+          "strict": {
+            "reference": 1910,
+            "predicted": 3543,
+            "matched": 247,
+            "precision": 0.0697,
+            "recall": 0.1293,
+            "f1": 0.0906
+          },
+          "midi_sha256": "fd9a05d4bac042f0c2bb1402057edf9c40361780653634efcb7939089332e504",
+          "source": null,
+          "catalogue_candidates": 2,
+          "playback_order": {
+            "reference": 2682,
+            "predicted": 3543,
+            "matched": 662,
+            "precision": 0.1868,
+            "recall": 0.2468,
+            "f1": 0.2127
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 82.59,
+            "pdf": 4.01
+          },
+          "output_directory": "outputs/fourth-v032-freeze-default-replay/Case 1",
+          "score_musicxml_sha256": "b982432e0c7d79429c6a3767f0e9db33cc4eb073b0858527d56f8e853ca5d22d",
+          "score_pdf_sha256": "8f410b8eb199997fcaffe34d4c7b883aa1c91298e27f6c35b16f2e415c765c53",
+          "verified_pdf_pages": 9
+        }
+      }
+    },
+    {
+      "case": 2,
+      "duration": 485.52,
+      "acoustic": {
+        "reference": 4527,
+        "predicted": 4501,
+        "matched": 4497,
+        "precision": 0.9991,
+        "recall": 0.9934,
+        "f1": 0.9962
+      },
+      "sensor_pitch_ceiling": {
+        "printed": 3311,
+        "played": 4527,
+        "maximum_same_key_matches": 3310,
+        "surplus_printed": 1,
+        "surplus_played": 1217,
+        "maximum_f1_ignoring_all_times": 0.844603
+      },
+      "detected_pitch_ceiling": {
+        "printed": 3311,
+        "played": 4501,
+        "maximum_same_key_matches": 3309,
+        "surplus_printed": 2,
+        "surplus_played": 1192,
+        "maximum_f1_ignoring_all_times": 0.847158
+      },
+      "edition_sha256": "7596b0b004e63952659a5bb844ac5fa7a680949e078b078ddb324aea31175ca4",
+      "runs": {
+        "v03-freeze:default": {
+          "mode": "blind",
+          "pages": 13,
+          "strict": {
+            "reference": 3311,
+            "predicted": 4501,
+            "matched": 105,
+            "precision": 0.0233,
+            "recall": 0.0317,
+            "f1": 0.0269
+          },
+          "midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+          "source": null,
+          "catalogue_candidates": 0,
+          "playback_order": {
+            "reference": 4540,
+            "predicted": 4501,
+            "matched": 158,
+            "precision": 0.0351,
+            "recall": 0.0348,
+            "f1": 0.035
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.14,
+            "transcription": 63.1,
+            "notation": 77.24,
+            "pdf": 4.27
+          }
+        },
+        "v03-freeze:masked": {
+          "mode": "blind",
+          "pages": 13,
+          "strict": {
+            "reference": 3311,
+            "predicted": 4501,
+            "matched": 105,
+            "precision": 0.0233,
+            "recall": 0.0317,
+            "f1": 0.0269
+          },
+          "midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+          "source": null,
+          "catalogue_candidates": 0,
+          "playback_order": {
+            "reference": 4540,
+            "predicted": 4501,
+            "matched": 158,
+            "precision": 0.0351,
+            "recall": 0.0348,
+            "f1": 0.035
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 63.57,
+            "pdf": 4.29
+          }
+        },
+        "v031-freeze:default": {
+          "mode": "blind",
+          "pages": 13,
+          "strict": {
+            "reference": 3311,
+            "predicted": 4501,
+            "matched": 105,
+            "precision": 0.0233,
+            "recall": 0.0317,
+            "f1": 0.0269
+          },
+          "midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+          "source": null,
+          "catalogue_candidates": 0,
+          "playback_order": {
+            "reference": 4540,
+            "predicted": 4501,
+            "matched": 158,
+            "precision": 0.0351,
+            "recall": 0.0348,
+            "f1": 0.035
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.26,
+            "transcription": 255.46,
+            "notation": 140.22,
+            "pdf": 6.19
+          }
+        },
+        "v031-freeze:masked": {
+          "mode": "blind",
+          "pages": 13,
+          "strict": {
+            "reference": 3311,
+            "predicted": 4501,
+            "matched": 105,
+            "precision": 0.0233,
+            "recall": 0.0317,
+            "f1": 0.0269
+          },
+          "midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+          "source": null,
+          "catalogue_candidates": 0,
+          "playback_order": {
+            "reference": 4540,
+            "predicted": 4501,
+            "matched": 158,
+            "precision": 0.0351,
+            "recall": 0.0348,
+            "f1": 0.035
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 131.56,
+            "pdf": 5.88
+          }
+        },
+        "v032-freeze:default-replay": {
+          "mode": "blind",
+          "pages": 13,
+          "strict": {
+            "reference": 3311,
+            "predicted": 4501,
+            "matched": 105,
+            "precision": 0.0233,
+            "recall": 0.0317,
+            "f1": 0.0269
+          },
+          "midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+          "source": null,
+          "catalogue_candidates": 0,
+          "playback_order": {
+            "reference": 4540,
+            "predicted": 4501,
+            "matched": 158,
+            "precision": 0.0351,
+            "recall": 0.0348,
+            "f1": 0.035
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 53.64,
+            "pdf": 4.12
+          },
+          "output_directory": "outputs/fourth-v032-freeze-default-replay/Case 2",
+          "score_musicxml_sha256": "80f4095103c21dc3b15f01f76ce8eccbcc46089883414b1a42fe86c6c255acc9",
+          "score_pdf_sha256": "9daf2b6a7ebc1b16e0e3bab07f077da81d8b234da90d5c5ddaa7867a238005cd",
+          "verified_pdf_pages": 13
+        }
+      }
+    },
+    {
+      "case": 3,
+      "duration": 75.9,
+      "acoustic": {
+        "reference": 764,
+        "predicted": 757,
+        "matched": 756,
+        "precision": 0.9987,
+        "recall": 0.9895,
+        "f1": 0.9941
+      },
+      "sensor_pitch_ceiling": {
+        "printed": 753,
+        "played": 764,
+        "maximum_same_key_matches": 751,
+        "surplus_printed": 2,
+        "surplus_played": 13,
+        "maximum_f1_ignoring_all_times": 0.990112
+      },
+      "detected_pitch_ceiling": {
+        "printed": 753,
+        "played": 757,
+        "maximum_same_key_matches": 749,
+        "surplus_printed": 4,
+        "surplus_played": 8,
+        "maximum_f1_ignoring_all_times": 0.992053
+      },
+      "edition_sha256": "ac847c98ee384ebe5bcbb7eec94248d390c2086f0c7ee27680ec5b32c26b28be",
+      "runs": {
+        "v03-freeze:default": {
+          "mode": "catalogue-assisted",
+          "pages": 2,
+          "strict": {
+            "reference": 753,
+            "predicted": 754,
+            "matched": 749,
+            "precision": 0.9934,
+            "recall": 0.9947,
+            "f1": 0.994
+          },
+          "midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+          "source": {
+            "collection": "ASAP",
+            "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_888/xml_score.musicxml",
+            "sha256": "6ede5815dfb36fe942d0f13ac8223e8245ebdf5e435325672b74f32e9b647689"
+          },
+          "catalogue_candidates": 2,
+          "playback_order": {
+            "reference": 753,
+            "predicted": 754,
+            "matched": 749,
+            "precision": 0.9934,
+            "recall": 0.9947,
+            "f1": 0.994
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.08,
+            "transcription": 11.08,
+            "notation": 1.14,
+            "pdf": 0.85
+          }
+        },
+        "v03-freeze:masked": {
+          "mode": "catalogue-assisted",
+          "pages": 2,
+          "strict": {
+            "reference": 753,
+            "predicted": 754,
+            "matched": 749,
+            "precision": 0.9934,
+            "recall": 0.9947,
+            "f1": 0.994
+          },
+          "midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+          "source": {
+            "collection": "ASAP",
+            "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_888/xml_score.musicxml",
+            "sha256": "6ede5815dfb36fe942d0f13ac8223e8245ebdf5e435325672b74f32e9b647689"
+          },
+          "catalogue_candidates": 1,
+          "playback_order": {
+            "reference": 753,
+            "predicted": 754,
+            "matched": 749,
+            "precision": 0.9934,
+            "recall": 0.9947,
+            "f1": 0.994
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 0.99,
+            "pdf": 0.81
+          }
+        },
+        "v031-freeze:default": {
+          "mode": "catalogue-assisted",
+          "pages": 2,
+          "strict": {
+            "reference": 753,
+            "predicted": 754,
+            "matched": 749,
+            "precision": 0.9934,
+            "recall": 0.9947,
+            "f1": 0.994
+          },
+          "midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+          "source": {
+            "collection": "ASAP",
+            "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_888/xml_score.musicxml",
+            "sha256": "6ede5815dfb36fe942d0f13ac8223e8245ebdf5e435325672b74f32e9b647689"
+          },
+          "catalogue_candidates": 2,
+          "playback_order": {
+            "reference": 753,
+            "predicted": 754,
+            "matched": 749,
+            "precision": 0.9934,
+            "recall": 0.9947,
+            "f1": 0.994
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.15,
+            "transcription": 27.49,
+            "notation": 2.84,
+            "pdf": 1.56
+          }
+        },
+        "v031-freeze:masked": {
+          "mode": "catalogue-assisted",
+          "pages": 2,
+          "strict": {
+            "reference": 753,
+            "predicted": 754,
+            "matched": 749,
+            "precision": 0.9934,
+            "recall": 0.9947,
+            "f1": 0.994
+          },
+          "midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+          "source": {
+            "collection": "ASAP",
+            "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_888/xml_score.musicxml",
+            "sha256": "6ede5815dfb36fe942d0f13ac8223e8245ebdf5e435325672b74f32e9b647689"
+          },
+          "catalogue_candidates": 1,
+          "playback_order": {
+            "reference": 753,
+            "predicted": 754,
+            "matched": 749,
+            "precision": 0.9934,
+            "recall": 0.9947,
+            "f1": 0.994
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 1.65,
+            "pdf": 1.15
+          }
+        },
+        "v032-freeze:default-replay": {
+          "mode": "catalogue-assisted",
+          "pages": 2,
+          "strict": {
+            "reference": 753,
+            "predicted": 754,
+            "matched": 749,
+            "precision": 0.9934,
+            "recall": 0.9947,
+            "f1": 0.994
+          },
+          "midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+          "source": {
+            "collection": "ASAP",
+            "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_888/xml_score.musicxml",
+            "sha256": "6ede5815dfb36fe942d0f13ac8223e8245ebdf5e435325672b74f32e9b647689"
+          },
+          "catalogue_candidates": 2,
+          "playback_order": {
+            "reference": 753,
+            "predicted": 754,
+            "matched": 749,
+            "precision": 0.9934,
+            "recall": 0.9947,
+            "f1": 0.994
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 1.23,
+            "pdf": 0.85
+          },
+          "output_directory": "outputs/fourth-v032-freeze-default-replay/Case 3",
+          "score_musicxml_sha256": "44582e900af92b8271b101ee3a208560900468827ff485e8319f277b0b735356",
+          "score_pdf_sha256": "626d3abbbb3211209c6c5fe7d525300e50a2ba168dee23e92ad2a4871c39f67e",
+          "verified_pdf_pages": 2
+        }
+      }
+    },
+    {
+      "case": 4,
+      "duration": 316.8,
+      "acoustic": {
+        "reference": 4056,
+        "predicted": 3919,
+        "matched": 3914,
+        "precision": 0.9987,
+        "recall": 0.965,
+        "f1": 0.9816
+      },
+      "sensor_pitch_ceiling": {
+        "printed": 4308,
+        "played": 4056,
+        "maximum_same_key_matches": 3892,
+        "surplus_printed": 416,
+        "surplus_played": 164,
+        "maximum_f1_ignoring_all_times": 0.930655
+      },
+      "detected_pitch_ceiling": {
+        "printed": 4308,
+        "played": 3919,
+        "maximum_same_key_matches": 3786,
+        "surplus_printed": 522,
+        "surplus_played": 133,
+        "maximum_f1_ignoring_all_times": 0.920384
+      },
+      "edition_sha256": "e8f09cb4154df1d54e4a7bfca999539f59a020801156aad19f8837987b8e3187",
+      "runs": {
+        "v03-freeze:default": {
+          "mode": "blind",
+          "pages": 13,
+          "strict": {
+            "reference": 4308,
+            "predicted": 3919,
+            "matched": 73,
+            "precision": 0.0186,
+            "recall": 0.0169,
+            "f1": 0.0177
+          },
+          "midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+          "source": null,
+          "catalogue_candidates": 0,
+          "playback_order": {
+            "reference": 4308,
+            "predicted": 3919,
+            "matched": 73,
+            "precision": 0.0186,
+            "recall": 0.0169,
+            "f1": 0.0177
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.07,
+            "transcription": 39.52,
+            "notation": 71.66,
+            "pdf": 4.47
+          }
+        },
+        "v03-freeze:masked": {
+          "mode": "blind",
+          "pages": 13,
+          "strict": {
+            "reference": 4308,
+            "predicted": 3919,
+            "matched": 73,
+            "precision": 0.0186,
+            "recall": 0.0169,
+            "f1": 0.0177
+          },
+          "midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+          "source": null,
+          "catalogue_candidates": 0,
+          "playback_order": {
+            "reference": 4308,
+            "predicted": 3919,
+            "matched": 73,
+            "precision": 0.0186,
+            "recall": 0.0169,
+            "f1": 0.0177
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 43.59,
+            "pdf": 4.84
+          }
+        },
+        "v031-freeze:default": {
+          "mode": "blind",
+          "pages": 13,
+          "strict": {
+            "reference": 4308,
+            "predicted": 3919,
+            "matched": 73,
+            "precision": 0.0186,
+            "recall": 0.0169,
+            "f1": 0.0177
+          },
+          "midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+          "source": null,
+          "catalogue_candidates": 0,
+          "playback_order": {
+            "reference": 4308,
+            "predicted": 3919,
+            "matched": 73,
+            "precision": 0.0186,
+            "recall": 0.0169,
+            "f1": 0.0177
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.21,
+            "transcription": 78.21,
+            "notation": 69.99,
+            "pdf": 4.82
+          }
+        },
+        "v031-freeze:masked": {
+          "mode": "blind",
+          "pages": 13,
+          "strict": {
+            "reference": 4308,
+            "predicted": 3919,
+            "matched": 73,
+            "precision": 0.0186,
+            "recall": 0.0169,
+            "f1": 0.0177
+          },
+          "midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+          "source": null,
+          "catalogue_candidates": 0,
+          "playback_order": {
+            "reference": 4308,
+            "predicted": 3919,
+            "matched": 73,
+            "precision": 0.0186,
+            "recall": 0.0169,
+            "f1": 0.0177
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 89.59,
+            "pdf": 5.01
+          }
+        },
+        "v032-freeze:default-replay": {
+          "mode": "blind",
+          "pages": 13,
+          "strict": {
+            "reference": 4308,
+            "predicted": 3919,
+            "matched": 73,
+            "precision": 0.0186,
+            "recall": 0.0169,
+            "f1": 0.0177
+          },
+          "midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+          "source": null,
+          "catalogue_candidates": 0,
+          "playback_order": {
+            "reference": 4308,
+            "predicted": 3919,
+            "matched": 73,
+            "precision": 0.0186,
+            "recall": 0.0169,
+            "f1": 0.0177
+          },
+          "practice_pages": 0,
+          "available_practice": false,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 43.63,
+            "pdf": 3.66
+          },
+          "output_directory": "outputs/fourth-v032-freeze-default-replay/Case 4",
+          "score_musicxml_sha256": "bea26fa16ecdc7b8fa9b8af4b0af7275ce41be8f93565d2b33f9dedf19ba07f8",
+          "score_pdf_sha256": "d1efded77944ff1645c8e493ec08ca14e04b65a458e63d286bfba9867d09fd33",
+          "verified_pdf_pages": 13
+        }
+      }
+    }
+  ],
+  "groups": {
+    "v03-freeze:default": {
+      "works": 4,
+      "reference": 10282,
+      "predicted": 9174,
+      "matched": 927,
+      "macro_f1": 0.2596640087509775,
+      "micro_f1": 0.09529194078947369,
+      "at_least_99": 1
+    },
+    "v03-freeze:masked": {
+      "works": 4,
+      "reference": 10282,
+      "predicted": 9174,
+      "matched": 927,
+      "macro_f1": 0.2596640087509775,
+      "micro_f1": 0.09529194078947369,
+      "at_least_99": 1
+    },
+    "v031-freeze:default": {
+      "works": 4,
+      "reference": 10282,
+      "predicted": 12717,
+      "matched": 1174,
+      "macro_f1": 0.28231209237467086,
+      "micro_f1": 0.10209139527805557,
+      "at_least_99": 1
+    },
+    "v031-freeze:masked": {
+      "works": 4,
+      "reference": 10282,
+      "predicted": 12717,
+      "matched": 1174,
+      "macro_f1": 0.28231209237467086,
+      "micro_f1": 0.10209139527805557,
+      "at_least_99": 1
+    },
+    "acoustic": {
+      "works": 4,
+      "reference": 12932,
+      "predicted": 12720,
+      "matched": 12707,
+      "macro_f1": 0.9912875426196729,
+      "micro_f1": 0.9907219709964136,
+      "at_least_99": 3
+    },
+    "v032-freeze:default-replay": {
+      "works": 4,
+      "reference": 10282,
+      "predicted": 12717,
+      "matched": 1174,
+      "macro_f1": 0.28231209237467086,
+      "micro_f1": 0.10209139527805557,
+      "at_least_99": 1
+    }
+  },
+  "verification_release": "6af31beed1cd37cdd6e9d341fd9e5be1626ea3af"
+}
