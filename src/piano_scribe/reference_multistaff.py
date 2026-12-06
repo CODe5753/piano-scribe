@@ -25,11 +25,19 @@ FOUR_HANDS = re.compile(r"(?:four|4)\s*[- ]?hands?|quatre mains|quattro mani|vie
 class StaffReading:
     guide: Guide
     repeat_part: object
-    measure_map: tuple[int, ...]
     source_staves: int
     ossia_bars: tuple[tuple[int, int], ...]
     original_staff: np.ndarray
     auxiliary_staves: tuple[int, ...]
+
+    @property
+    def measure_map(self):
+        from music21 import repeat
+
+        try:
+            return tuple(repeat.Expander(self.repeat_part).measureMap())
+        except (KeyError, ValueError, repeat.ExpanderException):
+            return ()
 
     def auxiliary_supported(self, matched, measure_map=None):
         """Require recorded support for the merged extra line on the chosen route."""
@@ -67,7 +75,7 @@ def eligible_multistaff_xml(root, *, certified_solo_piano=False):
 
 def multistaff_readings(score, *, certified_solo_piano=False):
     """Yield full alternatives for a single instrument. A cue is not a second strike."""
-    from music21 import expressions, repeat, stream
+    from music21 import expressions, stream
 
     parts = list(score.parts)
     if len(parts) not in (3, 4):
@@ -141,7 +149,6 @@ def multistaff_readings(score, *, certified_solo_piano=False):
         return
     bars = [replace(b, start=b.start * ticks // master.ticks, length=b.length * ticks // master.ticks,
                     ticks_per_quarter=ticks) for b in master.bars]
-    route = tuple(repeat.Expander(parts[indices[upper]]).measureMap())
     # Replacing only the written extent of each optional staff retains any
     # main-line upbeat or release outside the alternative in the same bar.
     spans = {}
@@ -176,5 +183,5 @@ def multistaff_readings(score, *, certified_solo_piano=False):
         rhythms = {k: sources[i].rhythms[j] for k, (i, j) in enumerate(zip(source, ids)) if j in sources[i].rhythms}
         guide = Guide(np.array(ps), np.array(qs), np.array(ends), np.array(staves), bars, master.credits,
                       tuple(decorations), rhythms=rhythms)
-        yield StaffReading(guide, parts[indices[upper]], route, len(parts), alternatives,
+        yield StaffReading(guide, parts[indices[upper]], len(parts), alternatives,
                            np.array([indices[i] for i in source]), tuple(indices[i] for i in aux))

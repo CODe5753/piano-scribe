@@ -60,3 +60,34 @@ def test_written_meter_change_and_sounding_overhang_keep_original(tmp_path):
                     + '<measure><attributes><divisions>4</divisions></attributes>'
                     + '<note><duration>13</duration><staff>2</staff></note></measure></part></score-partwise>')
     assert not _meter_witness(file, overfull, [(4, 0, "overfull", 1)])
+
+
+def test_three_editions_require_independent_timing_evidence():
+    from piano_scribe.reference import _rank, align
+
+    fragments = _score(True)
+    group = replace(fragments.bars[5], length=sum(bar.length for bar in fragments.bars[5:13]))
+    short = replace(fragments, bars=fragments.bars[:5] + [group] + fragments.bars[13:])
+    clean, repairs = _candidate(short)
+    assert repairs == [(4, 0, "short-run-measure", 2)]
+    assert clean.bars == _candidate(fragments)[0].bars
+    curves = [_score(), fragments, short]
+    target = _candidate(curves[0])[0]
+    data = {"ref_pitch": target.pitches, "ref_onset": target.onsets / 2}
+    choices = []
+    for i, score in enumerate(curves):
+        matched = align(data, score)
+        choices.append((_rank(data, score, matched), None, score, matched, None, str(i)))
+    revised, reports = reconcile_cadenzas(data, choices)
+    assert len(reports) == 3 and len(revised) == 1
+    assert reconcile_cadenzas(data, choices[1:]) == (choices[1:], [])
+
+    # A genuine irregular single short bar and a sounding second hand do not
+    # supply the printed evidence for this specific treatment.
+    idx = np.flatnonzero((short.onsets >= 15) & (short.onsets < 17))
+    moved = short.onsets.copy()
+    moved[idx[2]] += 0.05
+    assert _candidate(replace(short, onsets=moved)) is None
+    other_hand = short.staves.copy()
+    other_hand[idx[2]] = 1
+    assert _candidate(replace(short, staves=other_hand)) is None

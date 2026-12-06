@@ -28,18 +28,32 @@ def _candidate(guide):
             j = i + 1
             while j < len(bars) and bars[j].signature == bars[i].signature and widths[j] <= nominal / 6:
                 j += 1
-            if j >= i + 5 and j < len(bars) and bars[j].signature == bars[i].signature and np.isclose(widths[j], nominal):
-                # A sustained two-hand chord, followed by short numbered fragments
-                # with exactly one new note each on a single staff and no meter change.
+            grouped = (j == i + 1 and widths[j] < nominal - 1 / 32
+                       and bars[j].signature == bars[i].signature)
+            if grouped:
+                j += 1
+            if ((grouped or j >= i + 5) and j < len(bars) and bars[j].signature == bars[i].signature
+                    and np.isclose(widths[j], nominal)):
+                # The run may be one short measure or several tiny numbered
+                # measures. Both are the same underlying rhythm evidence.
                 opening = (guide.onsets >= start) & (guide.onsets < stop)
                 ornaments = (guide.onsets >= stop) & (guide.onsets < origins[j])
-                labels = np.searchsorted(origins[i + 1:j], guide.onsets[ornaments], side="right")
-                if (set(guide.staves[opening]) == {0, 1} and len(np.unique(guide.onsets[opening])) == 1
-                        and np.allclose(guide.ends[opening], stop) and len(set(guide.staves[ornaments])) == 1
-                        and np.array_equal(labels, np.arange(1, j - i))):
+                q, e = guide.onsets[ornaments], guide.ends[ornaments]
+                labels = np.searchsorted(origins[i + 1:j], q, side="right")
+                if grouped:
+                    steps = np.diff(np.r_[q, origins[j]])
+                    regular = (len(q) >= 6 and np.isclose(q[0], stop) and len(set(guide.pitches[ornaments])) >= 3
+                               and np.median(steps) <= nominal / 8 and np.allclose(steps, np.median(steps), atol=1e-5)
+                               and np.allclose(e, np.r_[q[1:], origins[j]], atol=1e-5))
+                else:
+                    regular = np.array_equal(labels, np.arange(1, j - i))
+                staves = guide.staves[ornaments]
+                if (regular and set(guide.staves[opening]) == {0, 1} and len(np.unique(guide.onsets[opening])) == 1
+                        and np.allclose(guide.ends[opening], stop) and len(set(staves)) == 1
+                        and not np.any((guide.staves != staves[0]) & (guide.onsets < stop) & (guide.ends > stop + 1e-5))):
                     pivot, new_pivot = stop, cursor + nominal - min(1, nominal / 2)
                     next_bar, width = j, nominal
-                    repairs.append((i, int(guide.staves[ornaments][0]), "fragmented", j - i))
+                    repairs.append((i, int(staves[0]), "short-run-measure" if grouped else "fragmented", j - i))
         elif (matching_neighbors and nominal < width <= 1.35 * nominal
               and bars[next_bar].signature == bars[i].signature and np.isclose(widths[next_bar], nominal)):
             on = (guide.onsets >= start) & (guide.onsets < stop)
@@ -178,7 +192,7 @@ def reconcile_cadenzas(data, choices, *, explicit_file=False):
         if new_rank < rank - 0.003:
             return choices, []
         proposed[i] = new_rank, file, guide, confirmed, reading, digest
-        forms.add(tuple(kind for _, _, kind, _ in repairs))
+        forms.add(frozenset("overfull" if kind == "overfull" else "separate-run" for _, _, kind, _ in repairs))
         collapsed = 0
         for index, _, _, count in repairs:
             bar = guide.bars[index - collapsed]

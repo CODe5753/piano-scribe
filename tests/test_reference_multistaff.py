@@ -27,13 +27,20 @@ def staff(part_id, pitches, *, ossia=False):
     return result
 
 
-def test_sparse_third_staff_retains_every_pitch_and_onset_without_reparenting():
+def test_sparse_third_staff_retains_every_pitch_and_onset_without_reparenting(monkeypatch):
+    from music21 import repeat
+
+    def invalid_ending(expander):
+        raise KeyError("unlinked ending")
+
+    monkeypatch.setattr(repeat.Expander, "measureMap", invalid_ending)
     score = stream.Score()
     parts = [staff("P1-Staff1", [None, 87, None, None]), staff("P1-Staff2", [70, 71, 72, 73]),
              staff("P1-Staff3", [50, 51, 52, 53])]
     for part in parts:
         score.insert(0, part)
     [reading] = multistaff_readings(score)
+    assert reading.measure_map == ()
     assert list(score.parts) == parts
     assert all(part.getOffsetInHierarchy(score) == 0 for part in parts)
     heads = Counter(zip(reading.guide.onsets, reading.guide.pitches, reading.guide.staves))
