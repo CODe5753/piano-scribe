@@ -474,5 +474,84 @@
         "predicted": 1617
       }
     }
-  ]
+  ],
+  "youtube_field_trials": {
+    "works": 4,
+    "macro_f1": 0.6955200184302204,
+    "micro_f1": 0.5006463969355998,
+    "matched": 5228,
+    "reference": 10689,
+    "predicted": 10196,
+    "at_least_99": 1,
+    "performances": [
+      {
+        "url": "https://www.youtube.com/watch?v=8c8Bn0T4RFo",
+        "title": "J.S. Bach, Goldberg Variations, Variation 1, Kimiko Ishizaka",
+        "audio_seconds": 111.01868480725624,
+        "mode": "catalogue-assisted",
+        "measures": 64,
+        "pages": 3,
+        "output": "outputs/accuracy-v033/finder/Bach - Goldberg Variation 1",
+        "reference_edition": "Mutopia 980, score repeats expanded",
+        "reference_sha256": "9750c1fee267637e2a0301441f7b3bf3e92d85063c347ba39603f1f272665ced",
+        "score_pdf_sha256": "44e5955b52754c5eee46c973120c504683a5c8a6f0844a0e02bd9af1908562f9",
+        "score_musicxml_sha256": "eece0abf06e21aa427ddee917a533255453f6894956cd925b7de769c343a0ade",
+        "performance_midi_sha256": "3fa593110a911e15ccfe80719c87c61355248b3dbb08ca3f695af5ad56c55cc6",
+        "matched": 1099,
+        "reference": 1102,
+        "predicted": 1104
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=I3NnueA2kWk",
+        "title": "Chopin - Impromptu Op. 29 No. 1 in A-flat major with Sheet Music",
+        "audio_seconds": 254.02632653061224,
+        "mode": "catalogue-assisted",
+        "measures": 127,
+        "pages": 8,
+        "output": "outputs/accuracy-v033/youtube/Chopin - Impromptu Op 29",
+        "reference_edition": "NIFC Paris first edition, established as-written parser",
+        "reference_sha256": "d44535e7a61267787233c804514c98eac1a9259e639a131c8f8a4319e740aba8",
+        "score_pdf_sha256": "232944db9a7ad3081ddd00898c3b5d07df21cad2a62a216ae2c880f4ae753a51",
+        "score_musicxml_sha256": "f16f4e16173657be52d30ec2620030c321ff3e8d48e6a23156a6cd111b47163c",
+        "performance_midi_sha256": "40f7569b8e39f911a9be8d494f405d69b70da54b3207b173a12e033f408377b3",
+        "matched": 1810,
+        "reference": 2246,
+        "predicted": 2346
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=oOOFxDbq3RE",
+        "title": "BRUCE (XIAOYU) LIU – Etude in C sharp minor, Op. 10 No. 4 (18th Chopin Competition, first stage)",
+        "audio_seconds": 123.04256235827664,
+        "mode": "catalogue-assisted",
+        "measures": 83,
+        "pages": 6,
+        "output": "outputs/accuracy-v033/youtube/Bruce Liu - Chopin Etude Op. 10 No. 4",
+        "reference_edition": "NIFC Paris first edition",
+        "reference_sha256": "d3ddbe6211ba4a21cafeedd5752f6c7bd703a81728e2816d9ae4b741b5a2a574",
+        "score_pdf_sha256": "cfe10c41c67f65a805a2c9e072b825bb5ab37b57e5bebd664d8f2c242ec85a93",
+        "score_musicxml_sha256": "8b3bf107fe7c877edd0b8312358d111b538f6e3d04c45e8c9d134d95234167f3",
+        "performance_midi_sha256": "09de85b76992d6c411a2a86dd692b95da7ec0c096a7e98c29362890ccc2ca97c",
+        "matched": 2087,
+        "reference": 2242,
+        "predicted": 2154
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=h95vM_zxe2M",
+        "title": "Gaspard de la nuit, M. 55: I. Ondine",
+        "audio_seconds": 387.6933333333333,
+        "mode": "blind",
+        "measures": 314,
+        "pages": 14,
+        "output": "outputs/accuracy-v033/youtube/Bertrand Chamayou - Ravel Ondine",
+        "reference_edition": "PDMX 5251622, first movement of the deposited Gaspard de la nuit MusicXML",
+        "reference_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+        "score_pdf_sha256": "8fd164d722f7552fd2e54b655e99bad361af29b0976fcbf926d6b743d4538605",
+        "score_musicxml_sha256": "bdf1f3a2e598bda2da2bf2fac7be50ad8add28031d39d7c79ed6fd1f2044397e",
+        "performance_midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df",
+        "matched": 232,
+        "reference": 5099,
+        "predicted": 4592
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 # 실제 피아노 녹음 검증
 
-0.3 계열 전곡 시험은 채점용 판본의 검색 여부, 시험 전 공개됐던 곡, 실제 YouTube 실행을 구분해 기록했다. [다섯 곡 독립 시험](catalogue-validation.md) · [네 곡 독립 시험](structure-validation.md) · [YouTube 및 개발곡 재측정](accuracy-upgrade.md)
+0.3.3에서 실제 전곡 11개의 기본 악보 F1은 곡별 평균 58.78%였다. 이 중 마지막 두 곡을 개발이 끝날 때까지 봉인했다. [11곡과 실제 YouTube 실행](accuracy-upgrade.md) · [마지막 두 곡의 독립 시험](navigation-validation.md) · [앞선 다섯 곡의 첫 시험](catalogue-validation.md) · [앞선 네 곡의 첫 시험](structure-validation.md)
 
 버전 0.2의 결과는 실제 독주 일곱 곡의 개발·독립 검증과 YouTube 링크 실험으로 확인할 수 있다. 아래에는 버전 0.1에서 비교한 모델과 초판 발췌 수치를 보관했다. [일곱 곡의 전곡 검증](score-validation.md) · [YouTube 전곡과 독립 참조 판본](recording-experiments.md)
 
