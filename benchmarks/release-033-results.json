@@ -1,0 +1,478 @@
+{
+  "release": "0.3.3",
+  "source_commit": "701b6d11d1692d61ca5f7f8e7f65aa1209099fca",
+  "catalogue_sha256": "5774f84d3987650875377fa2754831edb6ac63ce77e603ab7fcd7031a1619504",
+  "note": "First nine works predate this release. Only the navigation pair was withheld from 0.3.3 development. Recordings are equally weighted. All notation grades use primary score.musicxml.",
+  "metrics": {
+    "default": {
+      "works": 11,
+      "macro_f1": 0.5878470938218398,
+      "micro_f1": 0.36146688114678993,
+      "matched": 8876,
+      "reference": 23101,
+      "predicted": 26010,
+      "at_least_99": 2
+    },
+    "masked": {
+      "works": 11,
+      "macro_f1": 0.5114451775715353,
+      "micro_f1": 0.30666964812066755,
+      "matched": 7543,
+      "reference": 23101,
+      "predicted": 26092,
+      "at_least_99": 2
+    },
+    "acoustic": {
+      "works": 11,
+      "macro_f1": 0.9905886181532696,
+      "micro_f1": 0.9895304869938627,
+      "matched": 26039,
+      "reference": 26553,
+      "predicted": 26076,
+      "at_least_99": 8
+    }
+  },
+  "cohort_metrics": {
+    "catalogue": {
+      "default": {
+        "works": 5,
+        "macro_f1": 0.7849408286021852,
+        "micro_f1": 0.5770579981290926,
+        "matched": 4935,
+        "reference": 8096,
+        "predicted": 9008,
+        "at_least_99": 1
+      },
+      "masked": {
+        "works": 5,
+        "macro_f1": 0.785176919070655,
+        "micro_f1": 0.5759748207728624,
+        "matched": 4941,
+        "reference": 8096,
+        "predicted": 9061,
+        "at_least_99": 1
+      },
+      "acoustic": {
+        "works": 5,
+        "macro_f1": 0.9941824551284363,
+        "micro_f1": 0.993772389087903,
+        "matched": 9016,
+        "reference": 9115,
+        "predicted": 9030,
+        "at_least_99": 4
+      }
+    },
+    "structure": {
+      "default": {
+        "works": 4,
+        "macro_f1": 0.3426450784072907,
+        "micro_f1": 0.15922042893809543,
+        "matched": 1830,
+        "reference": 10282,
+        "predicted": 12705,
+        "at_least_99": 1
+      },
+      "masked": {
+        "works": 4,
+        "macro_f1": 0.3426450784072907,
+        "micro_f1": 0.15922042893809543,
+        "matched": 1830,
+        "reference": 10282,
+        "predicted": 12705,
+        "at_least_99": 1
+      },
+      "acoustic": {
+        "works": 4,
+        "macro_f1": 0.9912875426196729,
+        "micro_f1": 0.9907219709964136,
+        "matched": 12707,
+        "reference": 12932,
+        "predicted": 12720,
+        "at_least_99": 3
+      }
+    },
+    "navigation": {
+      "default": {
+        "works": 2,
+        "macro_f1": 0.5855167877000744,
+        "micro_f1": 0.4680709534368071,
+        "matched": 2111,
+        "reference": 4723,
+        "predicted": 4297,
+        "at_least_99": 0
+      },
+      "masked": {
+        "works": 2,
+        "macro_f1": 0.16471602215222533,
+        "micro_f1": 0.17062658857332302,
+        "matched": 772,
+        "reference": 4723,
+        "predicted": 4326,
+        "at_least_99": 0
+      },
+      "acoustic": {
+        "works": 2,
+        "macro_f1": 0.9802061767825463,
+        "micro_f1": 0.9773550724637681,
+        "matched": 4316,
+        "reference": 4506,
+        "predicted": 4326,
+        "at_least_99": 1
+      }
+    }
+  },
+  "recordings": [
+    {
+      "cohort": "catalogue",
+      "case": 1,
+      "recording": "Chopin_Op010-03_007_20100611-SMD",
+      "performance_midi_sha256": "3b229f10bbc2044e0ad2e69b216d8d321f5eb0280576eb1dc4857591fd306021",
+      "gold_sha256": "a374d83beaf5353e851f2cb054655c015a382f1458b091c86ae93514eef155c9",
+      "default": {
+        "mode": "catalogue-assisted",
+        "pages": 4,
+        "output": "outputs/accuracy-v033/historical-lockbox/default/Case 1",
+        "score_pdf_sha256": "95589f125110d9f01bd2a80c5f5be385f9ba90ece4bf2c1209a2e123a4f2ce76",
+        "score_musicxml_sha256": "bab51f731d46c46f6cecd6bb6d69a72a458cc1f44587ba3f83696a0a5b092bed",
+        "matched": 1792,
+        "reference": 1925,
+        "predicted": 1846
+      },
+      "acoustic": {
+        "matched": 1796,
+        "reference": 1849,
+        "predicted": 1801
+      },
+      "masked": {
+        "mode": "catalogue-assisted",
+        "pages": 4,
+        "output": "outputs/accuracy-v033/historical-lockbox/masked/Case 1",
+        "score_pdf_sha256": "95589f125110d9f01bd2a80c5f5be385f9ba90ece4bf2c1209a2e123a4f2ce76",
+        "score_musicxml_sha256": "ff9feb86f0a2877ae926f14af23fded5edd246cf05a1bf0f07678e89074c090f",
+        "matched": 1792,
+        "reference": 1925,
+        "predicted": 1846
+      }
+    },
+    {
+      "cohort": "catalogue",
+      "case": 2,
+      "recording": "Chopin_Op028-04_003_20100611-SMD",
+      "performance_midi_sha256": "6f103dadc74c381865e92b02f4619661680ed6ac7c5cb3ff1ad7c3fe036127ca",
+      "gold_sha256": "1b206f9adbcb8f8b82219fb64ac0e79f8886d9e8be01bc5a69eb3784af21e011",
+      "default": {
+        "mode": "catalogue-assisted",
+        "pages": 1,
+        "output": "outputs/accuracy-v033/historical-lockbox/default/Case 2",
+        "score_pdf_sha256": "6496957eebf8f193ffe55d7890eb5ca9d4067b8c7ac37760ee47f6d0b5879db7",
+        "score_musicxml_sha256": "886ce72d25270d449d64c1bf8a5731abbe4d45175a612fe9ff9c9d8090df4239",
+        "matched": 577,
+        "reference": 598,
+        "predicted": 595
+      },
+      "acoustic": {
+        "matched": 597,
+        "reference": 600,
+        "predicted": 597
+      },
+      "masked": {
+        "mode": "catalogue-assisted",
+        "pages": 1,
+        "output": "outputs/accuracy-v033/historical-lockbox/masked/Case 2",
+        "score_pdf_sha256": "21ad24d7d79ac31f4d9f72ac2e71e342f74b6460460e66ae578bc150833c6d79",
+        "score_musicxml_sha256": "c7078b0d4f2ee9efe2f4981f072deec3f0724302d6515e95b3be22861156b88e",
+        "matched": 577,
+        "reference": 598,
+        "predicted": 595
+      }
+    },
+    {
+      "cohort": "catalogue",
+      "case": 3,
+      "recording": "Bach_BWV875-02_002_20090916-SMD",
+      "performance_midi_sha256": "a9c4a95c2761bfd05fe7add48e902571c73d05a233aa4e60f11a399dd0764f7a",
+      "gold_sha256": "f38d1fdd5b0f1bb04f92a282be8b8a8e65bd4026461f26e214e653a4a3fc01c3",
+      "default": {
+        "mode": "catalogue-assisted",
+        "pages": 2,
+        "output": "outputs/accuracy-v033/historical-lockbox/default/Case 3",
+        "score_pdf_sha256": "c688c9380c3145a9765572870a4b7a1ca916d7d1a3404a2e57e42bb5b26a5bc1",
+        "score_musicxml_sha256": "e21921dce85a57cd1bf2cdb330a03b821ac472807bef8b115cf4948a05cd742c",
+        "matched": 796,
+        "reference": 800,
+        "predicted": 800
+      },
+      "acoustic": {
+        "matched": 802,
+        "reference": 803,
+        "predicted": 802
+      },
+      "masked": {
+        "mode": "catalogue-assisted",
+        "pages": 2,
+        "output": "outputs/accuracy-v033/historical-lockbox/masked/Case 3",
+        "score_pdf_sha256": "c688c9380c3145a9765572870a4b7a1ca916d7d1a3404a2e57e42bb5b26a5bc1",
+        "score_musicxml_sha256": "bd5b07b8cf345f307f588b5c7e95b523d74ee5c6bfa6c4a5d0e23ef838dfa77b",
+        "matched": 796,
+        "reference": 800,
+        "predicted": 800
+      }
+    },
+    {
+      "cohort": "catalogue",
+      "case": 4,
+      "recording": "Beethoven_Op031No2-02_002_20090916-SMD",
+      "performance_midi_sha256": "ac77d6649185f2b485fc2c13a3f076f6454e87e82f509b94d513c3bc318e14f8",
+      "gold_sha256": "4b68619c6fe12cbe27f30528a1b26e5a848ebc0dda6c1d096fc69cb6c95e0d78",
+      "default": {
+        "mode": "catalogue-assisted",
+        "pages": 6,
+        "output": "outputs/accuracy-v033/historical-lockbox/default/Case 4",
+        "score_pdf_sha256": "c63444b9da85b9e193d574ece05269423784c0a8578d772ea245fd8bbe2c766c",
+        "score_musicxml_sha256": "4ed013becd3c0b9ae154ca1c0413dae60eda99ab524edeec1b09fe8e6123304d",
+        "matched": 1541,
+        "reference": 1599,
+        "predicted": 1648
+      },
+      "acoustic": {
+        "matched": 1656,
+        "reference": 1676,
+        "predicted": 1658
+      },
+      "masked": {
+        "mode": "catalogue-assisted",
+        "pages": 6,
+        "output": "outputs/accuracy-v033/historical-lockbox/masked/Case 4",
+        "score_pdf_sha256": "230de0f4651e0a6d5051df9f4d9d00c82440e45686be3ce84e31419da1442aba",
+        "score_musicxml_sha256": "1b092de809efeda1f3fcb16e684bd5fc1956dcf6cc7abe0c68c215b9c706c694",
+        "matched": 1541,
+        "reference": 1599,
+        "predicted": 1648
+      }
+    },
+    {
+      "cohort": "catalogue",
+      "case": 5,
+      "recording": "Mozart_KV265_006_20110315-SMD",
+      "performance_midi_sha256": "47433b54fa8ec775eba6c0c50780ed652bc37eeabb15ce31b9efb6f78cee4ac7",
+      "gold_sha256": "caa7a05e7c6127d329e596b1a0bca51b2d56a9729a719897c2466f64c832c608",
+      "default": {
+        "mode": "catalogue-assisted",
+        "pages": 11,
+        "output": "outputs/accuracy-v033/historical-lockbox/default/Case 5",
+        "score_pdf_sha256": "62098c3a24fa3b067aff3acb5bcc85c189d7ffcadae6ea95e0fd20564f6311b0",
+        "score_musicxml_sha256": "c27d22f1898aa659239e98b8de56c1ce22506d1e3c2c55214ef6301b0028115a",
+        "matched": 229,
+        "reference": 3174,
+        "predicted": 4119
+      },
+      "acoustic": {
+        "matched": 4165,
+        "reference": 4187,
+        "predicted": 4172
+      },
+      "masked": {
+        "mode": "blind",
+        "pages": 12,
+        "output": "outputs/accuracy-v033/historical-lockbox/masked/Case 5",
+        "score_pdf_sha256": "7740c4ce8e79f8807b1b8fa44c0d1af337f957a62565d05933e1d239a95eb63e",
+        "score_musicxml_sha256": "766a4cfaf1c07f78852dd1796ee9cc97bc049bd9bf24d83e3e294d48d47f1666",
+        "matched": 235,
+        "reference": 3174,
+        "predicted": 4172
+      }
+    },
+    {
+      "cohort": "structure",
+      "case": 1,
+      "recording": "Chopin_Op026No1_003_20100611-SMD",
+      "performance_midi_sha256": "fd9a05d4bac042f0c2bb1402057edf9c40361780653634efcb7939089332e504",
+      "gold_sha256": "115d17475b6b074cf3389ca4921185df84836aaf4cff9dd8dbaf3703536b416d",
+      "default": {
+        "mode": "catalogue-assisted",
+        "pages": 10,
+        "output": "outputs/accuracy-v033/Chopin - Polonaise Op 26 No 1",
+        "score_pdf_sha256": "5c5cf394afc256fa04d8cdb2fcdbd2691f73aeeb6aea123cc52d7bccf061d714",
+        "score_musicxml_sha256": "779eae51af2588f25d7e44317730b6b4966a0b50ac1b30373bfec01cd571b94c",
+        "matched": 903,
+        "reference": 1910,
+        "predicted": 3531
+      },
+      "acoustic": {
+        "matched": 3540,
+        "reference": 3585,
+        "predicted": 3543
+      },
+      "masked": {
+        "mode": "catalogue-assisted",
+        "pages": 10,
+        "output": "outputs/fourth-v033-freeze-masked/Case 1",
+        "score_pdf_sha256": "b9e99afc10748765fc037a8824581c437bd6818737e3c5c27b9050466bc727be",
+        "score_musicxml_sha256": "c4370ea3815f5d05340f3daba09173f550f3262ea38d12851f66368230b68546",
+        "matched": 903,
+        "reference": 1910,
+        "predicted": 3531
+      }
+    },
+    {
+      "cohort": "structure",
+      "case": 2,
+      "recording": "Haydn_HobXVINo52-01_008_20110315-SMD",
+      "performance_midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+      "gold_sha256": "7596b0b004e63952659a5bb844ac5fa7a680949e078b078ddb324aea31175ca4",
+      "default": {
+        "mode": "blind",
+        "pages": 13,
+        "output": "outputs/fourth-v033-freeze-default-replay/Case 2",
+        "score_pdf_sha256": "bbc776de0b9c885ea52478704f7cc7ea0ae9188eb754fa5138a9dc4645935ea3",
+        "score_musicxml_sha256": "3944378c7407d9431b881f8a58fc1a64493c1672c2f91dae695749eed6c1a736",
+        "matched": 105,
+        "reference": 3311,
+        "predicted": 4501
+      },
+      "acoustic": {
+        "matched": 4497,
+        "reference": 4527,
+        "predicted": 4501
+      },
+      "masked": {
+        "mode": "blind",
+        "pages": 13,
+        "output": "outputs/fourth-v033-freeze-masked/Case 2",
+        "score_pdf_sha256": "47995c37b4e52b7469a936f0ead11bc10edf8cdfdbc9b9ba28b4f3bb363291a9",
+        "score_musicxml_sha256": "42d530e3e8d93b076d65fe76f781a623e3bd3e04f04d4dcbe537d4e9a9d81861",
+        "matched": 105,
+        "reference": 3311,
+        "predicted": 4501
+      }
+    },
+    {
+      "cohort": "structure",
+      "case": 3,
+      "recording": "Bach_BWV888-02_008_20110315-SMD",
+      "performance_midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+      "gold_sha256": "ac847c98ee384ebe5bcbb7eec94248d390c2086f0c7ee27680ec5b32c26b28be",
+      "default": {
+        "mode": "catalogue-assisted",
+        "pages": 2,
+        "output": "outputs/fourth-v033-freeze-default-replay/Case 3",
+        "score_pdf_sha256": "536dc62f153b975e5cff17b1406e105e0321fd65eec22c9595adfd1509455c5f",
+        "score_musicxml_sha256": "ad06706eae9fcfeb2d9330eb93b47a0c92b2654e84900dec693c8936ca43fd2c",
+        "matched": 749,
+        "reference": 753,
+        "predicted": 754
+      },
+      "acoustic": {
+        "matched": 756,
+        "reference": 764,
+        "predicted": 757
+      },
+      "masked": {
+        "mode": "catalogue-assisted",
+        "pages": 2,
+        "output": "outputs/fourth-v033-freeze-masked/Case 3",
+        "score_pdf_sha256": "97e5e7170e7db07c666b671ad19f6133be230400d1bbb393b0f8c68a84dd1f7e",
+        "score_musicxml_sha256": "f6058cb445a8c45146c11a82836931427528bc1462bf69e341bb40bb3da665a2",
+        "matched": 749,
+        "reference": 753,
+        "predicted": 754
+      }
+    },
+    {
+      "cohort": "structure",
+      "case": 4,
+      "recording": "Ravel_JeuxDEau_008_20110315-SMD",
+      "performance_midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+      "gold_sha256": "e8f09cb4154df1d54e4a7bfca999539f59a020801156aad19f8837987b8e3187",
+      "default": {
+        "mode": "blind",
+        "pages": 13,
+        "output": "outputs/fourth-v033-freeze-default-replay/Case 4",
+        "score_pdf_sha256": "70a3419a9ddd260ba50ae5aaeab2d57429e2dbdeae483f52d04c3ff1b65d19ad",
+        "score_musicxml_sha256": "38f4c2413157cb7ae7e5ebd82072f62fe81c5bb2d25a3f124e420b43f5d84028",
+        "matched": 73,
+        "reference": 4308,
+        "predicted": 3919
+      },
+      "acoustic": {
+        "matched": 3914,
+        "reference": 4056,
+        "predicted": 3919
+      },
+      "masked": {
+        "mode": "blind",
+        "pages": 13,
+        "output": "outputs/fourth-v033-freeze-masked/Case 4",
+        "score_pdf_sha256": "40f91964256d3f689ffcea88b31ff271280a633a943d3db49b7936ee597e16b2",
+        "score_musicxml_sha256": "257d1db93d063fa69346d2b567cb7c27b984747f51f7d7d5b89c89b64eb81b52",
+        "matched": 73,
+        "reference": 4308,
+        "predicted": 3919
+      }
+    },
+    {
+      "cohort": "navigation",
+      "case": 1,
+      "recording": "Chopin_Op048No1_007_20100611-SMD",
+      "performance_midi_sha256": "e2bbfa2996a8c6303fb71256456631307357fd47aa1455518e5fb3a01a57bd5b",
+      "gold_sha256": "5b841c6060c8ae097f12dfa1d7ef8a3107741da4d8be2157b1b285ee8d54cdb1",
+      "default": {
+        "mode": "blind",
+        "pages": 6,
+        "output": "outputs/fifth-v033-freeze-default/Case 1",
+        "score_pdf_sha256": "8fccecd976bf5abc59998e4815ae28c072a8c5cbb65633cf60c2ce727d9df58f",
+        "score_musicxml_sha256": "a608ec3b222785a36911639632ce150432b38b291a09fcd618ec071d06499c18",
+        "matched": 540,
+        "reference": 3124,
+        "predicted": 2709
+      },
+      "acoustic": {
+        "matched": 2700,
+        "reference": 2862,
+        "predicted": 2709
+      },
+      "masked": {
+        "mode": "blind",
+        "pages": 6,
+        "output": "outputs/fifth-v033-freeze-masked/Case 1",
+        "score_pdf_sha256": "f76ac205b4d0bf6a12eda8950671bc55cd052104fbc43bfba9741ff3b382af62",
+        "score_musicxml_sha256": "d68c202c39cab8ba3febec411811fe4c23b9c2241319452ed968a516e0cc3452",
+        "matched": 540,
+        "reference": 3124,
+        "predicted": 2709
+      }
+    },
+    {
+      "cohort": "navigation",
+      "case": 2,
+      "recording": "Brahms_Op010No1_003_20090916-SMD",
+      "performance_midi_sha256": "5f5790312e1b6cca4753a9821e09e0b25b2d684b270a59588ea388bfeb6c8a36",
+      "gold_sha256": "d354d1e49fca0ce88672263c7b6fadf3c311e50539fbd3b7cbcd2da24aa75640",
+      "default": {
+        "mode": "catalogue-assisted",
+        "pages": 4,
+        "output": "outputs/fifth-v033-freeze-default/Case 2",
+        "score_pdf_sha256": "b5d550fab92704116ce766d11a838e123bbf9d892cf4bc57e72cdef07feb3408",
+        "score_musicxml_sha256": "6e9b752d3b038d062657c66f70e674398e1ad73c12aafc6225e6c74681c33b0a",
+        "matched": 1571,
+        "reference": 1599,
+        "predicted": 1588
+      },
+      "acoustic": {
+        "matched": 1616,
+        "reference": 1644,
+        "predicted": 1617
+      },
+      "masked": {
+        "mode": "blind",
+        "pages": 4,
+        "output": "outputs/fifth-v033-freeze-masked/Case 2",
+        "score_pdf_sha256": "81af0c88ddade3eefe6e838a002daff42369ffcd514039c1a1203727fb89e46a",
+        "score_musicxml_sha256": "1731ea728ab7098180fac0521c9df36355be08f1ba35234b2c5f58ad407692fa",
+        "matched": 232,
+        "reference": 1599,
+        "predicted": 1617
+      }
+    }
+  ]
+}

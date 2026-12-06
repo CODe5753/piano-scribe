@@ -1,0 +1,45 @@
+{
+  "file_prefix": "w",
+  "smd_archive": "https://zenodo.org/api/records/24585449/files/SMD-piano_v2-1.zip/content",
+  "registration_sha256": "c8f0483bd5614810ba10f6960629a7be86c3bf450edb18f7a51d31c833ae1b40",
+  "baseline": "6af31beed1cd37cdd6e9d341fd9e5be1626ea3af",
+  "baseline_catalogue_sha256": "5774f84d3987650875377fa2754831edb6ac63ce77e603ab7fcd7031a1619504",
+  "cases": [
+    {
+      "case": 1,
+      "recording": "Chopin_Op048No1_007_20100611-SMD",
+      "duration": 432.0,
+      "wav_sha256": "85ff1b3beeb66d811462747967ef179b453debc75d7c7731ba6b6fc56fadb394",
+      "mid_sha256": "ec04aa2b6d78f12a1ad68b4714c0457bb45c16785967ed64be2e66277cf5677f",
+      "gold_files": [
+        {
+          "filename": "w1.krn",
+          "sha256": "5b841c6060c8ae097f12dfa1d7ef8a3107741da4d8be2157b1b285ee8d54cdb1",
+          "url": "https://raw.githubusercontent.com/pl-wnifc/humdrum-chopin-first-editions/95dfb105c1669c72d10b04088566154f12d3dc1c/kern/048_1-1a-Sm-001.krn"
+        }
+      ],
+      "catalogue_mask": [
+        "030654147463b127a899f362a9c6a3d52b0c8ee7d8d1f35b2f759d7000d3ab58"
+      ]
+    },
+    {
+      "case": 2,
+      "recording": "Brahms_Op010No1_003_20090916-SMD",
+      "duration": 302.0,
+      "wav_sha256": "2512bc5edbb66525889636fa85da0c948344d34e484467d31c101959e9b724a0",
+      "mid_sha256": "05603b8c7be32aafe0fae0ab977087ab7fb75d402d6dc5dadce343d14dda9e10",
+      "gold_files": [
+        {
+          "filename": "w2.mxl",
+          "sha256": "d354d1e49fca0ce88672263c7b6fadf3c311e50539fbd3b7cbcd2da24aa75640",
+          "url": "https://scorebase.org/scores/123215/file/mxl?download=true"
+        }
+      ],
+      "catalogue_mask": [
+        "3885e20aa9e453a8495b72c380010f3e6e8304ac1d225992a903f32663f1c51b"
+      ]
+    }
+  ],
+  "candidate": "701b6d11d1692d61ca5f7f8e7f65aa1209099fca",
+  "candidate_catalogue_sha256": "5774f84d3987650875377fa2754831edb6ac63ce77e603ab7fcd7031a1619504"
+}

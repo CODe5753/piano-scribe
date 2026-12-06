@@ -1,0 +1,510 @@
+{
+  "registration_sha256": "c8f0483bd5614810ba10f6960629a7be86c3bf450edb18f7a51d31c833ae1b40",
+  "baseline": "6af31beed1cd37cdd6e9d341fd9e5be1626ea3af",
+  "candidate": "701b6d11d1692d61ca5f7f8e7f65aa1209099fca",
+  "candidate_catalogue_sha256": "5774f84d3987650875377fa2754831edb6ac63ce77e603ab7fcd7031a1619504",
+  "cases": [
+    {
+      "case": 1,
+      "recording": "Chopin_Op048No1_007_20100611-SMD",
+      "duration": 432.0,
+      "wav_sha256": "85ff1b3beeb66d811462747967ef179b453debc75d7c7731ba6b6fc56fadb394",
+      "mid_sha256": "ec04aa2b6d78f12a1ad68b4714c0457bb45c16785967ed64be2e66277cf5677f",
+      "gold_sha256": "5b841c6060c8ae097f12dfa1d7ef8a3107741da4d8be2157b1b285ee8d54cdb1",
+      "acoustic": {
+        "reference": 2862,
+        "predicted": 2709,
+        "matched": 2700,
+        "precision": 0.9967,
+        "recall": 0.9434,
+        "f1": 0.9693
+      },
+      "sensor_pitch_ceiling": {
+        "printed": 3124,
+        "played": 2862,
+        "maximum_same_key_matches": 2823,
+        "surplus_printed": 301,
+        "surplus_played": 39,
+        "maximum_f1_ignoring_all_times": 0.943201
+      },
+      "detected_pitch_ceiling": {
+        "printed": 3124,
+        "played": 2709,
+        "maximum_same_key_matches": 2688,
+        "surplus_printed": 436,
+        "surplus_played": 21,
+        "maximum_f1_ignoring_all_times": 0.921653
+      },
+      "catalogue_mask": [
+        "030654147463b127a899f362a9c6a3d52b0c8ee7d8d1f35b2f759d7000d3ab58"
+      ],
+      "runs": {
+        "v032-freeze:default": {
+          "mode": "blind",
+          "pdf_pages": 6,
+          "strict": {
+            "reference": 3124,
+            "predicted": 2709,
+            "matched": 540,
+            "precision": 0.1993,
+            "recall": 0.1729,
+            "f1": 0.1852
+          },
+          "output_directory": "outputs/fifth-v032-freeze-default/Case 1",
+          "midi_sha256": "e2bbfa2996a8c6303fb71256456631307357fd47aa1455518e5fb3a01a57bd5b",
+          "score_musicxml_sha256": "3c331c994f9da13b45c7690a7bbb2aff2ad264772a05732e11d6de539c68ac7a",
+          "score_pdf_sha256": "9d5d2fd6a72e02f0731e32966c6295fc8bc0dd704237485ed97579cb791d18a7",
+          "practice_pdf_pages": 0,
+          "catalogue_candidates": 1,
+          "elapsed_seconds": {
+            "input": 0.36,
+            "transcription": 135.19,
+            "notation": 82.01,
+            "pdf": 3.53
+          },
+          "source": null,
+          "primary_reference_lineage_masked_in_control": false,
+          "playback": {
+            "reference": 3124,
+            "predicted": 2709,
+            "matched": 540,
+            "precision": 0.1993,
+            "recall": 0.1729,
+            "f1": 0.1852
+          }
+        },
+        "v032-freeze:masked": {
+          "mode": "blind",
+          "pdf_pages": 6,
+          "strict": {
+            "reference": 3124,
+            "predicted": 2709,
+            "matched": 540,
+            "precision": 0.1993,
+            "recall": 0.1729,
+            "f1": 0.1852
+          },
+          "output_directory": "outputs/fifth-v032-freeze-masked/Case 1",
+          "midi_sha256": "e2bbfa2996a8c6303fb71256456631307357fd47aa1455518e5fb3a01a57bd5b",
+          "score_musicxml_sha256": "fdfd183c40ebdff8880b04801d181404d8b06664750116b6d1daf81ff87b7918",
+          "score_pdf_sha256": "f76ac205b4d0bf6a12eda8950671bc55cd052104fbc43bfba9741ff3b382af62",
+          "practice_pdf_pages": 0,
+          "catalogue_candidates": 0,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 72.51,
+            "pdf": 3.07
+          },
+          "source": null,
+          "primary_reference_lineage_masked_in_control": false,
+          "playback": {
+            "reference": 3124,
+            "predicted": 2709,
+            "matched": 540,
+            "precision": 0.1993,
+            "recall": 0.1729,
+            "f1": 0.1852
+          }
+        },
+        "v033-freeze:default": {
+          "mode": "blind",
+          "pdf_pages": 6,
+          "strict": {
+            "reference": 3124,
+            "predicted": 2709,
+            "matched": 540,
+            "precision": 0.1993,
+            "recall": 0.1729,
+            "f1": 0.1852
+          },
+          "output_directory": "outputs/fifth-v033-freeze-default/Case 1",
+          "midi_sha256": "e2bbfa2996a8c6303fb71256456631307357fd47aa1455518e5fb3a01a57bd5b",
+          "score_musicxml_sha256": "a608ec3b222785a36911639632ce150432b38b291a09fcd618ec071d06499c18",
+          "score_pdf_sha256": "8fccecd976bf5abc59998e4815ae28c072a8c5cbb65633cf60c2ce727d9df58f",
+          "practice_pdf_pages": 0,
+          "catalogue_candidates": 1,
+          "elapsed_seconds": {
+            "input": 0.22,
+            "transcription": 131.76,
+            "notation": 73.19,
+            "pdf": 3.31
+          },
+          "source": null,
+          "primary_reference_lineage_masked_in_control": false,
+          "playback": {
+            "reference": 3124,
+            "predicted": 2709,
+            "matched": 540,
+            "precision": 0.1993,
+            "recall": 0.1729,
+            "f1": 0.1852
+          }
+        },
+        "v033-freeze:masked": {
+          "mode": "blind",
+          "pdf_pages": 6,
+          "strict": {
+            "reference": 3124,
+            "predicted": 2709,
+            "matched": 540,
+            "precision": 0.1993,
+            "recall": 0.1729,
+            "f1": 0.1852
+          },
+          "output_directory": "outputs/fifth-v033-freeze-masked/Case 1",
+          "midi_sha256": "e2bbfa2996a8c6303fb71256456631307357fd47aa1455518e5fb3a01a57bd5b",
+          "score_musicxml_sha256": "d68c202c39cab8ba3febec411811fe4c23b9c2241319452ed968a516e0cc3452",
+          "score_pdf_sha256": "f76ac205b4d0bf6a12eda8950671bc55cd052104fbc43bfba9741ff3b382af62",
+          "practice_pdf_pages": 0,
+          "catalogue_candidates": 0,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 72.58,
+            "pdf": 3.1
+          },
+          "source": null,
+          "primary_reference_lineage_masked_in_control": false,
+          "playback": {
+            "reference": 3124,
+            "predicted": 2709,
+            "matched": 540,
+            "precision": 0.1993,
+            "recall": 0.1729,
+            "f1": 0.1852
+          }
+        }
+      },
+      "gold_vs_operational_guide": {
+        "reference": 3124,
+        "predicted": 3127,
+        "matched": 977,
+        "precision": 0.3124,
+        "recall": 0.3127,
+        "f1": 0.3126
+      }
+    },
+    {
+      "case": 2,
+      "recording": "Brahms_Op010No1_003_20090916-SMD",
+      "duration": 302.0,
+      "wav_sha256": "2512bc5edbb66525889636fa85da0c948344d34e484467d31c101959e9b724a0",
+      "mid_sha256": "05603b8c7be32aafe0fae0ab977087ab7fb75d402d6dc5dadce343d14dda9e10",
+      "gold_sha256": "d354d1e49fca0ce88672263c7b6fadf3c311e50539fbd3b7cbcd2da24aa75640",
+      "acoustic": {
+        "reference": 1644,
+        "predicted": 1617,
+        "matched": 1616,
+        "precision": 0.9994,
+        "recall": 0.983,
+        "f1": 0.9911
+      },
+      "sensor_pitch_ceiling": {
+        "printed": 1599,
+        "played": 1644,
+        "maximum_same_key_matches": 1589,
+        "surplus_printed": 10,
+        "surplus_played": 55,
+        "maximum_f1_ignoring_all_times": 0.979957
+      },
+      "detected_pitch_ceiling": {
+        "printed": 1599,
+        "played": 1617,
+        "maximum_same_key_matches": 1579,
+        "surplus_printed": 20,
+        "surplus_played": 38,
+        "maximum_f1_ignoring_all_times": 0.981965
+      },
+      "catalogue_mask": [
+        "3885e20aa9e453a8495b72c380010f3e6e8304ac1d225992a903f32663f1c51b"
+      ],
+      "runs": {
+        "v032-freeze:default": {
+          "mode": "catalogue-assisted",
+          "pdf_pages": 4,
+          "strict": {
+            "reference": 1599,
+            "predicted": 1588,
+            "matched": 1571,
+            "precision": 0.9893,
+            "recall": 0.9825,
+            "f1": 0.9859
+          },
+          "output_directory": "outputs/fifth-v032-freeze-default/Case 2",
+          "midi_sha256": "5f5790312e1b6cca4753a9821e09e0b25b2d684b270a59588ea388bfeb6c8a36",
+          "score_musicxml_sha256": "d569b68d567295409e628ce1465420665df2c368ffd78286b102546817b6d3f5",
+          "score_pdf_sha256": "d97be91a6e05e60ce116a4e229aa0b828c0817ff872e29b1a08f81fe54bfecd0",
+          "practice_pdf_pages": 0,
+          "catalogue_candidates": 1,
+          "elapsed_seconds": {
+            "input": 0.17,
+            "transcription": 64.93,
+            "notation": 3.3,
+            "pdf": 3.21
+          },
+          "source": {
+            "collection": "Noctave",
+            "title": "Johannes Brahms · Ballades, Op. 10 · No. 1 in D minor “Edward”",
+            "url": "https://noctavepiano.com/bibliotheque-libre/brahms-ballades-op-10-no-1/brahms-ballades-op-10-no-1.mxl",
+            "sha256": "3885e20aa9e453a8495b72c380010f3e6e8304ac1d225992a903f32663f1c51b"
+          },
+          "primary_reference_lineage_masked_in_control": true,
+          "playback": {
+            "reference": 1599,
+            "predicted": 1588,
+            "matched": 1571,
+            "precision": 0.9893,
+            "recall": 0.9825,
+            "f1": 0.9859
+          }
+        },
+        "v032-freeze:masked": {
+          "mode": "blind",
+          "pdf_pages": 4,
+          "strict": {
+            "reference": 1599,
+            "predicted": 1617,
+            "matched": 232,
+            "precision": 0.1435,
+            "recall": 0.1451,
+            "f1": 0.1443
+          },
+          "output_directory": "outputs/fifth-v032-freeze-masked/Case 2",
+          "midi_sha256": "5f5790312e1b6cca4753a9821e09e0b25b2d684b270a59588ea388bfeb6c8a36",
+          "score_musicxml_sha256": "e952bcc791b39b7182ef4236a20aceeb8f04afc641b9d70e61fc72c6da31e8be",
+          "score_pdf_sha256": "4099c6f5b5dadbdcabe6aed66939781b212ccf91d94a4c957b9474aeeb34db3c",
+          "practice_pdf_pages": 0,
+          "catalogue_candidates": 0,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 66.14,
+            "pdf": 2.33
+          },
+          "source": null,
+          "primary_reference_lineage_masked_in_control": false,
+          "playback": {
+            "reference": 1599,
+            "predicted": 1617,
+            "matched": 232,
+            "precision": 0.1435,
+            "recall": 0.1451,
+            "f1": 0.1443
+          }
+        },
+        "v033-freeze:default": {
+          "mode": "catalogue-assisted",
+          "pdf_pages": 4,
+          "strict": {
+            "reference": 1599,
+            "predicted": 1588,
+            "matched": 1571,
+            "precision": 0.9893,
+            "recall": 0.9825,
+            "f1": 0.9859
+          },
+          "output_directory": "outputs/fifth-v033-freeze-default/Case 2",
+          "midi_sha256": "5f5790312e1b6cca4753a9821e09e0b25b2d684b270a59588ea388bfeb6c8a36",
+          "score_musicxml_sha256": "6e9b752d3b038d062657c66f70e674398e1ad73c12aafc6225e6c74681c33b0a",
+          "score_pdf_sha256": "b5d550fab92704116ce766d11a838e123bbf9d892cf4bc57e72cdef07feb3408",
+          "practice_pdf_pages": 0,
+          "catalogue_candidates": 1,
+          "elapsed_seconds": {
+            "input": 0.16,
+            "transcription": 55.15,
+            "notation": 1.51,
+            "pdf": 1.76
+          },
+          "source": {
+            "collection": "Noctave",
+            "title": "Johannes Brahms · Ballades, Op. 10 · No. 1 in D minor “Edward”",
+            "url": "https://noctavepiano.com/bibliotheque-libre/brahms-ballades-op-10-no-1/brahms-ballades-op-10-no-1.mxl",
+            "sha256": "3885e20aa9e453a8495b72c380010f3e6e8304ac1d225992a903f32663f1c51b"
+          },
+          "primary_reference_lineage_masked_in_control": true,
+          "playback": {
+            "reference": 1599,
+            "predicted": 1588,
+            "matched": 1571,
+            "precision": 0.9893,
+            "recall": 0.9825,
+            "f1": 0.9859
+          }
+        },
+        "v033-freeze:masked": {
+          "mode": "blind",
+          "pdf_pages": 4,
+          "strict": {
+            "reference": 1599,
+            "predicted": 1617,
+            "matched": 232,
+            "precision": 0.1435,
+            "recall": 0.1451,
+            "f1": 0.1443
+          },
+          "output_directory": "outputs/fifth-v033-freeze-masked/Case 2",
+          "midi_sha256": "5f5790312e1b6cca4753a9821e09e0b25b2d684b270a59588ea388bfeb6c8a36",
+          "score_musicxml_sha256": "1731ea728ab7098180fac0521c9df36355be08f1ba35234b2c5f58ad407692fa",
+          "score_pdf_sha256": "81af0c88ddade3eefe6e838a002daff42369ffcd514039c1a1203727fb89e46a",
+          "practice_pdf_pages": 0,
+          "catalogue_candidates": 0,
+          "elapsed_seconds": {
+            "input": 0.0,
+            "notation": 92.59,
+            "pdf": 2.85
+          },
+          "source": null,
+          "primary_reference_lineage_masked_in_control": false,
+          "playback": {
+            "reference": 1599,
+            "predicted": 1617,
+            "matched": 232,
+            "precision": 0.1435,
+            "recall": 0.1451,
+            "f1": 0.1443
+          }
+        }
+      },
+      "gold_vs_operational_guide": {
+        "reference": 1599,
+        "predicted": 1595,
+        "matched": 1595,
+        "precision": 1.0,
+        "recall": 0.9975,
+        "f1": 0.9987
+      }
+    }
+  ],
+  "groups": {
+    "v032-freeze:default": {
+      "reference": 4723,
+      "predicted": 4297,
+      "matched": 2111,
+      "macro_f1": 0.5855167877000744,
+      "micro_f1": 0.4680709534368071,
+      "works": 2,
+      "at_least_99": 0,
+      "pdf_count": 2
+    },
+    "v032-freeze:masked": {
+      "reference": 4723,
+      "predicted": 4326,
+      "matched": 772,
+      "macro_f1": 0.16471602215222533,
+      "micro_f1": 0.17062658857332302,
+      "works": 2,
+      "at_least_99": 0,
+      "pdf_count": 2
+    },
+    "v033-freeze:default": {
+      "reference": 4723,
+      "predicted": 4297,
+      "matched": 2111,
+      "macro_f1": 0.5855167877000744,
+      "micro_f1": 0.4680709534368071,
+      "works": 2,
+      "at_least_99": 0,
+      "pdf_count": 2
+    },
+    "v033-freeze:masked": {
+      "reference": 4723,
+      "predicted": 4326,
+      "matched": 772,
+      "macro_f1": 0.16471602215222533,
+      "micro_f1": 0.17062658857332302,
+      "works": 2,
+      "at_least_99": 0,
+      "pdf_count": 2
+    },
+    "acoustic": {
+      "reference": 4506,
+      "predicted": 4326,
+      "matched": 4316,
+      "macro_f1": 0.9802061767825463,
+      "micro_f1": 0.9773550724637681,
+      "works": 2,
+      "at_least_99": 1
+    }
+  },
+  "previously_reported_three_replay": [
+    {
+      "previous_case": 2,
+      "output_directory": "outputs/fourth-v033-freeze-default-replay/Case 2",
+      "mode": "blind",
+      "midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+      "score_musicxml_sha256": "3944378c7407d9431b881f8a58fc1a64493c1672c2f91dae695749eed6c1a736",
+      "score_pdf_sha256": "bbc776de0b9c885ea52478704f7cc7ea0ae9188eb754fa5138a9dc4645935ea3",
+      "pdf_pages": 13,
+      "strict": {
+        "reference": 3311,
+        "predicted": 4501,
+        "matched": 105,
+        "precision": 0.0233,
+        "recall": 0.0317,
+        "f1": 0.0269
+      }
+    },
+    {
+      "previous_case": 3,
+      "output_directory": "outputs/fourth-v033-freeze-default-replay/Case 3",
+      "mode": "catalogue-assisted",
+      "midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+      "score_musicxml_sha256": "ad06706eae9fcfeb2d9330eb93b47a0c92b2654e84900dec693c8936ca43fd2c",
+      "score_pdf_sha256": "536dc62f153b975e5cff17b1406e105e0321fd65eec22c9595adfd1509455c5f",
+      "pdf_pages": 2,
+      "strict": {
+        "reference": 753,
+        "predicted": 754,
+        "matched": 749,
+        "precision": 0.9934,
+        "recall": 0.9947,
+        "f1": 0.994
+      }
+    },
+    {
+      "previous_case": 4,
+      "output_directory": "outputs/fourth-v033-freeze-default-replay/Case 4",
+      "mode": "blind",
+      "midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+      "score_musicxml_sha256": "38f4c2413157cb7ae7e5ebd82072f62fe81c5bb2d25a3f124e420b43f5d84028",
+      "score_pdf_sha256": "70a3419a9ddd260ba50ae5aaeab2d57429e2dbdeae483f52d04c3ff1b65d19ad",
+      "pdf_pages": 13,
+      "strict": {
+        "reference": 4308,
+        "predicted": 3919,
+        "matched": 73,
+        "precision": 0.0186,
+        "recall": 0.0169,
+        "f1": 0.0177
+      }
+    }
+  ],
+  "editions_diagnostic": {
+    "case": 1,
+    "quarter_length_by_engraved_measure_ordinal": [
+      [
+        41,
+        2.75,
+        2
+      ],
+      [
+        42,
+        2.75,
+        2
+      ],
+      [
+        45,
+        2.75,
+        2
+      ],
+      [
+        46,
+        3,
+        2
+      ]
+    ],
+    "literal_bars": 81,
+    "same_bar_reset_matches": 2960,
+    "gold": 3124,
+    "guide": 3127,
+    "same_bar_f1": 0.9470484722444409
+  }
+}

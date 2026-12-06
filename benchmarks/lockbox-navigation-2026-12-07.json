@@ -1,0 +1,12 @@
+{
+  "registered_at": "2026-12-07T01:49:22+09:00",
+  "works": [
+    "Chopin_Op048No1_007_20100611-SMD",
+    "Brahms_Op010No1_003_20090916-SMD"
+  ],
+  "gold_priority": [
+    "NIFC 95dfb105c1669c72d10b04088566154f12d3dc1c Paris first edition of Op.48 no.1 (Schlesinger), or Breitkopf German first edition if Paris unavailable. Apply native quarter/pitch token audit, preserve all as-written nongrace attacks, ignore only hold-ties. Exclude Noctave NIFC derivatives conservatively in the ancestry-masked mode even if taken from the other first edition.",
+    "PDMX public CC0 original #6348501, row 139337 by official catalogue, Op.10 no.1 solo piano. Exclude exact score and mirrors or traceable digital/engraving derivatives in ancestry-masked mode. Where attribution cannot eliminate an obvious probable shared source, conservatively mask or report separately."
+  ],
+  "protocol": "Two new compositions, distinct composers, not previously evaluated. All full untrimmed anonymized SMD recordings to score.pdf; sensor MIDI supplies independent acoustic label; primary exact pitch with one-to-one written onset within 1/16 quarter after aligning only the first attack. Published literal full-score meter, no fitting/warping or discarded works. Report operational default and ancestry-masked success; unavailable PDFs count zero. Identical audio-detected performance.mid may be reused for paired versions after checking hash. Cell and pooled F1 with numerator/denominator, PDF pages, secondary playback, sensor caps and origins. Fixed baseline 6af31beed1cd37cdd6e9d341fd9e5be1626ea3af before next research release; no title/label/model scores shared with developers until next declared code freeze. Evaluation accepts all outcomes; no test editing or retuning."
+}
