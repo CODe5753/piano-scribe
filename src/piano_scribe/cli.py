@@ -130,6 +130,8 @@ def _work(args) -> Path:
                 diagnostics["mode"] = "catalogue-assisted"
             elif catalogue.get("ambiguous_files"):
                 diagnostics["warnings"].append("공개 판본끼리 박 위치가 달라 연주에서 직접 박자를 추정했습니다.")
+            elif catalogue.get("engraving_errors"):
+                diagnostics["warnings"].append("일치한 공개 판본의 조판 오류로 연주에서 직접 박자를 추정했습니다.")
             elif catalogue["unavailable"]:
                 diagnostics["warnings"].append("후보 공개 악보를 사용할 수 없어 연주에서 직접 박자를 추정했습니다.")
         if match is not None:
@@ -143,6 +145,20 @@ def _work(args) -> Path:
         started = perf_counter()
         from .render import write_pdf
         pages = write_pdf(xml, result / "score.pdf", title=title)
+        repeat_layout = diagnostics.get("repeat_layout")
+        if repeat_layout and not repeat_layout["folded"]:
+            from .practice import write_first_visits
+
+            practice_title = f"{title} · 각 마디 첫 연주"
+            practice_xml = result / "practice.musicxml"
+            try:
+                practice = write_first_visits(xml, practice_xml, repeat_layout["measure_visits"], practice_title)
+                if practice:
+                    practice["pdf_pages"] = write_pdf(practice_xml, result / "practice.pdf", title=practice_title)
+                    diagnostics["practice_score"] = practice
+            except (ValueError, RuntimeError) as exc:
+                practice_xml.unlink(missing_ok=True)
+                diagnostics["warnings"].append(f"각 마디의 첫 연주를 모은 연습보 조판에 실패했습니다. {exc}")
         timings["pdf"] = perf_counter() - started
         report = {
             "title": title, "source": src.origin, "source_title": src.title,
@@ -161,6 +177,11 @@ def _work(args) -> Path:
     if diagnostics.get("shared_key_heads"):
         amount = f"타건 {diagnostics['input_notes']}회 · 성부에 적힌 음표 {diagnostics['score_notes']}개"
     print(f"완료 · {amount} · {diagnostics['measures']}마디 · {pages}쪽", file=sys.stderr)
+    if catalogue and catalogue["accepted"]:
+        edition = catalogue["source"]
+        print(f"대조 판본 · {edition['collection']} · {edition['title']}", file=sys.stderr)
+    if diagnostics.get("practice_score"):
+        print(f"각 마디의 첫 연주를 담은 연습보  {folder / 'practice.pdf'}", file=sys.stderr)
     for warning in diagnostics.get("warnings", []):
         print(f"채보 참고 · {warning}", file=sys.stderr)
     if diagnostics.get("warnings") or diagnostics.get("review"):

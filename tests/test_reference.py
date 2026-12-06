@@ -9,7 +9,14 @@ import pretty_midi
 
 from piano_scribe import cli
 from piano_scribe.notation import _audit
-from piano_scribe.reference import Decoration, Guide, _decorated_attacks, _nearby, _unfold, reference_score
+from piano_scribe.reference import (
+    Decoration,
+    Guide,
+    _decorated_attacks,
+    _nearby,
+    _unfold,
+    reference_score,
+)
 from piano_scribe.score_grid import _grand_staff, _Measure
 
 
@@ -80,6 +87,24 @@ def test_wrong_reference_or_an_unrelated_ending_is_rejected(tmp_path):
     assert result is None and not audit["accepted"] and not output.exists()
 
 
+def test_unengraveable_reference_leaves_the_output_available_for_audio_fallback(tmp_path, monkeypatch):
+    from piano_scribe import reference
+
+    midi, source, _, _ = make_piece(tmp_path)
+    result_path = tmp_path / "result.musicxml"
+    result_path.write_text("previous score")
+
+    def fail_partway(data, guide, aligned, path, title):
+        path.write_text("incomplete")
+        raise ValueError("unrepresentable bar")
+
+    monkeypatch.setattr(reference, "_write", fail_partway)
+    result, audit = reference_score(midi, source, result_path, "Untitled")
+    assert result is None and not audit["accepted"]
+    assert audit["engraving_errors"][0]["reason"] == "unrepresentable bar"
+    assert result_path.read_text() == "previous score"
+
+
 def test_equivalent_cut_and_common_time_editions_keep_barlines_and_report_spelling(tmp_path):
     midi, source, _, _ = make_piece(tmp_path)
     tree = ElementTree.parse(source)
@@ -136,8 +161,9 @@ def test_only_played_grace_pitches_and_rapid_alternations_become_ornaments():
 
 
 def test_repeat_signs_require_the_same_engraved_visits_including_pedal(tmp_path):
-    from piano_scribe.reference_repeats import fold_equivalent_repeats
     from music21 import converter, repeat
+
+    from piano_scribe.reference_repeats import fold_equivalent_repeats
 
     route = (0, 1, 0, 1, 2)
     bars = [_Measure(i * 192, 192, "4/4", 0) for i in range(5)]
@@ -163,6 +189,7 @@ def test_repeat_signs_require_the_same_engraved_visits_including_pedal(tmp_path)
 
 def test_reference_preserves_tie_into_a_written_septuplet(tmp_path):
     from music21 import duration, meter, note, stream, tie
+
     from piano_scribe.reference import _write, read_guide
 
     piece = stream.Score()
@@ -189,8 +216,8 @@ def test_reference_preserves_tie_into_a_written_septuplet(tmp_path):
     guide = read_guide(piece)
     assert guide.ticks % 7 == 0
     matched = {i: i for i in range(len(guide.pitches))}
-    data = dict(ref_pitch=guide.pitches, ref_onset=guide.onsets, ref_offset=guide.ends,
-                pedal_value=np.array([]), pedal_time=np.array([]), midi_input_cleanup={})
+    data = {"ref_pitch": guide.pitches, "ref_onset": guide.onsets, "ref_offset": guide.ends,
+                "pedal_value": np.array([]), "pedal_time": np.array([]), "midi_input_cleanup": {}}
     path = tmp_path / "septuplet.musicxml"
     _write(data, guide, (matched, (np.array([0., 4.]), np.array([0., 4.])), {}), path, "Test")
     printed = ElementTree.parse(path)

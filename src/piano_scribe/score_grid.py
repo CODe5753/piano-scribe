@@ -191,8 +191,75 @@ def _sustain_spans(data, quarters, last_tick):
     return spans
 
 
+def _express_rare_durations(score):
+    from music21 import duration
+
+    for item in score.recurse().notesAndRests:
+        value = item.duration
+        if value.isGrace:
+            continue
+        types = [c.type for c in value.components]
+        types += [c.type for t in value.tuplets for c in (t.durationActual, t.durationNormal) if c]
+        if not any(t in {"inexpressible", "2048th", "duplex-maxima"} for t in types):
+            continue
+        # Use an exact tuplet ratio on a head that MusicXML can represent.
+        length = Fraction(value.quarterLength)
+        base = Fraction(2) ** max(-8, min(3, round(math.log2(length))))
+        styled = duration.Duration(base)
+        ratio = base / length
+        styled.appendTuplet(duration.Tuplet(ratio.numerator, ratio.denominator, styled.type, styled.type))
+        item.duration = styled
+
+
+def _write_measured_score(score, path, preserve_rests, preserve_reattacks=False):
+    from music21.musicxml.m21ToXml import GeneralObjectExporter
+    from music21.musicxml.xmlObjects import MusicXMLExportException
+
+    if preserve_reattacks:
+        from music21 import stream
+
+        # Music21 can consolidate a complete run of equal-pitch tuplets
+        # across a tie stop followed by a new attack. Prepare the displayed
+        # notation separately, without altering the grouping of tied heads.
+        _express_rare_durations(score)
+        score.splitAtDurations(recurse=True)
+        _express_rare_durations(score)
+        for part in score.parts:
+            part.makeAccidentals(inPlace=True)
+            part.makeBeams(inPlace=True)
+            for measure in part.getElementsByClass(stream.Measure):
+                for line in measure.voices:
+                    stream.makeNotation.makeTupletBrackets(line, inPlace=True)
+        exporter = GeneralObjectExporter()
+        exporter.makeNotation = False
+        path.write_bytes(exporter.parseWellformedObject(score))
+        return
+    try:
+        if preserve_rests:
+            # A second rest-filling pass can insert zero-length rests in pickups.
+            _express_rare_durations(score)
+            score.makeNotation(inPlace=True)
+            path.write_bytes(GeneralObjectExporter().parseWellformedObject(score))
+        else:
+            score.write("musicxml", fp=path)
+        return
+    except MusicXMLExportException as exc:
+        if "Cannot convert" not in str(exc) or "duration" not in str(exc):
+            raise
+    # Splitting a compound cadenza duration can create a new 1/120-quarter
+    # component. Repair it *after* splitting and keep its onset, length and ties.
+    _express_rare_durations(score)
+    if not preserve_rests:
+        score.makeNotation(inPlace=True)
+    score.splitAtDurations(recurse=True)
+    _express_rare_durations(score)
+    exporter = GeneralObjectExporter()
+    exporter.makeNotation = False
+    path.write_bytes(exporter.parseWellformedObject(score))
+
+
 def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_spans, *, preserve_rests=False,
-                 written_rhythm=None) -> None:
+                 written_rhythm=None, preserve_reattacks=False) -> None:
     from duet.readable.spelling import Speller
     from music21 import (
         chord,
@@ -315,34 +382,7 @@ def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_sp
         score.insert(0, part)
         parts.append(part)
     score.insert(0, layout.StaffGroup(parts, name="Piano", symbol="brace", barTogether=True))
-    if preserve_rests:
-        from music21 import duration
-        from music21.musicxml.m21ToXml import GeneralObjectExporter
-
-        for item in score.recurse().notesAndRests:
-            value = item.duration
-            if value.isGrace:
-                continue
-            types = [c.type for c in value.components]
-            types += [c.type for t in value.tuplets for c in (t.durationActual, t.durationNormal) if c]
-            if any(t in {'inexpressible', '2048th', 'duplex-maxima'} for t in types):
-                # Some otherwise valid scaled tuplets get a 2048th reference
-                # unit. MusicXML supports heads through 1024ths. An equivalent
-                # ratio using an ordinary head keeps the exact sounding length.
-                length = Fraction(value.quarterLength)
-                base = Fraction(2) ** max(-8, min(3, round(math.log2(length))))
-                styled = duration.Duration(base)
-                ratio = base / length
-                styled.appendTuplet(duration.Tuplet(ratio.numerator, ratio.denominator, styled.type, styled.type))
-                item.duration = styled
-        # Every voice was padded above. In a scaled pickup (e.g. 1/3 of a
-        # quarter), the exporter's extra makeRests pass inserts zero-length
-        # rests at a rounded bar boundary. Keep the explicit voices and run
-        # normal beaming, accidental and tie preparation once before writing.
-        score.makeNotation(inPlace=True)
-        Path(path).write_bytes(GeneralObjectExporter().parseWellformedObject(score))
-    else:
-        score.write("musicxml", fp=path)
+    _write_measured_score(score, Path(path), preserve_rests, preserve_reattacks)
 
 
 def write_grid_score(

@@ -8,6 +8,7 @@ from itertools import groupby
 from math import lcm
 from pathlib import Path
 from statistics import median
+from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
@@ -213,7 +214,7 @@ def _nearby(pitches, estimated, guide):
         tree = [(0., -1)] * (len(targets) + 1)
         edges = []
 
-        def best_before(index):
+        def best_before(index, tree):
             best = (0., -1)
             while index:
                 if tree[index][0] > best[0]:
@@ -226,7 +227,7 @@ def _nearby(pitches, estimated, guide):
             low, high = beats.searchsorted([position - 0.49, position + 0.49])
             candidates = []
             for col in range(low, high):
-                score, predecessor = best_before(col)
+                score, predecessor = best_before(col, tree)
                 score += 4 - ((beats[col] - position) / 0.49) ** 2
                 candidates.append((col + 1, (score, len(edges))))
                 edges.append((int(hit), int(targets[col]), predecessor))
@@ -236,7 +237,7 @@ def _nearby(pitches, estimated, guide):
                     if candidate[0] > tree[index][0]:
                         tree[index] = candidate
                     index += index & -index
-        _, edge = best_before(len(targets))
+        _, edge = best_before(len(targets), tree)
         while edge != -1:
             hit, target, edge = edges[edge]
             matched[hit] = target
@@ -431,6 +432,8 @@ def _write_graces(tree, data, guide, aligned):
 
 
 def _write(data, guide, aligned, xml, title):
+    from .score_scale import _events
+
     matched, anchors, decorated = aligned
     pitches = data["ref_pitch"]
     limit = guide.bars[-1].start + guide.bars[-1].length
@@ -476,8 +479,20 @@ def _write(data, guide, aligned, xml, title):
         if g in guide.rhythms:
             group = (round(guide.onsets[g] * ticks), round(guide.ends[g] * ticks), guide.staves[g])
             written_rhythm[group] = {round(a * ticks): (round(b * ticks), dur) for a, b, dur in guide.rhythms[g]}
-    _grand_staff(xml, title, bpm, guide.bars, starts[measured], ends[measured], pitches[measured], staves[measured],
-                 pedal, written_rhythm=written_rhythm)
+    engraving = (xml, title, bpm, guide.bars, starts[measured], ends[measured], pitches[measured],
+                 staves[measured], pedal)
+    def bar_discrepancies():
+        _, printed, _, _ = _events(xml, guide.bars[0].signature)
+        if len(printed) != len(guide.bars):
+            return max(len(printed), len(guide.bars))
+        return sum(abs(float(length) - bar.length / ticks) > 1 / 1000
+                   for (_, length, _, _), bar in zip(printed, guide.bars))
+
+    _grand_staff(*engraving, written_rhythm=written_rhythm)
+    discrepancies = bar_discrepancies()
+    if discrepancies or _audit(xml)[0] != Counter(pitches[measured]):
+        _grand_staff(*engraving, written_rhythm=written_rhythm, preserve_reattacks=True)
+        discrepancies = bar_discrepancies()
     if decorated or "composer" in guide.credits or "copyright" in guide.credits:
         tree = ElementTree.parse(xml)
         if decorated:
@@ -506,13 +521,39 @@ def _write(data, guide, aligned, xml, title):
     return dict(details, engine="performance + reference MusicXML", input_notes=len(data["ref_pitch"]),
                 shared_key_heads=len(unisons), grace_attacks=len(decorated),
                 meter=guide.bars[0].signature, bpm=bpm, sustain_spans=len(pedal),
-                midi_input_cleanup=data["midi_input_cleanup"], warnings=[])
+                midi_input_cleanup=data["midi_input_cleanup"], warnings=(
+                    [f"조판한 {discrepancies}개 마디의 길이가 정렬한 판본과 달라 박 위치 확인이 필요합니다."]
+                    if discrepancies else []))
+
+
+def _match_route(data, original, part):
+    from music21 import bar, repeat
+
+    aligned = align(data, original)
+    if aligned or part.recurse().getElementsByClass(bar.Repeat).first() is None:
+        return original, aligned
+    route = None
+    try:
+        route = repeat.Expander(part).measureMap()
+        guide = _unfold(original, route)
+        aligned = align(data, guide)
+        if aligned:
+            return guide, aligned
+    except (repeat.ExpanderException, ValueError, KeyError):
+        pass
+    from .reference_route import infer_repeat_route
+
+    performed = infer_repeat_route(data, original, part, route)
+    if performed is not None:
+        guide = _unfold(original, performed)
+        return guide, align(data, guide)
+    return original, None
 
 
 def reference_score(midi, path: Path, xml, title):
     """Try a file or a local collection. Return None when no complete performance matches."""
     from duet.midi import read_performance_midi
-    from music21 import bar, converter, repeat
+    from music21 import converter
     from music21.exceptions21 import Music21Exception
 
     data = read_performance_midi(midi)
@@ -532,35 +573,52 @@ def reference_score(midi, path: Path, xml, title):
             with file.open("rb") as handle:
                 digest = file_digest(handle, "sha256").hexdigest()
             score = converter.parse(str(file), forceSource=True)
-            guide = read_guide(score)
+            if len(score.parts) == 2:
+                readings = [(read_guide(score), score.parts[0], None)]
+            else:
+                from .reference_multistaff import (
+                    VERIFIED_MULTISTAFF,
+                    multistaff_readings,
+                )
+
+                readings = [(r.guide, r.repeat_part, r) for r in multistaff_readings(
+                    score, certified_solo_piano=digest in VERIFIED_MULTISTAFF,
+                )]
+                if not readings:
+                    raise ValueError("독주 피아노의 두 보표로 옮길 수 있는 판본이 필요합니다.")
         except (OSError, ValueError, BadZipFile, ParseError, Music21Exception) as exc:
             if path.is_file():
                 raise ValueError(f"참조 악보를 읽을 수 없습니다. {file.name}: {exc}") from exc
             unreadable += 1
             continue
         examined += 1
-        aligned = align(data, guide)
-        expanded = False
-        if aligned is None and score.recurse().getElementsByClass(bar.Repeat).first() is not None:
-            try:
-                guide = _unfold(guide, repeat.Expander(score.parts[0]).measureMap())
-                aligned = align(data, guide)
-                expanded = True
-            except (repeat.ExpanderException, ValueError):
-                pass
-        if aligned:
+        for original, part, reading in readings:
+            guide, aligned = _match_route(data, original, part)
+            if not aligned:
+                continue
+            if reading and not reading.auxiliary_supported(aligned[0], guide.measure_map or None):
+                continue
             rank = _rank(data, guide, aligned)
-            choices.append((rank, file, guide, aligned, expanded, digest))
+            choices.append((rank, file, guide, aligned, reading, digest))
     audit = {"examined": examined, "unreadable": unreadable, "accepted": False}
     if not choices:
         return None, audit
+    from .reference_cadenza import reconcile_cadenzas
+
+    choices, cadenzas = reconcile_cadenzas(data, choices, explicit_file=path.is_file())
+    if cadenzas:
+        audit["cadenza_barlines"] = cadenzas
     # A digest tiebreak is independent of directory traversal and filenames.
     choices.sort(key=lambda item: (-item[0], item[-1]))
-    rank, source, guide, aligned, expanded, digest = choices[0]
+    rank, source, guide, aligned, reading, digest = choices[0]
+    equivalent_count = 1
     for other_rank, other_file, other, alignment, _, _digest in choices[1:]:
         if rank - other_rank > 0.003:
             break
         indices = sorted(aligned[0].keys() & alignment[0].keys())
+        if not indices:
+            audit["ambiguous_files"] = [source.name, other_file.name]
+            return None, audit
         q = np.array([guide.onsets[aligned[0][i]] for i in indices])
         r = np.array([other.onsets[alignment[0][i]] for i in indices])
         bars = [round(b.start / guide.ticks - q[0], 6) for b in guide.bars]
@@ -573,19 +631,37 @@ def reference_score(midi, path: Path, xml, title):
                 "file": other_file.name, "first_meter": other.bars[0].signature,
                 "matching_score": round(other_rank, 5),
             })
-    details = _write(data, guide, aligned, xml, title)
+        equivalent_count += 1
+    # A malformed tuplet or an unrepresentable source layout can still fail
+    # after alignment. Publish only an audited engraving and try a verified
+    # equivalent edition before falling back to the recording.
+    with TemporaryDirectory(dir=Path(xml).parent) as temporary:
+        draft = Path(temporary) / "score.musicxml"
+        for rank, source, guide, aligned, reading, digest in choices[:equivalent_count]:
+            try:
+                details = _write(data, guide, aligned, draft, title)
+            except (ValueError, Music21Exception) as exc:
+                audit.setdefault("engraving_errors", []).append({"sha256": digest, "reason": str(exc)})
+                continue
+            draft.replace(xml)
+            break
+        else:
+            return None, audit
     count = len(aligned[0])
     matched, (times, quarters), decorated = aligned
     sounding = {(guide.onsets[g], guide.pitches[g]) for g in matched.values()}
-    omitted = [dict(quarter=round(float(q), 4), pitch=int(p), staff=int(s) + 1,
-                    projected_seconds=round(float(np.interp(q, quarters, times)), 4))
+    omitted = [{"quarter": round(float(q), 4), "pitch": int(p), "staff": int(s) + 1,
+                    "projected_seconds": round(float(np.interp(q, quarters, times)), 4)}
                for q, p, s in zip(guide.onsets, guide.pitches, guide.staves) if (q, p) not in sounding]
-    variants = [dict(seconds=round(float(data["ref_onset"][i]), 4), pitch=int(p), velocity=int(data["ref_vel"][i]),
-                     notation=decorated[i].kind if i in decorated else "measured")
+    variants = [{"seconds": round(float(data["ref_onset"][i]), 4), "pitch": int(p), "velocity": int(data["ref_vel"][i]),
+                     "notation": decorated[i].kind if i in decorated else "measured"}
                 for i, p in enumerate(data["ref_pitch"]) if i not in matched]
     audit.update(accepted=True, file=str(source.resolve()), matched_attacks=count,
                  performance_only=len(data["ref_pitch"]) - count, reference_only=len(guide.pitches) - count,
                  omitted_reference_heads=len(guide.pitches) - count - details["shared_key_heads"],
                  performed_variants=variants, unconfirmed_edition_heads=omitted, matching_score=round(rank, 5),
-                 repeats_expanded=expanded, credits=guide.credits, sha256=digest)
+                 repeats_expanded=bool(guide.measure_map), credits=guide.credits, sha256=digest)
+    if reading:
+        audit["source_staves"] = reading.source_staves
+        audit["ossia_measure_ranges"] = [(a + 1, b + 1) for a, b in reading.ossia_bars]
     return details, audit

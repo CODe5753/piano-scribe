@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from itertools import pairwise
 
 import numpy as np
 from scipy.integrate import cumulative_trapezoid
@@ -123,7 +124,7 @@ def _repair_gaps(times, raw, bass_time, bass_q, walking, period, clock, referenc
     output = raw.copy()
     carried = np.zeros(len(bass_q))
     gaps = []
-    for (_, left), (right, last) in zip(runs, runs[1:]):
+    for (_, left), (right, last) in pairwise(runs):
         start, stop = bass_time[left], bass_time[right]
         if stop - start > 25:
             continue

@@ -10,6 +10,31 @@ import verovio
 from piano_scribe import notation
 
 
+def test_short_cadenza_chord_keeps_exact_measured_duration(tmp_path):
+    from fractions import Fraction
+
+    from music21 import chord, meter, note, stream
+
+    from piano_scribe.score_grid import _write_measured_score
+
+    score = stream.Score()
+    part = stream.Part()
+    measure = stream.Measure(number=1)
+    measure.insert(0, meter.TimeSignature("4/4"))
+    measure.append(chord.Chord(["C4", "E4"], quarterLength=Fraction(1, 120)))
+    measure.append(note.Note("G4", quarterLength=Fraction(479, 120)))
+    part.append(measure)
+    score.insert(0, part)
+    path = tmp_path / "cadenza.musicxml"
+    _write_measured_score(score, path, preserve_rests=False)
+    result = ET.parse(path)
+    unit = int(result.findtext(".//divisions"))
+    heads = result.findall("part/measure/note")
+    assert [n.findtext("pitch/step") for n in heads[:3]] == ["C", "E", "G"]
+    assert heads[1].find("chord") is not None
+    assert all(Fraction(int(n.findtext("duration")), unit) == Fraction(1, 120) for n in heads[:2])
+
+
 def write_midi(path, events):
     midi = mido.MidiFile(ticks_per_beat=480)
     track = mido.MidiTrack()

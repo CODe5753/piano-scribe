@@ -7,4 +7,6 @@ Piano Scribe는 각 악보에서 음높이 다섯 개씩을 해싱해 검색 색
 - Artform이 공개한 기악 MusicXML 가운데 전자판에 이용 조건이 명시된 자료를 사용했다. IMSLP, Mutopia, PDMX 등 상위 자료 및 기여자는 해당 파일의 권리 표기에 따른다. [Artform 공개 악보](https://jamescarterpiano.com/sheet-music/) · [PDMX 프로젝트](https://github.com/pnlong/PDMX)
 - 보관된 바흐 푸가 48곡은 Kyle Rother가 2015년 케이프타운 대학교에서 출판한 LilyPond 악보에서 변환했다. 출판처는 CC BY 4.0으로 제공한다. 변환 과정에서 원본의 성부별 음높이와 시작 박을 보존하고 피아노 양손 보표와 이명동음 표기를 재구성했다. [원본 두 권](https://open.uct.ac.za/items/d2a6887b-7196-4fbe-8b56-a469bf557f93) · [라이선스](https://creativecommons.org/licenses/by/4.0/)
 
+- 모차르트 K.265에는 Solángel이 입력한 MuseTrainer의 전곡 판본도 있다. 배포처는 이 판본을 퍼블릭 도메인으로 제공한다. Noctave의 2019년 입력본과 같은 자료를 참고했는지는 확인되지 않아 계보 차단 평가에서는 두 판본을 함께 제외한다. [원본 MusicXML](https://github.com/musetrainer/library/blob/9128876f6164d96997c877a2be843349a32bdabb/scores/12_Variations_of_Twinkle_Twinkle_Little_Star.mxl)
+
 색인 생성기는 공개 악보와 그 판본의 음열만 읽는다. 녹음의 생성·정렬이나 성능 측정을 위해 수집한 연주, 검증용 센서 데이터, 채점 결과는 색인 입력에 포함하지 않는다.

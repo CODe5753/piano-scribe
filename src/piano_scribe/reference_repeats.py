@@ -1,13 +1,14 @@
 """Engrave a performed repeat once when every printed event on both visits agrees."""
 
+import itertools
 from collections import Counter, defaultdict
 from xml.etree import ElementTree as ET
 
 
 def _simple_repeats(route):
-    visits = Counter((right, left) for left, right in zip(route, route[1:]) if right <= left)
+    visits = Counter((right, left) for left, right in itertools.pairwise(route) if right <= left)
     sections = sorted((start, end, additional + 1) for (start, end), additional in visits.items())
-    if not sections or any(a[1] >= b[0] for a, b in zip(sections, sections[1:])):
+    if not sections or any(a[1] >= b[0] for a, b in itertools.pairwise(sections)):
         return []
     expanded = []
     cursor = 0

@@ -17,6 +17,10 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 from piano_scribe.catalogue import fingerprints
+from piano_scribe.reference_multistaff import (
+    VERIFIED_MULTISTAFF,
+    eligible_multistaff_xml,
+)
 
 ASAP_REPO = "fosfrancesco/asap-dataset"
 ASAP_REV = "afc815c75c42e83a79c03feb6da8a35e77d4c6b8"
@@ -56,6 +60,11 @@ def published_scores(cache):
                    "url": f"https://raw.githubusercontent.com/{ASAP_REPO}/{ASAP_REV}/{quote(path)}",
                    "page": f"https://github.com/{ASAP_REPO}/blob/{ASAP_REV}/{quote(path)}",
                    "license": ASAP_LICENSE, "credit": ASAP_CREDIT}
+    mozart = "musetrainer/library/9128876f6164d96997c877a2be843349a32bdabb"
+    yield {"collection": "MuseTrainer", "title": "W. A. Mozart · 12 Variations K. 265",
+           "url": f"https://raw.githubusercontent.com/{mozart}/scores/12_Variations_of_Twinkle_Twinkle_Little_Star.mxl",
+           "page": "https://github.com/musetrainer/library/blob/9128876f6164d96997c877a2be843349a32bdabb/scores/12_Variations_of_Twinkle_Twinkle_Little_Star.mxl",
+           "license": "Public domain", "credit": "W. A. Mozart · Solángel engraving, MuseTrainer public domain library"}
     index = json.loads(download(NOCTAVE + "/partitions/recherche.json", cache))
     for group, web, assets in (("c", "sheet-music", "partitions"), ("l", "free-library", "bibliotheque-libre")):
         for row in index[group]:
@@ -124,11 +133,15 @@ def sorted_keys(root):
 
 def index_entry(entry, data):
     root = xml_content(data)
+    digest = sha256(data).hexdigest()
     parts = root.findall("part")
     staff_count = sum(max((int(el.text) for el in part.findall("measure/attributes/staves")), default=1)
                       for part in parts)
     if staff_count != 2:
-        return None
+        if (entry["collection"] != "ASAP" or digest not in VERIFIED_MULTISTAFF
+                or not eligible_multistaff_xml(root, certified_solo_piano=True)):
+            return None
+        entry = dict(entry, verified_solo_piano=True, source_staves=staff_count)
     if entry["collection"] in {"Noctave", "Artform"}:
         rights = [" ".join(el.itertext()).strip() for el in root.findall("identification/rights")]
         credit = next((line for line in rights if "Noctave" in line), " ".join(rights))
@@ -147,7 +160,7 @@ def index_entry(entry, data):
     sketch = sorted(fingerprints(keys))[:128]
     if len(sketch) < 8:
         return None
-    return dict(entry, sha256=sha256(data).hexdigest(), attacks=len(keys), sketch=sketch)
+    return dict(entry, sha256=digest, attacks=len(keys), sketch=sketch)
 
 
 def rother_editions(path):
