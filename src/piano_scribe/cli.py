@@ -1,0 +1,156 @@
+"""Command-line and Finder launcher entry point."""
+
+import argparse
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import unicodedata
+from importlib.metadata import version
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from time import perf_counter
+
+from .source import acquire, decode_audio
+
+DEFAULT_OUTPUT = Path.home() / "Music" / "Piano Scribe"
+
+
+def _seconds(value: str) -> float:
+    try:
+        parts = value.split(":")
+        if not 1 <= len(parts) <= 3:
+            raise ValueError
+        units = [int(part) for part in parts[:-1]] + [float(parts[-1])]
+        if any(not math.isfinite(n) or n < 0 for n in units) or any(n >= 60 for n in units[1:]):
+            raise ValueError
+        return sum(n * 60 ** i for i, n in enumerate(reversed(units)))
+    except ValueError:
+        raise argparse.ArgumentTypeError("초 또는 분:초 형식으로 입력하세요.") from None
+
+
+def _publish(staging: Path, parent: Path, title: str) -> Path:
+    # Leave headroom for the suffix on filesystems with a 255-byte name limit.
+    name = re.sub(r'[/\\:\x00-\x1f\x7f]', " ", title)
+    name = " ".join(name.split())
+    name = unicodedata.normalize("NFC", name).encode()[:160].decode(errors="ignore").strip(" .") or "Piano"
+    index = 1
+    while True:
+        dest = parent / (name if index == 1 else f"{name} ({index})")
+        try:
+            dest.mkdir()
+            break
+        except FileExistsError:
+            index += 1
+    try:
+        staging.replace(dest)
+    except OSError:
+        dest.rmdir()
+        raise
+    return dest
+
+
+def _work(args) -> Path:
+    from .notation import validate_hints, write_score
+
+    validate_hints(args.bpm, args.meter)
+    if args.duration == 0:
+        raise ValueError("구간 길이는 0초보다 커야 합니다.")
+    if args.title is not None and not args.title.strip():
+        raise ValueError("악보에 표시할 제목을 입력하세요.")
+    output = args.output.expanduser().resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    timings = {}
+    with TemporaryDirectory(prefix=".piano-scribe-", dir=output) as scratch:
+        workspace = Path(scratch)
+        result = workspace / "result"
+        result.mkdir()
+        print("[1/4] 입력 연주를 가져옵니다.", file=sys.stderr, flush=True)
+        started = perf_counter()
+        src = acquire(args.source.strip(), workspace)
+        title = " ".join((args.title or src.title).split())
+        midi = result / "performance.mid"
+        audio_seconds = None
+        if src.is_midi:
+            if args.start or args.duration is not None:
+                raise ValueError("구간 선택은 오디오와 영상에 적용됩니다. MIDI는 곡 전체를 사용하세요.")
+            shutil.copyfile(src.path, midi)
+            timings["input"] = perf_counter() - started
+            print("[2/4] 입력 MIDI의 연주 음표를 사용합니다.", file=sys.stderr, flush=True)
+        else:
+            wav = workspace / "piano.wav"
+            audio_seconds = decode_audio(src.path, wav, args.start, args.duration)
+            timings["input"] = perf_counter() - started
+            print(f"[2/4] {audio_seconds:.1f}초 연주의 음과 페달을 검출합니다.", file=sys.stderr, flush=True)
+            started = perf_counter()
+            from .transcription import transcribe
+            transcribe(wav, midi)
+            timings["transcription"] = perf_counter() - started
+
+        print("[3/4] 양손과 박자를 분석하고 MusicXML을 작성합니다.", file=sys.stderr, flush=True)
+        started = perf_counter()
+        xml = result / "score.musicxml"
+        diagnostics = write_score(midi, xml, title=title, bpm=args.bpm, meter=args.meter)
+        timings["notation"] = perf_counter() - started
+        print("[4/4] PDF를 조판합니다.", file=sys.stderr, flush=True)
+        started = perf_counter()
+        from .render import write_pdf
+        pages = write_pdf(xml, result / "score.pdf", title=title)
+        timings["pdf"] = perf_counter() - started
+        report = {
+            "title": title, "source": src.origin, "source_title": src.title,
+            "audio_seconds": audio_seconds, "start_seconds": args.start,
+            "requested_duration": args.duration, "requested_bpm": args.bpm, "requested_meter": args.meter,
+            "acoustic_model": None if src.is_midi else "Transkun V2 (2.0.pt)",
+            "notation": diagnostics, "pdf_pages": pages,
+            "elapsed_seconds": {key: round(t, 2) for key, t in timings.items()},
+            "versions": {p: version(p) for p in ("piano-scribe", "transkun", "duet-score", "verovio", "yt-dlp")},
+        }
+        (result / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        folder = _publish(result, output, title)
+    print(f"완료 · {diagnostics['score_notes']}음 · {diagnostics['measures']}마디 · {pages}쪽", file=sys.stderr)
+    for warning in diagnostics.get("warnings", []):
+        print(f"채보 참고 · {warning}", file=sys.stderr)
+    if diagnostics.get("warnings") or diagnostics.get("review"):
+        print(f"박자·표기 검토 정보  {folder / 'report.json'}", file=sys.stderr)
+    return folder / "score.pdf"
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="YouTube 또는 로컬 피아노 독주를 PDF 악보로 변환합니다.")
+    parser.add_argument("source", nargs="?", help="YouTube 영상 링크, 오디오·영상 또는 MIDI 파일")
+    parser.add_argument("-o", "--output", type=Path, default=DEFAULT_OUTPUT, help="곡별 폴더를 만들 위치 (기본값 ~/Music/Piano Scribe)")
+    parser.add_argument("--title", help="악보 제목 (기본값은 영상 제목 또는 파일 이름)")
+    parser.add_argument("--bpm", type=float, help="첫 음에서 시작하는 고정 템포, 4분음표 기준 BPM")
+    parser.add_argument("--meter", help="박자표 (3/4 또는 6/8 등)")
+    parser.add_argument("--start", type=_seconds, default=0.0, help="시작 시각, 초 또는 분:초")
+    parser.add_argument("--duration", type=_seconds, help="변환할 구간의 길이, 초 또는 분:초")
+    parser.add_argument("--open", action="store_true", help="완료 후 macOS에서 PDF 열기")
+    parser.add_argument("--debug", action="store_true", help="오류 발생 시 전체 진단 출력")
+    args = parser.parse_args(argv)
+    try:
+        if args.source is None:
+            if not sys.stdin.isatty():
+                parser.error("YouTube 링크 또는 로컬 파일 경로를 지정하세요.")
+            args.source = input("YouTube 연주 링크 또는 파일 경로를 입력하세요\n> ").strip()
+        if not args.source:
+            raise ValueError("연주 링크 또는 파일 경로를 입력하세요.")
+        pdf = _work(args)
+    except (KeyboardInterrupt, EOFError):
+        print("\n취소했습니다.", file=sys.stderr)
+        return 130
+    except Exception as exc:
+        if args.debug:
+            raise
+        print(f"오류 · {exc}", file=sys.stderr)
+        return 1
+    print(pdf, flush=True)
+    if args.open and subprocess.run(["/usr/bin/open", str(pdf)], check=False).returncode:
+        print(f"PDF를 저장했습니다. Finder에서 직접 열 수 있습니다. {pdf}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

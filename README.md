@@ -1,0 +1,62 @@
+# Piano Scribe
+
+YouTube의 피아노 독주 링크를 넣으면 양손 피아노 악보를 A4 PDF로 만듭니다. 같은 폴더에 악보 편집용 MusicXML과 타건·페달이 들어 있는 연주 MIDI를 저장합니다. Apple M4, 메모리 16GB, macOS 26.2에서 실제 녹음으로 검증했습니다.
+
+## 내 Mac에서 실행
+
+Finder에서 **Piano Scribe.command**를 더블클릭하고 연주 링크를 붙여 넣은 뒤 Return을 누르세요. 완료하면 PDF가 열립니다. 결과는 **음악 → Piano Scribe → 곡 제목**에 쌓이고, 같은 곡을 다시 변환하면 새 폴더에 번호가 붙습니다.
+
+다른 Apple Silicon Mac에서는 GitHub에 로그인한 gh로 비공개 저장소를 복제한 뒤 실행할 수 있습니다. Python 3.11 환경과 의존성 버전은 uv가 관리합니다. 처음 자동 채보할 때 DuET 모델 약 428 MB를 받아 캐시합니다.
+
+```sh
+brew install uv ffmpeg deno cairo gh
+gh repo clone CODe5753/piano-scribe
+cd piano-scribe
+uv sync --frozen
+open "Piano Scribe.command"
+```
+
+## 터미널에서 실행
+
+```sh
+uv run --frozen piano-scribe 'https://youtu.be/8c8Bn0T4RFo' --open
+uv run --frozen piano-scribe '연주.m4a' --start 1:20 --duration 30 --title '빠른 악절'
+uv run --frozen piano-scribe 'performance.mid' --meter 3/4 --bpm 110
+```
+
+영상 주소는 단일 곡 전체를 가리킵니다. 재생목록이 붙은 링크도 선택한 영상 하나만 처리합니다. 필요한 구간은 `--start`와 `--duration`으로 정할 수 있습니다. 로컬 오디오·영상은 FFmpeg로 읽습니다. 스트리밍 중인 라이브나 접근이 제한된 영상은 다운로드에 실패할 수 있으며, 가지고 있는 녹음 파일을 입력할 수도 있습니다.
+
+`-o 폴더`는 곡별 결과를 모을 상위 디렉터리를 지정합니다. 별도 힌트가 없으면 모델이 템포 변화와 박자표를 추정합니다. `--meter`는 박자표를 지정하고, `--bpm`은 첫 타건부터 고정된 4분음표 박을 적용합니다. 루바토나 여린박이 있는 연주는 먼저 자동 모드로 변환하세요. 교정할 때 다음 파일을 활용할 수 있습니다.
+
+| 결과 | 용도 |
+| --- | --- |
+| `score.pdf` | 인쇄와 연습을 위한 A4 벡터 악보 |
+| `score.musicxml` | MuseScore 등에서 잘못 잡힌 음표·음가·성부·양손·마디선 편집 |
+| `performance.mid` | 모델이 검출한 타건·건반 해제·세기·페달 재생, 박자 설정을 바꿔 재채보 |
+| `report.json` | 원본 영상, 구간, 검출·표기 음 수, 박자, 사용한 엔진, 소요 시간 및 검토할 마디 |
+
+## 오픈소스 조사와 선택
+
+| 단계 | 검토 결과와 구현 |
+| --- | --- |
+| 음원 입력 | yt-dlp로 오디오 트랙을 받고 FFmpeg로 44.1 kHz 모노 PCM을 만듭니다. 임시 음원은 변환이 끝나면 정리합니다. [yt-dlp](https://github.com/yt-dlp/yt-dlp) |
+| 피아노 다성 전사 | Spotify Basic Pitch와 Transkun V2를 같은 쇼팽 녹음에서 실행해 비교했습니다. 속주 검출률이 높고 건반 해제와 페달을 구분하는 Transkun을 채택했습니다. 저자의 가중치와 디코더를 사용하고, WAV를 겹치는 구간으로 읽어 긴 연주의 메모리 사용을 줄였습니다. [Transkun](https://github.com/Yujia-Yan/Transkun) · [Basic Pitch](https://github.com/spotify/basic-pitch) |
+| 악보 추론 | DuET가 타건의 연속에서 박·마디·보표·성부를 추정하고 두 단짜리 피아노 악보를 만듭니다. 최종 MusicXML의 음높이별 타건 수를 연주 MIDI와 대조합니다. 표기 과정에서 음 수가 바뀌면 해당 음을 보존하는 music21 경로로 조판하고 진단에 기록합니다. [DuET](https://github.com/wei-zeng98/DuET) · [music21](https://github.com/cuthbertLab/music21) |
+| 완성형 프로젝트 | Oh Sheet의 링크 입력과 PDF 출력 흐름을 조사했습니다. 이 프로젝트는 Basic Pitch 검출 후 멜로디·베이스·화성으로 양손을 편곡합니다. 원연주의 빠른 내성과 반복음을 살리는 목적에 맞춰 여기서는 피아노 전용 모델을 직접 연결했습니다. [Oh Sheet](https://github.com/Oh-Sheet-Team/oh-sheet) |
+| PDF | Verovio로 MusicXML 각 쪽을 조판한 뒤 CairoSVG와 macOS Quartz로 벡터 PDF를 작성합니다. 조밀한 페달은 밟기·떼기 기호로 인쇄합니다. macOS 글꼴로 한글 제목을 표시합니다. [Verovio](https://github.com/rism-digital/verovio) · [CairoSVG](https://cairosvg.org/) |
+
+Transkun 코드의 MIT 고지를 저장소에 포함했습니다. 해당 저자 배포 패키지에서 가중치 전용 라이선스는 별도로 확인되지 않았습니다. DuET 코드는 MIT이고 **DuET 가중치는 비상업용 CC BY-NC 4.0**입니다. 이 구성을 상용 서비스에 쓰려면 가중치 사용 권한을 별도로 확보하거나 모델을 변경해야 합니다. [Transkun 배포 패키지](https://pypi.org/project/transkun/2.0.1/) · [DuET 모델 라이선스](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE-MODEL)
+
+## 실제 연주 검증
+
+실행기에 키미코 이시자카의 바흐 골드베르크 변주곡 제1변주 링크를 붙여 넣고 끝까지 변환했습니다. 111초 녹음에서 1,100개 음을 검출했고, 악보에도 1,100개를 표기했습니다. 기본 설정에서 3/4박자, 64마디, A4 3쪽을 생성했습니다. 이 Mac에서 모델이 캐시된 상태로 약 30초가 걸렸습니다. [검증에 사용한 영상](https://www.youtube.com/watch?v=8c8Bn0T4RFo)
+
+쇼팽 녹음은 같은 연주의 Disklavier 건반 센서 데이터로 음높이와 타건 시각을 대조했습니다. 에튀드 Op. 10 No. 4의 첫 30초에는 511개의 타건이 있고, 가장 빠른 1초에는 26개가 있습니다. 시작 시각 허용 오차 50 ms로 검사했을 때 Transkun은 506개를 맞혔습니다. Basic Pitch 기본 설정은 288개, 최소 음 길이를 35 ms로 줄인 설정은 443개를 맞혔습니다. 두 모델에 같은 음원을 넣었습니다.
+
+같은 에튀드의 **132초 전곡**을 힌트 없이 변환한 결과는 83마디, A4 6쪽입니다. 센서 기준 2,202음과 검출된 2,177음 중 2,172음이 일치했습니다. 타건 F1은 99.20%, 건반을 뗀 시각까지 포함한 F1은 88.42%였습니다.
+
+박자와 음가는 별도 검사 대상입니다. 악보의 음표 시작 위치와 보표를 쇼팽 초판과 대조했습니다. 정확도 표, 구간 정의, 원자료 라이선스와 재현 명령은 벤치마크 문서에서 볼 수 있습니다. [벤치마크](benchmarks/README.md)
+
+피아노가 단독으로 들리는 연주를 대상으로 합니다. 손 교차, 꾸밈음, 한 손 안의 여러 성부, 루바토, 양손이 다른 분할을 연주하는 구간은 교정이 필요할 수 있습니다. 운지·프레이징·반복 기호 같은 편집 표시는 MusicXML을 열어 추가할 수 있습니다.
+
+자동 회귀 검사는 `uv run --frozen pytest -q`로 실행합니다.
