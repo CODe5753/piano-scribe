@@ -15,6 +15,7 @@ from xml.etree import ElementTree as ET
 import AppKit
 import CoreText
 import objc
+import pikepdf
 import Quartz
 import verovio
 from fontTools.ttLib import woff2
@@ -96,11 +97,24 @@ def write_pdf(xml_path: Path, pdf_path: Path, *, title: str) -> int:
         raise ValueError(f"MusicXML을 조판할 수 없습니다. {toolkit.getLog()}")
 
     page_count = toolkit.getPageCount()
-    url = AppKit.NSURL.fileURLWithPath_(str(pdf_path.resolve()))
+    with TemporaryDirectory(prefix=".piano-pdf-", dir=pdf_path.parent) as directory:
+        native = Path(directory) / "quartz.pdf"
+        normalized = Path(directory) / "score.pdf"
+        _write_pages(toolkit, native, title, page_count)
+        # Quartz can mark unused font objects as live at byte zero. Rebuild the
+        # cross-reference table before publishing the document to other readers.
+        with pikepdf.open(native) as document:
+            document.save(normalized)
+        normalized.replace(pdf_path)
+    return page_count
+
+
+def _write_pages(toolkit, path, title, page_count):
+    url = AppKit.NSURL.fileURLWithPath_(str(path.resolve()))
     page_box = Quartz.CGRectMake(0, 0, A4_WIDTH, A4_HEIGHT)
     context = Quartz.CGPDFContextCreateWithURL(url, page_box, {Quartz.kCGPDFContextTitle: title})
     if context is None:
-        raise OSError(f"PDF를 생성할 수 없습니다. {pdf_path}")
+        raise OSError(f"PDF를 생성할 수 없습니다. {path}")
     try:
         with _music_font(toolkit):
             for number in range(1, page_count + 1):
@@ -108,7 +122,6 @@ def write_pdf(xml_path: Path, pdf_path: Path, *, title: str) -> int:
                     _draw_page(toolkit, context, title, number, page_count)
     finally:
         Quartz.CGPDFContextClose(context)
-    return page_count
 
 
 def _draw_page(toolkit, context, title, number, page_count):

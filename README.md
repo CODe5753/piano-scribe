@@ -43,7 +43,7 @@ uv run --frozen piano-scribe 'performance.mid' --meter 3/4 --bpm 110
 | 피아노 다성 전사 | Spotify Basic Pitch와 Transkun V2를 같은 쇼팽 녹음에서 실행해 비교했습니다. 속주 검출률이 높고 건반 해제와 페달을 구분하는 Transkun을 채택했습니다. 저자의 가중치와 디코더를 사용하고, WAV를 겹치는 구간으로 읽어 긴 연주의 메모리 사용을 줄였습니다. [Transkun](https://github.com/Yujia-Yan/Transkun) · [Basic Pitch](https://github.com/spotify/basic-pitch) |
 | 악보 추론 | DuET가 타건의 연속에서 박·마디·보표·성부를 추정하고 두 단짜리 피아노 악보를 만듭니다. 최종 MusicXML의 음높이별 타건 수를 연주 MIDI와 대조합니다. 표기 과정에서 음 수가 바뀌면 해당 음을 보존하는 music21 경로로 조판하고 진단에 기록합니다. [DuET](https://github.com/wei-zeng98/DuET) · [music21](https://github.com/cuthbertLab/music21) |
 | 완성형 프로젝트 | Oh Sheet의 링크 입력과 PDF 출력 흐름을 조사했습니다. 이 프로젝트는 Basic Pitch 검출 후 멜로디·베이스·화성으로 양손을 편곡합니다. 원연주의 빠른 내성과 반복음을 살리는 목적에 맞춰 여기서는 피아노 전용 모델을 직접 연결했습니다. [Oh Sheet](https://github.com/Oh-Sheet-Team/oh-sheet) |
-| PDF | Verovio로 MusicXML 각 쪽을 조판한 뒤 CairoSVG와 macOS Quartz로 벡터 PDF를 작성합니다. 조밀한 페달은 밟기·떼기 기호로 인쇄합니다. macOS 글꼴로 한글 제목을 표시합니다. [Verovio](https://github.com/rism-digital/verovio) · [CairoSVG](https://cairosvg.org/) |
+| PDF | Verovio로 MusicXML을 조판하고 CairoSVG와 macOS Quartz로 각 쪽을 인쇄한 뒤 pikepdf로 PDF 개체 참조표를 정리합니다. 조밀한 페달은 밟기·떼기 기호로 인쇄하고, 한글 제목은 macOS 글꼴로 표시합니다. [Verovio](https://github.com/rism-digital/verovio) · [CairoSVG](https://cairosvg.org/) · [pikepdf](https://github.com/pikepdf/pikepdf) |
 
 Transkun 코드의 MIT 고지를 저장소에 포함했습니다. 해당 저자 배포 패키지에서 가중치 전용 라이선스는 별도로 확인되지 않았습니다. DuET 코드는 MIT이고 **DuET 가중치는 비상업용 CC BY-NC 4.0**입니다. 이 구성을 상용 서비스에 쓰려면 가중치 사용 권한을 별도로 확보하거나 모델을 변경해야 합니다. [Transkun 배포 패키지](https://pypi.org/project/transkun/2.0.1/) · [DuET 모델 라이선스](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE-MODEL)
 
@@ -54,6 +54,8 @@ Transkun 코드의 MIT 고지를 저장소에 포함했습니다. 해당 저자 
 쇼팽 녹음은 같은 연주의 Disklavier 건반 센서 데이터로 음높이와 타건 시각을 대조했습니다. 에튀드 Op. 10 No. 4의 첫 30초에는 511개의 타건이 있고, 가장 빠른 1초에는 26개가 있습니다. 시작 시각 허용 오차 50 ms로 검사했을 때 Transkun은 506개를 맞혔습니다. Basic Pitch 기본 설정은 288개, 최소 음 길이를 35 ms로 줄인 설정은 443개를 맞혔습니다. 두 모델에 같은 음원을 넣었습니다.
 
 같은 에튀드의 **132초 전곡**을 힌트 없이 변환한 결과는 83마디, A4 6쪽입니다. 센서 기준 2,202음과 검출된 2,177음 중 2,172음이 일치했습니다. 타건 F1은 99.20%, 건반을 뗀 시각까지 포함한 F1은 88.42%였습니다.
+
+**환상즉흥곡 Op. 66 전곡 311초**에서는 3,001음을 표기한 A4 9쪽 악보를 만들었습니다. 타건 F1은 99.77%였고, 초판 첫 16마디와 대조한 음높이·박 위치 F1은 79.15%였습니다. 4대3 리듬의 오른손 16분음표와 왼손 셋잇단음표는 별개로 판단해야 하며, 이 곡에서는 왼손 리듬에 교정할 곳이 남았습니다.
 
 박자와 음가는 별도 검사 대상입니다. 악보의 음표 시작 위치와 보표를 쇼팽 초판과 대조했습니다. 정확도 표, 구간 정의, 원자료 라이선스와 재현 명령은 벤치마크 문서에서 볼 수 있습니다. [벤치마크](benchmarks/README.md)
 

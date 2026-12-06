@@ -1,5 +1,7 @@
 from xml.etree import ElementTree as ET
 
+import pikepdf
+
 from piano_scribe import render
 
 
@@ -27,3 +29,6 @@ def test_short_pedal_press_during_rest_prints_both_symbols(tmp_path, monkeypatch
     assert render.write_pdf(xml, tmp_path / "score.pdf", title="Pedal") == 1
     assert {glyph.split("-")[0] for glyph in printed} == {"#E650", "#E655"}
     assert len(ET.parse(xml).findall(".//pedal[@line='yes']")) == 2
+    with pikepdf.open(tmp_path / "score.pdf") as pdf:
+        assert pdf.get_warnings() == []
+        assert pdf.check_pdf_syntax() == []

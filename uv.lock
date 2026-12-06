@@ -393,6 +393,15 @@ wheels = [
 ]
 
 [[package]]
+name = "lxml"
+version = "6.2.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz", hash = "sha256:6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6", size = 4483231, upload-time = "2026-11-29T18:01:38.145Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/51/ff/a4c678768d79cbca9b24122b7defe7cbe95c46cf7a2ec09427fd4fe2575d/lxml-6.2.1-cp311-cp311-macosx_10_9_universal2.whl", hash = "sha256:e4af1c568cd4124cc511724a53d6a8addc584bf2a610c39f85e86521929094e5", size = 8775138, upload-time = "2026-11-29T18:05:32.491Z" },
+]
+
+[[package]]
 name = "markdown"
 version = "3.11.4"
 source = { registry = "https://pypi.org/simple" }
@@ -577,6 +586,7 @@ dependencies = [
     { name = "mido" },
     { name = "music21" },
     { name = "numpy" },
+    { name = "pikepdf" },
     { name = "pretty-midi" },
     { name = "pyobjc-framework-coretext" },
     { name = "torch" },
@@ -600,6 +610,7 @@ requires-dist = [
     { name = "mido", specifier = ">=1.3,<2" },
     { name = "music21", specifier = ">=9.7,<10" },
     { name = "numpy", specifier = ">=1.26,<3" },
+    { name = "pikepdf", specifier = ">=9,<11" },
     { name = "pretty-midi", specifier = ">=0.2.10,<0.3" },
     { name = "pyobjc-framework-coretext", specifier = ">=10,<14" },
     { name = "torch", specifier = "==2.8.0" },
@@ -613,6 +624,21 @@ requires-dist = [
 dev = [
     { name = "pypdf", specifier = ">=6,<8" },
     { name = "pytest", specifier = ">=8,<10" },
+]
+
+[[package]]
+name = "pikepdf"
+version = "10.18.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "lxml" },
+    { name = "packaging" },
+    { name = "pillow" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/07/49/7956d9efa9eba169257e507abdaa2822fcc0c81348a52bc06a576eb808b3/pikepdf-10.18.4.tar.gz", hash = "sha256:897b3644dc7931f9575fb98489a5f1c225e23be4862d88db95b9f1fc252f985e", size = 10094591, upload-time = "2026-12-05T03:20:50.546Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1b/fb/9059a4c31027ee7be85b2c1b4ef39f842202d9ae2fc3d57f0e54daa7debb/pikepdf-10.18.4-cp311-cp311-macosx_15_0_arm64.whl", hash = "sha256:2ce7f8b941ae492e6230c72df92ee614362339a24f8a41c6a2b88fa0b65c2a9d", size = 2195087, upload-time = "2026-12-05T03:19:40.048Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/6b/718aa55f1c5b561df244b9cdafb5eb5536ec6802db8aae66514ce0e2630d/pikepdf-10.18.4-cp314-abi3-macosx_15_0_arm64.whl", hash = "sha256:573ca5ddc05b927fe26be274b67bc636e33537ed4d6d7ce562b527ee399f55f3", size = 2193796, upload-time = "2026-12-05T03:20:15.102Z" },
 ]
 
 [[package]]
