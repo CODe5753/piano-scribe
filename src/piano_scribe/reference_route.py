@@ -11,11 +11,11 @@ class _Pass:
     optional: bool
 
 
-def _written_passes(part, expected, known_expansion=False):
+def _written_passes(part, expected, known_expansion=False, *, return_checked=False):
     from music21 import bar, repeat, spanner, stream
 
     measures = list(part.getElementsByClass(stream.Measure))
-    if len(measures) != expected or part.recurse().getElementsByClass(repeat.RepeatExpression).first():
+    if len(measures) != expected or (not return_checked and part.recurse().getElementsByClass(repeat.RepeatExpression).first()):
         return []
     forward, backward = set(), set()
     for i, measure in enumerate(measures):
@@ -143,16 +143,9 @@ def _decision_costs(phrases, optional, performance):
     return decisions
 
 
-def infer_repeat_route(data, guide, part, expanded_route=None):
-    """Propose one supported mixed route; the caller must verify it with full performance alignment."""
+def _phrase_sequences(data, guide, passes):
     from .reference import _chord_order
 
-    passes = _written_passes(part, len(guide.bars), expanded_route is not None)
-    if not passes:
-        return None
-    full = tuple(m for block in passes for m in block.measures)
-    if expanded_route is not None and tuple(expanded_route) != full:
-        return None
     pitches = data["ref_pitch"]
     order = _chord_order(data["ref_onset"], pitches)
     played = np.asarray(pitches)[order]
@@ -162,28 +155,50 @@ def infer_repeat_route(data, guide, part, expanded_route=None):
     written = guide.pitches[distinct]
     starts = np.array([b.start for b in guide.bars] + [guide.bars[-1].start + guide.bars[-1].length])
     splits = np.searchsorted(guide.onsets[distinct], starts / guide.ticks)
-    phrases = [np.concatenate([written[splits[m]:splits[m + 1]] for m in block.measures]) for block in passes]
+    return played, [np.concatenate([written[splits[m]:splits[m + 1]] for m in block.measures]) for block in passes]
+
+
+def _choose_passes(played, phrases, passes):
     optional = [p.optional for p in passes]
     count = sum(map(len, phrases))
     required = sum(len(p) for p, choice in zip(phrases, optional) if not choice)
     if len(played) < max(12, required * 0.8) or len(played) > count * 1.25:
-        return None
+        return None, None
     # Keep memory bounded on a long, heavily repeat-marked anthology. Each
     # branch stores two int32 rows indexed by performed attacks.
     if 8 * (len(played) + 1) * sum(optional) > 128 * 1024 * 1024:
-        return None
+        return None, None
+    if not any(optional):
+        from rapidfuzz.distance import Levenshtein
+
+        cost = Levenshtein.distance(np.concatenate(phrases).tolist(), played.tolist())
+        route = tuple(m for block in passes for m in block.measures)
+        return (route, cost) if cost <= 0.5 * len(played) else (None, None)
     costs = _decision_costs(phrases, optional, played)
     # A length-compatible unrelated recording can still give every branch a
     # preference. Its best whole-piece edit distance rejects the proposal.
     if min(next(iter(costs.values()))) > 0.5 * len(played):
-        return None
+        return None, None
     keep = set()
     for i, (skip, take) in costs.items():
         if abs(take - skip) < max(4, min(12, 0.04 * len(phrases[i]))):
-            return None
+            return None, None
         if take < skip:
             keep.add(i)
     route = tuple(m for i, block in enumerate(passes) if not block.optional or i in keep for m in block.measures)
+    return route, min(next(iter(costs.values())))
+
+
+def infer_repeat_route(data, guide, part, expanded_route=None):
+    """Propose one supported mixed route; the caller must verify it with full performance alignment."""
+    passes = _written_passes(part, len(guide.bars), expanded_route is not None)
+    if not passes:
+        return None
+    full = tuple(m for block in passes for m in block.measures)
+    if expanded_route is not None and tuple(expanded_route) != full:
+        return None
+    played, phrases = _phrase_sequences(data, guide, passes)
+    route, _ = _choose_passes(played, phrases, passes)
     if route == tuple(range(len(guide.bars))) or (expanded_route is not None and route == full):
         return None
     return route

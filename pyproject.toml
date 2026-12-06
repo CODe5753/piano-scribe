@@ -1,6 +1,6 @@
 [project]
 name = "piano-scribe"
-version = "0.3.2"
+version = "0.3.3"
 description = "Transcribe a solo piano performance from YouTube or a local recording into an editable score and a PDF."
 readme = "README.md"
 license-files = ["licenses/Transkun.txt", "licenses/Score-catalogue.md"]

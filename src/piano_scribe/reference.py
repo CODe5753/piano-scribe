@@ -530,23 +530,35 @@ def _match_route(data, original, part):
     from music21 import bar, repeat
 
     aligned = align(data, original)
-    if aligned or part.recurse().getElementsByClass(bar.Repeat).first() is None:
+    if aligned:
         return original, aligned
+    bar_repeats = part.recurse().getElementsByClass(bar.Repeat).first()
+    commands = part.recurse().getElementsByClass(repeat.RepeatExpression).first()
+    if not (bar_repeats or commands):
+        return original, None
     route = None
-    try:
-        route = repeat.Expander(part).measureMap()
-        guide = _unfold(original, route)
+    if bar_repeats:
+        try:
+            route = repeat.Expander(part).measureMap()
+            guide = _unfold(original, route)
+            aligned = align(data, guide)
+            if aligned:
+                return guide, aligned
+        except (repeat.ExpanderException, ValueError, KeyError):
+            pass
+    if commands:
+        from .reference_return import infer_printed_return
+
+        performed = infer_printed_return(data, original, part)
+    else:
+        from .reference_route import infer_repeat_route
+
+        performed = infer_repeat_route(data, original, part, route)
+    if performed is not None:
+        guide = _unfold(original, performed)
         aligned = align(data, guide)
         if aligned:
             return guide, aligned
-    except (repeat.ExpanderException, ValueError, KeyError):
-        pass
-    from .reference_route import infer_repeat_route
-
-    performed = infer_repeat_route(data, original, part, route)
-    if performed is not None:
-        guide = _unfold(original, performed)
-        return guide, align(data, guide)
     return original, None
 
 
