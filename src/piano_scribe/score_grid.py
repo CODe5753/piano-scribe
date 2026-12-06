@@ -137,11 +137,12 @@ class _Measure:
     length: int
     signature: str
     fifths: int
+    ticks_per_quarter: int = _TICKS
 
     @property
     def nominal_length(self):
         beats, denominator = map(int, self.signature.split("/"))
-        return _TICKS * 4 * beats // denominator
+        return self.ticks_per_quarter * 4 * beats // denominator
 
 
 def _measures(end, meter, fifths, prediction, keep_model_meter):
@@ -189,7 +190,7 @@ def _sustain_spans(data, quarters, last_tick):
     return spans
 
 
-def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_spans) -> None:
+def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_spans, *, preserve_rests=False) -> None:
     from duet.readable.spelling import Speller
     from music21 import (
         chord,
@@ -206,6 +207,7 @@ def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_sp
         tie,
     )
 
+    ticks_per_quarter = bars[0].ticks_per_quarter
     boundaries = [bar.start for bar in bars]
     score = stream.Score()
     score.metadata = metadata.Metadata(title=title)
@@ -219,7 +221,7 @@ def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_sp
         return f"{step}{accidental}{octave}"
 
     def rest(ticks, hidden=False):
-        symbol = note.Rest(quarterLength=Fraction(ticks, _TICKS))
+        symbol = note.Rest(quarterLength=Fraction(ticks, ticks_per_quarter))
         symbol.style.hideObjectOnPrint = hidden
         return symbol
 
@@ -232,10 +234,14 @@ def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_sp
             cursor = start
             index = bisect_right(boundaries, start) - 1
             names = [pitch_name(value, bars[index].fifths) for value in chord_pitches]
+            if start == end:
+                grace = (note.Note(names[0]) if len(names) == 1 else chord.Chord(names)).getGrace()
+                local = start - bars[index].start
+                voices[index][voice].append((local, local, grace))
             while cursor < end:
                 bar = bars[index]
                 boundary = min(end, bar.start + bar.length)
-                length = Fraction(boundary - cursor, _TICKS)
+                length = Fraction(boundary - cursor, ticks_per_quarter)
                 if len(names) == 1:
                     symbol = note.Note(names[0], quarterLength=length)
                 else:
@@ -255,7 +261,7 @@ def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_sp
             if bar.length != bar.nominal_length:
                 measure.showNumber = stream.enums.ShowNumber.NEVER
             if bar.length < bar.nominal_length:
-                padding = Fraction(bar.nominal_length - bar.length, _TICKS)
+                padding = Fraction(bar.nominal_length - bar.length, ticks_per_quarter)
                 if index == 0:
                     measure.paddingLeft = padding
                 else:
@@ -282,7 +288,7 @@ def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_sp
                 if cursor < bar.length:
                     line.append(rest(bar.length - cursor, hidden))
                 measure.insert(0, line)
-            part.insert(Fraction(bar.start, _TICKS), measure)
+            part.insert(Fraction(bar.start, ticks_per_quarter), measure)
             measures.append(measure)
         if staff == 1:
             for start, end in pedal_spans:
@@ -290,7 +296,7 @@ def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_sp
                 for tick in (start, end):
                     index = bisect_right(boundaries, tick) - 1
                     anchor = spanner.SpannerAnchor()
-                    measures[index].insert(Fraction(tick - bars[index].start, _TICKS), anchor)
+                    measures[index].insert(Fraction(tick - bars[index].start, ticks_per_quarter), anchor)
                     anchors.append(anchor)
                 mark = expressions.PedalMark(*anchors)
                 mark.pedalType = expressions.PedalType.Sustain
@@ -300,13 +306,56 @@ def _grand_staff(path, title, bpm, bars, starts, ends, pitches, staves, pedal_sp
         score.insert(0, part)
         parts.append(part)
     score.insert(0, layout.StaffGroup(parts, name="Piano", symbol="brace", barTogether=True))
-    score.write("musicxml", fp=path)
+    if preserve_rests:
+        from music21 import duration
+        from music21.musicxml.m21ToXml import GeneralObjectExporter
+
+        for item in score.recurse().notesAndRests:
+            value = item.duration
+            if value.isGrace:
+                continue
+            types = [c.type for c in value.components]
+            types += [c.type for t in value.tuplets for c in (t.durationActual, t.durationNormal) if c]
+            if any(t in {'inexpressible', '2048th', 'duplex-maxima'} for t in types):
+                # Some otherwise valid scaled tuplets get a 2048th reference
+                # unit. MusicXML supports heads through 1024ths. An equivalent
+                # ratio using an ordinary head keeps the exact sounding length.
+                length = Fraction(value.quarterLength)
+                base = Fraction(2) ** max(-8, min(3, round(math.log2(length))))
+                styled = duration.Duration(base)
+                ratio = base / length
+                styled.appendTuplet(duration.Tuplet(ratio.numerator, ratio.denominator, styled.type, styled.type))
+                item.duration = styled
+        # Every voice was padded above. In a scaled pickup (e.g. 1/3 of a
+        # quarter), the exporter's extra makeRests pass inserts zero-length
+        # rests at a rounded bar boundary. Keep the explicit voices and run
+        # normal beaming, accidental and tie preparation once before writing.
+        score.makeNotation(inPlace=True)
+        Path(path).write_bytes(GeneralObjectExporter().parseWellformedObject(score))
+    else:
+        score.write("musicxml", fp=path)
 
 
 def write_grid_score(
     data: dict, prediction: dict | None, xml: Path, *, title: str, bpm: float | None, meter: str | None,
-    summary: dict, frames_path: Path, readable_path: Path | None = None
+    summary: dict, frames_path: Path, readable_path: Path | None = None, beat_scale: float | None = None,
 ) -> dict:
+    if beat_scale not in (None, 1):
+        from tempfile import TemporaryDirectory
+
+        from .notation import validate_hints
+        from .score_scale import rescale_score
+
+        validate_hints(bpm, meter, beat_scale)
+        with TemporaryDirectory(dir=xml.parent) as temporary:
+            original = Path(temporary) / "original.musicxml"
+            source = write_grid_score(data, prediction, original, title=title, bpm=None, meter=None,
+                                      summary=summary, frames_path=frames_path, readable_path=readable_path)
+            scaled = Path(temporary) / "scaled.musicxml"
+            result = rescale_score(original, scaled, title=title, beat_scale=beat_scale,
+                                   target_meter=meter, diagnostics=source)
+            scaled.replace(xml)
+            return result
     pitches = data["ref_pitch"]
     if prediction is not None and not np.array_equal(prediction["notes"][:, 0], pitches):
         raise ValueError("DuET's predictions did not align with the performed MIDI.")
@@ -321,6 +370,7 @@ def write_grid_score(
             meter = str(Counter(prediction["meters"]).most_common(1)[0][0])
         meter = meter or "4/4"
     rhythm_notes = 0
+    repeat_notes = 0
     if locked or prediction is None:
         origin = float(data["ref_onset"].min())
         onsets = (data["ref_onset"] - origin) * bpm / 60
@@ -343,6 +393,7 @@ def write_grid_score(
         if len(model_meters) == 1 and frames_path.is_file():
             from pandas import read_csv
 
+            from .score_patterns import align_repeated_figures
             from .score_rhythm import performance_quarters, place_runs
 
             try:
@@ -359,6 +410,10 @@ def write_grid_score(
                 onsets = np.maximum(0, original)
                 ends = onsets + np.maximum(0, prediction["notes"][:, 2])
                 rhythm_notes = place_runs(onsets, ends, actual, releases, prediction["notes"][:, 3])
+                beats, unit = str(next(iter(model_meters))).split("/")
+                repeat_notes = align_repeated_figures(
+                    onsets, ends, actual, pitches, prediction["notes"][:, 3], 4 * int(beats) / int(unit)
+                )
                 timing = "DuET-local-beats"
     if prediction is not None:
         staves = prediction["notes"][:, 3].astype(int)
@@ -417,5 +472,6 @@ def write_grid_score(
         "bpm": float(bpm), "meter": meters.most_common(1)[0][0], "meters": dict(meters),
         "meter_source": meter_source, "timing": timing, "grid_origin_seconds": origin,
         "key_signatures": dict(Counter(bar.fifths for bar in bars)), "sustain_spans": len(pedals),
-        "repositioned_run_notes": rhythm_notes, "warnings": warnings, **annotations,
+        "repositioned_run_notes": rhythm_notes, "repositioned_repeat_notes": repeat_notes,
+        "warnings": warnings, **annotations,
     }

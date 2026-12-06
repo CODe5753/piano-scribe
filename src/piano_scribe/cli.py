@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import unicodedata
+from fractions import Fraction
 from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,6 +17,7 @@ from time import perf_counter
 from .source import acquire, decode_audio
 
 DEFAULT_OUTPUT = Path.home() / "Music" / "Piano Scribe"
+DEFAULT_REFERENCES = Path.home() / "Music" / "Piano Scribe References"
 
 
 def _seconds(value: str) -> float:
@@ -29,6 +31,16 @@ def _seconds(value: str) -> float:
         return sum(n * 60 ** i for i, n in enumerate(reversed(units)))
     except ValueError:
         raise argparse.ArgumentTypeError("초 또는 분:초 형식으로 입력하세요.") from None
+
+
+def _beat_scale(value: str) -> float:
+    try:
+        scale = float(Fraction(value))
+        if not math.isfinite(scale) or scale <= 0:
+            raise ValueError
+        return scale
+    except (ValueError, ZeroDivisionError, OverflowError):
+        raise argparse.ArgumentTypeError("박 단위 배율은 2, 1/2, 2/3과 같은 양수로 입력하세요.") from None
 
 
 def _publish(staging: Path, parent: Path, title: str) -> Path:
@@ -55,11 +67,17 @@ def _publish(staging: Path, parent: Path, title: str) -> Path:
 def _work(args) -> Path:
     from .notation import validate_hints, write_score
 
-    validate_hints(args.bpm, args.meter)
+    validate_hints(args.bpm, args.meter, args.beat_scale)
     if args.duration == 0:
         raise ValueError("구간 길이는 0초보다 커야 합니다.")
     if args.title is not None and not args.title.strip():
         raise ValueError("악보에 표시할 제목을 입력하세요.")
+    reference = args.reference.expanduser() if args.reference else None
+    explicit_timing = args.bpm is not None or args.meter is not None or args.beat_scale not in (None, 1)
+    if reference is not None and explicit_timing:
+        raise ValueError("참조 악보의 박자와 마디를 쓰려면 --bpm, --meter, --beat-scale을 생략하세요.")
+    if reference is None and not args.no_reference and not explicit_timing and DEFAULT_REFERENCES.is_dir():
+        reference = DEFAULT_REFERENCES
     output = args.output.expanduser().resolve()
     output.mkdir(parents=True, exist_ok=True)
     timings = {}
@@ -92,7 +110,21 @@ def _work(args) -> Path:
         print("[3/4] 양손과 박자를 분석하고 MusicXML을 작성합니다.", file=sys.stderr, flush=True)
         started = perf_counter()
         xml = result / "score.musicxml"
-        diagnostics = write_score(midi, xml, title=title, bpm=args.bpm, meter=args.meter)
+        diagnostics, match = None, None
+        if reference is not None:
+            from .reference import reference_score
+            diagnostics, match = reference_score(midi, reference, xml, title)
+        if diagnostics is None:
+            diagnostics = write_score(midi, xml, title=title, bpm=args.bpm, meter=args.meter, beat_scale=args.beat_scale)
+        diagnostics["mode"] = "hinted" if explicit_timing else "blind"
+        if match and match["accepted"]:
+            diagnostics["mode"] = "reference-assisted"
+        if match is not None:
+            diagnostics["reference"] = match
+            if match.get("ambiguous_files"):
+                diagnostics["warnings"].append("연주와 비슷하게 일치하는 악보들의 박 위치가 달라 자동 채보했습니다.")
+            elif args.reference and not match["accepted"]:
+                diagnostics["warnings"].append("연주 전체와 일치하는 참조 악보를 찾지 못해 자동 채보했습니다.")
         timings["notation"] = perf_counter() - started
         print("[4/4] PDF를 조판합니다.", file=sys.stderr, flush=True)
         started = perf_counter()
@@ -103,14 +135,19 @@ def _work(args) -> Path:
             "title": title, "source": src.origin, "source_title": src.title,
             "audio_seconds": audio_seconds, "start_seconds": args.start,
             "requested_duration": args.duration, "requested_bpm": args.bpm, "requested_meter": args.meter,
+            "requested_beat_scale": args.beat_scale,
             "acoustic_model": None if src.is_midi else "Transkun V2 (2.0.pt)",
             "notation": diagnostics, "pdf_pages": pages,
             "elapsed_seconds": {key: round(t, 2) for key, t in timings.items()},
-            "versions": {p: version(p) for p in ("piano-scribe", "transkun", "duet-score", "verovio", "yt-dlp")},
+            "versions": {p: version(p) for p in ("piano-scribe", "transkun", "duet-score", "music21",
+                                                 "rapidfuzz", "verovio", "yt-dlp")},
         }
         (result / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         folder = _publish(result, output, title)
-    print(f"완료 · {diagnostics['score_notes']}음 · {diagnostics['measures']}마디 · {pages}쪽", file=sys.stderr)
+    amount = f"{diagnostics['score_notes']}음"
+    if diagnostics.get("shared_key_heads"):
+        amount = f"타건 {diagnostics['input_notes']}회 · 성부에 적힌 음표 {diagnostics['score_notes']}개"
+    print(f"완료 · {amount} · {diagnostics['measures']}마디 · {pages}쪽", file=sys.stderr)
     for warning in diagnostics.get("warnings", []):
         print(f"채보 참고 · {warning}", file=sys.stderr)
     if diagnostics.get("warnings") or diagnostics.get("review"):
@@ -125,6 +162,10 @@ def main(argv=None) -> int:
     parser.add_argument("--title", help="악보 제목 (기본값은 영상 제목 또는 파일 이름)")
     parser.add_argument("--bpm", type=float, help="첫 음에서 시작하는 고정 템포, 4분음표 기준 BPM")
     parser.add_argument("--meter", help="박자표 (3/4 또는 6/8 등)")
+    parser.add_argument("--beat-scale", type=_beat_scale, help="추정한 악보의 박 길이 배율 (2, 1/2, 2/3 등). 루바토를 유지합니다.")
+    refs = parser.add_mutually_exclusive_group()
+    refs.add_argument("--reference", type=Path, help="음열을 대조할 참조 MusicXML 파일 또는 폴더")
+    refs.add_argument("--no-reference", action="store_true", help="이 Mac의 참조 악보 보관함을 사용하지 않고 자동 채보")
     parser.add_argument("--start", type=_seconds, default=0.0, help="시작 시각, 초 또는 분:초")
     parser.add_argument("--duration", type=_seconds, help="변환할 구간의 길이, 초 또는 분:초")
     parser.add_argument("--open", action="store_true", help="완료 후 macOS에서 PDF 열기")

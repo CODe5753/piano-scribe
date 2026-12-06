@@ -1,0 +1,55 @@
+--- a/src/piano_scribe/score_patterns.py
++++ b/src/piano_scribe/score_patterns.py
+@@ -88 +88 @@
+-def _repeat_votes(hand, bar_quarters, *, local=False):
++def _repeat_votes(hand, bar_quarters):
+@@ -97,2 +97,2 @@
+-        # A frequently recurring fragment is weak evidence for metrical phase.
+-        if len(occurrences) < 2 or (not local and len(occurrences) > 20):
++        # A frequently recurring scale fragment is weak evidence for metrical phase.
++        if not 2 <= len(occurrences) <= 20:
+@@ -100 +99,0 @@
+-        occurrence_times = hand.time[occurrences]
+@@ -102,7 +101 @@
+-            stop = len(occurrences)
+-            if local:
+-                stop = int(np.searchsorted(occurrence_times, hand.time[first] + 8.5 * bar_quarters))
+-                if stop - j - 1 > 20:
+-                    continue
+-            for k in range(j + 1, stop):
+-                other = occurrences[k]
++            for other in occurrences[j + 1:]:
+@@ -116,5 +109,3 @@
+-                if local and bars > 8:
+-                    continue
+-                for note in range(length):
+-                    donors[first + note].add(other + note)
+-                    donors[other + note].add(first + note)
++                for k in range(length):
++                    donors[first + k].add(other + k)
++                    donors[other + k].add(first + k)
+@@ -184,2 +175 @@
+-        local_votes = _repeat_votes(hand, bar_quarters, local=True)
+-        global_votes = _repeat_votes(hand, bar_quarters)
++        anchors, strength = _repeat_votes(hand, bar_quarters)
+@@ -188,15 +178,2 @@
+-            original = hand.written[section]
+-            new = original
+-            # First resolve nearby phrase repetitions. A distant reprise can
+-            # provide additional evidence but should not undo a locally
+-            # supported timing correction across an independently moving line.
+-            for distant, (positions, weights) in ((False, local_votes), (True, global_votes)):
+-                anchored = abs(new - original) > 0.065
+-                if distant:
+-                    anchored |= (local_votes[1][section] > 0) & (abs(new - local_votes[0][section]) < 0.06)
+-                anchors = np.where(anchored, new, positions[section])
+-                strength = np.where(anchored, 4, weights[section])
+-                disputed = (strength > 0) & (abs(anchors - original) > 0.07)
+-                if np.count_nonzero(disputed) >= 3:
+-                    new = _decode(hand.time[section], original, hand.duration[section], division, anchors, strength)
+-            if new is original:
++            disputed = (strength[section] > 0) & (abs(anchors[section] - hand.written[section]) > 0.07)
++            if np.count_nonzero(disputed) < 3:
+@@ -203,0 +181,2 @@
++            new = _decode(hand.time[section], hand.written[section], hand.duration[section],
++                          division, anchors[section], strength[section])

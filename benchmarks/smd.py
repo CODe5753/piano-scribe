@@ -7,7 +7,7 @@
 #   "remotezip==0.12.3",
 # ]
 # ///
-"""Compare Chopin excerpts with Disklavier performances and printed first editions."""
+"""Compare a Disklavier transcription with the keys played and a published score."""
 
 import argparse
 import hashlib
@@ -15,7 +15,8 @@ import json
 import subprocess
 import wave
 from bisect import bisect_right
-from collections import defaultdict
+from collections import Counter, defaultdict
+from fractions import Fraction
 from itertools import pairwise
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -36,6 +37,12 @@ EDITIONS = (
 SCORED_SECONDS = 30.0
 CLIP_SECONDS = 31
 
+# Physical 1-based Humdrum line, field, token. Verovio maps each to an MEI <space>.
+RHYTHMIC_SPACERS = {
+    "066-1-Sam.krn": [(1111, 3, "2."), (1271, 3, "2."), (1523, 3, "2.")],
+    "029-1a-Sm.krn": [(1098, 1, "4"), (1105, 1, "2")],
+}
+
 
 class Piece(NamedTuple):
     recording: str
@@ -43,8 +50,9 @@ class Piece(NamedTuple):
     midi_hash: str
     edition: str
     edition_hash: str
-    opening_quarters: int
-    first_16_bars_quarters: int
+    opening_quarters: float
+    first_16_bars_quarters: float
+    edition_url: str = ""
 
 
 PIECES = {
@@ -65,6 +73,52 @@ PIECES = {
         "e971423128e4c0474b1176a1c927010dccb4bc0cd84b0f91846807f2ad9c663b",
         28,  # Bars 1–7, including three bars of four-against-three
         64,  # Sixteen full bars in 2/2
+    ),
+    "bach-fugue": Piece(
+        "Bach_BWV871-02_002_20090916-SMD",
+        "8a2b3956e2c127d5e5bcf19559087d8bc11f3004f374ce145453f2873ef898d7",
+        "6f096cb77f3362bac1b561462401f922b038cc9461b467aad8684ba230c5bafa",
+        "bach.mxl",
+        "20ee4f899e23e05025629fb49a96043c16b9e17ef2f2912a5de4c91c27172a53",
+        63.5, 63.5,  # First strike follows a half-quarter rest.
+        "https://noctavepiano.com/bibliotheque-libre/bach-das-wohltemperierte-clavier-ii-fuga-bwv-871/"
+        "bach-das-wohltemperierte-clavier-ii-fuga-bwv-871.mxl",
+    ),
+    "beethoven-finale": Piece(
+        "Beethoven_Op031No2-03_002_20090916-SMD",
+        "f292a40d6303e8731189156a29dfa04b3ac5ea1d5c6e8661520cbc2854033633",
+        "68a3661bade947d4d5c42798bac73650f8b45d9cb4a4afdf48a3a567f9d3e525",
+        "beethoven.musicxml",
+        "7ecbc6fb181d39ad63398e49918b662ad83e40dce141dec4d55134db215ad9cd",
+        24.75, 24.75,  # Three sixteenths of pickup followed by sixteen 3/8 bars.
+        "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/"
+        "afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Beethoven/Piano_Sonatas/17-3/xml_score.musicxml",
+    ),
+    "chopin-prelude": Piece(
+        "Chopin_Op028-03_003_20100611-SMD",
+        "67b9151286d65871a9d4bd8c23b10d1de58f5ec69c63585b8a9b1270c363b1a7",
+        "27a75de239273054c2ffe0a24a45e5eeb37d030517b5e3dec0b748ee674dbfa1",
+        "028-1-BH-003.krn",
+        "874c0e65209239b258340aa8a6899b49ddc3beda2b17cf67421a17b7feffe4e8",
+        64, 64,
+    ),
+    "chopin-impromptu-1": Piece(
+        "Chopin_Op029_004_20100611-SMD",
+        "7909fea507f246d7f6a32268b9b34b744ff2a814a6c9ab6c7ad4b68b2f347982",
+        "9848c498c2d936c03a362dabf97bfec77be48674e1c311881729f49963b334d2",
+        "029-1a-Sm.krn",
+        "d44535e7a61267787233c804514c98eac1a9259e639a131c8f8a4319e740aba8",
+        64, 64,
+    ),
+    "bach-five-voice-fugue": Piece(
+        "Bach_BWV849-02_001_20090916-SMD",
+        "3db2dada28209a22b9029f76654666d0f392468c6957f3d946a322e0ea239133",
+        "d133d32d9aa1205d5b1b48ad129b74e226c7df06fb2d9d7720bd66db4fd3d971",
+        "bach-bwv849.mxl",
+        "f836f7f8e7475b0436463b1faccbbf844ea29b9cb4837415e7d1119aaf1eab5f",
+        64, 64,
+        "https://noctavepiano.com/bibliotheque-libre/bach-das-wohltemperierte-clavier-i-fuga-iv-bwv-849/"
+        "bach-das-wohltemperierte-clavier-i-fuga-iv-bwv-849.mxl",
     ),
 }
 
@@ -111,7 +165,7 @@ def prepare(name: str, directory: Path) -> None:
                 save_checked(directory / Path(member).name, archive.read(member), digest)
     edition = directory / piece.edition
     if not cached(edition, piece.edition_hash):
-        with urlopen(EDITIONS + piece.edition, timeout=30) as response:
+        with urlopen(piece.edition_url or EDITIONS + piece.edition, timeout=30) as response:
             save_checked(edition, response.read(), piece.edition_hash)
     clip = directory / f"{name}-opening.wav"
     with TemporaryDirectory(dir=directory) as temporary:
@@ -151,7 +205,10 @@ def matching(reference, estimate, onset_tolerance, offset_ratio=None):
 
 
 def metric(reference_count: int, estimate_count: int, pairs) -> dict:
-    matches = len(pairs)
+    return metric_counts(reference_count, estimate_count, len(pairs))
+
+
+def metric_counts(reference_count: int, estimate_count: int, matches: int) -> dict:
     return {
         "reference": reference_count,
         "predicted": estimate_count,
@@ -182,8 +239,8 @@ def difficulty(notes: list[Event], seconds: float) -> dict:
     }
 
 
-def written_events(path: Path) -> tuple[list[Event], dict]:
-    if path.suffix == ".krn":
+def written_events(path: Path, *, full_edition: bool = False, playback_order: bool = False) -> tuple[list[Event], dict]:
+    if path.suffix == ".krn" and not full_edition:
         # The reference windows end at bar 17. Terminate those Humdrum spines there.
         rows = path.read_text(encoding="utf-8").splitlines()
         end = next(i for i, row in enumerate(rows) if row.partition("\t")[0] == "=17")
@@ -191,6 +248,8 @@ def written_events(path: Path) -> tuple[list[Event], dict]:
         score = converter.parseData("\n".join(rows[:end + 1] + ["\t".join(terminators)]), format="humdrum")
     else:
         score = converter.parse(str(path), forceSource=True)
+    if playback_order:
+        score = score.expandRepeats()
     events = []
     for staff_no, part in enumerate(score.parts, 1):
         for obj in part.flatten().notes:
@@ -218,15 +277,17 @@ def written_events(path: Path) -> tuple[list[Event], dict]:
     }
 
 
-def score_prefix(written: list[Event], draft: list[Event], quarters: int) -> dict:
-    written = [note for note in written if note.onset < quarters]
-    draft = [note for note in draft if note.onset < quarters]
-    pairs = matching(written, draft, 1 / 16)
+def score_prefix(written: list[Event], draft: list[Event], quarters: float | None) -> dict:
+    if quarters is not None:
+        written = [note for note in written if note.onset < quarters]
+        draft = [note for note in draft if note.onset < quarters]
+    pairs = pitchwise_matching(written, draft, 1 / 16)
     plain = [(written[i], draft[j]) for i, j in pairs if not written[i].tied and not draft[j].tied]
     equal_lengths = sum(abs((a.end - a.onset) - (b.end - b.onset)) < 0.00001 for a, b in plain)
     return {
         "quarters": quarters,
         "pitch_and_written_onset": metric(len(written), len(draft), pairs),
+        "edition_vs_draft_pitch_ceiling": pitch_ceiling(written, draft),
         "same_staff_among_matches": sum(written[i].staff == draft[j].staff for i, j in pairs),
         "matched_and_untied_in_both": len(plain),
         "same_written_duration_among_untied": equal_lengths,
@@ -235,7 +296,61 @@ def score_prefix(written: list[Event], draft: list[Event], quarters: int) -> dic
     }
 
 
-def evaluate(piece: Piece, directory: Path, output: Path, full: bool) -> dict:
+def pitchwise_matching(reference, estimate, onset_tolerance, offset_ratio=None):
+    # Integral MIDI pitches give disjoint components of the same mir_eval bipartite graph.
+    def indices_by_pitch(notes):
+        groups = defaultdict(list)
+        for i, note in enumerate(notes):
+            groups[note.pitch].append(i)
+        return groups
+
+    ref_groups = indices_by_pitch(reference)
+    est_groups = indices_by_pitch(estimate)
+    pairs = []
+    for pitch in sorted(ref_groups.keys() & est_groups.keys()):
+        refs, ests = ref_groups[pitch], est_groups[pitch]
+        local = matching([reference[i] for i in refs], [estimate[i] for i in ests], onset_tolerance, offset_ratio)
+        pairs.extend((refs[i], ests[j]) for i, j in local)
+    return sorted(pairs)
+
+
+def pitch_ceiling(reference, performance):
+    printed = Counter(n.pitch for n in reference)
+    played = Counter(n.pitch for n in performance)
+    matches = (printed & played).total()
+    return {
+        "printed": printed.total(),
+        "played": played.total(),
+        "maximum_same_key_matches": matches,
+        "surplus_printed": (printed - played).total(),
+        "surplus_played": (played - printed).total(),
+        "maximum_f1_ignoring_all_times": round(2 * matches / max(printed.total() + played.total(), 1), 6),
+    }
+
+
+def explicit_spacer_check(path: Path, raw: list[Event], draft: list[Event]) -> dict:
+    rows = [row.split("\t") for row in path.read_text().splitlines()]
+    for line, field, token in RHYTHMIC_SPACERS[path.name]:
+        if rows[line - 1][field - 1] != token:
+            raise ValueError(f"{path.name} line {line}, field {field} differs from the pinned rhythmic spacer.")
+        rows[line - 1][field - 1] = token + "ryy"  # Silent, nonprinting rest of the encoded duration.
+    with TemporaryDirectory() as temporary:
+        staged = Path(temporary) / path.name
+        staged.write_text("\n".join("\t".join(row) for row in rows) + "\n")
+        corrected, _ = written_events(staged, full_edition=True)
+    orig = Counter((n.onset, n.pitch) for n in raw)
+    fixed = Counter((n.onset, n.pitch) for n in corrected)
+    return {
+        "historic_only_quarter_pitch": sorted((orig - fixed).elements()),
+        "explicit_spacer_only_quarter_pitch": sorted((fixed - orig).elements()),
+        "entire_as_written": score_prefix(corrected, draft, None),
+    }
+
+
+def evaluate(
+    piece: Piece, directory: Path, output: Path, full: bool,
+    playback: bool = False, diagnostic_scale: Fraction | None = None, check_spacers: bool = False,
+) -> dict:
     until = None if full else SCORED_SECONDS
     reference = performance_events(directory / f"{piece.recording}.mid", until)
     estimate = performance_events(output / "performance.mid" if output.is_dir() else output, until)
@@ -245,7 +360,7 @@ def evaluate(piece: Piece, directory: Path, output: Path, full: bool) -> dict:
             scored_seconds = audio.getnframes() / audio.getframerate()
     scored = {}
     for name, offset_ratio in (("pitch_onset", None), ("pitch_onset_key_release", 0.2)):
-        pairs = matching(reference, estimate, 0.050, offset_ratio)
+        pairs = pitchwise_matching(reference, estimate, 0.050, offset_ratio)
         scored[name] = metric(len(reference), len(estimate), pairs)
     result = {
         "piece": piece.recording,
@@ -262,7 +377,55 @@ def evaluate(piece: Piece, directory: Path, output: Path, full: bool) -> dict:
             **score_prefix(written, draft, piece.opening_quarters),
         }
         result["musicxml_first_16_full_bars"] = score_prefix(written, draft, piece.first_16_bars_quarters)
+        if full:
+            entire, _ = written_events(directory / piece.edition, full_edition=True)
+            result["musicxml_entire_as_written"] = score_prefix(entire, draft, None)
+            result["edition_vs_sensor_pitch_ceiling"] = pitch_ceiling(entire, reference)
+            result["edition_vs_detected_pitch_ceiling"] = pitch_ceiling(entire, estimate)
+            if playback:
+                expanded, _ = written_events(directory / piece.edition, full_edition=True, playback_order=True)
+                played_draft, _ = written_events(output / "score.musicxml", playback_order=True)
+                result["supplementary_playback_order"] = {
+                    **score_prefix(expanded, played_draft, None),
+                    "edition_vs_sensor_pitch_ceiling": pitch_ceiling(expanded, reference),
+                }
+            if diagnostic_scale is not None:
+                scale = float(diagnostic_scale)
+                scaled = [n._replace(onset=n.onset * scale, end=n.end * scale) for n in draft]
+                result["supplementary_fixed_output_scale"] = {
+                    "draft_quarter_multiplier": str(diagnostic_scale),
+                    "first_16_full_bars": score_prefix(entire, scaled, piece.first_16_bars_quarters),
+                    "entire_as_written": score_prefix(entire, scaled, None),
+                }
+            if check_spacers:
+                result["supplementary_explicit_spacers"] = explicit_spacer_check(directory / piece.edition, entire, draft)
     return result
+
+
+def aggregate(paths: list[Path]) -> dict:
+    reports = [json.loads(path.read_text()) for path in paths]
+    pieces = [report["piece"] for report in reports]
+    if len(set(pieces)) != len(pieces):
+        raise ValueError("Supply one full score report per distinct recording.")
+    summaries = {"recordings": pieces}
+    for section in ("musicxml_first_16_full_bars", "musicxml_entire_as_written"):
+        scores = [report[section]["pitch_and_written_onset"] for report in reports]
+        ref = sum(s["reference"] for s in scores)
+        pred = sum(s["predicted"] for s in scores)
+        hits = sum(s["matched"] for s in scores)
+        f1 = [2 * s["matched"] / max(s["reference"] + s["predicted"], 1) for s in scores]
+        summaries[section] = {"micro": metric_counts(ref, pred, hits), "macro_f1": round(sum(f1) / len(f1), 6)}
+    return summaries
+
+
+def positive_ratio(value: str) -> Fraction:
+    try:
+        ratio = Fraction(value)
+    except (ZeroDivisionError, ValueError) as error:
+        raise argparse.ArgumentTypeError("expected a positive ratio, e.g. 2/3") from error
+    if ratio <= 0:
+        raise argparse.ArgumentTypeError("expected a positive ratio, e.g. 2/3")
+    return ratio
 
 
 if __name__ == "__main__":
@@ -274,9 +437,22 @@ if __name__ == "__main__":
     run = commands.add_parser("evaluate", help="measure an actual piano-scribe output folder")
     run.add_argument("directory", type=Path, help="directory populated by prepare")
     run.add_argument("output", type=Path, help="score folder, or a standalone predicted MIDI to evaluate")
-    run.add_argument("--full", action="store_true", help="compare all acoustic notes for a complete recording")
+    run.add_argument("--full", action="store_true", help="compare all acoustic and notated attacks for a complete recording")
+    run.add_argument("--playback-order", action="store_true", help="also score the entire edition and draft with repeat signs expanded")
+    run.add_argument("--diagnostic-scale", type=positive_ratio, metavar="RATIO", help="also measure a fixed positive multiplier of the output score's quarter axis, e.g. 2/3")
+    run.add_argument("--check-spacers", action="store_true", help="cross-check a pinned Humdrum edition with its rhythm-only tokens encoded as explicit invisible rests")
+    combined = commands.add_parser("aggregate", help="pool raw counts and average per-work F1 from full score reports")
+    combined.add_argument("reports", nargs="+", type=Path)
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args.piece, args.directory)
+    elif args.command == "aggregate":
+        print(json.dumps(aggregate(args.reports), indent=2))
     else:
-        print(json.dumps(evaluate(PIECES[args.piece], args.directory, args.output, args.full), indent=2))
+        if (args.playback_order or args.diagnostic_scale is not None or args.check_spacers) and (not args.full or not args.output.is_dir()):
+            parser.error("Supplementary score diagnostics require --full and an output folder containing score.musicxml")
+        if args.check_spacers and PIECES[args.piece].edition not in RHYTHMIC_SPACERS:
+            parser.error("This edition has no registered rhythm-only spacer check.")
+        print(json.dumps(evaluate(
+            PIECES[args.piece], args.directory, args.output, args.full, args.playback_order, args.diagnostic_scale, args.check_spacers,
+        ), indent=2))

@@ -1,6 +1,10 @@
 # 실제 피아노 녹음 검증
 
+버전 0.2의 결과는 실제 독주 일곱 곡의 개발·독립 검증과 YouTube 링크 실험으로 확인할 수 있다. 아래에는 버전 0.1에서 비교한 모델과 초판 발췌 수치를 보관했다. [일곱 곡의 전곡 검증](score-validation.md) · [YouTube 전곡과 독립 참조 판본](recording-experiments.md)
+
 Saarland Music Data(SMD)의 피아니스트 두 명이 Yamaha Disklavier 그랜드피아노로 연주한 쇼팽 두 곡을 사용했다. 스튜디오 마이크 녹음으로 악보를 생성한 뒤, 건반 센서에 기록된 MIDI로 음 검출을 측정했다. 생성된 MusicXML의 박 위치·보표·음가는 쇼팽 연구소의 디지털 초판과 별도로 대조했다. 두 곡 모두 프로그램에 템포나 박자표를 입력하지 않았다. [SMD 녹음 및 동기화 방법](https://www.audiolabs-erlangen.de/resources/MIR/SMD/midi) · [쇼팽 연구소 초판](https://github.com/pl-wnifc/humdrum-chopin-first-editions)
+
+전곡의 기보 정확도, 센서와 판본 사이에서 발생하는 오차, 개발에 쓰지 않은 세 곡과 후속 두 곡의 검증 결과는 [악보 독립 검증](score-validation.md)에 정리했다.
 
 ## 음 검출
 
@@ -44,11 +48,11 @@ Fantaisie-Impromptu 31초에서 전사된 서스테인 구간 30개가 MusicXML�
 
 ```sh
 uv run benchmarks/smd.py --piece etude prepare .benchmark-cache/smd
-uv run --frozen piano-scribe .benchmark-cache/smd/etude-opening.wav --title etude -o outputs/benchmarks
+uv run --frozen piano-scribe .benchmark-cache/smd/etude-opening.wav --no-reference --title etude -o outputs/benchmarks
 uv run benchmarks/smd.py --piece etude evaluate .benchmark-cache/smd outputs/benchmarks/etude
 
 uv run benchmarks/smd.py --piece impromptu prepare .benchmark-cache/smd
-uv run --frozen piano-scribe .benchmark-cache/smd/impromptu-opening.wav --title impromptu -o outputs/benchmarks
+uv run --frozen piano-scribe .benchmark-cache/smd/impromptu-opening.wav --no-reference --title impromptu -o outputs/benchmarks
 uv run benchmarks/smd.py --piece impromptu evaluate .benchmark-cache/smd outputs/benchmarks/impromptu
 ```
 
@@ -57,15 +61,15 @@ uv run benchmarks/smd.py --piece impromptu evaluate .benchmark-cache/smd outputs
 YouTube 입력부터 PDF 저장까지는 키미코 이시자카가 직접 연주한 바흐 골드베르크 변주곡 첫 변주 영상으로 확인했다. 공개 중인 영상을 가져와 111초 전체를 변환한다. [OpenGoldberg 공식 영상](https://www.youtube.com/watch?v=8c8Bn0T4RFo)
 
 ```sh
-uv run --frozen piano-scribe 'https://youtu.be/8c8Bn0T4RFo' -o outputs/youtube
+uv run --frozen piano-scribe 'https://youtu.be/8c8Bn0T4RFo' --no-reference -o outputs/youtube
 ```
 
-전곡의 모든 MIDI 어택을 채점하려면 준비한 원본 스테레오 WAV와 `--full`을 사용한다. 악보 표기 비교는 같은 초판 구간을 유지한다.
+전곡의 모든 MIDI 어택을 채점하려면 준비한 원본 스테레오 WAV와 `--full`을 사용한다. 이 명령은 같은 초판의 고정 구간과 전곡 기보 점수를 함께 출력한다.
 
 ```sh
-uv run --frozen piano-scribe .benchmark-cache/smd/Chopin_Op010-04_007_20100611-SMD.wav --title etude-full -o outputs/benchmarks
+uv run --frozen piano-scribe .benchmark-cache/smd/Chopin_Op010-04_007_20100611-SMD.wav --no-reference --title etude-full -o outputs/benchmarks
 uv run benchmarks/smd.py evaluate --full .benchmark-cache/smd outputs/benchmarks/etude-full
-uv run --frozen piano-scribe .benchmark-cache/smd/Chopin_Op066_006_20100611-SMD.wav --title impromptu-full -o outputs/benchmarks
+uv run --frozen piano-scribe .benchmark-cache/smd/Chopin_Op066_006_20100611-SMD.wav --no-reference --title impromptu-full -o outputs/benchmarks
 uv run benchmarks/smd.py --piece impromptu evaluate --full .benchmark-cache/smd outputs/benchmarks/impromptu-full
 ```
 

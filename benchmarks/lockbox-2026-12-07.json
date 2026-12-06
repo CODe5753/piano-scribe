@@ -1,0 +1,18 @@
+{
+  "editions": [
+    "NIFC first editions op29, use French edition if available",
+    "public-domain Mutopia BWV849-02/Noctave XML if available, or public source with same score listed before any model result"
+  ],
+  "evaluation_trigger": "B improves the full development recording versus A and is frozen, before disclosure",
+  "input": "anonymized full original stereo WAV, no reference, meter, tempo or score hints",
+  "primary": "unchanged equal MIDI pitch and written onset ±1/16 quarter after first attack alignment, max cardinality one-to-one, no warping",
+  "registered_kst": "2026-12-07 before score output",
+  "windows": [
+    "first 16 complete printed bars plus pickup",
+    "whole score as written"
+  ],
+  "works": [
+    "Chopin_Op029_004_20100611-SMD",
+    "Bach_BWV849-02_001_20090916-SMD"
+  ]
+}
