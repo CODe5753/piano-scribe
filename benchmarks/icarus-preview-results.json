@@ -1,0 +1,1384 @@
+{
+  "preview": "https://www.musicnotes.com/images/productimages/large/mtd/mn0283420.gif",
+  "preview_sha256": "1a6a24ac9f68ee411e4a8667532bca32a521889f0ff17d68958cb0ad201c1577",
+  "annotations_sha256": "04aef61c7aa743ce561d309d34fe0be12ec70d3ee5803013e66bb707c6d21a44",
+  "grading_units": "fourteen numbered bars; exact MIDI pitch and +/- 1/16 quarter-note; tie-stop/grace omitted",
+  "xml_sha256": "21acbb68af0e4b8d0f7749dea293da51fee36fec6ae9bcf33e94cd51a5dc2868",
+  "pdf_sha256": "def66f6fdc6c1655ca9378f03f8cc37de213e52f32d416872438cc25892c43c9",
+  "verified_pdf_pages": 5,
+  "software": {
+    "music21": "9.9.2",
+    "verovio": "6.4.1"
+  },
+  "tuplet_attack_counts_xml": {
+    "3:2": 186
+  },
+  "music21": {
+    "bar_start_quarters": [
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0,
+      36.0,
+      40.0,
+      44.0,
+      48.0,
+      52.0,
+      56.0
+    ],
+    "first_four_absolute": {
+      "both": {
+        "reference": 61,
+        "estimated": 65,
+        "matched": 37,
+        "f1": 0.5873015873015873
+      },
+      "upper": {
+        "reference": 13,
+        "estimated": 21,
+        "matched": 13,
+        "f1": 0.7647058823529411
+      },
+      "lower": {
+        "reference": 48,
+        "estimated": 44,
+        "matched": 24,
+        "f1": 0.5217391304347826
+      }
+    },
+    "first_fourteen_absolute": {
+      "both": {
+        "reference": 321,
+        "estimated": 342,
+        "matched": 140,
+        "f1": 0.42232277526395173
+      },
+      "upper": {
+        "reference": 113,
+        "estimated": 164,
+        "matched": 70,
+        "f1": 0.5054151624548736
+      },
+      "lower": {
+        "reference": 208,
+        "estimated": 178,
+        "matched": 70,
+        "f1": 0.3626943005181347
+      }
+    },
+    "first_fourteen_from_own_barlines": {
+      "both": {
+        "reference": 321,
+        "estimated": 342,
+        "matched": 140,
+        "f1": 0.42232277526395173
+      },
+      "upper": {
+        "reference": 113,
+        "estimated": 164,
+        "matched": 70,
+        "f1": 0.5054151624548736
+      },
+      "lower": {
+        "reference": 208,
+        "estimated": 178,
+        "matched": 70,
+        "f1": 0.3626943005181347
+      }
+    },
+    "matched_pitch_only_in_same_bar": 259,
+    "by_bar": {
+      "1": {
+        "absolute": {
+          "both": {
+            "reference": 4,
+            "estimated": 6,
+            "matched": 4,
+            "f1": 0.8
+          },
+          "upper": {
+            "reference": 4,
+            "estimated": 4,
+            "matched": 4,
+            "f1": 1.0
+          },
+          "lower": {
+            "reference": 0,
+            "estimated": 2,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 4,
+            "estimated": 6,
+            "matched": 4,
+            "f1": 0.8
+          },
+          "upper": {
+            "reference": 4,
+            "estimated": 4,
+            "matched": 4,
+            "f1": 1.0
+          },
+          "lower": {
+            "reference": 0,
+            "estimated": 2,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "matched_pitch_only": 4
+      },
+      "2": {
+        "absolute": {
+          "both": {
+            "reference": 19,
+            "estimated": 17,
+            "matched": 3,
+            "f1": 0.16666666666666666
+          },
+          "upper": {
+            "reference": 3,
+            "estimated": 5,
+            "matched": 3,
+            "f1": 0.75
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 12,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 19,
+            "estimated": 17,
+            "matched": 3,
+            "f1": 0.16666666666666666
+          },
+          "upper": {
+            "reference": 3,
+            "estimated": 5,
+            "matched": 3,
+            "f1": 0.75
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 12,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "matched_pitch_only": 15
+      },
+      "3": {
+        "absolute": {
+          "both": {
+            "reference": 19,
+            "estimated": 20,
+            "matched": 11,
+            "f1": 0.5641025641025641
+          },
+          "upper": {
+            "reference": 3,
+            "estimated": 6,
+            "matched": 3,
+            "f1": 0.6666666666666666
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 14,
+            "matched": 8,
+            "f1": 0.5333333333333333
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 19,
+            "estimated": 20,
+            "matched": 11,
+            "f1": 0.5641025641025641
+          },
+          "upper": {
+            "reference": 3,
+            "estimated": 6,
+            "matched": 3,
+            "f1": 0.6666666666666666
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 14,
+            "matched": 8,
+            "f1": 0.5333333333333333
+          }
+        },
+        "matched_pitch_only": 17
+      },
+      "4": {
+        "absolute": {
+          "both": {
+            "reference": 19,
+            "estimated": 22,
+            "matched": 19,
+            "f1": 0.926829268292683
+          },
+          "upper": {
+            "reference": 3,
+            "estimated": 6,
+            "matched": 3,
+            "f1": 0.6666666666666666
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 16,
+            "matched": 16,
+            "f1": 1.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 19,
+            "estimated": 22,
+            "matched": 19,
+            "f1": 0.926829268292683
+          },
+          "upper": {
+            "reference": 3,
+            "estimated": 6,
+            "matched": 3,
+            "f1": 0.6666666666666666
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 16,
+            "matched": 16,
+            "f1": 1.0
+          }
+        },
+        "matched_pitch_only": 19
+      },
+      "5": {
+        "absolute": {
+          "both": {
+            "reference": 20,
+            "estimated": 23,
+            "matched": 4,
+            "f1": 0.18604651162790697
+          },
+          "upper": {
+            "reference": 4,
+            "estimated": 7,
+            "matched": 4,
+            "f1": 0.7272727272727273
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 16,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 20,
+            "estimated": 23,
+            "matched": 4,
+            "f1": 0.18604651162790697
+          },
+          "upper": {
+            "reference": 4,
+            "estimated": 7,
+            "matched": 4,
+            "f1": 0.7272727272727273
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 16,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "matched_pitch_only": 12
+      },
+      "6": {
+        "absolute": {
+          "both": {
+            "reference": 22,
+            "estimated": 22,
+            "matched": 12,
+            "f1": 0.5454545454545454
+          },
+          "upper": {
+            "reference": 6,
+            "estimated": 8,
+            "matched": 5,
+            "f1": 0.7142857142857143
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 14,
+            "matched": 7,
+            "f1": 0.4666666666666667
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 22,
+            "estimated": 22,
+            "matched": 12,
+            "f1": 0.5454545454545454
+          },
+          "upper": {
+            "reference": 6,
+            "estimated": 8,
+            "matched": 5,
+            "f1": 0.7142857142857143
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 14,
+            "matched": 7,
+            "f1": 0.4666666666666667
+          }
+        },
+        "matched_pitch_only": 18
+      },
+      "7": {
+        "absolute": {
+          "both": {
+            "reference": 22,
+            "estimated": 24,
+            "matched": 17,
+            "f1": 0.7391304347826086
+          },
+          "upper": {
+            "reference": 6,
+            "estimated": 9,
+            "matched": 6,
+            "f1": 0.8
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 15,
+            "matched": 11,
+            "f1": 0.7096774193548387
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 22,
+            "estimated": 24,
+            "matched": 17,
+            "f1": 0.7391304347826086
+          },
+          "upper": {
+            "reference": 6,
+            "estimated": 9,
+            "matched": 6,
+            "f1": 0.8
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 15,
+            "matched": 11,
+            "f1": 0.7096774193548387
+          }
+        },
+        "matched_pitch_only": 21
+      },
+      "8": {
+        "absolute": {
+          "both": {
+            "reference": 22,
+            "estimated": 25,
+            "matched": 22,
+            "f1": 0.9361702127659575
+          },
+          "upper": {
+            "reference": 6,
+            "estimated": 9,
+            "matched": 6,
+            "f1": 0.8
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 16,
+            "matched": 16,
+            "f1": 1.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 22,
+            "estimated": 25,
+            "matched": 22,
+            "f1": 0.9361702127659575
+          },
+          "upper": {
+            "reference": 6,
+            "estimated": 9,
+            "matched": 6,
+            "f1": 0.8
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 16,
+            "matched": 16,
+            "f1": 1.0
+          }
+        },
+        "matched_pitch_only": 22
+      },
+      "9": {
+        "absolute": {
+          "both": {
+            "reference": 24,
+            "estimated": 25,
+            "matched": 8,
+            "f1": 0.32653061224489793
+          },
+          "upper": {
+            "reference": 8,
+            "estimated": 10,
+            "matched": 8,
+            "f1": 0.8888888888888888
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 15,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 24,
+            "estimated": 25,
+            "matched": 8,
+            "f1": 0.32653061224489793
+          },
+          "upper": {
+            "reference": 8,
+            "estimated": 10,
+            "matched": 8,
+            "f1": 0.8888888888888888
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 15,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "matched_pitch_only": 15
+      },
+      "10": {
+        "absolute": {
+          "both": {
+            "reference": 29,
+            "estimated": 33,
+            "matched": 9,
+            "f1": 0.2903225806451613
+          },
+          "upper": {
+            "reference": 13,
+            "estimated": 20,
+            "matched": 7,
+            "f1": 0.42424242424242425
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 13,
+            "matched": 2,
+            "f1": 0.13793103448275862
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 29,
+            "estimated": 33,
+            "matched": 9,
+            "f1": 0.2903225806451613
+          },
+          "upper": {
+            "reference": 13,
+            "estimated": 20,
+            "matched": 7,
+            "f1": 0.42424242424242425
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 13,
+            "matched": 2,
+            "f1": 0.13793103448275862
+          }
+        },
+        "matched_pitch_only": 25
+      },
+      "11": {
+        "absolute": {
+          "both": {
+            "reference": 29,
+            "estimated": 32,
+            "matched": 15,
+            "f1": 0.4918032786885246
+          },
+          "upper": {
+            "reference": 13,
+            "estimated": 20,
+            "matched": 13,
+            "f1": 0.7878787878787878
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 12,
+            "matched": 2,
+            "f1": 0.14285714285714285
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 29,
+            "estimated": 32,
+            "matched": 15,
+            "f1": 0.4918032786885246
+          },
+          "upper": {
+            "reference": 13,
+            "estimated": 20,
+            "matched": 13,
+            "f1": 0.7878787878787878
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 12,
+            "matched": 2,
+            "f1": 0.14285714285714285
+          }
+        },
+        "matched_pitch_only": 24
+      },
+      "12": {
+        "absolute": {
+          "both": {
+            "reference": 23,
+            "estimated": 27,
+            "matched": 1,
+            "f1": 0.04
+          },
+          "upper": {
+            "reference": 7,
+            "estimated": 14,
+            "matched": 1,
+            "f1": 0.09523809523809523
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 13,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 23,
+            "estimated": 27,
+            "matched": 1,
+            "f1": 0.04
+          },
+          "upper": {
+            "reference": 7,
+            "estimated": 14,
+            "matched": 1,
+            "f1": 0.09523809523809523
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 13,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "matched_pitch_only": 12
+      },
+      "13": {
+        "absolute": {
+          "both": {
+            "reference": 27,
+            "estimated": 31,
+            "matched": 3,
+            "f1": 0.10344827586206896
+          },
+          "upper": {
+            "reference": 11,
+            "estimated": 18,
+            "matched": 1,
+            "f1": 0.06896551724137931
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 13,
+            "matched": 2,
+            "f1": 0.13793103448275862
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 27,
+            "estimated": 31,
+            "matched": 3,
+            "f1": 0.10344827586206896
+          },
+          "upper": {
+            "reference": 11,
+            "estimated": 18,
+            "matched": 1,
+            "f1": 0.06896551724137931
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 13,
+            "matched": 2,
+            "f1": 0.13793103448275862
+          }
+        },
+        "matched_pitch_only": 22
+      },
+      "14": {
+        "absolute": {
+          "both": {
+            "reference": 42,
+            "estimated": 35,
+            "matched": 12,
+            "f1": 0.3116883116883117
+          },
+          "upper": {
+            "reference": 26,
+            "estimated": 28,
+            "matched": 6,
+            "f1": 0.2222222222222222
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 7,
+            "matched": 6,
+            "f1": 0.5217391304347826
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 42,
+            "estimated": 35,
+            "matched": 12,
+            "f1": 0.3116883116883117
+          },
+          "upper": {
+            "reference": 26,
+            "estimated": 28,
+            "matched": 6,
+            "f1": 0.2222222222222222
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 7,
+            "matched": 6,
+            "f1": 0.5217391304347826
+          }
+        },
+        "matched_pitch_only": 33
+      }
+    }
+  },
+  "verovio": {
+    "bar_start_quarters": [
+      0.0,
+      4.125,
+      8.125,
+      13.5,
+      17.5,
+      21.5,
+      26.5,
+      31.5,
+      35.5,
+      40.5,
+      46.5,
+      52.375,
+      58.375,
+      64.375,
+      70.375
+    ],
+    "first_four_absolute": {
+      "both": {
+        "reference": 61,
+        "estimated": 65,
+        "matched": 12,
+        "f1": 0.19047619047619047
+      },
+      "upper": {
+        "reference": 13,
+        "estimated": 21,
+        "matched": 4,
+        "f1": 0.23529411764705882
+      },
+      "lower": {
+        "reference": 48,
+        "estimated": 44,
+        "matched": 8,
+        "f1": 0.17391304347826086
+      }
+    },
+    "first_fourteen_absolute": {
+      "both": {
+        "reference": 321,
+        "estimated": 342,
+        "matched": 27,
+        "f1": 0.08144796380090498
+      },
+      "upper": {
+        "reference": 113,
+        "estimated": 164,
+        "matched": 9,
+        "f1": 0.06498194945848375
+      },
+      "lower": {
+        "reference": 208,
+        "estimated": 178,
+        "matched": 18,
+        "f1": 0.09326424870466321
+      }
+    },
+    "first_fourteen_from_own_barlines": {
+      "both": {
+        "reference": 321,
+        "estimated": 342,
+        "matched": 118,
+        "f1": 0.3559577677224736
+      },
+      "upper": {
+        "reference": 113,
+        "estimated": 164,
+        "matched": 56,
+        "f1": 0.4043321299638989
+      },
+      "lower": {
+        "reference": 208,
+        "estimated": 178,
+        "matched": 62,
+        "f1": 0.32124352331606215
+      }
+    },
+    "matched_pitch_only_in_same_bar": 259,
+    "by_bar": {
+      "1": {
+        "absolute": {
+          "both": {
+            "reference": 4,
+            "estimated": 6,
+            "matched": 4,
+            "f1": 0.8
+          },
+          "upper": {
+            "reference": 4,
+            "estimated": 4,
+            "matched": 4,
+            "f1": 1.0
+          },
+          "lower": {
+            "reference": 0,
+            "estimated": 2,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 4,
+            "estimated": 6,
+            "matched": 4,
+            "f1": 0.8
+          },
+          "upper": {
+            "reference": 4,
+            "estimated": 4,
+            "matched": 4,
+            "f1": 1.0
+          },
+          "lower": {
+            "reference": 0,
+            "estimated": 2,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "matched_pitch_only": 4
+      },
+      "2": {
+        "absolute": {
+          "both": {
+            "reference": 19,
+            "estimated": 17,
+            "matched": 8,
+            "f1": 0.4444444444444444
+          },
+          "upper": {
+            "reference": 3,
+            "estimated": 5,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 12,
+            "matched": 8,
+            "f1": 0.5714285714285714
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 19,
+            "estimated": 17,
+            "matched": 3,
+            "f1": 0.16666666666666666
+          },
+          "upper": {
+            "reference": 3,
+            "estimated": 5,
+            "matched": 3,
+            "f1": 0.75
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 12,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "matched_pitch_only": 15
+      },
+      "3": {
+        "absolute": {
+          "both": {
+            "reference": 19,
+            "estimated": 20,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "upper": {
+            "reference": 3,
+            "estimated": 6,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 14,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 19,
+            "estimated": 20,
+            "matched": 7,
+            "f1": 0.358974358974359
+          },
+          "upper": {
+            "reference": 3,
+            "estimated": 6,
+            "matched": 3,
+            "f1": 0.6666666666666666
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 14,
+            "matched": 4,
+            "f1": 0.26666666666666666
+          }
+        },
+        "matched_pitch_only": 17
+      },
+      "4": {
+        "absolute": {
+          "both": {
+            "reference": 19,
+            "estimated": 22,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "upper": {
+            "reference": 3,
+            "estimated": 6,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 16,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 19,
+            "estimated": 22,
+            "matched": 19,
+            "f1": 0.926829268292683
+          },
+          "upper": {
+            "reference": 3,
+            "estimated": 6,
+            "matched": 3,
+            "f1": 0.6666666666666666
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 16,
+            "matched": 16,
+            "f1": 1.0
+          }
+        },
+        "matched_pitch_only": 19
+      },
+      "5": {
+        "absolute": {
+          "both": {
+            "reference": 20,
+            "estimated": 23,
+            "matched": 5,
+            "f1": 0.23255813953488372
+          },
+          "upper": {
+            "reference": 4,
+            "estimated": 7,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 16,
+            "matched": 5,
+            "f1": 0.3125
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 20,
+            "estimated": 23,
+            "matched": 4,
+            "f1": 0.18604651162790697
+          },
+          "upper": {
+            "reference": 4,
+            "estimated": 7,
+            "matched": 4,
+            "f1": 0.7272727272727273
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 16,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "matched_pitch_only": 12
+      },
+      "6": {
+        "absolute": {
+          "both": {
+            "reference": 22,
+            "estimated": 22,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "upper": {
+            "reference": 6,
+            "estimated": 8,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 14,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 22,
+            "estimated": 22,
+            "matched": 13,
+            "f1": 0.5909090909090909
+          },
+          "upper": {
+            "reference": 6,
+            "estimated": 8,
+            "matched": 5,
+            "f1": 0.7142857142857143
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 14,
+            "matched": 8,
+            "f1": 0.5333333333333333
+          }
+        },
+        "matched_pitch_only": 18
+      },
+      "7": {
+        "absolute": {
+          "both": {
+            "reference": 22,
+            "estimated": 24,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "upper": {
+            "reference": 6,
+            "estimated": 9,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 15,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 22,
+            "estimated": 24,
+            "matched": 14,
+            "f1": 0.6086956521739131
+          },
+          "upper": {
+            "reference": 6,
+            "estimated": 9,
+            "matched": 6,
+            "f1": 0.8
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 15,
+            "matched": 8,
+            "f1": 0.5161290322580645
+          }
+        },
+        "matched_pitch_only": 21
+      },
+      "8": {
+        "absolute": {
+          "both": {
+            "reference": 22,
+            "estimated": 25,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "upper": {
+            "reference": 6,
+            "estimated": 9,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 16,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 22,
+            "estimated": 25,
+            "matched": 22,
+            "f1": 0.9361702127659575
+          },
+          "upper": {
+            "reference": 6,
+            "estimated": 9,
+            "matched": 6,
+            "f1": 0.8
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 16,
+            "matched": 16,
+            "f1": 1.0
+          }
+        },
+        "matched_pitch_only": 22
+      },
+      "9": {
+        "absolute": {
+          "both": {
+            "reference": 24,
+            "estimated": 25,
+            "matched": 1,
+            "f1": 0.04081632653061224
+          },
+          "upper": {
+            "reference": 8,
+            "estimated": 10,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 15,
+            "matched": 1,
+            "f1": 0.06451612903225806
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 24,
+            "estimated": 25,
+            "matched": 8,
+            "f1": 0.32653061224489793
+          },
+          "upper": {
+            "reference": 8,
+            "estimated": 10,
+            "matched": 8,
+            "f1": 0.8888888888888888
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 15,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "matched_pitch_only": 15
+      },
+      "10": {
+        "absolute": {
+          "both": {
+            "reference": 29,
+            "estimated": 33,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "upper": {
+            "reference": 13,
+            "estimated": 20,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 13,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 29,
+            "estimated": 33,
+            "matched": 6,
+            "f1": 0.1935483870967742
+          },
+          "upper": {
+            "reference": 13,
+            "estimated": 20,
+            "matched": 4,
+            "f1": 0.24242424242424243
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 13,
+            "matched": 2,
+            "f1": 0.13793103448275862
+          }
+        },
+        "matched_pitch_only": 25
+      },
+      "11": {
+        "absolute": {
+          "both": {
+            "reference": 29,
+            "estimated": 32,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "upper": {
+            "reference": 13,
+            "estimated": 20,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 12,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 29,
+            "estimated": 32,
+            "matched": 4,
+            "f1": 0.13114754098360656
+          },
+          "upper": {
+            "reference": 13,
+            "estimated": 20,
+            "matched": 2,
+            "f1": 0.12121212121212122
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 12,
+            "matched": 2,
+            "f1": 0.14285714285714285
+          }
+        },
+        "matched_pitch_only": 24
+      },
+      "12": {
+        "absolute": {
+          "both": {
+            "reference": 23,
+            "estimated": 27,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "upper": {
+            "reference": 7,
+            "estimated": 14,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 13,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 23,
+            "estimated": 27,
+            "matched": 2,
+            "f1": 0.08
+          },
+          "upper": {
+            "reference": 7,
+            "estimated": 14,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 13,
+            "matched": 2,
+            "f1": 0.13793103448275862
+          }
+        },
+        "matched_pitch_only": 12
+      },
+      "13": {
+        "absolute": {
+          "both": {
+            "reference": 27,
+            "estimated": 31,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "upper": {
+            "reference": 11,
+            "estimated": 18,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 13,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 27,
+            "estimated": 31,
+            "matched": 2,
+            "f1": 0.06896551724137931
+          },
+          "upper": {
+            "reference": 11,
+            "estimated": 18,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 13,
+            "matched": 2,
+            "f1": 0.13793103448275862
+          }
+        },
+        "matched_pitch_only": 22
+      },
+      "14": {
+        "absolute": {
+          "both": {
+            "reference": 42,
+            "estimated": 35,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "upper": {
+            "reference": 26,
+            "estimated": 28,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 7,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "from_own_barline": {
+          "both": {
+            "reference": 42,
+            "estimated": 35,
+            "matched": 9,
+            "f1": 0.23376623376623376
+          },
+          "upper": {
+            "reference": 26,
+            "estimated": 28,
+            "matched": 8,
+            "f1": 0.2962962962962963
+          },
+          "lower": {
+            "reference": 16,
+            "estimated": 7,
+            "matched": 1,
+            "f1": 0.08695652173913043
+          }
+        },
+        "matched_pitch_only": 33
+      }
+    }
+  }
+}
