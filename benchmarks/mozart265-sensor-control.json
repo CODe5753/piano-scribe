@@ -1,0 +1,150 @@
+{
+  "commit": "db7a69420f67f49bba7cc2758248eecabab3f253",
+  "recording": "Mozart_KV265_006_20110315-SMD",
+  "registration": "benchmarks/catalogue-cases.json#case5",
+  "waveform": ".benchmark-cache/third-lockbox/w5.wav",
+  "audio_sha256": "4124a267f60fd57f10c8fea7a4da6995893b01c0c8713be1f446286544e12c37",
+  "edition": ".benchmark-cache/third-lockbox/g5.mxl",
+  "edition_sha256": "caa7a05e7c6127d329e596b1a0bca51b2d56a9729a719897c2466f64c832c608",
+  "edition_source": "https://noctavepiano.com/partitions/mozart-variations-k265/mozart-variations-k265.mxl",
+  "runs": {
+    "inferred": {
+      "input_midi": "outputs/accuracy-v05/expanded/historical/mozart265/mozart265/performance.mid",
+      "midi_sha256": "47433b54fa8ec775eba6c0c50780ed652bc37eeabb15ce31b9efb6f78cee4ac7",
+      "output_folder": ".benchmark-cache/mozart265-sensor-control/inferred/mozart265",
+      "score_pdf_sha256": "437e42611c4bedadaf7e697ea5c63076b7ae638b25ee9af4b0b7735d3189df27",
+      "score_musicxml_sha256": "a3a3fd763ce1fed9d64a63c84cb3acf3b7cdd37d0874909b2ea5009ce5dabcb7",
+      "score_pdf_pages": 12,
+      "measures": 427,
+      "mode": "catalogue-assisted",
+      "catalogue": {
+        "title": "W. A. Mozart · 12 Variations K. 265",
+        "sha256": "e82399bf868a9d8f93e1d9b5999bb231591e03257a7e2971cc379d3690b74112",
+        "page": "https://github.com/musetrainer/library/blob/9128876f6164d96997c877a2be843349a32bdabb/scores/12_Variations_of_Twinkle_Twinkle_Little_Star.mxl",
+        "candidates": 2
+      },
+      "warnings": [],
+      "printed_note_pitch_and_onset_quarter_1_16": {
+        "reference": 3174,
+        "predicted": 4119,
+        "matched": 229,
+        "false_negative": 2945,
+        "false_positive": 3890,
+        "precision": 0.05559601845108036,
+        "recall": 0.07214870825456837,
+        "f1": 0.06279994515288632
+      },
+      "sensor_key_onset_50ms": {
+        "reference": 4187,
+        "predicted": 4172,
+        "matched": 4165,
+        "false_negative": 22,
+        "false_positive": 7,
+        "precision": 0.9983221476510067,
+        "recall": 0.9947456412705995,
+        "f1": 0.9965306854886948
+      },
+      "sensor_key_onset_and_release": {
+        "reference": 4187,
+        "predicted": 4172,
+        "matched": 3798,
+        "false_negative": 389,
+        "false_positive": 374,
+        "precision": 0.9103547459252157,
+        "recall": 0.9070933842846907,
+        "f1": 0.908721138892212
+      },
+      "practice": {
+        "printed_note_pitch_and_onset_quarter_1_16": {
+          "reference": 3174,
+          "predicted": 3187,
+          "matched": 2895,
+          "false_negative": 279,
+          "false_positive": 292,
+          "precision": 0.9083777847505491,
+          "recall": 0.9120982986767486,
+          "f1": 0.9102342398993869
+        },
+        "practice_pdf_pages": 9,
+        "practice_pdf_sha256": "94a3e3654af4e7958edc8bac48dc541b6084993de638aa7664c3b5c04b2cd63e",
+        "practice_musicxml_sha256": "1e2b90d88e849661ebb4e249f111a9f378ca19e9a3b739b8dbc697a2b5ce1ea7",
+        "product": {
+          "measures": 324,
+          "omitted_repeat_visits": 103,
+          "selection": "first performed visit",
+          "pdf_pages": 9
+        }
+      }
+    },
+    "sensor": {
+      "input_midi": ".benchmark-cache/third-lockbox/w5.mid",
+      "midi_sha256": "522ddf75f7897e8adcff8d1a103beba0583bd59337311b4d8ad6a9f6023e0917",
+      "output_folder": ".benchmark-cache/mozart265-sensor-control/sensor/mozart265",
+      "score_pdf_sha256": "edcf7b13556ad3222fbb57ba4246e71bf4da0fe45af8e765cd2af989b9942ff6",
+      "score_musicxml_sha256": "cc3bf45f566b4066dc318177f3c828a632bc8b4e373abf18421778e516b257e4",
+      "score_pdf_pages": 11,
+      "measures": 427,
+      "mode": "catalogue-assisted",
+      "catalogue": {
+        "title": "W. A. Mozart · 12 Variations K. 265",
+        "sha256": "e82399bf868a9d8f93e1d9b5999bb231591e03257a7e2971cc379d3690b74112",
+        "page": "https://github.com/musetrainer/library/blob/9128876f6164d96997c877a2be843349a32bdabb/scores/12_Variations_of_Twinkle_Twinkle_Little_Star.mxl",
+        "candidates": 2
+      },
+      "warnings": [],
+      "printed_note_pitch_and_onset_quarter_1_16": {
+        "reference": 3174,
+        "predicted": 4129,
+        "matched": 230,
+        "false_negative": 2944,
+        "false_positive": 3899,
+        "precision": 0.05570356018406394,
+        "recall": 0.07246376811594203,
+        "f1": 0.06298781322744078
+      },
+      "sensor_key_onset_50ms": {
+        "reference": 4187,
+        "predicted": 4187,
+        "matched": 4187,
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "sensor_key_onset_and_release": {
+        "reference": 4187,
+        "predicted": 4187,
+        "matched": 4187,
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "practice": {
+        "printed_note_pitch_and_onset_quarter_1_16": {
+          "reference": 3174,
+          "predicted": 3192,
+          "matched": 2903,
+          "false_negative": 271,
+          "false_positive": 289,
+          "precision": 0.9094611528822055,
+          "recall": 0.9146187775677379,
+          "f1": 0.9120326735783851
+        },
+        "practice_pdf_pages": 9,
+        "practice_pdf_sha256": "6ba2f0c702aee446cd46d079b0ea22174eff817871c7320f90f480ed8dc05ac7",
+        "practice_musicxml_sha256": "c2b405094379e1add232d3b9ef3821cbe7a349795d0d404ec66413384d7992e7",
+        "product": {
+          "measures": 324,
+          "omitted_repeat_visits": 103,
+          "selection": "first performed visit",
+          "pdf_pages": 9
+        }
+      }
+    }
+  },
+  "practice_sensor_gain_percentage_points": 0.17984336789982347,
+  "score_delta_f1_percentage_points": 0.018786807455445365
+}

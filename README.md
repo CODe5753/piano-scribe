@@ -69,6 +69,10 @@ Across **26 works and 28 complete recordings**, version 0.5.1 produced 28 main P
 
 In 14 recordings with Disklavier sensors, detected key strikes reached **99.01% F1** within 50 ms. Including key releases lowered F1 to **75.69%**. Turning those attacks into written rhythm remains harder. [Sensor results](benchmarks/broader_notation.md) · [Codec, packet loss and stereo tests](benchmarks/input-stress.md)
 
+The recording and the printed edition can differ in repeats, ornaments and phrasing. In a same-take control, Bach’s first Goldberg variation scored 99.91% against the same edition from both the studio FLAC and its YouTube upload. For Joplin’s *Maple Leaf Rag*, the same generated score scored 21.35% against the reference in printed order and 98.91% when its repeats were unfolded into performance order. In Mozart K.265, feeding in the actual sensor MIDI raised agreement with the printed edition from 6.28% to 6.30% for the full performance. Taking only the first visit to each bar yielded 91.02% and 91.20%, respectively. [Paired sensor test](benchmarks/mozart265-sensor-control.json)
+
+The program can also misplace notes within a bar or misread a rhythmic subdivision. Review those passages before using the PDF to learn a piece. [Recording and repeat controls](benchmarks/field-inputs.md) · [Rhythm comparison with the published ICARUS preview](benchmarks/icarus-preview.md)
+
 Each of three recordings of Ravel’s *Ondine* produced 95 bars and 16 pages. Against an independent edition, music21 scores ranged from **34.71% to 36.43%**, averaging **35.71%**. Verovio averaged **43.60%**. The guide and reference editions assigned different lengths to the 28th measure, shifting later passages. In one passage, all 36 notes in the two editions matched after a shift of 0.75 quarter notes. These recordings have no accompanying keyboard-sensor data to verify individual attacks. Check fast inner lines, ornaments, repeats, overlapping voices, rubato and cadenzas against the recording before printing. [*Ondine* analysis](benchmarks/ondine-audit-05.md) · [Benchmark protocol](benchmarks/README.md)
 
 ## Licence and components
