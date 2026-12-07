@@ -92,6 +92,8 @@ def _work(args) -> Path:
         midi = result / "performance.mid"
         audio_seconds = None
         if src.is_midi:
+            if args.compare_rubato:
+                raise ValueError("--compare-rubato에는 피아노 오디오 또는 영상이 필요합니다.")
             if args.start or args.duration is not None:
                 raise ValueError("구간 선택은 오디오와 영상에 적용됩니다. MIDI는 곡 전체를 사용하세요.")
             shutil.copyfile(src.path, midi)
@@ -160,6 +162,24 @@ def _work(args) -> Path:
                 practice_xml.unlink(missing_ok=True)
                 diagnostics["warnings"].append(f"각 마디의 첫 연주를 모은 연습보 조판에 실패했습니다. {exc}")
         timings["pdf"] = perf_counter() - started
+        comparison = None
+        if args.compare_rubato:
+            from .audio_score import write_audio_score
+
+            print("Rubato로 같은 음원에서 비교용 악보를 생성합니다.", file=sys.stderr, flush=True)
+            started = perf_counter()
+            extra_xml = result / "rubato.musicxml"
+            extra_pdf = result / "rubato.pdf"
+            compare_title = f"{title} · Rubato"
+            try:
+                comparison = write_audio_score(wav, extra_xml, compare_title)
+                comparison["pdf_pages"] = write_pdf(extra_xml, extra_pdf, title=compare_title)
+            except Exception as exc:  # noqa: BLE001 - comparison failure must preserve the primary PDF
+                extra_xml.unlink(missing_ok=True)
+                extra_pdf.unlink(missing_ok=True)
+                comparison = {"engine": "Rubato", "error": str(exc)}
+                diagnostics["warnings"].append(f"Rubato 비교용 악보 생성에 실패했습니다. {exc}")
+            timings["rubato_comparison"] = perf_counter() - started
         report = {
             "title": title, "source": src.origin, "source_title": src.title,
             "audio_seconds": audio_seconds, "start_seconds": args.start,
@@ -171,6 +191,9 @@ def _work(args) -> Path:
             "versions": {p: version(p) for p in ("piano-scribe", "transkun", "duet-score", "music21",
                                                  "rapidfuzz", "verovio", "yt-dlp")},
         }
+        if comparison is not None:
+            report["rubato_comparison"] = comparison
+            report["versions"]["rubato-transcription"] = version("rubato-transcription")
         (result / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         folder = _publish(result, output, title)
     amount = f"{diagnostics['score_notes']}음"
@@ -180,6 +203,8 @@ def _work(args) -> Path:
     if catalogue and catalogue["accepted"]:
         edition = catalogue["source"]
         print(f"대조 판본 · {edition['collection']} · {edition['title']}", file=sys.stderr)
+    if comparison and "pdf_pages" in comparison:
+        print(f"Rubato 비교 악보  {folder / 'rubato.pdf'}", file=sys.stderr)
     if diagnostics.get("practice_score"):
         print(f"각 마디의 첫 연주를 담은 연습보  {folder / 'practice.pdf'}", file=sys.stderr)
     for warning in diagnostics.get("warnings", []):
@@ -202,6 +227,8 @@ def main(argv=None) -> int:
     refs.add_argument("--no-reference", action="store_true", help="로컬 보관함과 공개 악보 검색을 끄고 연주만으로 채보")
     parser.add_argument("--start", type=_seconds, default=0.0, help="시작 시각, 초 또는 분:초")
     parser.add_argument("--duration", type=_seconds, help="변환할 구간의 길이, 초 또는 분:초")
+    parser.add_argument("--compare-rubato", action="store_true",
+                        help="같은 음원을 Rubato로도 채보해 비교용 rubato.pdf와 MusicXML 저장")
     parser.add_argument("--open", action="store_true", help="완료 후 macOS에서 PDF 열기")
     parser.add_argument("--debug", action="store_true", help="오류 발생 시 전체 진단 출력")
     args = parser.parse_args(argv)

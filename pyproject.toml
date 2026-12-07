@@ -1,6 +1,6 @@
 [project]
 name = "piano-scribe"
-version = "0.3.3"
+version = "0.4.0"
 description = "Transcribe a solo piano performance from YouTube or a local recording into an editable score and a PDF."
 readme = "README.md"
 license-files = ["licenses/Transkun.txt", "licenses/Score-catalogue.md"]
@@ -16,6 +16,7 @@ dependencies = [
     "pretty-midi>=0.2.10,<0.3",
     "pyobjc-framework-CoreText>=10,<14",
     "rapidfuzz>=3.10,<4",
+    "rubato-transcription @ git+https://github.com/nctamer/rubato-transcription.git@3aa170555dc36d6c6265a0a589e7ef3cd4f15773",
     "scipy>=1.11,<2",
     "torch==2.8.0",
     "torchaudio==2.8.0",

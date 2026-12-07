@@ -17,6 +17,12 @@ import numpy as np
 from rapidfuzz.distance import Levenshtein
 
 from .notation import _audit
+from .reference_passages import (
+    LocalPassage,
+    infer_subdivision,
+    recover_passages,
+    weak_windows,
+)
 from .score_grid import _TICKS, _assign_staves, _grand_staff, _Measure, _sustain_spans
 
 
@@ -40,6 +46,7 @@ class Guide:
     decorations: tuple[Decoration, ...] = ()
     measure_map: tuple[int, ...] = ()
     rhythms: dict = field(default_factory=dict)
+    local_passages: tuple[LocalPassage, ...] = ()
 
     @property
     def ticks(self):
@@ -297,16 +304,10 @@ def _decorated_attacks(pitches, seconds, guide, matched, anchors):
 
 
 def _covered(ids, size):
-    mask = np.zeros(size, dtype=bool)
-    mask[list(ids)] = True
-    # Use local evidence at both ends: a shared exposition alone cannot approve
-    # a cut. Larger interior windows tolerate a brief cadenza or edition variant.
-    edges = min(24, size)
-    return (min(np.mean(mask[:edges]), np.mean(mask[-edges:])) >= 0.72
-            and all(np.mean(block) >= 0.73 for block in np.array_split(mask, max(1, size // 96))))
+    return weak_windows(ids, size) == []
 
 
-def align(data, guide):
+def align(data, guide, *, partial_routes=None):
     pitches, seconds = data["ref_pitch"], data["ref_onset"]
     size = len(guide.pitches)
     sounding = set(zip(guide.onsets, guide.pitches))
@@ -337,6 +338,12 @@ def align(data, guide):
         return None
     if not _covered(accounted, len(pitches)) or not _covered(
             (i for i, key in enumerate(zip(guide.onsets, guide.pitches)) if key in measured), size):
+        if partial_routes is not None:
+            recovery = recover_passages(guide, data, matched, anchors, decorations, measured, order)
+            if recovery is not None:
+                passages, retained, ornaments = recovery
+                clock = _anchors(retained.items(), seconds, guide.onsets)
+                partial_routes.append((replace(guide, local_passages=passages), (retained, clock, ornaments)))
         return None
     return matched, anchors, decorations
 
@@ -442,15 +449,27 @@ def _write(data, guide, aligned, xml, title):
     position = _warp(data["ref_onset"], anchors)
     ticks = guide.ticks
     starts = np.rint(position * 4).astype(int) * (ticks // 4)
+    projected_ends = _warp(data["ref_offset"], anchors)
+    ends = np.rint(projected_ends * 4).astype(int) * (ticks // 4)
+    inferred = np.zeros(len(pitches), dtype=bool)
+    for passage in guide.local_passages:
+        inside = (position >= passage.start) & (position <= passage.stop)
+        if np.any(inside):
+            division = infer_subdivision(position[inside])
+            starts[inside] = np.rint(position[inside] * division).astype(int) * (ticks // division)
+            ends[inside] = np.rint(projected_ends[inside] * division).astype(int) * (ticks // division)
+            inferred |= inside
     chord_beats = np.unique(guide.onsets)
     for i in set(range(len(pitches))) - matched.keys() - decorated.keys():
+        # In locally inferred runs, only corroborated notes inherit a written onset.
+        if inferred[i]:
+            continue
         # A played variant can coincide with an existing triplet or chord.
         index = chord_beats.searchsorted(position[i])
         near = chord_beats[max(0, index - 1):index + 1]
         nearest = min(near, key=lambda q: abs(q - position[i]))
         if abs(nearest - position[i]) <= 0.10:
             starts[i] = round(nearest * ticks)
-    ends = np.rint(_warp(data["ref_offset"], anchors) * 4).astype(int) * (ticks // 4)
     starts = np.clip(starts, 0, limit - 1)
     staves = _assign_staves(starts, pitches)
     for i, g in matched.items():
@@ -529,19 +548,29 @@ def _write(data, guide, aligned, xml, title):
 def _match_route(data, original, part):
     from music21 import bar, repeat
 
-    aligned = align(data, original)
+    partial_routes = []
+
+    def fallback():
+        if partial_routes:
+            first, aligned = partial_routes[0]
+            identity = tuple(range(len(original.bars)))
+            if all((g.measure_map or identity) == (first.measure_map or identity) for g, _ in partial_routes):
+                return first, aligned
+        return original, None
+
+    aligned = align(data, original, partial_routes=partial_routes)
     if aligned:
         return original, aligned
     bar_repeats = part.recurse().getElementsByClass(bar.Repeat).first()
     commands = part.recurse().getElementsByClass(repeat.RepeatExpression).first()
     if not (bar_repeats or commands):
-        return original, None
+        return fallback()
     route = None
     if bar_repeats:
         try:
             route = repeat.Expander(part).measureMap()
             guide = _unfold(original, route)
-            aligned = align(data, guide)
+            aligned = align(data, guide, partial_routes=partial_routes)
             if aligned:
                 return guide, aligned
         except (repeat.ExpanderException, ValueError, KeyError):
@@ -556,10 +585,10 @@ def _match_route(data, original, part):
         performed = infer_repeat_route(data, original, part, route)
     if performed is not None:
         guide = _unfold(original, performed)
-        aligned = align(data, guide)
+        aligned = align(data, guide, partial_routes=partial_routes)
         if aligned:
             return guide, aligned
-    return original, None
+    return fallback()
 
 
 def reference_score(midi, path: Path, xml, title):
@@ -615,6 +644,10 @@ def reference_score(midi, path: Path, xml, title):
     audit = {"examined": examined, "unreadable": unreadable, "accepted": False}
     if not choices:
         return None, audit
+    # An independently matching complete edition takes precedence over a partial one.
+    complete = [choice for choice in choices if not choice[2].local_passages]
+    if complete:
+        choices = complete
     from .reference_cadenza import reconcile_cadenzas
 
     choices, cadenzas = reconcile_cadenzas(data, choices, explicit_file=path.is_file())
@@ -673,6 +706,12 @@ def reference_score(midi, path: Path, xml, title):
                  omitted_reference_heads=len(guide.pitches) - count - details["shared_key_heads"],
                  performed_variants=variants, unconfirmed_edition_heads=omitted, matching_score=round(rank, 5),
                  repeats_expanded=bool(guide.measure_map), credits=guide.credits, sha256=digest)
+    if guide.local_passages:
+        from dataclasses import asdict
+
+        audit["locally_inferred_passages"] = [asdict(p) for p in guide.local_passages]
+        locations = ", ".join(f"{p.first_measure}–{p.last_measure}" for p in guide.local_passages)
+        details["warnings"].append(f"판본과 부분적으로 다른 {locations}마디에서 일부 박과 음가를 연주로 추정했습니다.")
     if reading:
         audit["source_staves"] = reading.source_staves
         audit["ossia_measure_ranges"] = [(a + 1, b + 1) for a, b in reading.ossia_bars]
