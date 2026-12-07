@@ -1,26 +1,54 @@
 # ![Piano Scribe](docs/assets/cover.png)
 
-[![Version 0.5.2](https://img.shields.io/badge/version-0.5.2-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![macOS on Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-24292F?logo=apple&logoColor=white)](pyproject.toml) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
+[![Version 0.5.2](https://img.shields.io/badge/version-0.5.2-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
 
 [English](README.md) · **한국어**
 
-YouTube 피아노 독주 링크를 넣으면 Mac에서 연주를 분석해 **양손 피아노 악보를 A4 PDF로 만듭니다**. 같은 폴더에 악보 편집용 MusicXML과 타건·세기·페달을 담은 MIDI를 저장합니다. 가지고 있는 녹음, 영상, 연주 MIDI도 입력할 수 있습니다.
+YouTube 피아노 독주 링크를 넣으면 연주를 분석해 **양손 피아노 악보를 A4 PDF로 만듭니다**. 같은 폴더에 악보 편집용 MusicXML과 타건·세기·페달을 담은 MIDI를 저장합니다. 가지고 있는 녹음, 영상, 연주 MIDI도 입력할 수 있습니다.
 
 **실제 결과 보기** · 바흐 〈골드베르크 변주곡〉 제1변주, 3쪽. 키미코 이시자카의 2012년 녹음을 Noctave의 OpenGoldberg 기반 판본과 대조해 자동 생성했습니다. 이 예시 악보는 CC BY 4.0으로 배포합니다. [샘플 PDF](docs/examples/goldberg-variation-1.pdf) · [녹음·악보 출처와 이용 조건](docs/examples/README.md)
 
-## Mac에서 첫 악보 만들기
+## 설치
 
-Apple Silicon Mac이 필요합니다. Apple M4, 메모리 16GB, macOS 26.2에서 검증했습니다. Homebrew가 설치된 터미널에서 아래 명령을 실행하면 `uv`가 Python 3.11과 고정된 의존성을 준비합니다. [Homebrew 설치 안내](https://brew.sh/ko/)
+CLI는 Apple Silicon macOS, Linux(x86-64·ARM64), Windows x64에서 실행할 수 있습니다. 아래 유튜브 예제는 macOS와 Debian 12 ARM64에서 모두 3쪽 PDF를 생성했습니다. Ubuntu 24.04 x86-64와 Windows Server 2022 x64는 네이티브 환경에서 로컬 파일 입력과 PDF 출력을 검사합니다. [플랫폼별 검사](https://github.com/CODe5753/piano-scribe/actions/workflows/platform-check.yml)
+
+사용하는 운영체제에 맞는 도구를 설치한 뒤 아래의 공통 명령을 실행하세요. Git과 uv로 프로젝트와 Python 3.11을 준비합니다. FFmpeg는 녹음을 디코딩하고, Deno는 YouTube 다운로드에 필요한 자바스크립트를 실행합니다.
+
+**macOS · Apple Silicon** — Homebrew로 명령줄 도구와 Cairo를 설치하세요. [Homebrew](https://brew.sh/ko/)
 
 ```sh
-brew install uv ffmpeg deno cairo
+brew install git uv ffmpeg deno cairo
+```
+
+**Linux · Debian 또는 Ubuntu, x86-64 또는 ARM64** — FFmpeg와 악보 제목·출처 표기에 쓸 글꼴을 설치하세요. 아래 명령은 uv와 Deno를 현재 사용자 계정에 설치합니다. [uv 설치 안내](https://docs.astral.sh/uv/getting-started/installation/) · [Deno 설치 안내](https://docs.deno.com/runtime/getting_started/installation/)
+
+```sh
+sudo apt update
+sudo apt install git ffmpeg curl unzip build-essential fonts-noto-cjk
+curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -fsSL https://deno.land/install.sh | sh
+export PATH="$HOME/.local/bin:$HOME/.deno/bin:$PATH"
+```
+
+**Windows · x64** — PowerShell에서 아래 명령을 실행하고 새 터미널을 열어 PATH를 적용하세요. 한글 제목을 사용할 때는 맑은 고딕 등 한글 시스템 글꼴을 설치하세요.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id astral-sh.uv
+winget install -e --id Gyan.FFmpeg
+winget install -e --id DenoLand.Deno
+```
+
+### 첫 악보 만들기
+
+```sh
 git clone https://github.com/CODe5753/piano-scribe.git
 cd piano-scribe
 uv sync --frozen
-uv run --frozen piano-scribe 'https://youtu.be/T7J_MHLgRt4' --open
+uv run --frozen piano-scribe 'https://youtu.be/T7J_MHLgRt4'
 ```
 
-완료하면 PDF가 열립니다. 기본 저장 위치는 `~/Music/Piano Scribe/<title>/`이며 `-o`로 상위 폴더를 지정할 수 있습니다. 같은 제목을 다시 변환하면 새 폴더에 번호가 붙습니다. 다음부터는 Finder에서 **Piano Scribe.command**를 더블클릭해 링크를 붙여 넣고 Return을 눌러도 됩니다. 음향 분석은 Mac에서 진행합니다. 처음 DuET로 기보할 때는 모델 가중치 약 428MB를 내려받아 캐시합니다. YouTube 음원과 아직 캐시되지 않은 공개 판본을 받으려면 인터넷에 연결해야 합니다.
+변환이 끝나면 CLI가 PDF 경로를 출력합니다. 기본 저장 위치는 음악 폴더 아래 `Piano Scribe/<title>/`입니다. `-o`로 상위 폴더를 바꾸거나 `--open`으로 PDF 뷰어를 열 수 있습니다. 같은 제목을 다시 변환하면 새 폴더에 번호가 붙습니다. macOS에서는 Finder에서 **Piano Scribe.command**를 더블클릭해도 됩니다. 음향 분석은 로컬에서 진행합니다. 처음 DuET로 기보할 때는 모델 가중치 약 428MB를 내려받아 캐시합니다. YouTube 음원과 아직 캐시되지 않은 공개 판본을 받으려면 인터넷에 연결해야 합니다.
 
 ## 연주 파일로 채보하기
 
@@ -49,7 +77,7 @@ uv run --frozen piano-scribe 'performance.mid' --meter 3/4 --bpm 110
 
 ## 판본과 녹음 대조
 
-기본 설정은 Transkun으로 타건을 검출하고, Mac에서 건반의 순서를 3,735개 공개 판본의 색인과 대조합니다. 일치하는 판본을 찾으면 실제 연주에서 확인된 음에 그 판본의 박·음가·보표를 적용합니다. 덧붙인 꾸밈음이나 반복할 때 달라진 음은 연주대로 적습니다. 자작곡이나 편곡처럼 일치하는 판본이 없으면 DuET로 연주에서 박·성부·보표 배치를 추정합니다. 두 성부가 한 건반을 공유하면 타건 한 번에 음머리 두 개가 인쇄되기도 합니다. [판본의 출처·라이선스](licenses/Score-catalogue.md) · [반복과 귀환의 처리](benchmarks/printed-returns.md)
+기본 설정은 Transkun으로 타건을 검출하고, 로컬에서 건반의 순서를 3,735개 공개 판본의 색인과 대조합니다. 일치하는 판본을 찾으면 실제 연주에서 확인된 음에 그 판본의 박·음가·보표를 적용합니다. 덧붙인 꾸밈음이나 반복할 때 달라진 음은 연주대로 적습니다. 자작곡이나 편곡처럼 일치하는 판본이 없으면 DuET로 연주에서 박·성부·보표 배치를 추정합니다. 두 성부가 한 건반을 공유하면 타건 한 번에 음머리 두 개가 인쇄되기도 합니다. [판본의 출처·라이선스](licenses/Score-catalogue.md) · [반복과 귀환의 처리](benchmarks/printed-returns.md)
 
 | 상황 | 사용할 기능 |
 | --- | --- |
@@ -79,7 +107,7 @@ Disklavier 건반 센서가 있는 14개 녹음에서 검출한 음높이와 타
 
 Piano Scribe가 작성한 코드와 함께 제공하는 자체 문서에는 **PolyForm Noncommercial 1.0.0**을 적용합니다. 약관에 따라 비상업적 사용·수정·재배포가 가능하며, 약관에 열거된 기관의 사용은 재원과 관계없이 허용됩니다. 유료 채보 서비스에 사용하려면 별도 허락이 필요합니다. 생성된 악보의 이용 조건은 곡과 사용한 판본에 따라 달라집니다. [라이선스 전문](LICENSE) · [적용 범위와 외부 권리 고지](licenses/Scope.md)
 
-음원 입력과 디코딩에는 yt-dlp와 FFmpeg, 타건 검출에는 Transkun, 기보에는 DuET와 music21, PDF 조판에는 Verovio를 사용합니다. [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [Transkun](https://github.com/Yujia-Yan/Transkun) · [DuET](https://github.com/wei-zeng98/DuET) · [music21](https://github.com/cuthbertLab/music21) · [Verovio](https://github.com/rism-digital/verovio)
+음원 입력과 디코딩에는 yt-dlp와 FFmpeg, 타건 검출에는 Transkun, 기보에는 DuET와 music21, 악보 조판에는 Verovio를 사용합니다. macOS는 Cairo와 Quartz로, Linux와 Windows는 함께 설치되는 Typst 엔진으로 PDF를 만듭니다. [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [Transkun](https://github.com/Yujia-Yan/Transkun) · [DuET](https://github.com/wei-zeng98/DuET) · [music21](https://github.com/cuthbertLab/music21) · [Verovio](https://github.com/rism-digital/verovio)
 
 - **Transkun V2** 코드는 MIT입니다. 2.0.1 배포본에는 가중치 전용 라이선스가 별도로 명시되어 있지 않습니다. [MIT 고지](licenses/Transkun.txt) · [배포본](https://pypi.org/project/transkun/2.0.1/)
 - **DuET** 코드는 MIT입니다. 모델 가중치는 **CC BY-NC 4.0**이며 상업적 사용에는 별도 허락이 필요합니다. [코드 라이선스](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE) · [모델 라이선스](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE-MODEL)

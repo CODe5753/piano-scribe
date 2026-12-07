@@ -1,26 +1,54 @@
 # ![Piano Scribe](docs/assets/cover.png)
 
-[![Version 0.5.2](https://img.shields.io/badge/version-0.5.2-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![macOS on Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-24292F?logo=apple&logoColor=white)](pyproject.toml) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
+[![Version 0.5.2](https://img.shields.io/badge/version-0.5.2-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
 
 **English** · [한국어](README.ko.md)
 
-Turn a solo piano performance into a two-staff score on your Mac. Paste a YouTube link or open a local audio, video or performance MIDI file to get a printable A4 PDF, editable MusicXML and a performance MIDI with key strikes, velocities and pedal events.
+Turn a solo piano performance into a two-staff score. Paste a YouTube link or open a local audio, video or performance MIDI file to get a printable A4 PDF, editable MusicXML and a performance MIDI with key strikes, velocities and pedal events.
 
 Piano Scribe generated this three-page score of Bach’s first Goldberg variation from Kimiko Ishizaka’s 2012 recording using Noctave’s OpenGoldberg-based edition. The example PDF is distributed under CC BY 4.0. [View the example PDF](docs/examples/goldberg-variation-1.pdf) · [Recording, edition and credits](docs/examples/README.md)
 
-## Quick start on macOS
+## Installation
 
-The supported platform is Apple Silicon. The project was tested on an M4 Mac with 16 GB of memory running macOS 26.2. Install the command-line tools with Homebrew, then run the example from the repository. `uv` manages Python 3.11 and the pinned dependencies. [Install Homebrew](https://brew.sh/)
+The CLI runs on Apple Silicon macOS, Linux (x86-64 and ARM64) and Windows x64. The YouTube example below produced a three-page PDF on both macOS and Debian 12 ARM64. The native Ubuntu 24.04 x86-64 and Windows Server 2022 x64 checks exercise local inputs and PDF output. [Platform checks](https://github.com/CODe5753/piano-scribe/actions/workflows/platform-check.yml)
+
+Install the tools for your operating system, then run the shared commands below. Git and uv set up the project and Python 3.11. FFmpeg decodes recordings and Deno runs the JavaScript needed for YouTube downloads.
+
+**macOS · Apple Silicon** — Install the command-line tools and Cairo with Homebrew. [Homebrew](https://brew.sh/)
 
 ```sh
-brew install uv ffmpeg deno cairo
+brew install git uv ffmpeg deno cairo
+```
+
+**Linux · Debian or Ubuntu, x86-64 or ARM64** — Install FFmpeg and fonts for score titles and credits. The commands below also install uv and Deno for your user. [uv installation](https://docs.astral.sh/uv/getting-started/installation/) · [Deno installation](https://docs.deno.com/runtime/getting_started/installation/)
+
+```sh
+sudo apt update
+sudo apt install git ffmpeg curl unzip build-essential fonts-noto-cjk
+curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -fsSL https://deno.land/install.sh | sh
+export PATH="$HOME/.local/bin:$HOME/.deno/bin:$PATH"
+```
+
+**Windows · x64** — Run these commands in PowerShell and reopen the terminal so the tools are on your PATH. For Korean titles, install a Korean system font such as Malgun Gothic.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id astral-sh.uv
+winget install -e --id Gyan.FFmpeg
+winget install -e --id DenoLand.Deno
+```
+
+### Generate your first score
+
+```sh
 git clone https://github.com/CODe5753/piano-scribe.git
 cd piano-scribe
 uv sync --frozen
-uv run --frozen piano-scribe 'https://youtu.be/T7J_MHLgRt4' --open
+uv run --frozen piano-scribe 'https://youtu.be/T7J_MHLgRt4'
 ```
 
-The PDF opens when the run finishes. Find the files under `~/Music/Piano Scribe/<title>/`, or choose a parent directory with `-o`. Another run with the same title gets a numbered folder. For later runs, double-click **Piano Scribe.command** in Finder, paste a link and press Return. Audio analysis runs on your Mac. The first run that needs DuET downloads and caches about 428 MB of model weights. YouTube inputs and uncached public editions also require internet access.
+The CLI prints the PDF path. By default, scores are saved under `Piano Scribe/<title>/` in your Music folder. Use `-o` to choose a different parent directory or `--open` to launch your PDF viewer. Another run with the same title gets a numbered folder. On macOS you can also double-click **Piano Scribe.command** in Finder. Audio analysis runs locally. The first run that needs DuET downloads and caches about 428 MB of model weights. YouTube inputs and uncached public editions also require internet access.
 
 ## Working with a performance
 
@@ -49,7 +77,7 @@ Start with the default settings for a performance with rubato. If the written no
 
 ## Matching editions and recordings
 
-Transkun detects the piano key strikes. Piano Scribe checks their sequence on your Mac against a catalogue of 3,735 editions. A verified match supplies written beats, note values and staff assignments. Extra ornaments and changes on repeats stay in the score. When no edition matches, including for original music and arrangements, DuET estimates beats, voices and staff assignments from the performance. One played key can appear as two noteheads when two voices share it. [Catalogue sources and terms](licenses/Score-catalogue.md) · [How repeats and returns are handled](benchmarks/printed-returns.md)
+Transkun detects the piano key strikes. Piano Scribe checks their sequence locally against a catalogue of 3,735 editions. A verified match supplies written beats, note values and staff assignments. Extra ornaments and changes on repeats stay in the score. When no edition matches, including for original music and arrangements, DuET estimates beats, voices and staff assignments from the performance. One played key can appear as two noteheads when two voices share it. [Catalogue sources and terms](licenses/Score-catalogue.md) · [How repeats and returns are handled](benchmarks/printed-returns.md)
 
 | To… | Use… |
 | --- | --- |
@@ -79,7 +107,7 @@ Each of three recordings of Ravel’s *Ondine* produced 95 bars and 16 pages. Ag
 
 Piano Scribe’s original code and accompanying documentation are source-available under **PolyForm Noncommercial 1.0.0**. It permits noncommercial use, modification and redistribution under its terms and expressly permits use by the listed institutions regardless of funding. A paid transcription service requires separate permission. Rights in each generated score depend on the music and source edition. [Licence](LICENSE) · [Scope and third-party notices](licenses/Scope.md)
 
-Audio acquisition and decoding use yt-dlp and FFmpeg, key detection uses Transkun, notation uses DuET and music21, and PDF engraving uses Verovio. [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [Transkun](https://github.com/Yujia-Yan/Transkun) · [DuET](https://github.com/wei-zeng98/DuET) · [music21](https://github.com/cuthbertLab/music21) · [Verovio](https://github.com/rism-digital/verovio)
+Audio acquisition and decoding use yt-dlp and FFmpeg, key detection uses Transkun, notation uses DuET and music21, and Verovio engraves the score. On macOS, Cairo and Quartz produce the PDF. Linux and Windows use the bundled Typst engine. [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [Transkun](https://github.com/Yujia-Yan/Transkun) · [DuET](https://github.com/wei-zeng98/DuET) · [music21](https://github.com/cuthbertLab/music21) · [Verovio](https://github.com/rism-digital/verovio)
 
 - **Transkun V2** uses the MIT licence for its code. The 2.0.1 distribution includes the weights without a separate weight licence. [MIT notice](licenses/Transkun.txt) · [Upstream package](https://pypi.org/project/transkun/2.0.1/)
 - **DuET** code uses MIT. Its model weights use **CC BY-NC 4.0** and require separate permission for commercial use. [Code licence](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE) · [Model licence](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE-MODEL)

@@ -1,6 +1,7 @@
 import json
 import os
 import subprocess
+import sys
 import wave
 from pathlib import Path
 from types import SimpleNamespace
@@ -79,6 +80,36 @@ def test_windows_publication_uses_allowed_names(monkeypatch, tmp_path, title, fo
     assert not staged.exists()
 
 
+def test_publishing_keeps_preexisting_empty_folder(tmp_path):
+    occupied = tmp_path / "Variation"
+    occupied.mkdir()
+    staging = tmp_path / "staging"
+    staging.mkdir()
+    (staging / "score.pdf").write_bytes(b"published")
+    published = cli._publish(staging, tmp_path, "Variation")
+    assert published.name == "Variation (2)"
+    assert (published / "score.pdf").read_bytes() == b"published"
+    assert not list(occupied.iterdir())
+
+
+def test_desktop_directories_follow_the_current_platform(tmp_path):
+    music = tmp_path / "my music"
+    cache = tmp_path / "my cache"
+    config = tmp_path / "config"
+    config.mkdir()
+    (config / "user-dirs.dirs").write_text(f'XDG_MUSIC_DIR="{music}"\n', encoding="utf-8")
+    env = dict(os.environ, XDG_MUSIC_DIR=str(music), XDG_CACHE_HOME=str(cache), XDG_CONFIG_HOME=str(config))
+    code = "import json; from piano_scribe.paths import CACHE, MUSIC; print(json.dumps([str(CACHE), str(MUSIC)]))"
+    actual_cache, actual_music = map(Path, json.loads(subprocess.check_output([sys.executable, "-c", code], env=env)))
+    if sys.platform == "darwin":
+        assert (actual_cache, actual_music) == (Path.home() / "Library/Caches/Piano Scribe", Path.home() / "Music")
+    elif sys.platform == "win32":
+        from platformdirs import user_cache_path, user_music_path
+        assert (actual_cache, actual_music) == (user_cache_path("Piano Scribe", appauthor=False), user_music_path())
+    else:
+        assert (actual_cache, actual_music) == (cache / "Piano Scribe", music)
+
+
 @pytest.mark.parametrize(("platform", "opener"), [("darwin", "/usr/bin/open"), ("linux", "xdg-open"),
                                                  ("win32", "file association")])
 def test_viewer_uses_single_file_argument(monkeypatch, tmp_path, platform, opener):
@@ -96,6 +127,7 @@ def test_viewer_uses_single_file_argument(monkeypatch, tmp_path, platform, opene
 
 def test_missing_linux_viewer_keeps_successful_cli_output(monkeypatch, tmp_path, capsys):
     pdf = tmp_path / "score.pdf"
+    pdf.touch()
     monkeypatch.setattr(cli.sys, "platform", "linux")
     monkeypatch.setattr(cli, "_work", lambda _: pdf)
     def missing(*args, **kwargs):
