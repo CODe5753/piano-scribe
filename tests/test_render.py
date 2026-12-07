@@ -69,5 +69,6 @@ def test_multipage_pdf_preserves_print_size_labels_and_vector_music(tmp_path):
             )
     text = [page.extract_text() for page in PdfReader(pdf).pages]
     assert title in text[0] and "Edition credit" in text[0]
+    assert "\ueca5" in text[0]  # SMuFL metNoteQuarterUp from Verovio's Leipzig font.
     assert all(title not in page and "Edition credit" not in page for page in text[1:])
     assert all(f"{number} / {pages}" in page for number, page in enumerate(text, 1))

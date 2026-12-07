@@ -4,7 +4,6 @@ from pathlib import Path
 
 import typst
 
-
 _PAGE_LAYOUT = b"""
 #set page(paper: "a4", margin: 0pt)
 #set document(title: sys.inputs.title)

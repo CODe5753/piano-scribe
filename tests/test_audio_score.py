@@ -67,7 +67,7 @@ def test_comparison_publishes_primary_pdf_if_optional_inference_fails(tmp_path, 
                  "--compare-rubato"]) == 0
     pdf = Path(capsys.readouterr().out.strip().splitlines()[-1])
     assert pdf.read_bytes().startswith(b"%PDF-")
-    report = json.loads(pdf.with_name("report.json").read_text())
+    report = json.loads(pdf.with_name("report.json").read_bytes())
     if has_error:
         assert report["rubato_comparison"]["error"] == "download interrupted"
         assert not pdf.with_name("rubato.pdf").exists()
@@ -76,9 +76,12 @@ def test_comparison_publishes_primary_pdf_if_optional_inference_fails(tmp_path, 
         assert pdf.with_name("rubato.pdf").read_bytes().startswith(b"%PDF-")
 
 
-def test_external_tools_keep_pickup_tempo_title_and_locked_inference_options(tmp_path, monkeypatch):
+@pytest.mark.parametrize("platform", ["darwin", "linux", "win32"])
+def test_external_tools_keep_pickup_tempo_title_and_locked_inference_options(tmp_path, monkeypatch, platform):
+    from types import SimpleNamespace
     from xml.etree import ElementTree as ET
 
+    monkeypatch.setattr(audio_score, "sys", SimpleNamespace(platform=platform))
     wav = tmp_path / "피아노 연주.wav"
     wav.touch()
     weights = tmp_path / "weights"
@@ -122,6 +125,11 @@ def test_external_tools_keep_pickup_tempo_title_and_locked_inference_options(tmp
     assert details["version"] == audio_score.RUBATO_VERSION
     assert [c[1] for c in calls] == ["rubato", "rubato-convert", "rubato-convert"]
     assert all("--isolated" in c[0] and audio_score.RUBATO_PACKAGE in c[0] for c in calls)
+    for prefix, _, _ in calls:
+        if platform == "darwin":
+            assert "--torch-backend" not in prefix
+        else:
+            assert prefix[prefix.index("--torch-backend") + 1] == "cpu"
     doc = ET.parse(xml)
     assert doc.findtext("work/work-title") == "Aria & étude"
     assert [m.text for m in doc.findall(".//metronome/per-minute")] == ["120", "60"]

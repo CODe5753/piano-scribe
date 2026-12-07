@@ -1,11 +1,15 @@
 import json
+import os
+import subprocess
 import wave
 from pathlib import Path
+from types import SimpleNamespace
 
 import mido
 import pytest
 from pypdf import PdfReader
 
+from piano_scribe import cli
 from piano_scribe.cli import main
 from piano_scribe.source import decode_audio, youtube_url
 
@@ -56,8 +60,48 @@ def test_cli_creates_a_readable_bundle_and_keeps_both_runs(tmp_path, capsys):
         assert reader.pages[0].mediabox.width == pytest.approx(595.28, abs=0.1)
         assert (pdf.parent / "performance.mid").read_bytes() == source.read_bytes()
         assert (pdf.parent / "score.musicxml").is_file()
-        report = json.loads((pdf.parent / "report.json").read_text())
+        report = json.loads((pdf.parent / "report.json").read_bytes())
         assert report["notation"]["score_notes"] == 4
     assert folders[0] != folders[1]
     assert main([str(source), "--duration", "1", "-o", str(destination)]) == 1
     assert set(destination.iterdir()) == set(folders)
+
+
+@pytest.mark.parametrize(("title", "folder_name"), [("CON.txt", "_CON.txt"), ('봄: <>|?*"연주', "봄 연주")])
+def test_windows_publication_uses_allowed_names(monkeypatch, tmp_path, title, folder_name):
+    monkeypatch.setattr(cli, "sys", SimpleNamespace(platform="win32"))
+    staged = tmp_path / "staged"
+    staged.mkdir()
+    (staged / "score.pdf").write_bytes(b"published")
+    result = cli._publish(staged, tmp_path, title)
+    assert result.name == folder_name
+    assert (result / "score.pdf").read_bytes() == b"published"
+    assert not staged.exists()
+
+
+@pytest.mark.parametrize(("platform", "opener"), [("darwin", "/usr/bin/open"), ("linux", "xdg-open"),
+                                                 ("win32", "file association")])
+def test_viewer_uses_single_file_argument(monkeypatch, tmp_path, platform, opener):
+    monkeypatch.setattr(cli, "sys", SimpleNamespace(platform=platform))
+    pdf = tmp_path / "Étude & Allegro.pdf"
+    calls = []
+    def run(command, check):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0)
+    monkeypatch.setattr(subprocess, "run", run)
+    monkeypatch.setattr(os, "startfile", lambda path: calls.append(["file association", str(path)]), raising=False)
+    assert cli._open_pdf(pdf)
+    assert calls == [[opener, str(pdf)]]
+
+
+def test_missing_linux_viewer_keeps_successful_cli_output(monkeypatch, tmp_path, capsys):
+    pdf = tmp_path / "score.pdf"
+    monkeypatch.setattr(cli.sys, "platform", "linux")
+    monkeypatch.setattr(cli, "_work", lambda _: pdf)
+    def missing(*args, **kwargs):
+        raise FileNotFoundError("xdg-open")
+    monkeypatch.setattr(subprocess, "run", missing)
+    assert main(["input.mid", "--open"]) == 0
+    captured = capsys.readouterr()
+    assert captured.out.strip() == str(pdf)
+    assert str(pdf) in captured.err

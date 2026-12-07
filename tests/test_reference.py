@@ -55,7 +55,7 @@ def test_registered_library_tracks_the_played_notes_and_shared_voices(tmp_path, 
     monkeypatch.setattr(cli, "DEFAULT_REFERENCES", source.parent)
     assert cli.main([str(midi), "-o", str(tmp_path / "results")]) == 0
     pdf = Path(capsys.readouterr().out.strip().splitlines()[-1])
-    report = json.loads((pdf.parent / "report.json").read_text())["notation"]
+    report = json.loads((pdf.parent / "report.json").read_bytes())["notation"]
     assert report["mode"] == "reference-assisted"
     assert report["reference"]["file"] == str(source)
     assert report["reference"]["sha256"] == sha256(source.read_bytes()).hexdigest()

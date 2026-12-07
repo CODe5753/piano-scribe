@@ -38,3 +38,33 @@ class TranscriptionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "피아노 음"):
                 transcribe(source, output)
             self.assertFalse(output.exists())
+
+
+def test_waveform_to_printable_score(tmp_path):
+    import subprocess
+    from xml.etree import ElementTree
+
+    from pypdf import PdfReader
+
+    # Four isolated attacks with decaying harmonics exercise the installed
+    # acoustic model without a network download or a licensed recording.
+    rate = 44100
+    t = np.arange(rate) / rate
+    samples = np.zeros(5 * rate)
+    for index, key in enumerate((48, 60, 64, 67)):
+        frequency = 440 * 2 ** ((key - 69) / 12)
+        harmonics = sum(np.sin(2 * np.pi * frequency * h * t) / h ** 1.4 for h in range(1, 9))
+        envelope = (1 - np.exp(-300 * t)) * np.exp(-5 * t)
+        samples[index * rate:(index + 1) * rate] = harmonics * envelope
+    recording = tmp_path / "phrase.wav"
+    with wave.open(str(recording), "wb") as writer:
+        writer.setparams((1, 2, rate, 0, "NONE", ""))
+        writer.writeframes((samples * 16000).astype("<i2").tobytes())
+
+    subprocess.run(["piano-scribe", str(recording), "-o", str(tmp_path),
+                    "--title", "Phrase", "--no-reference", "--meter", "4/4", "--bpm", "120"], check=True)
+    score = tmp_path / "Phrase"
+    assert len(PdfReader(score / "score.pdf").pages) == 1
+    pitches = ElementTree.parse(score / "score.musicxml").findall(".//note/pitch")
+    assert sorted((p.findtext("step"), p.findtext("octave")) for p in pitches) == [
+        ("C", "3"), ("C", "4"), ("E", "4"), ("G", "4")]
