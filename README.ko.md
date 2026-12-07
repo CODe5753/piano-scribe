@@ -1,8 +1,8 @@
 # ![Piano Scribe](docs/assets/cover.png)
 
-[![Version 0.5.2](https://img.shields.io/badge/version-0.5.2-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
+[![0.6.0rc1 릴리스 후보](https://img.shields.io/badge/version-0.6.0rc1-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
 
-[English](README.md) · **한국어**
+[English](README.md) · **한국어** · [변경 이력](CHANGELOG.md) · [기여 안내](CONTRIBUTING.md)
 
 YouTube 피아노 독주 링크를 넣으면 연주를 분석해 **양손 피아노 악보를 A4 PDF로 만듭니다**. 같은 폴더에 악보 편집용 MusicXML과 타건·세기·페달을 담은 MIDI를 저장합니다. 가지고 있는 녹음, 영상, 연주 MIDI도 입력할 수 있습니다.
 
@@ -50,6 +50,8 @@ uv run --frozen piano-scribe 'https://youtu.be/T7J_MHLgRt4'
 
 변환이 끝나면 CLI가 PDF 경로를 출력합니다. 기본 저장 위치는 음악 폴더 아래 `Piano Scribe/<title>/`입니다. `-o`로 상위 폴더를 바꾸거나 `--open`으로 PDF 뷰어를 열 수 있습니다. 같은 제목을 다시 변환하면 새 폴더에 번호가 붙습니다. macOS에서는 Finder에서 **Piano Scribe.command**를 더블클릭해도 됩니다. 음향 분석은 로컬에서 진행합니다. 처음 DuET로 기보할 때는 모델 가중치 약 428MB를 내려받아 캐시합니다. YouTube 음원과 아직 캐시되지 않은 공개 판본을 받으려면 인터넷에 연결해야 합니다.
 
+설치 후에는 함께 제공하는 네 음짜리 MIDI를 한 쪽 PDF로 변환해 오프라인에서 동작을 확인할 수 있습니다. [네 음으로 설치 확인하기](docs/examples/README.md#four-note-installation-check)
+
 ## 연주 파일로 채보하기
 
 ```sh
@@ -81,7 +83,7 @@ uv run --frozen piano-scribe 'performance.mid' --meter 3/4 --bpm 110
 
 | 상황 | 사용할 기능 |
 | --- | --- |
-| 특정 판본으로 연습할 때 | `--reference`로 MusicXML·MXL·Humdrum KERN 파일이나 폴더 지정. `~/Music/Piano Scribe References/`에 보관하면 자동 검색 |
+| 특정 판본으로 연습할 때 | `--reference`로 MusicXML·MXL·Humdrum KERN 파일이나 폴더 지정. 음악 폴더 아래 `Piano Scribe References/`에 보관하면 자동 검색 |
 | 공개 판본과 로컬 보관함을 끌 때 | `--no-reference`로 연주에서 직접 기보 |
 | 같은 테이크의 다른 발매본과 시각을 비교할 때 | `--timing-reference 'master.flac'`로 구간별 파형을 대조. 확인된 시작 지연·누적 차이·국소 편집을 보고서에 기록 |
 | 다른 모델의 해석을 볼 때 | 오디오에 `--compare-rubato`를 추가해 `rubato.pdf`와 `rubato.musicxml` 생성. 첫 실행 때 가중치 약 816MB 다운로드 |
