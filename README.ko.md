@@ -1,4 +1,6 @@
-# Piano Scribe
+# ![Piano Scribe](docs/assets/cover.png)
+
+[![Version 0.5.1](https://img.shields.io/badge/version-0.5.1-326B59)](benchmarks/release-051.md) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![macOS on Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-24292F?logo=apple&logoColor=white)](pyproject.toml)
 
 [English](README.md) · **한국어**
 
