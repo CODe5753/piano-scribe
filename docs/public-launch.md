@@ -22,3 +22,16 @@ After the candidate passes the installation, conversion and platform checks, upd
 ## Public availability
 
 The owner decides separately whether and when to change repository visibility. Before making the repository public, review the files and Git history for private inputs, credentials, personal paths and third-party material. Check the example credits, issue forms and private security-reporting route in the intended public configuration. Record the date access becomes public independently of the dates of earlier private releases. [Contribution and issue guide](../CONTRIBUTING.md) · [Security reporting](../SECURITY.md) · [Licence scope](../licenses/Scope.md)
+
+### Activate main branch protection
+
+GitHub Free supports branch rulesets on public repositories. A personal private repository can activate the same ruleset with GitHub Pro. Making a repository public grants read access. Merging into the upstream repository still requires write access. [GitHub ruleset availability](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+
+From the repository root, a repository administrator can run the following once after changing visibility, or after upgrading the private repository. The command creates the prepared ruleset. The subsequent query shows which rules GitHub applies to `main`. [Ruleset configuration](../.github/rulesets/main.json)
+
+```sh
+gh api --method POST repos/CODe5753/piano-scribe/rulesets --input .github/rulesets/main.json
+gh api repos/CODe5753/piano-scribe/rules/branches/main --jq '.[].type'
+```
+
+Expect `pull_request`, `required_status_checks`, `non_fast_forward` and `deletion`. Every change to `main` goes through a PR, with review threads resolved, the branch up to date and the GitHub Actions check **Offline waveform to PDF** passing. Force pushes and branch deletion are blocked. The bypass list is empty. Required reviewer approvals are set to zero so the sole maintainer can merge a passing PR. Set this to one when a second reviewer with write access is available.
