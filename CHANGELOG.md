@@ -4,6 +4,8 @@ This history follows the Python package versions. Versions 0.1.0 through 0.5.2 w
 
 ## Unreleased
 
+Added a [Simplified Chinese README](README.zh-CN.md) with installation instructions and examples for local recordings and YouTube inputs.
+
 ## 0.6.0 · 2026-12-07
 
 First stable GitHub release in the private repository. This release packages the cross-platform transcription, PDF rendering and contributor changes listed under 0.6.0rc1. The release assets include the wheel, source distribution, a four-note MIDI input, its expected PDF and SHA-256 checksums. [Release and installation](https://github.com/CODe5753/piano-scribe/releases/tag/v0.6.0) · [Tested candidate](https://github.com/CODe5753/piano-scribe/releases/tag/v0.6.0-rc.1)

@@ -4,7 +4,7 @@ Publish GitHub prereleases and stable releases from tested tags. The first candi
 
 ## Verify the candidate
 
-1. Check that `pyproject.toml`, `uv.lock` and both README badges use the candidate version. Add a dated English changelog entry describing changes users can observe. Link each score-accuracy claim to its metric, comparison version and test set. [Changelog](../CHANGELOG.md) · [Score evaluation protocol](../benchmarks/README.md)
+1. Check that `pyproject.toml`, `uv.lock` and the version badges in all README translations use the candidate version. Add a dated English changelog entry describing changes users can observe. Link each score-accuracy claim to its metric, comparison version and test set. [Changelog](../CHANGELOG.md) · [Score evaluation protocol](../benchmarks/README.md)
 2. In a clean checkout, run `uv sync --frozen` and `uv run --frozen pytest -q`. Every pull request also runs **Offline waveform to PDF** on Ubuntu, using a local WAV with network access disabled for the transcription test. Dependency installation happens before the offline test. [Pull request workflow](../.github/workflows/pull-request.yml)
 3. Tag the tested commit. **Platform check** checks out the event SHA and runs the full suite on Ubuntu 24.04 x86-64 and Windows Server 2022 x64 for a new tag or manual dispatch. Record the commit SHA, run URL and both job outcomes for the tag. [Platform check](../.github/workflows/platform-check.yml)
 4. Exercise a full YouTube URL separately and record the input, OS, architecture and PDF page count. Report local waveform, MIDI and live-download checks with their respective platforms. For changes to detection or notation, include before-and-after results on the same performances and editions. [First-score example](../README.md#generate-your-first-score) · [Benchmark protocol](../benchmarks/README.md)
@@ -17,7 +17,7 @@ Publish GitHub prereleases and stable releases from tested tags. The first candi
 
 ## Promote to stable
 
-After the candidate passes the installation, conversion and platform checks, update the version, lockfile, changelog and both badges to `0.6.0`. Create a new `v0.6.0` tag. Build, install and verify the stable distributions and publish them with their own checksums and tag-specific workflow link as a stable release. Keep candidate tags and their assets available for reproducing earlier reports.
+After the candidate passes the installation, conversion and platform checks, update the version, lockfile, changelog and the version badges in all README translations to `0.6.0`. Create a new `v0.6.0` tag. Build, install and verify the stable distributions and publish them with their own checksums and tag-specific workflow link as a stable release. Keep candidate tags and their assets available for reproducing earlier reports.
 
 ## Public availability
 

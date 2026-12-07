@@ -2,7 +2,7 @@
 
 [![버전 0.6.0](https://img.shields.io/badge/version-0.6.0-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
 
-[English](README.md) · **한국어** · [변경 이력](CHANGELOG.md) · [기여 안내](CONTRIBUTING.md)
+[English](README.md) · **한국어** · [简体中文](README.zh-CN.md) · [변경 이력](CHANGELOG.md) · [기여 안내](CONTRIBUTING.md)
 
 YouTube 피아노 독주 링크를 넣으면 연주를 분석해 **양손 피아노 악보를 A4 PDF로 만듭니다**. 같은 폴더에 악보 편집용 MusicXML과 타건·세기·페달을 담은 MIDI를 저장합니다. 가지고 있는 녹음, 영상, 연주 MIDI도 입력할 수 있습니다.
 
@@ -46,6 +46,12 @@ git clone https://github.com/CODe5753/piano-scribe.git
 cd piano-scribe
 uv sync --frozen
 uv run --frozen piano-scribe 'https://youtu.be/T7J_MHLgRt4'
+```
+
+로컬 녹음으로 시작하려면 `recital.wav`를 실제 파일 경로로 바꿔 실행하세요.
+
+```sh
+uv run --frozen piano-scribe 'recital.wav'
 ```
 
 변환이 끝나면 CLI가 PDF 경로를 출력합니다. 기본 저장 위치는 음악 폴더 아래 `Piano Scribe/<title>/`입니다. `-o`로 상위 폴더를 바꾸거나 `--open`으로 PDF 뷰어를 열 수 있습니다. 같은 제목을 다시 변환하면 새 폴더에 번호가 붙습니다. macOS에서는 Finder에서 **Piano Scribe.command**를 더블클릭해도 됩니다. 음향 분석은 로컬에서 진행합니다. 처음 DuET로 기보할 때는 모델 가중치 약 428MB를 내려받아 캐시합니다. YouTube 음원과 아직 캐시되지 않은 공개 판본을 받으려면 인터넷에 연결해야 합니다.
