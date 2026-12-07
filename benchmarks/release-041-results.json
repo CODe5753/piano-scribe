@@ -1,0 +1,500 @@
+{
+  "version": "0.4.1",
+  "source_commit": "85b4b0cd64b6c60157552c2eb4d4358a2c2fec85",
+  "registered_third_performer_commit": "0c4de45",
+  "template_sha256": "558b1b2adb0e2dfbc2c2c6eadc9d458ac5ccb0d461ba9022f73652cbd9d28b1d",
+  "independent_ondine_edition_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+  "ravel_youtube_recordings": [
+    {
+      "recording": "Bertrand Chamayou - Ravel Ondine",
+      "source_url": "https://www.youtube.com/watch?v=h95vM_zxe2M",
+      "previous": {
+        "release": "0.4.0",
+        "output": "outputs/accuracy-v040/youtube/Bertrand Chamayou - Ravel Ondine",
+        "pages": 16,
+        "measures": 95,
+        "detected_attacks": 4592,
+        "mode": "catalogue-assisted",
+        "audio_seconds": 387.6933333333333,
+        "score": {
+          "matched": 1769,
+          "reference": 5099,
+          "predicted": 4614
+        },
+        "performance_clock": null,
+        "locally_inferred_passages": [
+          {
+            "start": 183.0,
+            "stop": 187.75,
+            "first_measure": 58,
+            "last_measure": 59,
+            "first_second": 204.39453124999983,
+            "last_second": 209.48229166666647,
+            "corroborated": 36,
+            "inferred": 43
+          }
+        ],
+        "midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df",
+        "score_pdf_sha256": "39b191ac537ecb647c5e77211d79bc2010a24b571a76ce0cb720730068b01839",
+        "score_xml_sha256": "323b3365ca99734a0f1af92a0dc6fe1364180eee29629f3b09521c968b2f6c65"
+      },
+      "current": {
+        "release": "0.4.1",
+        "output": "outputs/accuracy-v041/youtube/Bertrand Chamayou - Ravel Ondine",
+        "pages": 16,
+        "measures": 95,
+        "detected_attacks": 4592,
+        "mode": "catalogue-assisted",
+        "audio_seconds": 387.6933333333333,
+        "score": {
+          "matched": 1769,
+          "reference": 5099,
+          "predicted": 4614
+        },
+        "performance_clock": null,
+        "locally_inferred_passages": [
+          {
+            "start": 183.0,
+            "stop": 187.75,
+            "first_measure": 58,
+            "last_measure": 59,
+            "first_second": 204.39453124999983,
+            "last_second": 209.48229166666647,
+            "corroborated": 36,
+            "inferred": 43
+          }
+        ],
+        "midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df",
+        "score_pdf_sha256": "0670f2e3d908c6c6694a9a7dbad7dff04b6c32ff6c4d5b3117829e6208ace997",
+        "score_xml_sha256": "cbf4b6736dbbfb27d83dbf5869357ac17e2d23ae61742bbfd71b36f1bfa06b61"
+      }
+    },
+    {
+      "recording": "Samson François - Ravel Ondine",
+      "source_url": "https://www.youtube.com/watch?v=NwMr_hVBQGQ",
+      "previous": {
+        "release": "0.4.0",
+        "output": "outputs/accuracy-v040/youtube/Samson François - Ravel Ondine",
+        "pages": 15,
+        "measures": 316,
+        "detected_attacks": 4559,
+        "mode": "blind",
+        "audio_seconds": 440.2,
+        "score": {
+          "matched": 116,
+          "reference": 5099,
+          "predicted": 4559
+        },
+        "performance_clock": null,
+        "locally_inferred_passages": null,
+        "midi_sha256": "3db72e3803cde4fb574a65bf1a542c62dad89c717a01f4323ba4987071fafebe",
+        "score_pdf_sha256": "c16ea36c6ea6c5e4fb68d73e115d3efc10e31e211f1be246f6ff7b971aca6c19",
+        "score_xml_sha256": "0b137af018a9255e16fd59322383227a213e245dcbd03fa471a8b07e5335466c"
+      },
+      "current": {
+        "release": "0.4.1",
+        "output": "outputs/accuracy-v041/youtube/Samson François - Ravel Ondine",
+        "pages": 16,
+        "measures": 95,
+        "detected_attacks": 4559,
+        "mode": "catalogue-assisted",
+        "audio_seconds": 440.2,
+        "score": {
+          "matched": 1740,
+          "reference": 5099,
+          "predicted": 4568
+        },
+        "performance_clock": {
+          "mode": "consensus",
+          "attacks": 4559,
+          "eligible": 7,
+          "bridges": [
+            "Albright01",
+            "GarritsonL05",
+            "KharselM09",
+            "KotysV11",
+            "Ladid03",
+            "LiYZ08",
+            "WangY09"
+          ],
+          "disagreement_q95": 0.1042,
+          "performance_coverage": 0.9546,
+          "minimum_target_window": 0.7778,
+          "minimum_template_window": 0.619,
+          "end_error_quarters": 0.026,
+          "endpoint_support": 0.875,
+          "accepted": true,
+          "matched": 4277,
+          "ornaments": 55
+        },
+        "locally_inferred_passages": null,
+        "midi_sha256": "3db72e3803cde4fb574a65bf1a542c62dad89c717a01f4323ba4987071fafebe",
+        "score_pdf_sha256": "40c6dfa1e995c4ad6a829b5bf2fbf3429457ee7fa369ed9d9cce8618c3187ab4",
+        "score_xml_sha256": "769962235e1ce51966c0f7271da396ceacc8fd913c51d35cba4167bbba0a504a"
+      }
+    },
+    {
+      "recording": "Martha Argerich - Ravel Ondine",
+      "source_url": "https://www.youtube.com/watch?v=LzYgGvq2I8Q",
+      "previous": {
+        "release": "0.4.0",
+        "output": "outputs/accuracy-v040/third-performer/Martha Argerich - Ravel Ondine",
+        "pages": 14,
+        "measures": 348,
+        "detected_attacks": 4444,
+        "mode": "blind",
+        "audio_seconds": 380.7733333333333,
+        "score": {
+          "matched": 176,
+          "reference": 5099,
+          "predicted": 4444
+        },
+        "performance_clock": null,
+        "locally_inferred_passages": null,
+        "midi_sha256": "1ee44145a1594dddfa88ba62fde2b26254873b7d3a3847bcbc20fe72a3faabb7",
+        "score_pdf_sha256": "aa687f97946310e0c16541d408862c94b56ec5cb1ba9c9d24edb23bd0a6d7c3d",
+        "score_xml_sha256": "889e1f7f33f18064c621ce0117998c0a0493f85d19639fd581cf32f03f5ffe36"
+      },
+      "current": {
+        "release": "0.4.1",
+        "output": "outputs/accuracy-v041/youtube/Martha Argerich - Ravel Ondine",
+        "pages": 16,
+        "measures": 95,
+        "detected_attacks": 4444,
+        "mode": "catalogue-assisted",
+        "audio_seconds": 380.7733333333333,
+        "score": {
+          "matched": 1658,
+          "reference": 5099,
+          "predicted": 4455
+        },
+        "performance_clock": {
+          "mode": "consensus",
+          "attacks": 4444,
+          "eligible": 7,
+          "bridges": [
+            "Albright01",
+            "GarritsonL05",
+            "KharselM09",
+            "KotysV11",
+            "Ladid03",
+            "LiYZ08",
+            "WangY09"
+          ],
+          "disagreement_q95": 0.0978,
+          "performance_coverage": 0.9721,
+          "minimum_target_window": 0.7353,
+          "minimum_template_window": 0.5455,
+          "end_error_quarters": 0.008,
+          "endpoint_support": 0.8333,
+          "accepted": true,
+          "matched": 4231,
+          "ornaments": 57
+        },
+        "locally_inferred_passages": null,
+        "midi_sha256": "1ee44145a1594dddfa88ba62fde2b26254873b7d3a3847bcbc20fe72a3faabb7",
+        "score_pdf_sha256": "cdd45e41d6e5992a0b7d2c044aeece763561de9a10878b2562f2b0920e4ce917",
+        "score_xml_sha256": "75beb3418a58424f7b9db8470d1aaffb0898245502c9cdd5b0aee5451535ae32"
+      }
+    }
+  ],
+  "ravel_three_macro": {
+    "previous": {
+      "works": 3,
+      "macro_f1": 0.1417204347891882,
+      "micro_f1": 0.1425606972400913,
+      "at_least_99": 0,
+      "matched": 2061,
+      "reference": 15297,
+      "predicted": 13617
+    },
+    "current": {
+      "works": 3,
+      "macro_f1": 0.3571071454193761,
+      "micro_f1": 0.3571576691781295,
+      "at_least_99": 0,
+      "matched": 5167,
+      "reference": 15297,
+      "predicted": 13637
+    }
+  },
+  "historical_default": [
+    {
+      "key": "etude10-3",
+      "output": "outputs/accuracy-v041/historical/default/etude10-3",
+      "mode": "catalogue-assisted",
+      "midi_sha256": "3b229f10bbc2044e0ad2e69b216d8d321f5eb0280576eb1dc4857591fd306021",
+      "edition_sha256": "a374d83beaf5353e851f2cb054655c015a382f1458b091c86ae93514eef155c9",
+      "score": {
+        "matched": 1792,
+        "reference": 1925,
+        "predicted": 1846
+      },
+      "pages": 4,
+      "xml_sha256": "7a61a68b67fa8daf1768b0e156499acdd8dd8dae13a4bd8b90f177f0d858daad",
+      "pdf_sha256": "0d7da2ec3de8275cb6e14cdc3574d4897cd11b3e0f11ad3af7e19da9e394dcda"
+    },
+    {
+      "key": "prelude28-4",
+      "output": "outputs/accuracy-v041/historical/default/prelude28-4",
+      "mode": "catalogue-assisted",
+      "midi_sha256": "6f103dadc74c381865e92b02f4619661680ed6ac7c5cb3ff1ad7c3fe036127ca",
+      "edition_sha256": "1b206f9adbcb8f8b82219fb64ac0e79f8886d9e8be01bc5a69eb3784af21e011",
+      "score": {
+        "matched": 577,
+        "reference": 598,
+        "predicted": 595
+      },
+      "pages": 1,
+      "xml_sha256": "447fb2919d798893c59d6e33771cc1f219e1e12f229f17e40123cf52b27e3e7b",
+      "pdf_sha256": "1990f697fef76958dc4b1dcbe2acb1757680bfa1b8d81467b0705096880051ad"
+    },
+    {
+      "key": "bwv875",
+      "output": "outputs/accuracy-v041/historical/default/bwv875",
+      "mode": "catalogue-assisted",
+      "midi_sha256": "a9c4a95c2761bfd05fe7add48e902571c73d05a233aa4e60f11a399dd0764f7a",
+      "edition_sha256": "f38d1fdd5b0f1bb04f92a282be8b8a8e65bd4026461f26e214e653a4a3fc01c3",
+      "score": {
+        "matched": 796,
+        "reference": 800,
+        "predicted": 800
+      },
+      "pages": 2,
+      "xml_sha256": "7538819f2f766de2e23134c654c1b02acb6bb666ad1acc236bfd8d403858fb06",
+      "pdf_sha256": "baa2cf9ded5976a50e09503d088a0cfb236d2b5878ca47283fe2d89722a3ff5a"
+    },
+    {
+      "key": "beethoven17-2",
+      "output": "outputs/accuracy-v041/historical/default/beethoven17-2",
+      "mode": "catalogue-assisted",
+      "midi_sha256": "ac77d6649185f2b485fc2c13a3f076f6454e87e82f509b94d513c3bc318e14f8",
+      "edition_sha256": "4b68619c6fe12cbe27f30528a1b26e5a848ebc0dda6c1d096fc69cb6c95e0d78",
+      "score": {
+        "matched": 1541,
+        "reference": 1599,
+        "predicted": 1648
+      },
+      "pages": 6,
+      "xml_sha256": "f2006d0943b29b57a3a14b256f358ef0620b64a5070b216ecfe27c63a20d0579",
+      "pdf_sha256": "33622b4a434aab6ed80d6aa428b66100814152eb02f4faa26b30e3ef2ef8ab46"
+    },
+    {
+      "key": "mozart265",
+      "output": "outputs/accuracy-v041/historical/default/mozart265",
+      "mode": "catalogue-assisted",
+      "midi_sha256": "47433b54fa8ec775eba6c0c50780ed652bc37eeabb15ce31b9efb6f78cee4ac7",
+      "edition_sha256": "caa7a05e7c6127d329e596b1a0bca51b2d56a9729a719897c2466f64c832c608",
+      "score": {
+        "matched": 229,
+        "reference": 3174,
+        "predicted": 4119
+      },
+      "pages": 11,
+      "xml_sha256": "b0fca67dea8f4f8c8dd26337a8a1a4815490e37b2f9fd6f20123f30a9933df8d",
+      "pdf_sha256": "bef1ce0500021b51074ca2b07e69cf68f30583a4f620d29dc2903c589b4e1a3e"
+    },
+    {
+      "key": "polonaise26-1",
+      "output": "outputs/accuracy-v041/historical/default/polonaise26-1",
+      "mode": "catalogue-assisted",
+      "midi_sha256": "fd9a05d4bac042f0c2bb1402057edf9c40361780653634efcb7939089332e504",
+      "edition_sha256": "115d17475b6b074cf3389ca4921185df84836aaf4cff9dd8dbaf3703536b416d",
+      "score": {
+        "matched": 903,
+        "reference": 1910,
+        "predicted": 3531
+      },
+      "pages": 10,
+      "xml_sha256": "0014c03a0e0a6b7c70ac6e4669db43df0ed40af5ae3be859b1bf53d903512fcc",
+      "pdf_sha256": "4f1897ccd305704150b2ff6964f6c199b607f011a1c2d24a500fcecfc7ebff59"
+    },
+    {
+      "key": "haydn52",
+      "output": "outputs/accuracy-v041/historical/default/haydn52",
+      "mode": "blind",
+      "midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+      "edition_sha256": "7596b0b004e63952659a5bb844ac5fa7a680949e078b078ddb324aea31175ca4",
+      "score": {
+        "matched": 105,
+        "reference": 3311,
+        "predicted": 4501
+      },
+      "pages": 13,
+      "xml_sha256": "e4ebb4f9a6e6739fb748081184d63bfd815d3f2257a96949c006a8579d24cf02",
+      "pdf_sha256": "2a9fcf689befa414dff8d845f6c95599315c4e7156c95bac37eb7c87e88d2b01"
+    },
+    {
+      "key": "bwv888",
+      "output": "outputs/accuracy-v041/historical/default/bwv888",
+      "mode": "catalogue-assisted",
+      "midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+      "edition_sha256": "ac847c98ee384ebe5bcbb7eec94248d390c2086f0c7ee27680ec5b32c26b28be",
+      "score": {
+        "matched": 749,
+        "reference": 753,
+        "predicted": 754
+      },
+      "pages": 2,
+      "xml_sha256": "cb77cf9b3b59587ad7f1dc8bc99b8c2a2436e11ba73ffcf2676014117452cb92",
+      "pdf_sha256": "1c3d95403e48d912fee83575b523c8acbbf4838aad35d1395f16759805d2edc1"
+    },
+    {
+      "key": "jeux",
+      "output": "outputs/accuracy-v041/historical/default/jeux",
+      "mode": "blind",
+      "midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+      "edition_sha256": "e8f09cb4154df1d54e4a7bfca999539f59a020801156aad19f8837987b8e3187",
+      "score": {
+        "matched": 73,
+        "reference": 4308,
+        "predicted": 3919
+      },
+      "pages": 13,
+      "xml_sha256": "fda511d9bc49cea4f32af4358737856641a58ba31260f1a9fe5d85a328c07908",
+      "pdf_sha256": "9366d926b0086fd831909a159631673c94c6073ca1deaa33fd9897bb8a2b111f"
+    },
+    {
+      "key": "nocturne48-1",
+      "output": "outputs/accuracy-v041/historical/default/nocturne48-1",
+      "mode": "blind",
+      "midi_sha256": "e2bbfa2996a8c6303fb71256456631307357fd47aa1455518e5fb3a01a57bd5b",
+      "edition_sha256": "5b841c6060c8ae097f12dfa1d7ef8a3107741da4d8be2157b1b285ee8d54cdb1",
+      "score": {
+        "matched": 540,
+        "reference": 3124,
+        "predicted": 2709
+      },
+      "pages": 6,
+      "xml_sha256": "6f34a92691109f69d4b44b136bf0088fec6e89deba7ddebdb153a918ba7b082b",
+      "pdf_sha256": "da09cdb64aa29a2d3f3c0055c61dbf408079affd06d6fea375e8abde0a7e34ae"
+    },
+    {
+      "key": "brahms10-1",
+      "output": "outputs/accuracy-v041/historical/default/brahms10-1",
+      "mode": "catalogue-assisted",
+      "midi_sha256": "5f5790312e1b6cca4753a9821e09e0b25b2d684b270a59588ea388bfeb6c8a36",
+      "edition_sha256": "d354d1e49fca0ce88672263c7b6fadf3c311e50539fbd3b7cbcd2da24aa75640",
+      "score": {
+        "matched": 1571,
+        "reference": 1599,
+        "predicted": 1588
+      },
+      "pages": 4,
+      "xml_sha256": "2369f55f0007bdfaa1e37685d51477cf9f19636f38b37aba881dc9fa81b961cf",
+      "pdf_sha256": "769171dc6d4f83846a16e4885d65bb9e370e73f6d79c51f8655ab5add4839a70"
+    }
+  ],
+  "historical_default_metrics": {
+    "works": 11,
+    "macro_f1": 0.5878470938218398,
+    "micro_f1": 0.36146688114678993,
+    "at_least_99": 2,
+    "matched": 8876,
+    "reference": 23101,
+    "predicted": 26010
+  },
+  "other_youtube_performances": [
+    {
+      "source_url": "https://www.youtube.com/watch?v=8c8Bn0T4RFo",
+      "release": "0.4.1",
+      "mode": "catalogue-assisted",
+      "audio_seconds": 111.01868480725624,
+      "pages": 3,
+      "measures": 64,
+      "score": {
+        "reference": 1102,
+        "predicted": 1104,
+        "matched": 1099,
+        "precision": 0.9955,
+        "recall": 0.9973,
+        "f1": 0.9964
+      },
+      "output": "outputs/accuracy-v041/youtube/Bach - Goldberg Variation 1",
+      "reference_sha256": "9750c1fee267637e2a0301441f7b3bf3e92d85063c347ba39603f1f272665ced",
+      "midi_sha256": "3fa593110a911e15ccfe80719c87c61355248b3dbb08ca3f695af5ad56c55cc6",
+      "score_pdf_sha256": "21b87cad979180cfac3cd1b560df20615ce3f554ae5d2e4fd3b72632d7a84c0d",
+      "score_xml_sha256": "32fefa2d4c5dccafc3bcf2e47a93f3893b5bf447b54277aa369dfcbd08a3010a"
+    },
+    {
+      "source_url": "https://www.youtube.com/watch?v=I3NnueA2kWk",
+      "release": "0.4.1",
+      "mode": "catalogue-assisted",
+      "audio_seconds": 254.02632653061224,
+      "pages": 8,
+      "measures": 127,
+      "score": {
+        "reference": 2246,
+        "predicted": 2346,
+        "matched": 1810,
+        "precision": 0.7715,
+        "recall": 0.8059,
+        "f1": 0.7883
+      },
+      "output": "outputs/accuracy-v041/youtube/Chopin - Impromptu Op 29",
+      "reference_sha256": "d44535e7a61267787233c804514c98eac1a9259e639a131c8f8a4319e740aba8",
+      "midi_sha256": "40f7569b8e39f911a9be8d494f405d69b70da54b3207b173a12e033f408377b3",
+      "score_pdf_sha256": "dd1947f407be2349ac27d0e01f6bdf83ad01b5c21217537d37baef8e89eb0ba6",
+      "score_xml_sha256": "6cabfc084a9250d65525d03d92304697a8bbcb831b3c60dd01dc8a202cfff72f"
+    },
+    {
+      "source_url": "https://www.youtube.com/watch?v=oOOFxDbq3RE",
+      "release": "0.4.1",
+      "mode": "catalogue-assisted",
+      "audio_seconds": 123.04256235827664,
+      "pages": 6,
+      "measures": 83,
+      "score": {
+        "reference": 2242,
+        "predicted": 2154,
+        "matched": 2087,
+        "precision": 0.9689,
+        "recall": 0.9309,
+        "f1": 0.9495
+      },
+      "output": "outputs/accuracy-v041/youtube/Bruce Liu - Chopin Etude Op. 10 No. 4",
+      "reference_sha256": "d3ddbe6211ba4a21cafeedd5752f6c7bd703a81728e2816d9ae4b741b5a2a574",
+      "midi_sha256": "09de85b76992d6c411a2a86dd692b95da7ec0c096a7e98c29362890ccc2ca97c",
+      "score_pdf_sha256": "1581b3e574b8481a914fcdd43580c925044f13b40e6662e8890e7901f9be4a4f",
+      "score_xml_sha256": "42bc8e8db78e7c4265cdf6648133230962824a09535ffdc03487ee2a0127621f"
+    }
+  ],
+  "same_four_youtube_metrics": {
+    "works": 4,
+    "macro_f1": 0.774613672593001,
+    "micro_f1": 0.647151671688908,
+    "at_least_99": 1,
+    "matched": 6765,
+    "reference": 10689,
+    "predicted": 10218
+  },
+  "all_six_youtube_recordings": {
+    "works": 6,
+    "macro_f1": 0.6342536723627865,
+    "micro_f1": 0.5065291068580542,
+    "at_least_99": 1,
+    "matched": 10163,
+    "reference": 20887,
+    "predicted": 19241
+  },
+  "new_smd_regression_document": "methods-results.json",
+  "new_smd_protocol": "Works and scores withheld during 0.4.0 development. All 3 WAVs were rerun as a regression of 0.4.1; 1 movement label was corrected before scoring it.",
+  "new_smd_metrics": {
+    "works": 3,
+    "macro_f1": 0.4272371282847868,
+    "micro_f1": 0.29617021276595745,
+    "at_least_99": 0,
+    "matched": 1218,
+    "reference": 4132,
+    "predicted": 4093
+  },
+  "all_fourteen_smd_metrics": {
+    "works": 14,
+    "macro_f1": 0.5534306726353284,
+    "micro_f1": 0.35209990233012417,
+    "at_least_99": 2,
+    "matched": 10094,
+    "reference": 27233,
+    "predicted": 30103
+  }
+}

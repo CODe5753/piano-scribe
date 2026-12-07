@@ -1666,5 +1666,310 @@
       },
       "works_at_or_above_99_percent": 0
     }
+  },
+  "post_disclosure_041_regression": {
+    "product_commit": "85b4b0cd64b6c60157552c2eb4d4358a2c2fec85",
+    "compared_with": "76674ac87a0be2f09176ac79b61dbcd3e216ebac",
+    "completed_at": "2026-12-07T11:41:53+09:00",
+    "prior_results_file_sha256": "e60fd757c7eb5a2b3e5e8ccfdaf112783133b7f42f737953a12ffa1289cf04cc",
+    "scope": "Same three entire WAV files, new product process and fresh default-mode PDF for every case, neutral titles, no manual tempo, meter or guide, no Rubato requested. These works and version 0.4.0 results were already revealed. This is regression verification after the distinct Ravel Ondine edition-specific change.",
+    "catalogue_sha256": "5774f84d3987650875377fa2754831edb6ac63ce77e603ab7fcd7031a1619504",
+    "edition_with_added_performance_templates": "b5d4c208aa1824dceeea9e223d36a27a7dac347c1eeef338d31c9fe13b3fe143",
+    "pdf_raster_comparison": "Poppler 26.04.0 RGB PPM at 96 dpi. SHA-256 per page, compared individually with 0.4.0.",
+    "cases": [
+      {
+        "case": 1,
+        "recording": "Chopin_Op028-11_003_20100611-SMD",
+        "duration_seconds": 38.0,
+        "source_wav_sha256": "6dd00d18eae09e40212d25c7a55c2c2efc6a853468c8f6d91886afa0ea8125b2",
+        "sensor_midi_sha256": "a7f5a344bbb22d3efd672a9271b27b106218aec28a4d3b53086af0ce38dac51f",
+        "gold_file": "x1.krn",
+        "gold_sha256": "4522a0d7ca5a2cf4dc7ef723cb7082a22ede9f31d0ad4e3210938880f1af02ba",
+        "output_directory": "outputs/sixth-v041-default/Case 1",
+        "source_type": "Transkun V2 (2.0.pt)",
+        "mode": "blind",
+        "search_candidates": 1,
+        "shortlist": [
+          {
+            "page": "https://noctavepiano.com/en/free-library/chopin-prelude-11-op-28/",
+            "sha256": "d8c97dc55f953d243a329ca591b4b79ce281997a8e19f673ca4d21b5a9101b20",
+            "overlap": 0.7422
+          }
+        ],
+        "performance_clock_attempts": [],
+        "performance_clock_applied": false,
+        "strict_written": {
+          "reference": 306,
+          "predicted": 309,
+          "matched": 281,
+          "precision": 0.9094,
+          "recall": 0.9183,
+          "f1": 0.9138
+        },
+        "acoustic": {
+          "reference": 313,
+          "predicted": 309,
+          "matched": 309,
+          "precision": 1.0,
+          "recall": 0.9872,
+          "f1": 0.9936
+        },
+        "playback_written": {
+          "reference": 306,
+          "predicted": 309,
+          "matched": 281,
+          "precision": 0.9094,
+          "recall": 0.9183,
+          "f1": 0.9138
+        },
+        "event_sha256": "a26ad5b1a7e4bbae1c8e61d36efc8404c24bac24d30fffcae5f1b93d33660fa7",
+        "performance_midi_sha256": "1ae8323db4c485b0966461835b5f90d1144b5058a1d05706a50b5edb509df24d",
+        "score_musicxml_sha256": "4fc96600ff8d6f1aaf41936becc2b47004a20c3de98458171559006d1f0acde9",
+        "score_pdf_sha256": "404d50429243f195258070dd2d3e10cfa004cd23539d42aba09ca648d042d5e1",
+        "pdf_pages": 1,
+        "pdf_page_pixel_sha256_at_96_dpi": [
+          "1f2f8445103f4232bee44e52ed087fcaa5930816d3040b1d3a5315cb0a51f3b3"
+        ],
+        "matching_040": {
+          "midi_bytes": true,
+          "verified_gold_bytes": true,
+          "complete_written_event_hash": true,
+          "all_written_scoring_fields": true,
+          "acoustic_counts": true,
+          "playback_metrics": true,
+          "pdf_page_count": true,
+          "each_pdf_page_pixel_hash": true
+        },
+        "elapsed_seconds": {
+          "input": 0.06,
+          "transcription": 16.59,
+          "notation": 16.27,
+          "pdf": 0.99
+        },
+        "reported_versions": {
+          "piano-scribe": "0.4.1",
+          "transkun": "2.0.1",
+          "duet-score": "0.1.0",
+          "music21": "9.9.2",
+          "rapidfuzz": "3.14.7",
+          "verovio": "6.4.1",
+          "yt-dlp": "2026.12.06"
+        }
+      },
+      {
+        "case": 2,
+        "recording": "Beethoven_Op027No1-02_003_20090916-SMD",
+        "duration_seconds": 176.0,
+        "source_wav_sha256": "049d7bdb5e037beae08bf9900f4ac1e072b29b82246371c63d7e7b81a85dcb53",
+        "sensor_midi_sha256": "904b356ba5f91d64beb50dfa25208364d2601c65959df28647343a03c35aafed",
+        "gold_file": "x2-corrected.tsv",
+        "gold_sha256": "a76c99c2b2fda2edc4d0bcc9d7904313d6b5539b6f25d162c4a417b70a91fb36",
+        "output_directory": "outputs/sixth-v041-default/Case 2",
+        "source_type": "Transkun V2 (2.0.pt)",
+        "mode": "blind",
+        "search_candidates": 0,
+        "shortlist": [],
+        "performance_clock_attempts": [],
+        "performance_clock_applied": false,
+        "strict_written": {
+          "reference": 820,
+          "predicted": 828,
+          "matched": 61,
+          "precision": 0.0737,
+          "recall": 0.0744,
+          "f1": 0.074
+        },
+        "acoustic": {
+          "reference": 838,
+          "predicted": 828,
+          "matched": 828,
+          "precision": 1.0,
+          "recall": 0.9881,
+          "f1": 0.994
+        },
+        "playback_written": {
+          "reference": 820,
+          "predicted": 828,
+          "matched": 61,
+          "precision": 0.0737,
+          "recall": 0.0744,
+          "f1": 0.074
+        },
+        "event_sha256": "351e2fa97af033a05ba9929b572b603307dfaf6b2c2644419c3b223d3464ce01",
+        "performance_midi_sha256": "2ad015d497f90fd7d77e7a9e905fbe756d0c1c3719c2fcd3903caa4ccb8bb060",
+        "score_musicxml_sha256": "f9006d18f79dc47844dd3f58761295314da7851b0e0eed35c2a8644a22b28a96",
+        "score_pdf_sha256": "eabb7dfaa6b513c53522ef9f6c7fbb5b3d251a779c20ff598d853d9fd00eeea2",
+        "pdf_pages": 2,
+        "pdf_page_pixel_sha256_at_96_dpi": [
+          "c531e5d39984f78b43a2b4fd856989d29d8016bd67375ead8398bad549f8410f",
+          "d6e5eebfec953ef781d84c0d6db4006a25d50b3258d0a3cfac2d8be57969ffbb"
+        ],
+        "matching_040": {
+          "midi_bytes": true,
+          "verified_gold_bytes": true,
+          "complete_written_event_hash": true,
+          "all_written_scoring_fields": true,
+          "acoustic_counts": true,
+          "playback_metrics": true,
+          "pdf_page_count": true,
+          "each_pdf_page_pixel_hash": true
+        },
+        "elapsed_seconds": {
+          "input": 0.21,
+          "transcription": 61.86,
+          "notation": 30.9,
+          "pdf": 1.7
+        },
+        "reported_versions": {
+          "piano-scribe": "0.4.1",
+          "transkun": "2.0.1",
+          "duet-score": "0.1.0",
+          "music21": "9.9.2",
+          "rapidfuzz": "3.14.7",
+          "verovio": "6.4.1",
+          "yt-dlp": "2026.12.06"
+        },
+        "as_registered_wrong_movement_written": {
+          "reference": 993,
+          "predicted": 828,
+          "matched": 33,
+          "precision": 0.0399,
+          "recall": 0.0332,
+          "f1": 0.0362
+        }
+      },
+      {
+        "case": 3,
+        "recording": "Rachmaninov_Op039No1_002_20090916-SMD",
+        "duration_seconds": 196.7,
+        "source_wav_sha256": "5a725611e394b4ccba74c5b01bce5e4454c42d79c78250554e065d856f6031e1",
+        "sensor_midi_sha256": "48f36e30911b07dccb2b2c663c7382f70ca35f92ff7a932673b81de6df07f5d9",
+        "gold_file": "x3.mxl",
+        "gold_sha256": "0df00b70712cc7f91fe081913f276060595662b135eec550eaeb64a52c6512db",
+        "output_directory": "outputs/sixth-v041-default/Case 3",
+        "source_type": "Transkun V2 (2.0.pt)",
+        "mode": "blind",
+        "search_candidates": 0,
+        "shortlist": [],
+        "performance_clock_attempts": [],
+        "performance_clock_applied": false,
+        "strict_written": {
+          "reference": 3006,
+          "predicted": 2956,
+          "matched": 876,
+          "precision": 0.2963,
+          "recall": 0.2914,
+          "f1": 0.2939
+        },
+        "acoustic": {
+          "reference": 3054,
+          "predicted": 2956,
+          "matched": 2938,
+          "precision": 0.9939,
+          "recall": 0.962,
+          "f1": 0.9777
+        },
+        "playback_written": {
+          "reference": 3006,
+          "predicted": 2956,
+          "matched": 876,
+          "precision": 0.2963,
+          "recall": 0.2914,
+          "f1": 0.2939
+        },
+        "event_sha256": "afe8099624ef4ebe5bf021a441d8b5f3f78ca2d6a23eee1f7cbaff2d1ff89a39",
+        "performance_midi_sha256": "828a43d0d140d889e434ef4c845f4c0bbc67530db8a8952dd90b23a126f835b1",
+        "score_musicxml_sha256": "d6e23aacdaff56f2cf5f1d11eb7711e7d2970c9ff7afc3692a1c32a2ded64c06",
+        "score_pdf_sha256": "efb25754ef15fda72b8815e45e69e3158c98ddfd140a701d7b65a93d04643278",
+        "pdf_pages": 8,
+        "pdf_page_pixel_sha256_at_96_dpi": [
+          "7bdf70a24b29f115061854373ec98c42dcd8120817877b230beb1ac11f2d740d",
+          "eda6a92c09bf476f321d68b5ce304a74041ee86be0e400ae03085186308bb009",
+          "5392eef0250ed49ed0f82d4cbb7b97bda59985a4324fa17b550df23f8a50cc79",
+          "6b87d2fd29fb8bad8eebbe5c42cfa9d9282145bbbc478e925c7ec27ac1a450d2",
+          "b50163126265f3ed20e09667873e24f4bac926364c09be81c960437e5906d1a9",
+          "3cccd5bfdf9d5fc063832e9aa116a211160eb71ca6f4b0c9e83d28a5078005e3",
+          "efe0f47d7b184a852f6e5461efbb0e8965d89d5c8f77cf695638892cdf6294e9",
+          "ddb3f9b4389a87e489b6f9af2058594c3339f075e175cf31f8a058162d643bc0"
+        ],
+        "matching_040": {
+          "midi_bytes": true,
+          "verified_gold_bytes": true,
+          "complete_written_event_hash": true,
+          "all_written_scoring_fields": true,
+          "acoustic_counts": true,
+          "playback_metrics": true,
+          "pdf_page_count": true,
+          "each_pdf_page_pixel_hash": true
+        },
+        "elapsed_seconds": {
+          "input": 0.06,
+          "transcription": 58.38,
+          "notation": 95.79,
+          "pdf": 3.82
+        },
+        "reported_versions": {
+          "piano-scribe": "0.4.1",
+          "transkun": "2.0.1",
+          "duet-score": "0.1.0",
+          "music21": "9.9.2",
+          "rapidfuzz": "3.14.7",
+          "verovio": "6.4.1",
+          "yt-dlp": "2026.12.06"
+        }
+      }
+    ],
+    "as_verified_three": {
+      "pieces": 3,
+      "macro_f1": 0.4272371282847868,
+      "micro": {
+        "reference": 4132,
+        "predicted": 4093,
+        "matched": 1218,
+        "precision": 0.2976,
+        "recall": 0.2948,
+        "f1": 0.2962
+      },
+      "works_at_or_above_99_percent": 0
+    },
+    "acoustic_three": {
+      "pieces": 3,
+      "macro_f1": 0.9884235192758294,
+      "micro": {
+        "reference": 4205,
+        "predicted": 4093,
+        "matched": 4075,
+        "precision": 0.9956,
+        "recall": 0.9691,
+        "f1": 0.9822
+      },
+      "works_at_or_above_99_percent": 2
+    },
+    "originally_correct_two": {
+      "pieces": 2,
+      "macro_f1": 0.6038411293203841,
+      "micro": {
+        "reference": 3312,
+        "predicted": 3265,
+        "matched": 1157,
+        "precision": 0.3544,
+        "recall": 0.3493,
+        "f1": 0.3518
+      },
+      "works_at_or_above_99_percent": 0
+    },
+    "as_registered_including_wrong_movement": {
+      "pieces": 3,
+      "macro_f1": 0.41464202690551694,
+      "micro": {
+        "reference": 4305,
+        "predicted": 4093,
+        "matched": 1190,
+        "precision": 0.2907,
+        "recall": 0.2764,
+        "f1": 0.2834
+      },
+      "works_at_or_above_99_percent": 0
+    }
   }
 }

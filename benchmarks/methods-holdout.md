@@ -50,3 +50,26 @@ git archive 701b6d11d1692d61ca5f7f8e7f65aa1209099fca src | tar -x -C .benchmark-
 python3 benchmarks/methods_reproduce.py .benchmark-cache/repro-040-src/src .benchmark-cache/methods-data outputs/repro-040 --rubato
 python3 benchmarks/methods_reproduce.py .benchmark-cache/repro-033-src/src .benchmark-cache/methods-data outputs/repro-033
 ```
+
+## 0.4.1 공개 후 재검증
+
+0.4.1 동결 커밋 `85b4b0cd64b6`에서 세 원본 WAV를 다시 실행했다. 개발팀이 세 작품과 0.4.0 성적을 확인한 뒤, 라벨 〈물의 요정〉의 특정 ASAP 판본에만 다른 연주들의 박 위치를 적용하는 기능을 추가했다. 이 세 곡은 0.4.1의 회귀 검증에 사용했으며, 새로 선정한 미공개 표본으로 세지 않았다. 세 곡의 검색 후보에는 해당 판본이 없어 이 기능의 적용은 0건이었다. [동결한 변경](../src/piano_scribe/performance_templates.py) · [원시 결과](methods-results.json)
+
+| 작품 | 0.4.0 기본 | 0.4.1 기본 | 일치 / 정답 / 출력 | 실제 PDF |
+|---|---:|---:|---:|---:|
+| 쇼팽 전주곡 Op. 28 No. 11 | 91.38% | 91.38% | 281 / 306 / 309 | 1쪽 |
+| 베토벤 소나타 Op. 27 No. 1, III | 7.40% | 7.40% | 61 / 820 / 828 | 2쪽 |
+| 라흐마니노프 회화적 연습곡 Op. 39 No. 1 | 29.39% | 29.39% | 876 / 3,006 / 2,956 | 8쪽 |
+
+기본 F1은 곡별 평균 42.72%, 전체 음표 합산 29.62%(1,218/4,132/4,093)이며 99% 이상은 0/3곡이었다. 0.4.0과 원음에서 검출한 MIDI 바이트, 독립 채점판, 인쇄 음표 사건, 박ㆍ음높이 일치 건수 및 각 쪽의 96dpi RGB 픽셀이 세 곡 모두 같았다. PDF 11쪽을 각 버전에서 다시 열고 렌더링했다. 0.4.1은 기본 옵션으로 수행했고 위 0.4.0의 Rubato·참조 끔·계보 제외 결과는 처음 측정한 값이다. [0.4.1 검증 데이터](methods-results.json)
+
+앞 절에서 확보한 동일한 음원으로 0.4.1의 기본 PDF 세 개만 재생성할 수 있다.
+
+```sh
+mkdir -p .benchmark-cache/repro-041-src
+git archive 85b4b0cd64b6c60157552c2eb4d4358a2c2fec85 src | tar -x -C .benchmark-cache/repro-041-src
+for n in 1 2 3; do
+  PYTHONPATH="$PWD/.benchmark-cache/repro-041-src/src" uv run --frozen python -m piano_scribe.cli \
+    ".benchmark-cache/methods-data/x${n}.wav" --title "Case ${n}" -o outputs/repro-041 --debug
+done
+```
