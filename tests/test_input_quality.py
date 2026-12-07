@@ -66,6 +66,24 @@ def test_rate_error_in_frame_timestamps_is_distinct_from_a_missing_packet(tmp_pa
     assert clock["decode_policy"] == "sample_clock"
 
 
+def test_audio_that_starts_after_the_video_keeps_its_timeline(tmp_path):
+    source = tmp_path / "late-track.mkv"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=size=16x16:duration=5:rate=10",
+                    "-itsoffset", "1.4", "-f", "lavfi", "-i", "sine=frequency=499:duration=3",
+                    "-c:v", "ffv1", "-c:a", "pcm_s16le", str(source)], check=True)
+    out = tmp_path / "model.wav"
+    for start, duration, expected_lead in [(0, None, 1.4), (0.7, 1.5, 0.7), (2., 1., 0)]:
+        report = {}
+        assert decode_audio(source, out, start, duration, quality=report) == pytest.approx(duration or 4.4, abs=0.002)
+        clock = report["presentation_clock"]
+        assert clock["leading_audio_offset_seconds"] == pytest.approx(expected_lead)
+        assert clock["decoded_zero_source_seconds"] == start
+        with wave.open(str(out)) as stream:
+            pcm = np.frombuffer(stream.readframes(stream.getnframes()), dtype="<i2")
+        first_sound = np.flatnonzero(abs(pcm) > 300)[0] / 44100
+        assert first_sound == pytest.approx(expected_lead, abs=0.002)
+
+
 def test_channel_polarity_can_change_during_a_dual_mono_edit(tmp_path):
     t = np.arange(88200) / 22050
     left = (4000 * np.sin(2 * np.pi * 440 * t)).astype("<i2")

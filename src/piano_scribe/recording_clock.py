@@ -62,11 +62,11 @@ def _waveform_match(target, ref, start, candidate, length):
     return float(np.median(scores)), int(np.median(np.array(offsets)[order]))
 
 
-def compare_recordings(input_wav: Path, reference_wav: Path, input_start: float = 0) -> dict:
+def compare_recordings(input_wav: Path, reference_wav: Path, input_start: float = 0, reference_start: float = 0) -> dict:
     """Return relative time evidence; never retime either recording."""
     target, ref = _samples(input_wav), _samples(reference_wav)
     report = {"status": "unverified", "anchors": [], "offset_convention": "input_minus_reference",
-              "input_start_seconds": input_start}
+              "input_start_seconds": input_start, "reference_start_seconds": reference_start}
     if min(len(target), len(ref)) < 6 * RATE:
         return report
     input_change, ref_change = _spectral_changes(target), _spectral_changes(ref)
@@ -96,7 +96,7 @@ def compare_recordings(input_wav: Path, reference_wav: Path, input_start: float 
             continue
         midpoint = width * HOP / 2
         anchors.append({"input_seconds": round((start * HOP + midpoint) / RATE + input_start, 5),
-                        "reference_seconds": round((position + midpoint) / RATE, 5),
+                        "reference_seconds": round((position + midpoint) / RATE + reference_start, 5),
                         "spectral_correlation": round(spectral, 3), "waveform_correlation": round(waveform, 3)})
     report["eligible_windows"] = eligible
     if len(anchors) < max(3, 0.6 * eligible):

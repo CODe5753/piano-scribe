@@ -130,6 +130,11 @@ def decode_audio(source: Path, wav_path: Path, start: float, duration: float | N
         warnings.append("좌우 채널을 합치면 피아노 소리가 상쇄되어 한 채널의 신호로 채보했습니다.")
     elif mix.get("cancelling_windows", 0) >= 2:
         warnings.append("일부 구간에서 좌우 채널을 합칠 때 소리가 약해집니다.")
+    source_onset = (stream.get("stream_start_seconds") or 0) - (stream.get("container_start_seconds") or 0)
+    leading = max(0., source_onset - start)
+    pad_lead = 0.050 <= leading <= 5.
+    clock["leading_audio_offset_seconds"] = round(leading, 6)
+    clock["decoded_zero_source_seconds"] = start if pad_lead else max(start, source_onset)
     clock["decode_policy"] = "sample_clock"
     if (clock.get("gap_count") and not clock["overlap_count"] and not clock["clock_divergence"]
             and clock["positive_gap_seconds"] <= 5):
@@ -137,12 +142,18 @@ def decode_audio(source: Path, wav_path: Path, start: float, duration: float | N
         # On a seek inside a known gap, the first decoded sample may start later.
         pad_start = any(e["at_source_seconds"] <= start < e["at_source_seconds"] + e["delta_seconds"]
                         for e in clock["events"])
-        first_pts = ":first_pts=0" if pad_start else ""
+        first_pts = ":first_pts=0" if pad_start or pad_lead else ""
         filters.append("aresample=async=1:min_hard_comp=0.05:max_soft_comp=0" + first_pts)
         clock["decode_policy"] = "fill_timestamp_gaps"
         warnings.append(f"오디오 타임스탬프의 빈 구간 {clock['gap_count']}곳을 무음으로 두어 이후 타건 시각을 보존했습니다.")
     elif clock["status"] == "discontinuities":
         warnings.append("오디오 타임스탬프가 불연속입니다. 재생 시각과 샘플 시각을 대조할 위치를 보고서에 기록했습니다.")
+    if pad_lead:
+        if clock["decode_policy"] != "fill_timestamp_gaps":
+            filters.append("aresample=first_pts=0")
+        warnings.append(f"컨테이너에서 오디오가 늦게 시작해 앞의 {leading:.3f}초를 무음으로 보존했습니다.")
+    elif leading > 5:
+        warnings.append(f"디코딩한 오디오의 시작 위치는 원본 시각 {source_onset:.3f}초입니다.")
     if clock.get("clock_divergence"):
         warnings.append("연속된 프레임의 재생 시각과 샘플 수 사이에 누적 차이가 있습니다. 채보에는 샘플 시각을 사용했습니다.")
     if filters:

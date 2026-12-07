@@ -114,8 +114,11 @@ def _work(args) -> Path:
                 other = args.timing_reference.expanduser().resolve()
                 comparison_wav = workspace / "timing-reference.wav"
                 try:
-                    decode_audio(other, comparison_wav, 0, None)
-                    clock = compare_recordings(wav, comparison_wav, args.start)
+                    reference_quality = {}
+                    decode_audio(other, comparison_wav, 0, None, quality=reference_quality)
+                    clock = compare_recordings(wav, comparison_wav,
+                                               input_quality["presentation_clock"]["decoded_zero_source_seconds"],
+                                               reference_quality["presentation_clock"]["decoded_zero_source_seconds"])
                 except (OSError, ValueError, subprocess.SubprocessError) as exc:
                     clock = {"status": "unavailable", "error": str(exc)}
                 clock["reference"] = str(other)
@@ -254,7 +257,7 @@ def main(argv=None) -> int:
     parser.add_argument("--meter", help="박자표 (3/4 또는 6/8 등)")
     parser.add_argument("--beat-scale", type=_beat_scale, help="추정한 악보의 박 길이 배율 (2, 1/2, 2/3 등). 루바토를 유지합니다.")
     refs = parser.add_mutually_exclusive_group()
-    refs.add_argument("--reference", type=Path, help="음열을 대조할 참조 MusicXML 파일 또는 폴더")
+    refs.add_argument("--reference", type=Path, help="음열을 대조할 MusicXML/MXL 또는 Humdrum KERN 파일이나 폴더")
     refs.add_argument("--no-reference", action="store_true", help="로컬 보관함과 공개 악보 검색을 끄고 연주만으로 채보")
     parser.add_argument("--start", type=_seconds, default=0.0, help="시작 시각, 초 또는 분:초")
     parser.add_argument("--duration", type=_seconds, help="변환할 구간의 길이, 초 또는 분:초")
