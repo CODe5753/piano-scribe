@@ -1,0 +1,145 @@
+"""Re-run the fixed YouTube, lossless and timing comparisons against a new installed build."""
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.parse import quote
+from urllib.request import urlopen
+
+import pikepdf
+from catalogue_evaluation import gold_events, sha256, verify_pdf
+from engraved_events import engraved_events
+from goldberg import MIDI_SHA256, gold
+from smd import metric_counts, pitchwise_matching, written_events
+
+from piano_scribe.recording_clock import compare_recordings
+
+HERE = Path(__file__).resolve().parent
+LOCK = json.loads((HERE / "field-input-lockbox.json").read_text())
+MASTER_NAME = "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 02 Variatio 1 a 1 Clav..flac"
+MASTER_URL = "https://archive.org/download/OpenGoldbergVariations/" + quote(MASTER_NAME)
+
+
+def artifact(cache, url, digest, name):
+    path = cache / name
+    if path.is_file() and sha256(path) == digest:
+        return path
+    with NamedTemporaryFile(dir=cache, delete=False) as target:
+        scratch = Path(target.name)
+        try:
+            with urlopen(url, timeout=40) as stream:
+                while block := stream.read(262144):
+                    target.write(block)
+            target.flush()
+            if sha256(scratch) != digest:
+                raise ValueError(f"Published digest differs for {url}")
+            os.replace(scratch, path)
+        finally:
+            scratch.unlink(missing_ok=True)
+    return path
+
+
+def run_case(root, name, source, notes, edition, *, score_only, timing_reference=None):
+    folder = root / name
+    row = {"title": name, "source": source, "edition_sha256": sha256(edition)}
+    try:
+        if not score_only:
+            command = [sys.executable, "-m", "piano_scribe.cli", source, "--title", name, "-o", str(root)]
+            if timing_reference:
+                command.extend(["--timing-reference", str(timing_reference)])
+            run = subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE)
+            folder = Path(run.stdout.strip().splitlines()[-1]).parent
+        report = json.loads((folder / "report.json").read_text())
+        if report["source"] != source:
+            raise ValueError(f"CLI report has a different input ({report['source']})")
+        pages = verify_pdf(folder / "score.pdf")
+        if pages != report["pdf_pages"]:
+            raise ValueError("Report and rendered page count differ")
+        written = written_events(folder / "score.musicxml", full_edition=True)[0]
+        count = len(pitchwise_matching(notes, written, 1/16))
+        row.update(score=metric_counts(len(notes), len(written), count), pages=pages,
+                   measures=report["notation"]["measures"], mode=report["notation"]["mode"],
+                   version=report["versions"]["piano-scribe"], output=str(folder),
+                   catalogue_source=(report["notation"].get("catalogue") or {}).get("source"),
+                   input_quality=report.get("input_quality"), pdf_sha256=sha256(folder / "score.pdf"),
+                   xml_sha256=sha256(folder / "score.musicxml"), midi_sha256=sha256(folder / "performance.mid"))
+        if edition.suffix == ".krn":
+            # The primary score above counts written bars. A secondary view lets
+            # readers distinguish unfolded repeats from pitch or beat mistakes.
+            try:
+                ref_playback = engraved_events(edition, True)
+                out_playback = engraved_events(folder / "score.musicxml", True)
+                matched = len(pitchwise_matching(ref_playback, out_playback, 1 / 16))
+                row["playback_order"] = metric_counts(len(ref_playback), len(out_playback), matched)
+            except (ValueError, KeyError, IndexError, RuntimeError) as exc:
+                row["playback_error"] = str(exc)
+    except (OSError, ValueError, KeyError, IndexError, pikepdf.PdfError, subprocess.CalledProcessError) as exc:
+        row.update(score=metric_counts(len(notes), 0, 0), pages=0, error=str(exc))
+    return row
+
+
+def time_controls(master, cache):
+    filters = {
+        "start_1.37s": "adelay=1370:all=1",
+        "clock_rate_44320_over_44100": "aresample=44100,asetrate=44320,aresample=44100",
+        "tempo_only_1.005": "atempo=1.005",
+        "insert_1s_at_55": ("asplit[a][b];[a]atrim=end=55,asetpts=PTS-STARTPTS[l];"
+                             "[b]atrim=start=55,asetpts=PTS-STARTPTS,adelay=1000:all=1[r];"
+                             "[l][r]concat=n=2:v=0:a=1"),
+        "cut_54_to_56": r"aselect=not(between(t\,54\,56)),asetpts=N/SR/TB",
+    }
+    results = {}
+    for name, effect in filters.items():
+        with NamedTemporaryFile(dir=cache, suffix=".flac") as variant:
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(master),
+                            "-af", effect, "-ar", "44100", variant.name], check=True)
+            results[name] = compare_recordings(Path(variant.name), master)
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("group", choices=["ragtime", "timing"])
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--json", required=True, type=Path)
+    parser.add_argument("--score-only", action="store_true", help="audit already rendered folders of the fixed titles")
+    parser.add_argument("--cache", type=Path, default=Path(".benchmark-cache/input-study"))
+    args = parser.parse_args()
+    args.cache.mkdir(exist_ok=True, parents=True)
+    args.output.mkdir(exist_ok=True, parents=True)
+    rows = []
+    data = {"register_sha256": sha256(HERE / "field-input-lockbox.json"), "recordings": rows}
+    if args.group == "ragtime":
+        for work in LOCK["works"]:
+            url = f"https://raw.githubusercontent.com/craigsapp/joplin/{LOCK['scores_commit']}/{work['score']}"
+            edition = artifact(args.cache, url, work["score_sha256"], Path(work["score"]).name)
+            notes = gold_events(edition, native_humdrum=True)
+            rows.append(run_case(args.output, work["title"], "https://www.youtube.com/watch?v=" + work["video"],
+                                 notes, edition, score_only=args.score_only))
+    else:
+        controls = LOCK["timing_controls"]
+        master = artifact(args.cache, MASTER_URL, controls["master_sha256"], "goldberg-master.flac").resolve()
+        edition = artifact(args.cache, "https://www.mutopiaproject.org/ftp/BachJS/BWV988/bwv-988-v01/bwv-988-v01.mid",
+                           MIDI_SHA256, "goldberg-mutopia.mid")
+        notes = gold(edition)
+        for title, media in [("Goldberg - studio FLAC", str(master)),
+                             ("Goldberg - studio YouTube", "https://www.youtube.com/watch?v=" + controls["probable_same_take"]),
+                             ("Goldberg - earlier YouTube", "https://www.youtube.com/watch?v=" + controls["known_different_take"])]:
+            rows.append(run_case(args.output, title, media, notes, edition, score_only=args.score_only,
+                                 timing_reference=master if media.startswith("https:") else None))
+        data["known_transforms"] = time_controls(master, args.cache)
+    scores = [row["score"] for row in rows]
+    data["macro_f1"] = sum(2 * s["matched"] / max(1, s["reference"] + s["predicted"]) for s in scores) / len(rows)
+    data["pooled"] = metric_counts(*(sum(s[k] for s in scores) for k in ("reference", "predicted", "matched")))
+    args.json.parent.mkdir(exist_ok=True, parents=True)
+    args.json.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    if any("error" in row for row in rows):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
