@@ -1,0 +1,18 @@
+{
+  "baseline": "ee3e2e600cb93b3fe7244febbebbe56e75e4aa85",
+  "primary_test": "Fresh official Nonesuch solo piano YouTube performances, unseen works. Run each URL with defaults before and after. Compare each final main PDF's MusicXML to the written heads of the separate Craig Sapp/KernScores edition, read via native Humdrum, normalize first attack, pitch + onset within 1/16 quarter note. Each work counts once; PDF failures count zero. No sensor MIDI for these videos. Never provide the grading editions as guides.",
+  "scores_commit": "ad0840eb97e89fac7e89a94325a3d7526b0dc200",
+  "score_repo": "https://github.com/craigsapp/joplin",
+  "works": [
+    {"title":"Joplin - Maple Leaf Rag","video":"Rad6UvoGHV8","pianist":"Joshua Rifkin","score":"kern/mapleleaf.krn","score_sha256":"7f6e1b6a9de6d8fec6d5b2863cd731c550e8d67de3ae4ad1d74eb96d88da236e"},
+    {"title":"Joplin - The Entertainer","video":"3Hp1Y8R_dCw","pianist":"Joshua Rifkin","score":"kern/entertainer.krn","score_sha256":"a9e35c08fc1c835a8bfa638732e5fb73b94d6e55cf72bb09e6c432a69121dd77"}
+  ],
+  "timing_controls": {
+    "master": "https://archive.org/details/OpenGoldbergVariations",
+    "track": "Kimiko Ishizaka - Variatio 1 a 1 Clav., 2012, original FLAC",
+    "master_sha256":"5c1bd5952691c2ebc8b5bdc0b47158df490ee8579b90977019db7fb59548b7ca",
+    "probable_same_take": "T7J_MHLgRt4",
+    "known_different_take": "8c8Bn0T4RFo",
+    "evidence": "Artist's 2011 pre-campaign uncut video precedes the January 2012 Teldex studio sessions. Confirm same-take claims using audio, not performer, title, duration or a tempo curve. Keep inconclusive results. Offset is input time minus master time. Do not infer upload drift from tempo alone."
+  }
+}
