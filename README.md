@@ -1,8 +1,8 @@
 # ![Piano Scribe](docs/assets/cover.png)
 
-[![Version 0.5.2](https://img.shields.io/badge/version-0.5.2-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
+[![0.6.0rc1 release candidate](https://img.shields.io/badge/version-0.6.0rc1-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
 
-**English** · [한국어](README.ko.md)
+**English** · [한국어](README.ko.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 Turn a solo piano performance into a two-staff score. Paste a YouTube link or open a local audio, video or performance MIDI file to get a printable A4 PDF, editable MusicXML and a performance MIDI with key strikes, velocities and pedal events.
 
@@ -50,6 +50,8 @@ uv run --frozen piano-scribe 'https://youtu.be/T7J_MHLgRt4'
 
 The CLI prints the PDF path. By default, scores are saved under `Piano Scribe/<title>/` in your Music folder. Use `-o` to choose a different parent directory or `--open` to launch your PDF viewer. Another run with the same title gets a numbered folder. On macOS you can also double-click **Piano Scribe.command** in Finder. Audio analysis runs locally. The first run that needs DuET downloads and caches about 428 MB of model weights. YouTube inputs and uncached public editions also require internet access.
 
+To check your installation offline, convert the included four-note MIDI to a one-page PDF. [Four-note installation check](docs/examples/README.md#four-note-installation-check)
+
 ## Working with a performance
 
 ```sh
@@ -81,7 +83,7 @@ Transkun detects the piano key strikes. Piano Scribe checks their sequence local
 
 | To… | Use… |
 | --- | --- |
-| Work from your own edition | `--reference` accepts a MusicXML, MXL or Humdrum KERN file or a directory. Store editions in `~/Music/Piano Scribe References/` for automatic matching. |
+| Work from your own edition | `--reference` accepts a MusicXML, MXL or Humdrum KERN file or a directory. Store editions in `Piano Scribe References/` inside your Music folder for automatic matching. |
 | Transcribe entirely from the performance | `--no-reference` disables both the public catalogue and your local reference library. |
 | Compare the timing of two releases of the same take | `--timing-reference 'master.flac'` compares waveform excerpts. The report records verified timing differences such as a start delay, drift or a local edit. |
 | Get a second interpretation from the audio | `--compare-rubato` writes `rubato.pdf` and `rubato.musicxml`. The first comparison downloads about 816 MB of additional model weights. |

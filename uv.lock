@@ -713,7 +713,7 @@ wheels = [
 
 [[package]]
 name = "piano-scribe"
-version = "0.5.2"
+version = "0.6.0rc1"
 source = { editable = "." }
 dependencies = [
     { name = "cairosvg", marker = "sys_platform != 'linux' and sys_platform != 'win32'" },

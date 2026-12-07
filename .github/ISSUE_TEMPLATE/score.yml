@@ -1,0 +1,36 @@
+name: Incorrect score or performance MIDI
+description: Report a wrong note, rhythm, repeat, staff assignment or printed passage.
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system, CPU architecture and Piano Scribe version
+      description: The output report.json lists the package version under versions. A Git commit also identifies a checkout.
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: Input and command
+      description: Give the input type and CLI options, including any reference edition, meter or tempo. A description of a private recording is sufficient.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where does the problem occur?
+      placeholder: "For example, 1:20–1:24 in the recording, page 2, bars 17–18 of score.pdf."
+    validations:
+      required: true
+  - type: textarea
+    id: passage
+    attributes:
+      label: What did you expect, and what did the program produce?
+      description: Identify the affected PDF, MusicXML or performance MIDI. For a repeat or a different edition, describe the passage you used for comparison.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional excerpt or diagnostics
+      description: A shareable source link, a minimal MIDI, a few bars or a redacted report.json excerpt can help reproduce the problem. Send only material you can redistribute and remove private paths, URLs and credentials.

@@ -1,0 +1,31 @@
+name: Pull request check
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: waveform-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  waveform:
+    name: Offline waveform to PDF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install FFmpeg and uv
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install uv==0.12.3
+      - name: Install the locked environment
+        run: uv sync --frozen --python 3.11
+      - name: Transcribe a local WAV and check the printed notes and PDF
+        run: |
+          sudo unshare --net -- runuser -u "$(id -un)" -- \
+            env PATH="$PWD/.venv/bin:$PATH" HF_HUB_OFFLINE=1 \
+            "$PWD/.venv/bin/python" -m pytest -q tests/test_transcription.py::test_waveform_to_printable_score

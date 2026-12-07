@@ -1,0 +1,37 @@
+name: Installation or conversion failure
+description: Report a setup error or a run that failed to produce a score.
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS on Apple Silicon
+        - Linux on x86-64
+        - Linux on ARM64
+        - Windows on x64
+        - Other (specify below)
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Operating system and software versions
+      description: Give the OS release and the Piano Scribe version or commit. If installation failed, git rev-parse --short HEAD identifies the checkout.
+      placeholder: Include uv, FFmpeg or Deno versions when the error mentions one of them.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: How did you reach the failure?
+      description: Give the command or launcher steps. For a conversion, say whether the input was YouTube, local audio or video, or MIDI. Replace private paths or URLs with placeholders.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: What happened?
+      description: Paste the first relevant error and a few surrounding lines. If the program exited silently, describe the last completed step and which files appeared.
+    validations:
+      required: true
