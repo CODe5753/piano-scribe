@@ -8,9 +8,11 @@ Piano Scribe 能把钢琴独奏转写成双行五线谱。输入 YouTube 链接�
 
 示例曲目是巴赫《哥德堡变奏曲》第一变奏。Piano Scribe 根据 Kimiko Ishizaka 2012 年的录音，参照 Noctave 以 OpenGoldberg 为底本编订的乐谱，自动生成了这份三页的 PDF。示例采用 CC BY 4.0 许可。[查看示例乐谱](docs/examples/goldberg-variation-1.pdf) · [录音、谱本与署名](docs/examples/README.md)
 
+想看看没有参考谱时的效果，可以听听 Kevin MacLeod 的《Promises to Keep》开头 40 秒，再对照程序仅凭这段录音生成的乐谱。[试听片段](docs/examples/promises-to-keep.mp3?raw=true) · [查看未经人工修改的乐谱](docs/examples/promises-to-keep.pdf) · [录音来源与复现步骤](docs/examples/README.md#promises-to-keep)
+
 ## 安装
 
-命令行工具支持 Apple 芯片 Mac、Linux（x86-64、ARM64）和 Windows x64。下文的 YouTube 示例在 macOS 和 Debian 12 ARM64 上都生成了三页 PDF。Ubuntu 24.04 x86-64 和 Windows Server 2022 x64 已在原生环境中验证了从本地文件生成 PDF 的流程。[各平台测试](https://github.com/CODe5753/piano-scribe/actions/workflows/platform-check.yml)
+命令行工具支持 Apple 芯片 Mac、Linux（x86-64、ARM64）和 Windows x64。这段巴赫录音的 YouTube 版本在 macOS 和 Debian 12 ARM64 上都生成了三页 PDF。Ubuntu 24.04 x86-64 和 Windows Server 2022 x64 已在原生环境中验证了从本地文件生成 PDF 的流程。[各平台测试](https://github.com/CODe5753/piano-scribe/actions/workflows/platform-check.yml)
 
 先按操作系统安装所需工具，再按下文步骤生成第一份乐谱。用 Git 获取项目代码，uv 配置 Python 3.11 环境，FFmpeg 解码音频。下载 YouTube 音频时还需要 Deno 运行 JavaScript。
 
@@ -45,13 +47,18 @@ winget install -e --id DenoLand.Deno
 git clone https://github.com/CODe5753/piano-scribe.git
 cd piano-scribe
 uv sync --frozen
-uv run --frozen piano-scribe 'https://youtu.be/T7J_MHLgRt4'
 ```
 
-转写本地录音时，把 `recital.wav` 换成录音文件的实际路径。
+下载第一变奏的 FLAC 文件，以 `goldberg-variation-1.flac` 为名保存到刚克隆的目录中。演奏者 Kimiko Ishizaka 已将这份录音贡献给公有领域。[下载 FLAC](https://archive.org/download/OpenGoldbergVariations/Kimiko%20Ishizaka%20-%20J.S.%20Bach-%20-Open-%20Goldberg%20Variations%2C%20BWV%20988%20%28Piano%29%20-%2002%20Variatio%201%20a%201%20Clav..flac) · [在 YouTube 试听](https://youtu.be/T7J_MHLgRt4) · [录音项目](https://opengoldbergvariations.org/)
 
 ```sh
-uv run --frozen piano-scribe 'recital.wav'
+uv run --frozen piano-scribe 'goldberg-variation-1.flac'
+```
+
+要转写 YouTube 视频，请将 `YOUTUBE_URL` 换成视频链接。下载前请确认平台条款和权利人的使用条件允许下载音频并按你的用途使用。[YouTube 服务条款](https://www.youtube.com/static?template=terms&hl=zh-CN)
+
+```sh
+uv run --frozen piano-scribe 'YOUTUBE_URL'
 ```
 
 转换完成后，终端会显示 PDF 的路径。默认保存位置是系统“音乐”文件夹下的 `Piano Scribe/<title>/`。用 `-o` 可另选输出目录，加上 `--open` 可自动打开 PDF。同一标题再次转换时，新的输出文件夹会自动编号。Mac 用户也可以在访达中双击 **Piano Scribe.command** 启动程序。
@@ -98,19 +105,19 @@ Transkun 识别演奏中的击键，Piano Scribe 按击键顺序在本机的谱�
 
 ## 校对乐谱
 
-即使识别出了弹的是哪个音、何时落键，记谱时仍可能把这个音放错拍点。校谱时，可以对照录音细听快速行进的内声部、三连音等连音符，以及速度伸缩明显的乐句。如果照着 PDF 弹出来的节奏和录音不同，可以在 `score.musicxml` 中调整节奏或小节线。
+快速乐句可能会漏记音符。遇到连音符或速度伸缩明显的乐句，音符也可能落在错误的拍点上。对照录音核对这些小节，再在 `score.musicxml` 中调整音高、节奏或小节线。
 
 演奏者可能会改变装饰音，或在反复时略改乐句。完整乐谱按实际演奏顺序展开，因此小节号有时与印刷版不同。基准测试分别考察击键识别是否准确、生成的乐谱与参考谱有多吻合。[评估方法与结果](benchmarks/README.md)
 
 ## 许可证与组件
 
-Piano Scribe 的原创代码可供查阅，代码及配套文档均采用 **PolyForm Noncommercial 1.0.0** 许可证。根据条款，可以出于非商业目的使用、修改和再分发。许可证列明的机构无论经费来源如何，均可使用。用本程序提供收费制谱服务须另行获得授权。生成乐谱的权利取决于曲目及所用谱本。[许可证全文](LICENSE) · [适用范围与第三方声明](licenses/Scope.md)
+Piano Scribe 的原创代码可供查阅，代码及配套文档均采用 **PolyForm Noncommercial 1.0.0** 许可证。根据条款，可以出于非商业目的使用、修改和再分发。许可证列明的机构无论经费来源如何，均可使用。用本程序提供收费制谱服务须另行获得授权。分享生成的乐谱前，请确认曲目及所用谱本的许可条件。[许可证全文](LICENSE) · [适用范围与第三方声明](licenses/Scope.md)
 
 yt-dlp 获取音频，FFmpeg 解码，Transkun 识别击键，DuET 和 music21 负责记谱，再由 Verovio 排版。生成 PDF 时，macOS 使用 Cairo 和 Quartz，Linux 和 Windows 使用随附的 Typst 引擎。[yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [Transkun](https://github.com/Yujia-Yan/Transkun) · [DuET](https://github.com/wei-zeng98/DuET) · [music21](https://github.com/cuthbertLab/music21) · [Verovio](https://github.com/rism-digital/verovio)
 
 - **Transkun V2** 的代码采用 MIT 许可证。2.0.1 发行包附带模型权重，未为权重单列许可证。[MIT 声明](licenses/Transkun.txt) · [上游发行包](https://pypi.org/project/transkun/2.0.1/)
 - **DuET** 的代码采用 MIT 许可证，模型权重采用 **CC BY-NC 4.0**。如需将权重用于商业用途，须另行取得许可。[代码许可证](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE) · [模型许可证](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE-MODEL)
 - **Rubato** 是可选组件。使用 `--compare-rubato` 可从同一段音频生成一份对照谱。首次使用时，uv 会在独立环境中安装指定版本的上游命令行工具，并下载约 816 MB 的模型权重。代码和模型权重均采用 AGPL-3.0。默认安装不含 Rubato。[Rubato 发行版](https://github.com/nctamer/rubato-transcription/releases/tag/v1) · [分发许可范围](licenses/Scope.md)
-- **谱本与标注**各有使用条款。源自 ASAP 的《水妖》（*Ondine*）节拍时间标注采用 CC BY-NC-SA 4.0。报告以及 MusicXML、PDF 的元数据均记录了参考谱本的署名。示例 PDF 和封面中的乐谱节选采用 CC BY 4.0 许可。[谱本许可声明](licenses/Score-catalogue.md) · [示例署名](docs/examples/README.md)
+- **谱本与标注**各有使用条款。源自 ASAP 的《水妖》（*Ondine*）节拍时间标注采用 CC BY-NC-SA 4.0。报告以及 MusicXML、PDF 的元数据均记录了参考谱本的署名。《哥德堡变奏曲》示例 PDF 和封面中的乐谱节选采用 CC BY 4.0 许可。[谱本许可声明](licenses/Score-catalogue.md) · [示例署名](docs/examples/README.md)
 
 运行 `uv run --frozen pytest -q` 即可执行回归测试。

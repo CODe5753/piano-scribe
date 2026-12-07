@@ -8,9 +8,11 @@
 
 예시 악보는 바흐 〈골드베르크 변주곡〉 제1변주입니다. 키미코 이시자카의 2012년 녹음을 Noctave의 OpenGoldberg 기반 판본과 대조해 세 쪽으로 채보했습니다. 이 악보는 CC BY 4.0으로 배포합니다. [예시 PDF](docs/examples/goldberg-variation-1.pdf) · [녹음·악보 출처와 이용 조건](docs/examples/README.md)
 
+참고 악보가 없을 때의 결과도 들어 보고 비교해 보세요. 케빈 매클라우드의 〈Promises to Keep〉 첫 40초를 음원만으로 채보했습니다. [40초 듣기](docs/examples/promises-to-keep.mp3?raw=true) · [수정 전 악보 PDF](docs/examples/promises-to-keep.pdf) · [출처와 재현 방법](docs/examples/README.md#promises-to-keep)
+
 ## 설치
 
-Apple Silicon Mac, Linux(x86-64·ARM64), Windows x64에서 사용할 수 있습니다. 아래 YouTube 예제로 macOS와 Debian 12 ARM64에서 각각 세 쪽짜리 PDF를 만들었습니다. Ubuntu 24.04 x86-64와 Windows Server 2022 x64에서는 로컬 파일을 PDF로 변환하는 과정을 자동으로 검사합니다. [플랫폼별 검사](https://github.com/CODe5753/piano-scribe/actions/workflows/platform-check.yml)
+Apple Silicon Mac, Linux(x86-64·ARM64), Windows x64에서 사용할 수 있습니다. 바흐 예제 녹음의 YouTube 버전으로 macOS와 Debian 12 ARM64에서 각각 세 쪽짜리 PDF를 만들었습니다. Ubuntu 24.04 x86-64와 Windows Server 2022 x64에서는 로컬 파일을 PDF로 변환하는 과정을 자동으로 검사합니다. [플랫폼별 검사](https://github.com/CODe5753/piano-scribe/actions/workflows/platform-check.yml)
 
 사용하는 운영체제에 맞게 도구를 설치한 뒤 ‘첫 악보 만들기’로 넘어가세요. Git으로 프로그램을 내려받고 uv로 Python 3.11 환경을 준비합니다. FFmpeg는 연주 파일에서 소리를 읽고, Deno는 YouTube 다운로드에 필요한 자바스크립트를 실행합니다.
 
@@ -45,13 +47,18 @@ winget install -e --id DenoLand.Deno
 git clone https://github.com/CODe5753/piano-scribe.git
 cd piano-scribe
 uv sync --frozen
-uv run --frozen piano-scribe 'https://youtu.be/T7J_MHLgRt4'
 ```
 
-가지고 있는 녹음을 채보하려면 `recital.wav` 대신 파일 경로를 넣으세요.
+아래 FLAC 파일을 방금 복제한 폴더에 `goldberg-variation-1.flac`이라는 이름으로 저장하세요. 키미코 이시자카가 퍼블릭 도메인으로 공개한 제1변주 녹음입니다. [FLAC 내려받기](https://archive.org/download/OpenGoldbergVariations/Kimiko%20Ishizaka%20-%20J.S.%20Bach-%20-Open-%20Goldberg%20Variations%2C%20BWV%20988%20%28Piano%29%20-%2002%20Variatio%201%20a%201%20Clav..flac) · [YouTube에서 듣기](https://youtu.be/T7J_MHLgRt4) · [녹음 프로젝트](https://opengoldbergvariations.org/)
 
 ```sh
-uv run --frozen piano-scribe 'recital.wav'
+uv run --frozen piano-scribe 'goldberg-variation-1.flac'
+```
+
+YouTube 영상을 채보하려면 `YOUTUBE_URL` 자리에 영상 링크를 넣으세요. 플랫폼 약관과 권리자가 정한 이용 조건이 음원 다운로드와 사용을 허용하는지 확인하세요. [YouTube 이용약관](https://www.youtube.com/static?template=terms&hl=ko)
+
+```sh
+uv run --frozen piano-scribe 'YOUTUBE_URL'
 ```
 
 악보는 기본적으로 음악 폴더의 `Piano Scribe/<title>/`에 저장되고, 터미널에 PDF 경로가 표시됩니다. `-o`로 저장할 상위 폴더를 지정할 수 있고, `--open`을 붙이면 완성된 PDF가 열립니다. 같은 제목으로 다시 실행하면 번호가 붙은 새 폴더에 저장합니다. macOS에서는 Finder에서 **Piano Scribe.command**를 더블클릭해 시작할 수도 있습니다.
@@ -100,19 +107,19 @@ uv run --frozen piano-scribe 'performance.mid' --meter 3/4 --bpm 110
 
 ## 생성된 악보 검토하기
 
-타건을 제대로 찾아도 음표가 다른 박에 적힐 수 있습니다. 빠르게 움직이는 내성, 잇단음표, 루바토가 있는 대목을 녹음과 대조해 보세요. PDF를 보며 연주한 리듬이 녹음과 다르게 들리면 `score.musicxml`에서 리듬이나 마디선을 고칠 수 있습니다.
+속주에서는 음이 빠질 수 있고, 잇단음표나 루바토가 있는 대목에서는 음표가 다른 박에 놓일 수 있습니다. 해당 마디를 녹음과 대조해 보고 `score.musicxml`에서 음높이, 리듬, 마디선을 고치세요.
 
 연주자는 같은 구절이 돌아왔을 때 꾸밈음이나 몇몇 음을 바꿔 치기도 합니다. 전곡 악보에는 반복한 구간을 연주 순서대로 풀어 적으므로 인쇄 판본과 마디 번호가 다를 수 있습니다. 평가에서는 타건을 얼마나 잘 찾아냈는지와 채보 결과가 기준 판본과 얼마나 일치하는지를 따로 측정합니다. [평가 방법과 결과](benchmarks/README.md)
 
 ## 라이선스와 구성 요소
 
-이 프로젝트에서 직접 작성한 코드와 문서는 **PolyForm Noncommercial 1.0.0** 조건으로 제공합니다. 약관에 따라 비상업적으로 사용·수정·재배포할 수 있으며, 약관에 명시된 기관은 재원에 관계없이 사용할 수 있습니다. 유료 채보 서비스에 쓰려면 별도 허락이 필요합니다. 완성된 악보의 이용 조건은 곡과 채보에 쓴 판본에 따라 달라집니다. [라이선스 전문](LICENSE) · [적용 범위와 외부 권리 고지](licenses/Scope.md)
+이 프로젝트에서 직접 작성한 코드와 문서는 **PolyForm Noncommercial 1.0.0** 조건으로 제공합니다. 약관에 따라 비상업적으로 사용·수정·재배포할 수 있으며, 약관에 명시된 기관은 재원에 관계없이 사용할 수 있습니다. 유료 채보 서비스에 쓰려면 별도 허락이 필요합니다. 완성된 악보를 공유할 때는 곡과 채보에 쓴 판본의 이용 조건을 확인하세요. [라이선스 전문](LICENSE) · [적용 범위와 외부 권리 고지](licenses/Scope.md)
 
 YouTube 음원은 yt-dlp로 내려받고 FFmpeg로 디코딩합니다. Transkun이 타건을 검출하고, DuET와 music21이 기보를 맡습니다. Verovio로 악보를 조판한 뒤 macOS에서는 Cairo와 Quartz로, Linux와 Windows에서는 함께 설치되는 Typst로 PDF를 만듭니다. [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [Transkun](https://github.com/Yujia-Yan/Transkun) · [DuET](https://github.com/wei-zeng98/DuET) · [music21](https://github.com/cuthbertLab/music21) · [Verovio](https://github.com/rism-digital/verovio)
 
 - **Transkun V2** 코드에는 MIT 라이선스가 적용됩니다. 2.0.1 배포본에는 모델 가중치가 들어 있으며 가중치 전용 라이선스는 명시돼 있지 않습니다. [MIT 고지](licenses/Transkun.txt) · [배포본](https://pypi.org/project/transkun/2.0.1/)
 - **DuET** 코드는 MIT, 모델 가중치는 **CC BY-NC 4.0**입니다. 가중치를 상업적으로 쓰려면 별도 허락을 받아야 합니다. [코드 라이선스](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE) · [모델 라이선스](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE-MODEL)
 - **Rubato**는 비교용 악보를 만드는 선택 기능입니다. `--compare-rubato`를 처음 쓸 때 uv가 지정된 버전의 공식 CLI를 별도 환경에 설치하고 모델 가중치를 내려받습니다. 코드와 가중치에는 AGPL-3.0이 적용됩니다. [Rubato 배포 조건](https://github.com/nctamer/rubato-transcription/releases/tag/v1) · [배포 조건의 범위](licenses/Scope.md)
-- **판본과 주석**은 자료마다 이용 조건이 다릅니다. ASAP 자료에서 파생한 라벨 〈물의 요정〉의 박 위치 정보에는 CC BY-NC-SA 4.0이 적용됩니다. 사용한 판본의 출처는 보고서와 MusicXML·PDF 문서 속성에 기록합니다. 예시 PDF와 표지에 실린 악보 발췌는 CC BY 4.0입니다. [판본별 고지](licenses/Score-catalogue.md) · [예시 악보 출처](docs/examples/README.md)
+- **판본과 주석**은 자료마다 이용 조건이 다릅니다. ASAP 자료에서 파생한 라벨 〈물의 요정〉의 박 위치 정보에는 CC BY-NC-SA 4.0이 적용됩니다. 사용한 판본의 출처는 보고서와 MusicXML·PDF 문서 속성에 기록합니다. 골드베르크 변주곡 PDF와 표지에 실린 악보 발췌는 CC BY 4.0입니다. [판본별 고지](licenses/Score-catalogue.md) · [예시 악보 출처](docs/examples/README.md)
 
 전체 회귀 검사는 `uv run --frozen pytest -q`로 실행하세요.
