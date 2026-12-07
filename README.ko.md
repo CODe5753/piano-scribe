@@ -1,6 +1,6 @@
 # ![Piano Scribe](docs/assets/cover.png)
 
-[![Version 0.5.1](https://img.shields.io/badge/version-0.5.1-326B59)](benchmarks/release-051.md) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![macOS on Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-24292F?logo=apple&logoColor=white)](pyproject.toml)
+[![Version 0.5.2](https://img.shields.io/badge/version-0.5.2-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![macOS on Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-24292F?logo=apple&logoColor=white)](pyproject.toml) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
 
 [English](README.md) · **한국어**
 
@@ -20,45 +20,45 @@ uv sync --frozen
 uv run --frozen piano-scribe 'https://youtu.be/T7J_MHLgRt4' --open
 ```
 
-완료하면 PDF가 열립니다. 기본 저장 위치는 `~/Music/Piano Scribe/곡 제목/`이며 같은 제목을 다시 변환하면 새 폴더에 번호가 붙습니다. 다음부터는 Finder에서 **Piano Scribe.command**를 더블클릭해 링크를 붙여 넣고 Return을 눌러도 됩니다. 처음 DuET로 기보할 때는 모델 가중치 약 428MB를 내려받아 캐시합니다.
+완료하면 PDF가 열립니다. 기본 저장 위치는 `~/Music/Piano Scribe/<title>/`이며 `-o`로 상위 폴더를 지정할 수 있습니다. 같은 제목을 다시 변환하면 새 폴더에 번호가 붙습니다. 다음부터는 Finder에서 **Piano Scribe.command**를 더블클릭해 링크를 붙여 넣고 Return을 눌러도 됩니다. 음향 분석은 Mac에서 진행합니다. 처음 DuET로 기보할 때는 모델 가중치 약 428MB를 내려받아 캐시합니다. YouTube 음원과 아직 캐시되지 않은 공개 판본을 받으려면 인터넷에 연결해야 합니다.
 
-## 필요한 부분만 채보하기
+## 연주 파일로 채보하기
 
 ```sh
 # 로컬 녹음의 1분 20초부터 30초만 변환
-uv run --frozen piano-scribe '연주.m4a' --start 1:20 --duration 30 --title '빠른 악절'
+uv run --frozen piano-scribe 'recital.m4a' --start 1:20 --duration 30 --title 'Excerpt'
 
 # 가진 악보를 해당 연주의 기보 기준으로 사용
-uv run --frozen piano-scribe '연주.wav' --reference '내 악보.musicxml'
+uv run --frozen piano-scribe 'recital.wav' --reference 'my-edition.musicxml'
 
 # 저장해 둔 타건으로 고정 템포와 박자표를 지정해 다시 기보
 uv run --frozen piano-scribe 'performance.mid' --meter 3/4 --bpm 110
 ```
 
-루바토가 있는 연주는 기본 설정에서 시작하세요. 음가가 전체적으로 절반 또는 두 배로 적혔다면 저장한 MIDI에 `--beat-scale 2` 또는 `--beat-scale 1/2`를 적용해 재기보할 수 있습니다. 결과 상위 폴더는 `-o`로 지정합니다. 실행할 수 있는 전체 옵션은 `uv run --frozen piano-scribe --help`에서 확인할 수 있습니다.
+루바토가 있는 연주는 기본 설정에서 시작하세요. 음가가 전체적으로 절반 또는 두 배로 적혔다면 저장한 MIDI에 `--beat-scale 2` 또는 `--beat-scale 1/2`를 적용해 재기보할 수 있습니다. 전체 옵션은 `uv run --frozen piano-scribe --help`에서 확인할 수 있습니다.
 
 ## 결과 파일
 
 | 파일 | 용도 |
 | --- | --- |
-| `score.pdf` | 양손 보표, 마디, 페달 기호가 있는 인쇄용 A4 악보 |
+| `score.pdf` | 양손 보표, 마디, 페달 기호가 있는 인쇄용 A4 전곡 악보. 반복할 때 달라진 연주도 포함 |
 | `score.musicxml` | 음높이·음가·성부·손 배치와 마디선을 편집할 악보 |
 | `performance.mid` | 검출한 타건의 시각·세기·건반 해제와 페달을 재생하거나 다시 기보할 MIDI |
 | `report.json` | 입력 구간, 사용한 판본과 엔진, 음표 수, 각 단계의 소요 시간, 검토할 구간 |
-| `practice.pdf` · `practice.musicxml` | 반복할 때 연주가 달라진 경우, 원래 마디의 첫 연주를 한 번씩 모아 만든 연습보 |
+| `practice.pdf` · `practice.musicxml` | 일치한 판본의 반복 구간에서 연주가 달라진 경우, 각 마디를 처음 연주한 부분만 모아 만든 연습보 |
 
 ## 판본과 녹음 대조
 
-기본 설정은 Transkun으로 타건을 검출하고, Mac에서 건반의 순서를 3,735개 공개 판본의 색인과 대조합니다. 일치하는 판본을 찾으면 실제 연주에서 확인된 음에 그 판본의 박·음가·보표를 적용합니다. 덧붙인 꾸밈음이나 반복할 때 달라진 음은 연주대로 적습니다. 판본이 없는 자작곡과 편곡은 DuET로 박과 성부를 추정합니다. 연주자가 친 타건과 한 건반을 여러 성부가 공유해 인쇄한 음머리 수는 다를 수 있습니다. [판본의 출처·라이선스](licenses/Score-catalogue.md) · [반복과 귀환의 처리](benchmarks/printed-returns.md)
+기본 설정은 Transkun으로 타건을 검출하고, Mac에서 건반의 순서를 3,735개 공개 판본의 색인과 대조합니다. 일치하는 판본을 찾으면 실제 연주에서 확인된 음에 그 판본의 박·음가·보표를 적용합니다. 덧붙인 꾸밈음이나 반복할 때 달라진 음은 연주대로 적습니다. 자작곡이나 편곡처럼 일치하는 판본이 없으면 DuET로 연주에서 박·성부·보표 배치를 추정합니다. 두 성부가 한 건반을 공유하면 타건 한 번에 음머리 두 개가 인쇄되기도 합니다. [판본의 출처·라이선스](licenses/Score-catalogue.md) · [반복과 귀환의 처리](benchmarks/printed-returns.md)
 
 | 상황 | 사용할 기능 |
 | --- | --- |
 | 특정 판본으로 연습할 때 | `--reference`로 MusicXML·MXL·Humdrum KERN 파일이나 폴더 지정. `~/Music/Piano Scribe References/`에 보관하면 자동 검색 |
 | 공개 판본과 로컬 보관함을 끌 때 | `--no-reference`로 연주에서 직접 기보 |
-| 같은 테이크의 다른 발매본과 시각을 비교할 때 | `--timing-reference '같은 연주의 원본.flac'`로 파형을 대조. 확인된 시작 지연·누적 차이·국소 편집을 보고서에 기록 |
+| 같은 테이크의 다른 발매본과 시각을 비교할 때 | `--timing-reference 'master.flac'`로 구간별 파형을 대조. 확인된 시작 지연·누적 차이·국소 편집을 보고서에 기록 |
 | 다른 모델의 해석을 볼 때 | 오디오에 `--compare-rubato`를 추가해 `rubato.pdf`와 `rubato.musicxml` 생성. 첫 실행 때 가중치 약 816MB 다운로드 |
 
-## 복잡한 연주의 정확도
+## 정확도와 검토할 구간
 
 0.5.1에서 실제 전곡 28개 녹음, 26작품을 검증해 주 PDF 28개, 189쪽을 확인했습니다. 아래는 독립 채점판의 같은 건반·시작박과 일치한 음표의 F1입니다. 첫 음을 맞춘 뒤 4분음표의 ±1/16을 허용하고 작품마다 같은 비중을 줬습니다. 두 수치는 같은 기본 악보를 서로 다른 도구로 읽은 결과입니다. [평가 방법과 결과](benchmarks/release-051.md) · [곡별 분자·분모와 파일 해시](benchmarks/release-051-results.json)
 
@@ -67,16 +67,19 @@ uv run --frozen piano-scribe 'performance.mid' --meter 3/4 --bpm 110
 | music21 · 내보낸 MusicXML | 57.97% | 66.41% | 3/26작품 |
 | Verovio · PDF 조판기의 타임맵 | 36.57% | 43.29% | 2/26작품 |
 
-라벨 〈물의 요정〉 세 녹음은 모두 95마디·16쪽으로 변환됐습니다. 독립판 기준 평균은 music21 35.71%, Verovio 43.60%였습니다. 입력판과 채점판이 같은 36음을 0.75박 다른 위치에 적은 구절도 있었습니다. 이처럼 빠른 내성, 여러 성부가 공유하는 건반, 루바토와 카덴차는 들어 보며 교정할 필요가 있습니다. [〈물의 요정〉 마디별 진단](benchmarks/ondine-audit-05.md) · [코덱·패킷 누락·채널 위상 실험](benchmarks/input-stress.md) · [새 작품으로 측정한 결과](benchmarks/README.md)
+Disklavier 건반 센서가 있는 14개 녹음에서 검출한 음높이와 타건 시각(±50ms)의 F1은 **99.01%**였습니다. 건반을 뗀 시각까지 평가하면 **75.69%**였습니다. 이 타건을 악보의 리듬으로 옮기는 단계에서 정확도가 더 낮아집니다. [센서 타건 대조 결과](benchmarks/broader_notation.md) · [코덱·패킷 누락·채널 위상 실험](benchmarks/input-stress.md)
 
-## 사용한 프로젝트와 라이선스
+라벨 〈물의 요정〉 세 녹음은 모두 95마디·16쪽으로 변환됐습니다. 독립판을 기준으로 한 music21 F1은 **34.71~36.43%**, 평균 **35.71%**였습니다. Verovio 평균은 **43.60%**였습니다. 안내판과 채점판에서 28번째 마디의 길이가 달라 이후 구절의 시작박이 어긋났습니다. 두 판본의 같은 36음이 0.75박을 옮기자 모두 맞아떨어진 구절도 있습니다. 이 녹음에는 건반 센서 자료가 없어 개별 타건의 검출 여부를 확인할 수 없습니다. 인쇄 전에는 빠른 내성, 꾸밈음, 반복, 성부가 겹치는 구간, 루바토와 카덴차를 녹음과 대조해 보세요. [〈물의 요정〉 마디별 진단](benchmarks/ondine-audit-05.md) · [평가 방법과 검증 자료](benchmarks/README.md)
 
-Piano Scribe 자체 소스 코드에 적용할 프로젝트 라이선스는 아직 지정되지 않았습니다. 아래는 구성 요소별 이용 조건입니다.
+## 라이선스와 구성 요소
 
-음원 입력에는 yt-dlp와 FFmpeg, 피아노 타건 검출에는 Transkun, 기보에는 DuET와 music21, PDF 조판에는 Verovio를 사용합니다. [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [Transkun](https://github.com/Yujia-Yan/Transkun) · [DuET](https://github.com/wei-zeng98/DuET) · [music21](https://github.com/cuthbertLab/music21) · [Verovio](https://github.com/rism-digital/verovio)
+Piano Scribe가 작성한 코드와 함께 제공하는 자체 문서에는 **PolyForm Noncommercial 1.0.0**을 적용합니다. 약관에 따라 비상업적 사용·수정·재배포가 가능하며, 약관에 열거된 기관의 사용은 재원과 관계없이 허용됩니다. 유료 채보 서비스에 사용하려면 별도 허락이 필요합니다. 생성된 악보의 이용 조건은 곡과 사용한 판본에 따라 달라집니다. [라이선스 전문](LICENSE) · [적용 범위와 외부 권리 고지](licenses/Scope.md)
 
-- **Transkun**은 MIT 코드 고지를 포함합니다. 사용한 2.0.1 배포본에는 가중치 전용 라이선스가 별도로 명시되어 있지 않습니다. [MIT 고지](licenses/Transkun.txt) · [배포본](https://pypi.org/project/transkun/2.0.1/)
-- **DuET** 코드는 MIT, 모델 가중치는 **CC BY-NC 4.0**입니다. 이 가중치를 상업적으로 사용하려면 별도 권한이 필요합니다. [코드 라이선스](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE) · [모델 라이선스](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE-MODEL)
-- 선택 기능인 **Rubato**의 코드와 가중치는 AGPL-3.0입니다. 사용한 악보의 권리·저작자·판본은 각 파일의 조건을 따르며, 선택된 판본의 크레딧은 보고서·MusicXML·PDF 문서 속성에 기록합니다. [Rubato 배포 조건](https://github.com/nctamer/rubato-transcription/releases/tag/v1) · [판본별 고지](licenses/Score-catalogue.md)
+음원 입력과 디코딩에는 yt-dlp와 FFmpeg, 타건 검출에는 Transkun, 기보에는 DuET와 music21, PDF 조판에는 Verovio를 사용합니다. [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [Transkun](https://github.com/Yujia-Yan/Transkun) · [DuET](https://github.com/wei-zeng98/DuET) · [music21](https://github.com/cuthbertLab/music21) · [Verovio](https://github.com/rism-digital/verovio)
 
-개발 환경에서 회귀 검사를 실행하려면 `uv run --frozen pytest -q`를 사용하세요.
+- **Transkun V2** 코드는 MIT입니다. 2.0.1 배포본에는 가중치 전용 라이선스가 별도로 명시되어 있지 않습니다. [MIT 고지](licenses/Transkun.txt) · [배포본](https://pypi.org/project/transkun/2.0.1/)
+- **DuET** 코드는 MIT입니다. 모델 가중치는 **CC BY-NC 4.0**이며 상업적 사용에는 별도 허락이 필요합니다. [코드 라이선스](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE) · [모델 라이선스](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE-MODEL)
+- **Rubato**는 `--compare-rubato`로 음원에서 두 번째 비교 악보를 생성합니다. 처음 사용할 때 uv가 지정된 버전의 공식 CLI를 별도 환경에 준비하고 약 816 MB의 모델 가중치를 내려받습니다. Rubato 코드와 가중치는 AGPL-3.0이며, 기본 설치에서는 Rubato를 제외합니다. [Rubato 배포 조건](https://github.com/nctamer/rubato-transcription/releases/tag/v1) · [배포 조건의 범위](licenses/Scope.md)
+- **판본과 주석**은 각 자료의 조건을 따릅니다. ASAP에서 파생된 〈물의 요정〉 박자 자료는 CC BY-NC-SA 4.0입니다. 보고서·MusicXML·PDF 문서 속성에 판본 크레딧을 기록합니다. 샘플 PDF와 표지에 사용한 악보 발췌에는 CC BY 4.0이 적용됩니다. [판본별 고지](licenses/Score-catalogue.md) · [예제 크레딧](docs/examples/README.md)
+
+회귀 검사는 `uv run --frozen pytest -q`로 실행할 수 있습니다.

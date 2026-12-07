@@ -41,7 +41,7 @@ Sync Toolbox 1.4.2의 전곡 오디오–악보 예제를 적용했다. 녹음�
 
 ```sh
 uv run --frozen python -m rubato.cli rubato-v1.ckpt piece.wav --mode score --device mps --slots 5 --enc-batch 2 --threads 2 --out-dir predicted
-uv run --frozen python benchmarks/audio_to_score_trial.py render predicted/piece.score.txt performance.mid output
+uv run --frozen --with "rubato-transcription @ git+https://github.com/nctamer/rubato-transcription.git@3aa170555dc36d6c6265a0a589e7ef3cd4f15773" python benchmarks/audio_to_score_trial.py render predicted/piece.score.txt performance.mid output
 uv run --with mir-eval --with remotezip python benchmarks/audio_to_score_trial.py grade independent.musicxml output
 uv run --frozen python benchmarks/audio_score_guidance.py piece.wav performance.mid supplied-asap.musicxml sync-output
 ```

@@ -225,7 +225,8 @@ def _work(args) -> Path:
         }
         if comparison is not None:
             report["rubato_comparison"] = comparison
-            report["versions"]["rubato-transcription"] = version("rubato-transcription")
+            if comparison.get("version"):
+                report["versions"]["rubato-transcription"] = comparison["version"]
         if input_quality is not None:
             report["input_quality"] = input_quality
         (result / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
