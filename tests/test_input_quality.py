@@ -1,5 +1,8 @@
 import subprocess
 import wave
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 
 import numpy as np
 import pytest
@@ -95,7 +98,8 @@ def test_recording_clock_requires_same_waveform_and_keeps_excerpt_origin(tmp_pat
     assert compare_recordings(other, master)["status"] == "unverified"
 
 
-def test_missing_youtube_fragments_retry_with_clean_direct_output(tmp_path, monkeypatch):
+@pytest.mark.parametrize("message", ["fragment 4 not found", "HTTP Error 404: File not found. Giving up after 3 retries"])
+def test_missing_youtube_fragments_retry_with_clean_direct_output(tmp_path, monkeypatch, message):
     from yt_dlp.utils import DownloadError
 
     attempts = []
@@ -113,7 +117,7 @@ def test_missing_youtube_fragments_retry_with_clean_direct_output(tmp_path, monk
         def extract_info(self, url, download):
             assert self.options["skip_unavailable_fragments"] is False
             if len(attempts) == 1:
-                raise DownloadError("fragment 4 not found, unable to continue")
+                raise DownloadError(message)
             return {"id": "8c8Bn0T4RFo", "format_id": "251"}
 
         def prepare_filename(self, info):
@@ -126,3 +130,41 @@ def test_missing_youtube_fragments_retry_with_clean_direct_output(tmp_path, monk
     assert attempts[0]["outtmpl"] != attempts[1]["outtmpl"]
     assert "[protocol=https]" in attempts[1]["format"]
     assert retrieved.delivery["retried_as_direct_file"] is True
+
+
+def test_native_downloader_recovers_an_intact_alternative_after_a_missing_middle_fragment(tmp_path, monkeypatch):
+    from yt_dlp import YoutubeDL
+
+    public = tmp_path / "public"
+    public.mkdir()
+    media = public / "whole.m4a"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=duration=4", "-c:a", "aac", str(media)],
+                   check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-i", str(media), "-c:a", "copy", "-hls_time", "1",
+                    "-hls_playlist_type", "vod", str(public / "stream.m3u8")], check=True)
+    (public / "stream1.ts").unlink()
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=public))
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_port}/"
+
+    class LocalFormats(YoutubeDL):
+        # Only the host's format listing is supplied. The downloader, retry,
+        # HTTP responses and file publication use the installed yt-dlp.
+        def extract_info(self, url, download=True, **kwargs):
+            shared = {"vcodec": "none", "acodec": "aac", "ext": "m4a"}
+            return self.process_ie_result({"id": "fixture", "title": "Fixture", "extractor": "generic",
+                                           "extractor_key": "Generic", "formats": [
+                dict(shared, url=base + "whole.m4a", protocol="https", format_id="whole", preference=0),
+                dict(shared, url=base + "stream.m3u8", protocol="m3u8_native", format_id="hls", preference=10),
+            ]}, download=download)
+
+    monkeypatch.setattr("yt_dlp.YoutubeDL", LocalFormats)
+    try:
+        result = acquire("https://youtu.be/8c8Bn0T4RFo", tmp_path)
+        assert result.delivery["retried_as_direct_file"] and result.delivery["format_id"] == "whole"
+        assert result.path.read_bytes() == media.read_bytes()
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()

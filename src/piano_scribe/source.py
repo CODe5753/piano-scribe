@@ -78,6 +78,7 @@ def acquire(value: str, directory: Path) -> Source:
         "skip_unavailable_fragments": False,
         "logtostderr": True,
     }
+    first_failure = ""
     for direct in (False, True):
         if direct:
             # A different format must never resume the failed format's .part file.
@@ -90,8 +91,10 @@ def acquire(value: str, directory: Path) -> Source:
                 path = Path(client.prepare_filename(info))
             break
         except DownloadError as exc:
-            if direct or "fragment" not in str(exc).lower():
-                raise ValueError(f"YouTube 오디오를 받지 못했습니다. {exc}") from exc
+            if direct:
+                raise ValueError(f"YouTube 오디오를 받지 못했습니다. 첫 다운로드 오류 · {first_failure}\n단일 파일 오류 · {exc}") from exc
+            # Native HLS can raise a plain HTTP error when a fragment is missing.
+            first_failure = str(exc)
     if not path.is_file():
         raise ValueError("YouTube 다운로드가 완료되지 않았습니다.")
     delivery = {key: info.get(key) for key in
