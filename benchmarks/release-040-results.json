@@ -1,0 +1,674 @@
+{
+  "release": "0.4.0",
+  "source_commit": "76674ac87a0be2f09176ac79b61dbcd3e216ebac",
+  "catalogue_sha256": "5774f84d3987650875377fa2754831edb6ac63ce77e603ab7fcd7031a1619504",
+  "metric": "one-to-one matching of pitch and written onset within one sixteenth of a quarter note, whole piece, first attack aligned",
+  "historical_protocol": "11 previously examined SMD works, both conditions replay the frozen Transkun performance MIDI from the historical waveform runs. Every PDF was regenerated and checked. Gold and MIDI hashes must equal release-033-results.json.",
+  "historical_recordings": [
+    {
+      "key": "etude10-3",
+      "recording": "Chopin_Op010-03_007_20100611-SMD",
+      "gold_sha256": "a374d83beaf5353e851f2cb054655c015a382f1458b091c86ae93514eef155c9",
+      "detected_midi_sha256": "3b229f10bbc2044e0ad2e69b216d8d321f5eb0280576eb1dc4857591fd306021",
+      "default": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "ASAP",
+          "title": "Chopin/Etudes op 10/3",
+          "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Chopin/Etudes_op_10/3/xml_score.musicxml",
+          "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Chopin/Etudes_op_10/3/xml_score.musicxml",
+          "sha256": "55e93fedc14e0fd70557d71b81e679a05188955800456e3a3cd88283f9114001",
+          "license": "CC BY-NC-SA 4.0",
+          "credit": "ASAP v1.2 · F. Foscarin, A. McLeod, P. Rigaux, F. Jacquemard & M. Sakai"
+        },
+        "pages": 4,
+        "output": "outputs/accuracy-v040/historical/default/etude10-3",
+        "score": {
+          "matched": 1792,
+          "reference": 1925,
+          "predicted": 1846
+        },
+        "pdf_sha256": "5955f264589b0cc949ae45e1e162e0af7f3d8f0d4a7c46ce151c3297f86ae072",
+        "xml_sha256": "34b3524d144cd00fd0a803c19e6df76fefdebde93ddd47701a5d3cf45bb060c9"
+      },
+      "masked": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "ASAP",
+          "title": "Chopin/Etudes op 10/3",
+          "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Chopin/Etudes_op_10/3/xml_score.musicxml",
+          "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Chopin/Etudes_op_10/3/xml_score.musicxml",
+          "sha256": "55e93fedc14e0fd70557d71b81e679a05188955800456e3a3cd88283f9114001",
+          "license": "CC BY-NC-SA 4.0",
+          "credit": "ASAP v1.2 · F. Foscarin, A. McLeod, P. Rigaux, F. Jacquemard & M. Sakai"
+        },
+        "pages": 4,
+        "output": "outputs/accuracy-v040/historical/masked/etude10-3",
+        "score": {
+          "matched": 1792,
+          "reference": 1925,
+          "predicted": 1846
+        },
+        "pdf_sha256": "339d6c216c21f9e5454ed95ad5bd45e1aaedbf34b2bdbc3bc4d811bd3ced4ce0",
+        "xml_sha256": "07dd500695e22ec35f83203b119d4c3f2fd231b6b35906a1911088532080c941"
+      }
+    },
+    {
+      "key": "prelude28-4",
+      "recording": "Chopin_Op028-04_003_20100611-SMD",
+      "gold_sha256": "1b206f9adbcb8f8b82219fb64ac0e79f8886d9e8be01bc5a69eb3784af21e011",
+      "detected_midi_sha256": "6f103dadc74c381865e92b02f4619661680ed6ac7c5cb3ff1ad7c3fe036127ca",
+      "default": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "Noctave",
+          "title": "Frédéric Chopin · Prelude in E minor, Op. 28 No. 4",
+          "page": "https://noctavepiano.com/en/sheet-music/chopin-prelude-op28-4/",
+          "url": "https://noctavepiano.com/partitions/chopin-prelude-op28-4/chopin-prelude-op28-4.mxl",
+          "sha256": "6040f22accb203a5e45ff25e4a62c47800a38447787a1c387e4764d57f6e1c0e",
+          "license": "CC0 1.0",
+          "credit": "Noctave edition, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Composition: Frédéric Chopin (1810–1849), public domain. Source: Mutopia Project (Magnus Lewis-Smith), d'après Edition Peters (1879) https://www.mutopiaproject.org/ftp/ChopinFF/O28/Chop-28-4/. Made into this edition by Noctave (details: https://noctavepiano.com/partitions/chopin-prelude-op28-4/)."
+        },
+        "pages": 1,
+        "output": "outputs/accuracy-v040/historical/default/prelude28-4",
+        "score": {
+          "matched": 577,
+          "reference": 598,
+          "predicted": 595
+        },
+        "pdf_sha256": "34f5aa1f5f1661d194fd5d46eb7ffb8b962afe68d91003a78ac31eb8f9ed1af9",
+        "xml_sha256": "d57d18d44d611abbe91c9d98e26a7ac288c99d6b0ebf37c0ce84cb02d870095f"
+      },
+      "masked": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "Noctave",
+          "title": "Frédéric Chopin · Prelude in E minor, Op. 28 No. 4",
+          "page": "https://noctavepiano.com/en/sheet-music/chopin-prelude-op28-4/",
+          "url": "https://noctavepiano.com/partitions/chopin-prelude-op28-4/chopin-prelude-op28-4.mxl",
+          "sha256": "6040f22accb203a5e45ff25e4a62c47800a38447787a1c387e4764d57f6e1c0e",
+          "license": "CC0 1.0",
+          "credit": "Noctave edition, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Composition: Frédéric Chopin (1810–1849), public domain. Source: Mutopia Project (Magnus Lewis-Smith), d'après Edition Peters (1879) https://www.mutopiaproject.org/ftp/ChopinFF/O28/Chop-28-4/. Made into this edition by Noctave (details: https://noctavepiano.com/partitions/chopin-prelude-op28-4/)."
+        },
+        "pages": 1,
+        "output": "outputs/accuracy-v040/historical/masked/prelude28-4",
+        "score": {
+          "matched": 577,
+          "reference": 598,
+          "predicted": 595
+        },
+        "pdf_sha256": "a43937c357f605b4e973267615851fdb17a4990100126ff2bb33106d9fcce858",
+        "xml_sha256": "7b2332abdb994a5af11d0c6c8a236367c26028801b539473929721ca0d2b2956"
+      }
+    },
+    {
+      "key": "bwv875",
+      "recording": "Bach_BWV875-02_002_20090916-SMD",
+      "gold_sha256": "f38d1fdd5b0f1bb04f92a282be8b8a8e65bd4026461f26e214e653a4a3fc01c3",
+      "detected_midi_sha256": "a9c4a95c2761bfd05fe7add48e902571c73d05a233aa4e60f11a399dd0764f7a",
+      "default": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "ASAP",
+          "title": "Bach/Fugue/bwv 875",
+          "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_875/xml_score.musicxml",
+          "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_875/xml_score.musicxml",
+          "sha256": "c4e504b1c005552e807e9ac350577f98b4a594ec62eafadfcff3b1db008c6bef",
+          "license": "CC BY-NC-SA 4.0",
+          "credit": "ASAP v1.2 · F. Foscarin, A. McLeod, P. Rigaux, F. Jacquemard & M. Sakai"
+        },
+        "pages": 2,
+        "output": "outputs/accuracy-v040/historical/default/bwv875",
+        "score": {
+          "matched": 796,
+          "reference": 800,
+          "predicted": 800
+        },
+        "pdf_sha256": "9d7580c3b1e2e075e0c2575eb15674c2de6f42499f955d04131044b204caa304",
+        "xml_sha256": "400c514f315ee6938688c18148a3dd3e809057fe449e180e60e853d5b82077e0"
+      },
+      "masked": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "ASAP",
+          "title": "Bach/Fugue/bwv 875",
+          "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_875/xml_score.musicxml",
+          "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_875/xml_score.musicxml",
+          "sha256": "c4e504b1c005552e807e9ac350577f98b4a594ec62eafadfcff3b1db008c6bef",
+          "license": "CC BY-NC-SA 4.0",
+          "credit": "ASAP v1.2 · F. Foscarin, A. McLeod, P. Rigaux, F. Jacquemard & M. Sakai"
+        },
+        "pages": 2,
+        "output": "outputs/accuracy-v040/historical/masked/bwv875",
+        "score": {
+          "matched": 796,
+          "reference": 800,
+          "predicted": 800
+        },
+        "pdf_sha256": "c39f4cad299a7d446f0ad3acdb6be21b4084abf771e3b22389f8906898454539",
+        "xml_sha256": "3e2ed8d3924b8dd039b1c806f3646ae7694f013da048ffe4a82d3ff52025d366"
+      }
+    },
+    {
+      "key": "beethoven17-2",
+      "recording": "Beethoven_Op031No2-02_002_20090916-SMD",
+      "gold_sha256": "4b68619c6fe12cbe27f30528a1b26e5a848ebc0dda6c1d096fc69cb6c95e0d78",
+      "detected_midi_sha256": "ac77d6649185f2b485fc2c13a3f076f6454e87e82f509b94d513c3bc318e14f8",
+      "default": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "Artform",
+          "title": "Sonata in D minor, Op. 31 No. 2 (Tempest): II. Adagio",
+          "page": "https://jamescarterpiano.com/notation/embed/?p=mutopia-beethovenlv-o31-lvb-sonate-31no2-2&f=scores%2Fmutopia%2Fbeethovenlv-o31-lvb-sonate-31no2-2.mxl&t=Sonata+in+D+minor%2C+Op.+31+No.+2+%28Tempest%29%3A+II.+Adagio",
+          "url": "https://jamescarterpiano.com/notation/scores/mutopia/beethovenlv-o31-lvb-sonate-31no2-2.mxl",
+          "sha256": "5b1d060ac85f3ad8576f6c0d3123f615b98f5eb752f1e1740d31132f73cb809c",
+          "license": "public domain",
+          "credit": "Edition: Mutopia Project #1510 · public domain · mutopiaproject.org"
+        },
+        "pages": 6,
+        "output": "outputs/accuracy-v040/historical/default/beethoven17-2",
+        "score": {
+          "matched": 1541,
+          "reference": 1599,
+          "predicted": 1648
+        },
+        "pdf_sha256": "9cb4de7dd6b5fed34f2ab21fca7954c107eb79be56e0b8962db0a1c1ee471832",
+        "xml_sha256": "5e65e2262c6aeaeaae7d9cec8b8381f4ee484cf08a3761df74e7542d69f7ec58"
+      },
+      "masked": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "Artform",
+          "title": "Sonata in D minor, Op. 31 No. 2 (Tempest): II. Adagio",
+          "page": "https://jamescarterpiano.com/notation/embed/?p=mutopia-beethovenlv-o31-lvb-sonate-31no2-2&f=scores%2Fmutopia%2Fbeethovenlv-o31-lvb-sonate-31no2-2.mxl&t=Sonata+in+D+minor%2C+Op.+31+No.+2+%28Tempest%29%3A+II.+Adagio",
+          "url": "https://jamescarterpiano.com/notation/scores/mutopia/beethovenlv-o31-lvb-sonate-31no2-2.mxl",
+          "sha256": "5b1d060ac85f3ad8576f6c0d3123f615b98f5eb752f1e1740d31132f73cb809c",
+          "license": "public domain",
+          "credit": "Edition: Mutopia Project #1510 · public domain · mutopiaproject.org"
+        },
+        "pages": 6,
+        "output": "outputs/accuracy-v040/historical/masked/beethoven17-2",
+        "score": {
+          "matched": 1541,
+          "reference": 1599,
+          "predicted": 1648
+        },
+        "pdf_sha256": "6e9b95521f56cf53dc1d6207cf8d1230f898d92d8c627e71530931f2a42e3bb3",
+        "xml_sha256": "9504690f3165bc524ea7b93d630439e84557985c829074fb11fb5ec85720f48d"
+      }
+    },
+    {
+      "key": "mozart265",
+      "recording": "Mozart_KV265_006_20110315-SMD",
+      "gold_sha256": "caa7a05e7c6127d329e596b1a0bca51b2d56a9729a719897c2466f64c832c608",
+      "detected_midi_sha256": "47433b54fa8ec775eba6c0c50780ed652bc37eeabb15ce31b9efb6f78cee4ac7",
+      "default": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "MuseTrainer",
+          "title": "W. A. Mozart · 12 Variations K. 265",
+          "page": "https://github.com/musetrainer/library/blob/9128876f6164d96997c877a2be843349a32bdabb/scores/12_Variations_of_Twinkle_Twinkle_Little_Star.mxl",
+          "url": "https://raw.githubusercontent.com/musetrainer/library/9128876f6164d96997c877a2be843349a32bdabb/scores/12_Variations_of_Twinkle_Twinkle_Little_Star.mxl",
+          "sha256": "e82399bf868a9d8f93e1d9b5999bb231591e03257a7e2971cc379d3690b74112",
+          "license": "Public domain",
+          "credit": "W. A. Mozart · Solángel engraving, MuseTrainer public domain library"
+        },
+        "pages": 11,
+        "output": "outputs/accuracy-v040/historical/default/mozart265",
+        "score": {
+          "matched": 229,
+          "reference": 3174,
+          "predicted": 4119
+        },
+        "pdf_sha256": "02b718f69e84df313fa4a745aad6ea796ba7decb277ef17e8892b200fa170fc7",
+        "xml_sha256": "c525e23f9064b4b77112cec9266e84772b6ac5df5798719f10ef53454c4f4028"
+      },
+      "masked": {
+        "mode": "blind",
+        "edition": null,
+        "pages": 12,
+        "output": "outputs/accuracy-v040/historical/masked/mozart265",
+        "score": {
+          "matched": 235,
+          "reference": 3174,
+          "predicted": 4172
+        },
+        "pdf_sha256": "7ab5d248e09492465b684517f8f87ac3e85b1f3b40975536eea801e5015a1b07",
+        "xml_sha256": "b3253897e6cf66640d6cdd889147ed9f08540de5dcffb7587dd7a3ed07a558c4"
+      }
+    },
+    {
+      "key": "polonaise26-1",
+      "recording": "Chopin_Op026No1_003_20100611-SMD",
+      "gold_sha256": "115d17475b6b074cf3389ca4921185df84836aaf4cff9dd8dbaf3703536b416d",
+      "detected_midi_sha256": "fd9a05d4bac042f0c2bb1402057edf9c40361780653634efcb7939089332e504",
+      "default": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "Noctave",
+          "title": "Frédéric Chopin · Polonaise in C-sharp minor, Op. 26 No. 1",
+          "page": "https://noctavepiano.com/en/free-library/chopin-polonaise-in-c-sharp-minor-op-26/",
+          "url": "https://noctavepiano.com/bibliotheque-libre/chopin-polonaise-in-c-sharp-minor-op-26/chopin-polonaise-in-c-sharp-minor-op-26.mxl",
+          "sha256": "03f990b822828beaacf875e2cdbc88b127aafdf105dd95f9a8f8db28afd5f468",
+          "license": "CC0 1.0",
+          "credit": "Noctave engraving and MusicXML: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), like the MuseScore transcription they come from: no rights reserved. Composition: Frédéric Chopin (1810–1849), public domain. Source: a MuseScore user transcription, from the PDMX dataset: PDMX: A Large-Scale Public Domain MusicXML Dataset for Symbolic Music Processing, Phillip Long, Zachary Novack, Taylor Berg-Kirkpatrick, Julian McAuley, 2024 (https://arxiv.org/abs/2409.10831), https://zenodo.org/records/15571083, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Chosen, normalized and checked note by note by Noctave: https://noctavepiano.com/bibliotheque-libre/chopin-polonaise-in-c-sharp-minor-op-26/"
+        },
+        "pages": 10,
+        "output": "outputs/accuracy-v040/historical/default/polonaise26-1",
+        "score": {
+          "matched": 903,
+          "reference": 1910,
+          "predicted": 3531
+        },
+        "pdf_sha256": "3eedc316be5ffd8e88b613f118b93afaac13ca8b836121553957fce34c6da958",
+        "xml_sha256": "4830089a06ea22096789291a50da555e106dce6ef1064b31df43ae7e263377cb"
+      },
+      "masked": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "Noctave",
+          "title": "Frédéric Chopin · Polonaise in C-sharp minor, Op. 26 No. 1",
+          "page": "https://noctavepiano.com/en/free-library/chopin-polonaise-in-c-sharp-minor-op-26/",
+          "url": "https://noctavepiano.com/bibliotheque-libre/chopin-polonaise-in-c-sharp-minor-op-26/chopin-polonaise-in-c-sharp-minor-op-26.mxl",
+          "sha256": "03f990b822828beaacf875e2cdbc88b127aafdf105dd95f9a8f8db28afd5f468",
+          "license": "CC0 1.0",
+          "credit": "Noctave engraving and MusicXML: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), like the MuseScore transcription they come from: no rights reserved. Composition: Frédéric Chopin (1810–1849), public domain. Source: a MuseScore user transcription, from the PDMX dataset: PDMX: A Large-Scale Public Domain MusicXML Dataset for Symbolic Music Processing, Phillip Long, Zachary Novack, Taylor Berg-Kirkpatrick, Julian McAuley, 2024 (https://arxiv.org/abs/2409.10831), https://zenodo.org/records/15571083, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Chosen, normalized and checked note by note by Noctave: https://noctavepiano.com/bibliotheque-libre/chopin-polonaise-in-c-sharp-minor-op-26/"
+        },
+        "pages": 10,
+        "output": "outputs/accuracy-v040/historical/masked/polonaise26-1",
+        "score": {
+          "matched": 903,
+          "reference": 1910,
+          "predicted": 3531
+        },
+        "pdf_sha256": "520bb289757340907601e5f363f2fde8e104a1b7196f1450285d0035864653b6",
+        "xml_sha256": "16ecbe82ca8da7db7946d0126e123c0e3635d8c328de3feb9b47810dcd2e25c8"
+      }
+    },
+    {
+      "key": "haydn52",
+      "recording": "Haydn_HobXVINo52-01_008_20110315-SMD",
+      "gold_sha256": "7596b0b004e63952659a5bb844ac5fa7a680949e078b078ddb324aea31175ca4",
+      "detected_midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+      "default": {
+        "mode": "blind",
+        "edition": null,
+        "pages": 13,
+        "output": "outputs/accuracy-v040/historical/default/haydn52",
+        "score": {
+          "matched": 105,
+          "reference": 3311,
+          "predicted": 4501
+        },
+        "pdf_sha256": "dc23fcd5b4c28b86eacba9e7663fba83edd72e3b13c582e95b1f756d6019aa92",
+        "xml_sha256": "ba31f93e1604faf913c2b951af1dcf43aa404da5b9fe7039df3275dce66d150e"
+      },
+      "masked": {
+        "mode": "blind",
+        "edition": null,
+        "pages": 13,
+        "output": "outputs/accuracy-v040/historical/masked/haydn52",
+        "score": {
+          "matched": 105,
+          "reference": 3311,
+          "predicted": 4501
+        },
+        "pdf_sha256": "bb9a0cdeca205ea1bee829b3bbf05be09fad5532b986fae6dbc7ba797bae4d74",
+        "xml_sha256": "24a6b20ca6e739fb0668fac144f82dd143df092332506648f86c73afbf4d1e8c"
+      }
+    },
+    {
+      "key": "bwv888",
+      "recording": "Bach_BWV888-02_008_20110315-SMD",
+      "gold_sha256": "ac847c98ee384ebe5bcbb7eec94248d390c2086f0c7ee27680ec5b32c26b28be",
+      "detected_midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+      "default": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "ASAP",
+          "title": "Bach/Fugue/bwv 888",
+          "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_888/xml_score.musicxml",
+          "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_888/xml_score.musicxml",
+          "sha256": "6ede5815dfb36fe942d0f13ac8223e8245ebdf5e435325672b74f32e9b647689",
+          "license": "CC BY-NC-SA 4.0",
+          "credit": "ASAP v1.2 · F. Foscarin, A. McLeod, P. Rigaux, F. Jacquemard & M. Sakai"
+        },
+        "pages": 2,
+        "output": "outputs/accuracy-v040/historical/default/bwv888",
+        "score": {
+          "matched": 749,
+          "reference": 753,
+          "predicted": 754
+        },
+        "pdf_sha256": "39a4ba601d2c1f051974a456ec6349d7db421f0d5f95930afb8698a69fb8345d",
+        "xml_sha256": "c422a3a72df8446f2cee0584ff944703e155dcefd4e1cdb4a3aec8b486b7f07d"
+      },
+      "masked": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "ASAP",
+          "title": "Bach/Fugue/bwv 888",
+          "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_888/xml_score.musicxml",
+          "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Fugue/bwv_888/xml_score.musicxml",
+          "sha256": "6ede5815dfb36fe942d0f13ac8223e8245ebdf5e435325672b74f32e9b647689",
+          "license": "CC BY-NC-SA 4.0",
+          "credit": "ASAP v1.2 · F. Foscarin, A. McLeod, P. Rigaux, F. Jacquemard & M. Sakai"
+        },
+        "pages": 2,
+        "output": "outputs/accuracy-v040/historical/masked/bwv888",
+        "score": {
+          "matched": 749,
+          "reference": 753,
+          "predicted": 754
+        },
+        "pdf_sha256": "4c41561af1856f89a9eaa7446d985face3f04caf715c0a523c239ce7792b356f",
+        "xml_sha256": "d8744140d55c5eff76973da8607e7ad2b7ee6eb36c952a7d44928bc2ce1631cc"
+      }
+    },
+    {
+      "key": "jeux",
+      "recording": "Ravel_JeuxDEau_008_20110315-SMD",
+      "gold_sha256": "e8f09cb4154df1d54e4a7bfca999539f59a020801156aad19f8837987b8e3187",
+      "detected_midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+      "default": {
+        "mode": "blind",
+        "edition": null,
+        "pages": 13,
+        "output": "outputs/accuracy-v040/historical/default/jeux",
+        "score": {
+          "matched": 73,
+          "reference": 4308,
+          "predicted": 3919
+        },
+        "pdf_sha256": "750f2e76831a98173cd28176d8f8dbefe5f5078ef37bd3d368ed79f3b29edb72",
+        "xml_sha256": "5f142987418a6d2d9d80186f77d870ff4eb6866925932b223091491c72ef5b49"
+      },
+      "masked": {
+        "mode": "blind",
+        "edition": null,
+        "pages": 13,
+        "output": "outputs/accuracy-v040/historical/masked/jeux",
+        "score": {
+          "matched": 73,
+          "reference": 4308,
+          "predicted": 3919
+        },
+        "pdf_sha256": "c4451ba2cdab7bbed119b25108039ccc96faf605133575c806c504ae401d2e1a",
+        "xml_sha256": "ef402f6595fa4388449383d4a425ed96674ea2c6aa9904edb5fb3ca6d598380b"
+      }
+    },
+    {
+      "key": "nocturne48-1",
+      "recording": "Chopin_Op048No1_007_20100611-SMD",
+      "gold_sha256": "5b841c6060c8ae097f12dfa1d7ef8a3107741da4d8be2157b1b285ee8d54cdb1",
+      "detected_midi_sha256": "e2bbfa2996a8c6303fb71256456631307357fd47aa1455518e5fb3a01a57bd5b",
+      "default": {
+        "mode": "blind",
+        "edition": null,
+        "pages": 6,
+        "output": "outputs/accuracy-v040/historical/default/nocturne48-1",
+        "score": {
+          "matched": 540,
+          "reference": 3124,
+          "predicted": 2709
+        },
+        "pdf_sha256": "7cf3105a9b6e9707e074b9a4815af3785c783b109156912b1a77a9d1888135c6",
+        "xml_sha256": "2acb2c20a1365c22146bf4341e78d439ee00e207eb4cb13d2759df2557b1d841"
+      },
+      "masked": {
+        "mode": "blind",
+        "edition": null,
+        "pages": 6,
+        "output": "outputs/accuracy-v040/historical/masked/nocturne48-1",
+        "score": {
+          "matched": 540,
+          "reference": 3124,
+          "predicted": 2709
+        },
+        "pdf_sha256": "8a84f12151fd0ddc4e7a8a5eeded6b1383e897d935f7e1c9182ba0a9634e06eb",
+        "xml_sha256": "256d406f9d670f07887fd2cffac17673d047274981286556b513c4c10a43eab2"
+      }
+    },
+    {
+      "key": "brahms10-1",
+      "recording": "Brahms_Op010No1_003_20090916-SMD",
+      "gold_sha256": "d354d1e49fca0ce88672263c7b6fadf3c311e50539fbd3b7cbcd2da24aa75640",
+      "detected_midi_sha256": "5f5790312e1b6cca4753a9821e09e0b25b2d684b270a59588ea388bfeb6c8a36",
+      "default": {
+        "mode": "catalogue-assisted",
+        "edition": {
+          "collection": "Noctave",
+          "title": "Johannes Brahms · Ballades, Op. 10 · No. 1 in D minor “Edward”",
+          "page": "https://noctavepiano.com/en/free-library/brahms-ballades-op-10-no-1/",
+          "url": "https://noctavepiano.com/bibliotheque-libre/brahms-ballades-op-10-no-1/brahms-ballades-op-10-no-1.mxl",
+          "sha256": "3885e20aa9e453a8495b72c380010f3e6e8304ac1d225992a903f32663f1c51b",
+          "license": "CC0 1.0",
+          "credit": "Noctave engraving and MusicXML: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), like the MuseScore transcription they come from: no rights reserved. Composition: Johannes Brahms (1833–1897), public domain. Source: a MuseScore user transcription (https://musescore.com/score/6348501), from the PDMX dataset: PDMX: A Large-Scale Public Domain MusicXML Dataset for Symbolic Music Processing, Phillip Long, Zachary Novack, Taylor Berg-Kirkpatrick, Julian McAuley, 2024 (https://arxiv.org/abs/2409.10831), https://zenodo.org/records/15571083, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Chosen, normalized and checked note by note by Noctave: https://noctavepiano.com/bibliotheque-libre/brahms-ballades-op-10-no-1/"
+        },
+        "pages": 4,
+        "output": "outputs/accuracy-v040/historical/default/brahms10-1",
+        "score": {
+          "matched": 1571,
+          "reference": 1599,
+          "predicted": 1588
+        },
+        "pdf_sha256": "259846c4a836d72ec08117cdfe3812ef22c682471f016425085891de860fbce6",
+        "xml_sha256": "d1283d622ad5b0a8b067f6ccf4f6c2eb07f6cac0d2997ddb73ed7d30eb09eeee"
+      },
+      "masked": {
+        "mode": "blind",
+        "edition": null,
+        "pages": 4,
+        "output": "outputs/accuracy-v040/historical/masked/brahms10-1",
+        "score": {
+          "matched": 232,
+          "reference": 1599,
+          "predicted": 1617
+        },
+        "pdf_sha256": "7c7034c47759cd51babc2d69b8c5e6adb4b40a93b0d95a344d6be90470e81f6b",
+        "xml_sha256": "838d93d74bfe7bada9d2fca0476cafe7f0dd320533279274cbd1667ba87f3f34"
+      }
+    }
+  ],
+  "historical_metrics": {
+    "default": {
+      "works": 11,
+      "macro_f1": 0.5878470938218398,
+      "micro_f1": 0.36146688114678993,
+      "works_at_or_above_99": 2,
+      "matched": 8876,
+      "reference": 23101,
+      "predicted": 26010
+    },
+    "masked": {
+      "works": 11,
+      "macro_f1": 0.5114451775715353,
+      "micro_f1": 0.30666964812066755,
+      "works_at_or_above_99": 2,
+      "matched": 7543,
+      "reference": 23101,
+      "predicted": 26092
+    }
+  },
+  "youtube_four_retest": {
+    "works": 4,
+    "macro_f1": 0.774613672593001,
+    "micro_f1": 0.647151671688908,
+    "works_at_or_above_99": 1,
+    "matched": 6765,
+    "reference": 10689,
+    "predicted": 10218
+  },
+  "youtube_trials": [
+    {
+      "source_url": "https://www.youtube.com/watch?v=NwMr_hVBQGQ",
+      "release": "0.4.0",
+      "version_tag_read_by_cli": "0.4.0",
+      "audio_seconds": 440.2,
+      "output": "outputs/accuracy-v040/youtube/Samson François - Ravel Ondine",
+      "mode": "blind",
+      "measures": 316,
+      "pages": 15,
+      "score": {
+        "reference": 5099,
+        "predicted": 4559,
+        "matched": 116,
+        "precision": 0.0254,
+        "recall": 0.0227,
+        "f1": 0.024
+      },
+      "reference_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "musicxml_sha256": "0b137af018a9255e16fd59322383227a213e245dcbd03fa471a8b07e5335466c",
+      "pdf_sha256": "c16ea36c6ea6c5e4fb68d73e115d3efc10e31e211f1be246f6ff7b971aca6c19",
+      "performance_midi_sha256": "3db72e3803cde4fb574a65bf1a542c62dad89c717a01f4323ba4987071fafebe"
+    },
+    {
+      "source_url": "https://www.youtube.com/watch?v=NwMr_hVBQGQ",
+      "release": "0.3.3",
+      "version_tag_read_by_cli": "0.3.3",
+      "audio_seconds": 440.2,
+      "output": "outputs/accuracy-v040/youtube-baseline/Samson François - Ravel Ondine",
+      "mode": "blind",
+      "measures": 316,
+      "pages": 15,
+      "score": {
+        "reference": 5099,
+        "predicted": 4559,
+        "matched": 116,
+        "precision": 0.0254,
+        "recall": 0.0227,
+        "f1": 0.024
+      },
+      "reference_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "musicxml_sha256": "1ff1b86203b6e18e3ea933ff90d3b34c1be4f2b3a182d1834316cb1d28044292",
+      "pdf_sha256": "1e54425d038d82b0adee4c00ff60f17481989a57246d7d0941845f734bfbbfaf",
+      "performance_midi_sha256": "3db72e3803cde4fb574a65bf1a542c62dad89c717a01f4323ba4987071fafebe"
+    },
+    {
+      "source_url": "https://www.youtube.com/watch?v=h95vM_zxe2M",
+      "release": "0.4.0",
+      "version_tag_read_by_cli": "0.4.0",
+      "audio_seconds": 387.6933333333333,
+      "output": "outputs/accuracy-v040/youtube/Bertrand Chamayou - Ravel Ondine",
+      "mode": "catalogue-assisted",
+      "measures": 95,
+      "pages": 16,
+      "score": {
+        "reference": 5099,
+        "predicted": 4614,
+        "matched": 1769,
+        "precision": 0.3834,
+        "recall": 0.3469,
+        "f1": 0.3643
+      },
+      "reference_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "musicxml_sha256": "323b3365ca99734a0f1af92a0dc6fe1364180eee29629f3b09521c968b2f6c65",
+      "pdf_sha256": "39b191ac537ecb647c5e77211d79bc2010a24b571a76ce0cb720730068b01839",
+      "performance_midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df"
+    },
+    {
+      "source_url": "https://www.youtube.com/watch?v=oOOFxDbq3RE",
+      "release": "0.4.0",
+      "version_tag_read_by_cli": "0.4.0",
+      "audio_seconds": 123.04256235827664,
+      "output": "outputs/accuracy-v040/youtube/Bruce Liu - Chopin Etude Op. 10 No. 4",
+      "mode": "catalogue-assisted",
+      "measures": 83,
+      "pages": 6,
+      "score": {
+        "reference": 2242,
+        "predicted": 2154,
+        "matched": 2087,
+        "precision": 0.9689,
+        "recall": 0.9309,
+        "f1": 0.9495
+      },
+      "reference_sha256": "d3ddbe6211ba4a21cafeedd5752f6c7bd703a81728e2816d9ae4b741b5a2a574",
+      "musicxml_sha256": "7fe58b45e49da62ef8b052326fb3d913f4090a57ff1e1c34bf00f52304b4fc7b",
+      "pdf_sha256": "8a6185584b563ba128c1ba5c1e4a1f1e21eaffda1f07466d8d842c09dc98db4b",
+      "performance_midi_sha256": "09de85b76992d6c411a2a86dd692b95da7ec0c096a7e98c29362890ccc2ca97c"
+    },
+    {
+      "source_url": "https://www.youtube.com/watch?v=8c8Bn0T4RFo",
+      "release": "0.4.0",
+      "version_tag_read_by_cli": "0.4.0",
+      "audio_seconds": 111.01868480725624,
+      "output": "outputs/accuracy-v040/youtube/Bach - Goldberg Variation 1",
+      "mode": "catalogue-assisted",
+      "measures": 64,
+      "pages": 3,
+      "score": {
+        "reference": 1102,
+        "predicted": 1104,
+        "matched": 1099,
+        "precision": 0.9955,
+        "recall": 0.9973,
+        "f1": 0.9964
+      },
+      "reference_sha256": "9750c1fee267637e2a0301441f7b3bf3e92d85063c347ba39603f1f272665ced",
+      "musicxml_sha256": "5bad6077974352e16ed6749506328eab0bd8c83610398bb1768ad357dad8df6e",
+      "pdf_sha256": "fedf33106061b8f5085324740a42b27d53c38ce80d042b742af514541de98917",
+      "performance_midi_sha256": "3fa593110a911e15ccfe80719c87c61355248b3dbb08ca3f695af5ad56c55cc6"
+    },
+    {
+      "source_url": "https://www.youtube.com/watch?v=I3NnueA2kWk",
+      "release": "0.4.0",
+      "version_tag_read_by_cli": "0.4.0",
+      "audio_seconds": 254.02632653061224,
+      "output": "outputs/accuracy-v040/youtube/Chopin - Impromptu Op 29",
+      "mode": "catalogue-assisted",
+      "measures": 127,
+      "pages": 8,
+      "score": {
+        "reference": 2246,
+        "predicted": 2346,
+        "matched": 1810,
+        "precision": 0.7715,
+        "recall": 0.8059,
+        "f1": 0.7883
+      },
+      "reference_sha256": "d44535e7a61267787233c804514c98eac1a9259e639a131c8f8a4319e740aba8",
+      "musicxml_sha256": "71381b0c2f00a2fc59d27ad405b1299533e634b4373d8f826ebc8a6ea6f1ea6b",
+      "pdf_sha256": "5919e6edf30bbec6e5e5d43b02fb53805dad7fb612194f8de384acc88cd98e89",
+      "performance_midi_sha256": "40f7569b8e39f911a9be8d494f405d69b70da54b3207b173a12e033f408377b3"
+    }
+  ],
+  "supplied_target_edition_diagnostics": [
+    {
+      "output": "outputs/accuracy-v040/diagnostics/Ondine - supplied target edition",
+      "mode": "reference-assisted",
+      "pages": 17,
+      "measures": 99,
+      "score": {
+        "reference": 5099,
+        "predicted": 4715,
+        "matched": 4661,
+        "precision": 0.9885,
+        "recall": 0.9141,
+        "f1": 0.9499
+      },
+      "edition_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "detected_midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df",
+      "pdf_sha256": "3efec2ebc3d8aafc66e05897071a488810db6c844c0db149cf27cfcdbfb7dc19",
+      "xml_sha256": "b943f7a1245a058fe0af688907ceb050b2bfaf7c76783bc33707ebac9cc64c83"
+    },
+    {
+      "output": "outputs/accuracy-v040/diagnostics/François - supplied target edition",
+      "mode": "blind",
+      "pages": 15,
+      "measures": 316,
+      "score": {
+        "reference": 5099,
+        "predicted": 4559,
+        "matched": 116,
+        "precision": 0.0254,
+        "recall": 0.0227,
+        "f1": 0.024
+      },
+      "edition_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "detected_midi_sha256": "3db72e3803cde4fb574a65bf1a542c62dad89c717a01f4323ba4987071fafebe",
+      "pdf_sha256": "3ad4cf66e255cecb3c5ae9289e7e4f61321565af4eb9ef5673272fc70b2bc232",
+      "xml_sha256": "339a4b5a70a1f52f5f83c10756052aeed4d19642d947fc9d941cdbfccf2932ce"
+    }
+  ]
+}

@@ -39,7 +39,7 @@ PM2S는 603박과 161개 마디 첫 박, Beat This!의 소형·대형은 각각 
 | PM2S, Liu 외, ISMIR 2022 | MIDI 박 추적기의 효과를 전체 파이프라인과 비교하려고 박 모델 단독 및 네 모델 정식 변환기를 모두 실행했다. 저자의 기준 환경은 Python 3.8/PyTorch 1.12다. macOS arm64의 Python 3.11/PyTorch 2.8 CPU에서 실행했다. 코드 MIT, Zenodo 가중치 CC BY 4.0. [저자 구현](https://github.com/cheriell/PM2S/tree/9586f91cd16aaa50dbb82f720f6a34a3e0186f47) · [가중치](https://zenodo.org/records/10520196) |
 | Beat This!, Foscarin·Schlüter·Widmer, ISMIR 2024 | 녹음 파형으로부터 박·마디 첫 박을 찾는 트랜스포머다. `small0`와 `final0`를 저자 기본 후처리로 실행했다. 두 모델 모두 GTZAN을 제외한 저자 학습자료로 학습됐다. 코드 MIT, 공식 서버에서 체크포인트를 따로 받았다. 이 실험에서는 가중치를 재배포하지 않는다. [논문](https://arxiv.org/abs/2407.21658) · [저자 구현 및 다운로드](https://github.com/CPJKU/beat_this/tree/ad7974846029835307ba19a3d5cefbf40b243041) |
 | Nakamura·Yoshii·Sagayama, TASLP 2017 | 원저자 C++의 MIDI 변환기와 Note HMM을 전곡에서 실행했다. 별도의 Metrical HMM은 12곡 각각 첫 128타건을 입력해 첫 4개 4분음표에서 평가했다. SMD 평균은 37.33%로 같은 구간의 DuET 54.21%보다 낮았다. Metrical HMM은 128타건에 약 28~32초가 걸렸다. 2성부 Merged-output HMM도 빌드했다. 소스의 2,883,000개 상태 × 타건마다 역추적용 4바이트만 계산해도 샤마유에는 약 49.3 GiB가 필요해 16 GiB 장비에서 전곡 실행 대상에서 제외했다. 제공 ZIP·매뉴얼에 별도 재배포 라이선스가 표시되지 않아 연구용 다운로드 경로를 기록했다. [논문](https://arxiv.org/abs/1701.08343) · [저자 소스·매뉴얼](https://anonymous4721029.github.io/algorithms.html) |
-| MIDI2ScoreTransformer, Beyer·Dai, ISMIR 2024 | 훈련은 ASAP와 ACPAS 계열 자료다. 저장소와 GitHub 릴리스 v0.0.1의 389,829,880바이트 체크포인트를 사용했다. 저자가 지정한 music21 포크로 토큰을 MusicXML에 기보했다. 일반 music21 9.9.1에서는 샤마유의 공식 `makeTies`가 실패했고, 저자 포크에서 12건 전부 성공했다. CPU float32, 최대 512개 토큰, 직전 64개 문맥, 저자 모델의 greedy/KV 캐시 추론을 사용했다. 저장소에 재배포 라이선스 표시가 없다. [논문](https://arxiv.org/abs/2410.00210) · [소스](https://github.com/TimFelixBeyer/MIDI2ScoreTransformer/tree/115432bda16ca16e0fec2e9465788f2ba369971f) · [가중치](https://github.com/TimFelixBeyer/MIDI2ScoreTransformer/releases/tag/v0.0.1) · [저자 music21](https://github.com/TimFelixBeyer/music21/tree/0ed70bb38f2017dc04cb19aada24e88a141517e2) |
+| MIDI2ScoreTransformer, Beyer·Dai, ISMIR 2024 | 훈련은 ASAP와 ACPAS 계열 자료다. 저장소와 GitHub 릴리스 v0.0.1의 389,829,880바이트 체크포인트를 사용했다. 저자가 지정한 music21 포크로 토큰을 MusicXML에 기보했다. 일반 music21 9.9.2에서는 샤마유의 공식 `makeTies`가 실패했고, 저자 포크 9.2.0b3에서 12건 전부 성공했다. CPU float32, 최대 512개 토큰, 직전 64개 문맥, 저자 모델의 greedy/KV 캐시 추론을 사용했다. 저장소에 재배포 라이선스 표시가 없다. [논문](https://arxiv.org/abs/2410.00210) · [소스](https://github.com/TimFelixBeyer/MIDI2ScoreTransformer/tree/115432bda16ca16e0fec2e9465788f2ba369971f) · [가중치](https://github.com/TimFelixBeyer/MIDI2ScoreTransformer/releases/tag/v0.0.1) · [저자 music21](https://github.com/TimFelixBeyer/music21/tree/0ed70bb38f2017dc04cb19aada24e88a141517e2) |
 
 Shibata·Nakamura·Yoshii는 전체곡의 템포와 평균 음가에 대한 장르별 분포로 2배 관계를 판별했다. 발표된 보정은 J-pop의 절반 템포 추정을 대상으로 했고, 해당 논문의 분포에서 고전 피아노의 전곡 정답률을 유도할 수 없다. 이 실험은 두 독립적으로 계산된 박 간격의 합의만 사용했다. 사용한 구성과 모델 가중치는 앱 설치 목록에 추가하지 않았다. [논문 §5.1](https://arxiv.org/html/2008.12710)
 
@@ -52,11 +52,13 @@ Shibata·Nakamura·Yoshii는 전체곡의 템포와 평균 음가에 대한 장�
 ```sh
 assets=.benchmark-cache/rhythm-models
 uv pip install --python 3.11 --target "$assets/tools" --no-deps \
-  einops rotary-embedding-torch soundfile cffi pycparser einx frozendict sympy
+  einops==0.8.2 rotary-embedding-torch==0.9.2 soundfile==0.14.0 cffi==2.1.1 \
+  pycparser==3.12 einx==0.4.3 frozendict==2.5.1 sympy==1.14.0
 uv pip install --python 3.11 --target "$assets/tf-tools" --no-deps \
   transformers==4.39.3 tokenizers==0.15.2 pytorch_lightning==2.2.5 \
   lightning_utilities==0.14.3 torchmetrics==1.4.3 huggingface_hub==0.26.5 \
-  setuptools==80.10.2 regex PyYAML tqdm requests urllib3 charset-normalizer
+  setuptools==80.10.2 regex==2026.12.6 PyYAML==6.0.4 tqdm==4.70.1 \
+  requests==2.34.2 urllib3==2.8.0 charset-normalizer==3.5.3
 (
   cd "$assets/nakamura/RT" || exit 1
   for prog in MIDIToTranscr RT_NoteHMM RT_MetricalHMM; do
@@ -68,7 +70,7 @@ for method in beat-this-small beat-this-final pm2s pm2s-native nakamura-notehmm 
     python benchmarks/rhythm_model_trials.py --python .venv/bin/python --run-model "$method"
 done
 uv run --frozen --with remotezip==0.12.3 --with mir-eval==0.8.2 \
-  python benchmarks/rhythm_model_trials.py
+  --with music21==9.9.1 --with pretty-midi==0.2.11.post0 python benchmarks/rhythm_model_trials.py
 ```
 
 개별 파일에 `rhythm_model_clocks.py METHOD INPUT.mid OUTPUT.npz --assets …`를 사용해도 된다. Beat This!에는 `--wav INPUT.wav`를 더한다. `--render`로 박 모델 또는 MIDI2ScoreTransformer 결과를 PDF까지 만들 수 있다. 샤마유와 두 바흐 푸가에서 박 모델 여섯 XML의 음높이별 타건 수가 MIDI와 일치했으며, 다시 읽은 XML의 전곡 일치 수도 추론 때의 일치 수와 같았다. 샤마유 실험 PDF는 PM2S 박 격자 25쪽, Beat This! 대형 30쪽, MIDI2ScoreTransformer 13쪽이다. 세 방식의 PDF는 모든 페이지에서 PDF 콘텐츠 스트림을 검증했다. 박 격자 PDF에는 비교 조건을 같게 하려고 4/4 마디와 공통 손 나눔을 사용했다. MIDI2ScoreTransformer가 출력한 일부 극단적으로 짧은 음가는 Verovio에서 길이 경고를 냈다. 실제 독보 편의는 별도 인적 평가가 필요하다.

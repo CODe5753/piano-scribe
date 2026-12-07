@@ -7,6 +7,7 @@
 import argparse
 import hashlib
 import json
+import tarfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
@@ -33,6 +34,32 @@ def store(path, data, expected):
         staged.replace(path)
 
 
+def download_gold(resource, rother_archive):
+    if 'zip_member' in resource:
+        with ZipFile(rother_archive) as zipped:
+            return zipped.read(resource['zip_member'])
+
+    headers = {'User-Agent': 'Piano-Scribe-Benchmark/1.0'}
+    try:
+        with urlopen(Request(resource['url'], headers=headers), timeout=60) as response:
+            data = response.read()
+    except OSError:
+        if 'original_archive' not in resource:
+            raise
+    else:
+        if 'original_archive' not in resource or hashlib.sha256(data).hexdigest() == resource['sha256']:
+            return data
+
+    # Some corpus exports are only available in a large compressed tarball.
+    # Stream the original when the byte-identical, per-score mirror is unavailable.
+    with (urlopen(Request(resource['original_archive'], headers=headers), timeout=180) as response,
+          tarfile.open(fileobj=response, mode='r|gz') as archive):
+        for entry in archive:
+            if entry.isfile() and entry.name.removeprefix('./') == resource['original_member']:
+                return archive.extractfile(entry).read()
+    raise FileNotFoundError(resource['original_member'])
+
+
 def fetch(directory, rother_archive, manifest_file):
     manifest = json.loads(manifest_file.read_text(encoding='utf-8'))
     prefix = manifest.get('file_prefix', 'w')
@@ -48,14 +75,7 @@ def fetch(directory, rother_archive, manifest_file):
             path, digest = directory / resource['filename'], resource['sha256']
             if valid(path, digest):
                 continue
-            if 'zip_member' in resource:
-                with ZipFile(rother_archive) as zipped:
-                    data = zipped.read(resource['zip_member'])
-            else:
-                request = Request(resource['url'], headers={'User-Agent': 'Piano-Scribe-Benchmark/1.0'})
-                with urlopen(request, timeout=60) as response:
-                    data = response.read()
-            store(path, data, digest)
+            store(path, download_gold(resource, rother_archive), digest)
         mask = directory / f'mask-{index}.json'
         mask.write_text(json.dumps(case['catalogue_mask'], indent=2) + '\n')
     if missing_smd:

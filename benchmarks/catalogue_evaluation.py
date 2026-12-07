@@ -8,6 +8,7 @@ import argparse
 import csv
 import hashlib
 import json
+from collections import defaultdict, deque
 from fractions import Fraction
 from pathlib import Path
 
@@ -30,23 +31,51 @@ def sha256(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def dcml_playback_offsets(measures_path):
+    with measures_path.open() as stream:
+        measures = list(csv.DictReader(stream, delimiter='\t'))
+    # DCML's ordered successors specify the next bar on each visit. The final
+    # successor persists on later visits, including at first/second endings.
+    successors = {int(row['mc']): deque(map(int, row['next'].split(','))) for row in measures}
+    lengths = {int(row['mc']): 4 * Fraction(row['act_dur']) for row in measures}
+    offsets = defaultdict(list)
+    bar = int(measures[0]['mc'])
+    offset = Fraction()
+    visited = set()
+    while bar != -1:
+        if bar not in successors or bar in visited:
+            raise ValueError(f'Invalid or nonterminating DCML repeat traversal at measure {bar}.')
+        visited.add(bar)
+        offsets[bar].append(offset)
+        offset += lengths[bar]
+        choices = successors[bar]
+        if len(choices) > 1:
+            bar = choices.popleft()
+            visited.clear()
+        else:
+            bar = choices[0]
+    return offsets
+
+
 def gold_events(path, playback=False, native_humdrum=False):
     if native_humdrum and path.suffix == '.krn':
         return engraved_events(path, playback)
     if path.suffix == '.tsv':
-        if playback:
-            with path.with_suffix('.measures.tsv').open() as stream:
-                measures = list(csv.DictReader(stream, delimiter='\t'))
-            if any(row['next'] != str(int(row['mc']) + 1) for row in measures[:-1]):
-                raise ValueError('This DCML table requires a repeat traversal.')
+        starts = dcml_playback_offsets(path.with_suffix('.measures.tsv')) if playback else None
         notes = []
         with path.open() as stream:
             for row in csv.DictReader(stream, delimiter='\t'):
-                if row['gracenote'] or row['tied'] in {'-1', '0'}:
+                if row.get('gracenote') or row.get('tied') in {'-1', '0'}:
                     continue
-                onset = float(Fraction(row['quarterbeats_all_endings']))
-                notes.append(Event(onset, onset + float(row['duration_qb']), int(row['midi']),
-                                   int(row['staff']), row['scalar'] == '2/3', row['tied'] == '1'))
+                if starts is None:
+                    onsets = [Fraction(row['quarterbeats_all_endings'])]
+                else:
+                    local = 4 * Fraction(row['mc_onset'])
+                    onsets = [start + local for start in starts[int(row['mc'])]]
+                for position in onsets:
+                    onset = float(position)
+                    notes.append(Event(onset, onset + float(row['duration_qb']), int(row['midi']),
+                                       int(row['staff']), row['scalar'] == '2/3', row.get('tied') == '1'))
         first = min(note.onset for note in notes)
         return sorted(note._replace(onset=note.onset - first, end=note.end - first) for note in notes)
     try:
@@ -70,16 +99,26 @@ def verify_pdf(path):
         return len(document.pages)
 
 
+def check_output_pdf(path, expected_pages):
+    try:
+        pages = verify_pdf(path)
+    except (OSError, pikepdf.PdfError, ValueError) as exc:
+        return 0, f'Invalid {path.name}: {exc}'
+    if pages != expected_pages:
+        return 0, f'{path.name} has {pages} pages, CLI reported {expected_pages}.'
+    return pages, None
+
+
 def grade(gold, output, sensor=None, playback=False, native_humdrum=False):
     xml = output / 'score.musicxml'
     midi = output / 'performance.mid'
     pdf = output / 'score.pdf'
     run = json.loads((output / 'report.json').read_text())
     reference = gold_events(gold, native_humdrum=native_humdrum)
+    pages, error = check_output_pdf(pdf, run['pdf_pages'])
+    if error is not None:
+        return failure_metrics(gold, reference, error, sensor, midi if midi.is_file() else None)
     estimate, _ = written_events(xml, full_edition=True)
-    pages = verify_pdf(pdf)
-    if pages != run['pdf_pages'] or pages < 1:
-        raise ValueError(f'PDF and application page counts differ for {output}')
     notation = run['notation']
     lookup = notation.get('catalogue', {})
     audited = {
@@ -115,12 +154,30 @@ def grade(gold, output, sensor=None, playback=False, native_humdrum=False):
     return audited
 
 
-def failed_run(gold, log, sensor=None, detected=None, native_humdrum=False):
-    events = gold_events(gold, native_humdrum=native_humdrum)
-    lines = [line for line in log.read_text().splitlines() if line.strip()]
-    if not lines:
-        raise ValueError('A failure record requires the actual CLI log.')
-    result = {'mode': 'failed', 'error': lines[-1], 'pdf_pages': 0, 'gold_sha256': sha256(gold),
+def grade_rubato(gold, output, native_humdrum=False):
+    run = json.loads((output / 'report.json').read_text())
+    comparison = run['rubato_comparison']
+    reference = gold_events(gold, native_humdrum=native_humdrum)
+    result = {'output': str(output), 'gold_sha256': sha256(gold), 'engine': 'Rubato',
+              'elapsed_seconds': run['elapsed_seconds']['rubato_comparison']}
+    pdf, xml = output / 'rubato.pdf', output / 'rubato.musicxml'
+    if 'error' in comparison:
+        pages, error = 0, comparison['error']
+    else:
+        pages, error = check_output_pdf(pdf, comparison['pdf_pages'])
+    if error is not None:
+        result.update(error=error, pdf_pages=0)
+        result['as_written'] = {'pitch_and_written_onset': metric_counts(len(reference), 0, 0)}
+        return result
+    predicted, _ = written_events(xml, full_edition=True)
+    result.update(pdf_pages=pages, device=comparison['device'], weights_sha256=comparison['weights_sha256'],
+                  score_musicxml_sha256=sha256(xml), score_pdf_sha256=sha256(pdf),
+                  as_written=score_prefix(reference, predicted, None))
+    return result
+
+
+def failure_metrics(gold, events, error, sensor, detected):
+    result = {'mode': 'failed', 'error': error, 'pdf_pages': 0, 'gold_sha256': sha256(gold),
               'as_written': {'pitch_and_written_onset': metric_counts(len(events), 0, 0)}}
     if sensor is not None and detected is not None:
         reference = performance_events(sensor, None)
@@ -131,6 +188,14 @@ def failed_run(gold, log, sensor=None, detected=None, native_humdrum=False):
         result['detected_pitch_ceiling'] = pitch_ceiling(events, estimate)
         result['performance_midi_sha256'] = sha256(detected)
     return result
+
+
+def failed_run(gold, log, sensor=None, detected=None, native_humdrum=False):
+    events = gold_events(gold, native_humdrum=native_humdrum)
+    lines = [line for line in log.read_text().splitlines() if line.strip()]
+    if not lines:
+        raise ValueError('A failure record requires the actual CLI log.')
+    return failure_metrics(gold, events, lines[-1], sensor, detected)
 
 
 def aggregate(paths, kind):
@@ -154,6 +219,10 @@ def main():
     single.add_argument('--playback', action='store_true')
     single.add_argument('--native-humdrum', action='store_true',
                         help='read all note spines in Humdrum via Verovio, preserving measured tremolo attacks')
+    rubato = commands.add_parser('rubato', help='grade the optional Rubato PDF from a full-audio CLI run')
+    rubato.add_argument('gold', type=Path)
+    rubato.add_argument('output', type=Path)
+    rubato.add_argument('--native-humdrum', action='store_true')
     failed = commands.add_parser('failed', help='assign zero matches to an actual run that produced no PDF')
     failed.add_argument('gold', type=Path)
     failed.add_argument('log', type=Path)
@@ -167,6 +236,8 @@ def main():
     args = parser.parse_args()
     if args.command == 'score':
         result = grade(args.gold, args.output, args.sensor, args.playback, args.native_humdrum)
+    elif args.command == 'rubato':
+        result = grade_rubato(args.gold, args.output, args.native_humdrum)
     elif args.command == 'failed':
         result = failed_run(args.gold, args.log, args.sensor, args.performance_midi, args.native_humdrum)
     else:

@@ -119,7 +119,7 @@ def evaluate(case, name, midi, wav, gold_path, native, assets, rubato_xml):
     for method in (*MODELS, "nakamura-metrical128"):
         output = assets / FOLDERS.get(method, method) / f"{case}.npz"
         xml = output.with_suffix(".musicxml")
-        if not output.is_file():
+        if not output.is_file() or (method == "midi2score" and not xml.is_file()):
             metadata[method] = {"failure": "No completed output"}
             models[method] = np.empty((0, 4))
             continue
@@ -135,7 +135,11 @@ def evaluate(case, name, midi, wav, gold_path, native, assets, rubato_xml):
                 metadata[method].update(beats=len(beat), downbeats=len(stored["down"]))
             else:
                 models[method] = stored["score"]
-    models["blind_clock_consensus"], consensus = clock_consensus(raw, blind, clocks["beat-this-final"], clocks["pm2s"])
+    if "beat-this-final" in clocks and "pm2s" in clocks:
+        models["blind_clock_consensus"], consensus = clock_consensus(raw, blind, clocks["beat-this-final"], clocks["pm2s"])
+    else:
+        models["blind_clock_consensus"] = blind
+        consensus = {"scale": 1, "reason": "Unavailable audio or symbolic beat track"}
     if rubato_xml is not None:
         models["independent_score_agreement"], metadata["independent_score_agreement"] = independent_score_choice(
             raw, blind, models["midi2score"], rubato_xml)
@@ -188,8 +192,12 @@ def main():
             xml = args.root / f"outputs/accuracy-v034/audio-to-score/{short}/direct.musicxml"
             if xml.is_file():
                 rubato_outputs[(args.root / source["midi"]).resolve()] = xml
+    inputs = list(cases(args.root, args.assets))
+    if rubato_outputs and not all(midi.resolve() in rubato_outputs for _, _, midi, _, _, _ in inputs):
+        print("Skipping the score agreement comparison because the Rubato cohort is incomplete.", file=sys.stderr)
+        rubato_outputs.clear()
     results = {case: evaluate(case, name, midi, wav, gold, native, args.assets, rubato_outputs.get(midi.resolve()))
-               for case, name, midi, wav, gold, native in cases(args.root, args.assets)}
+               for case, name, midi, wav, gold, native in inputs}
     controls = [r for case, r in results.items() if case != "ondine"]
     means = {}
     for method in results["ondine"]["methods"]:

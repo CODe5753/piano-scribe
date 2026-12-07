@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-12-07T11:15:39+09:00",
+  "registration_sha256": "23dd1365ed60065e167ce2e7a127d09095b5c543ec4c518aa355e20d339c9ea8",
+  "case": 2,
+  "recording": "Beethoven_Op027No1-02_003_20090916-SMD",
+  "cause": "The SMD file suffix -02 is an archive track index, not the movement number in the published four-movement DCML score. SMD lists three tracks for this work. The initial unvalidated pairing was wrong. The original three-case results will be reported with this case marked as a mismatched-movement comparison, and will not be described as an accuracy estimate. The two untouched valid cases and the corrected three-case panel will be reported separately. Do not retroactively change the registration or replace the recording.",
+  "validity_evidence": "Official Disklavier sensor starts with MIDI pitches {32,44,51,56,60}, then {32,44} on each of the next three attacks. These match DCML movement III exactly and disagree with movement II opening octaves {36,48}, {39,51}, {43,55}. Last 14 individual keys also match movement III in exact order: 73 74 75 74 72 70 69 70 71 72 67 70 69 68. All four movements were checked for identity against the official sensor, independent of the product.",
+  "time_status": "The problem was noticed after baseline output against the registered mismatched gold had been examined. The corrected gold and unchanged protocol were fixed before grading any product output against the corrected score and before candidate freeze. This case is an audited correction, not a fully preregistered score/recording match.",
+  "corrected_gold": "DCMLab/beethoven_piano_sonatas@ea7181bff88abc8713257234f7ec4033178c57a9, 13-3 Adagio con espressione, notes and measures TSV. Same all-written-events protocol, gold excluded from product input.",
+  "notes_sha256": "a76c99c2b2fda2edc4d0bcc9d7904313d6b5539b6f25d162c4a417b70a91fb36",
+  "measures_sha256": "e5bfe13894843bd1c2c682ecc512cb5912ed497ccbcffd1103a08e8c0edeac0d",
+  "reporting": "Registered intended 3 (invalid pairing identified); two originally valid works; same three full WAVs with the verified score for case 2, primary practical estimate; all failures stay in denominator. No other cases or parameters change."
+}

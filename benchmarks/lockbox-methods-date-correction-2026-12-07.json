@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-12-07T11:05:03+09:00",
+  "applies_to_original_registration_sha256": "23dd1365ed60065e167ce2e7a127d09095b5c543ec4c518aa355e20d339c9ea8",
+  "scope": "Correct one transcribed archive date before inference or examination of output on that performance. The work, opus/number, pianist 002, complete performance, gold source, sample size and scoring stay as registered. No substitution or choice between takes.",
+  "case": 3,
+  "registered_archive_label": "Rachmaninov_Op039No1_002_20110315-SMD",
+  "resolved_archive_label": "Rachmaninov_Op039No1_002_20090916-SMD",
+  "evidence": "The version-2.1 archive central directory has precisely one MIDI filename and one recording for Rachmaninov Op039No1 pianist 002. The primary SMD index lists this performance as item 47 and spells its date 20090916. The original label produced KeyError prior to waveform download.",
+  "smd_index": "https://www.audiolabs-erlangen.de/resources/MIR/SMD/midi",
+  "smd_archive": "https://zenodo.org/api/records/24585449/files/SMD-piano_v2-1.zip/content"
+}

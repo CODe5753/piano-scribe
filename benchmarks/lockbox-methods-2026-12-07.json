@@ -1,0 +1,21 @@
+{
+  "registered_at": "2026-12-07T11:02:13+09:00",
+  "baseline": "701b6d11d1692d61ca5f7f8e7f65aa1209099fca",
+  "repository_head_at_registration": "6079f4eb5e357e704fa5ca7f0fe1322c6db5227f",
+  "works": [
+    {
+      "smd": "Chopin_Op028-11_003_20100611-SMD",
+      "gold": "NIFC Humdrum Chopin First Editions 95dfb105c1669c72d10b04088566154f12d3dc1c, kern/028-1-BH-011.krn. Native Humdrum engraved nongrace attacks, omit tie continuations."
+    },
+    {
+      "smd": "Beethoven_Op027No1-02_003_20090916-SMD",
+      "gold": "DCMLab beethoven_piano_sonatas ea7181bff88abc8713257234f7ec4033178c57a9 notes/13-2.notes.tsv and measures/13-2.measures.tsv. Use quarterbeats_all_endings in literal engraving, excluding gracenotes and tie continuations."
+    },
+    {
+      "smd": "Rachmaninov_Op039No1_002_20110315-SMD",
+      "gold": "PDMX CC0 MuseScore #6249454, row 61232 of the official Zenodo dataset, Rachmaninoff Etudes-tableaux op.39 no.1 in C minor, 1 piano track. Use original PDMX MXL MusicXML or its identical mirror. Score as-written attacks with existing score grader."
+    }
+  ],
+  "selection": "Three new complete works, three composers, three distinct score providers; first two are separately catalogued movements/pieces. The particular movement/prelude was not in the previously graded and developmental recordings. None of these audio or score outputs were run or viewed before this registration. These are a purposive panel, not a random population draw.",
+  "protocol": "Same production CLI on all three original, whole SMD WAV files, neutral printing titles, no tempo/meter/score hints, fixed ±1/16 written quarter one-to-one pitch/onset F1 after aligning the first attack. Primary generated score.pdf / corresponding score.musicxml as written once per engraved bar. An absent or invalid primary PDF counts zero. Sensor onset F1 at 50 ms; preserve disaggregated raw counts and macro/micro, 99% threshold. Secondary playback only where the independent repeat traversal is unambiguous. Freeze candidate before revealing titles or either score to developers. On identical recorded notes also run the ordinary CLI without public or user scores, and a separate operational setting excluding same digital score lineage or probable derivatives. When uncertain about the origin of another copy (particularly NIFC or the same MuseScore source), remove it from this latter mode, report masking and any remaining uncertainty. If a gold source cannot be retrieved, retain the registered work as unscored and report the problem, do not substitute a different work. Primary F1s for mixtures are allowed to decrease. Keep primary experimental panel separate from the 11 known cases and from any synthetic or wrong-input controls."
+}

@@ -10,3 +10,11 @@ Piano Scribe는 각 악보에서 음높이 다섯 개씩을 해싱해 검색 색
 - 모차르트 K.265에는 Solángel이 입력한 MuseTrainer의 전곡 판본도 있다. 배포처는 이 판본을 퍼블릭 도메인으로 제공한다. Noctave의 2019년 입력본과 같은 자료를 참고했는지는 확인되지 않아 계보 차단 평가에서는 두 판본을 함께 제외한다. [원본 MusicXML](https://github.com/musetrainer/library/blob/9128876f6164d96997c877a2be843349a32bdabb/scores/12_Variations_of_Twinkle_Twinkle_Little_Star.mxl)
 
 색인 생성기는 공개 악보와 그 판본의 음열만 읽는다. 녹음의 생성·정렬이나 성능 측정을 위해 수집한 연주, 검증용 센서 데이터, 채점 결과는 색인 입력에 포함하지 않는다.
+
+## 라벨 《물의 요정》의 연주 기반 기보 위치
+
+Piano Scribe는 Maurice Ravel의 《Gaspard de la nuit》 제1곡 〈Ondine〉에 대해 ASAP가 공개한 피아노 연주 MIDI와 박·마디 주석을 변환했다. 원자료 저자는 Francesco Foscarin, Andrew McLeod, Philippe Rigaux, Florent Jacquemard, Masahiko Sakai다. 이 파생 데이터에는 원자료와 같은 **CC BY-NC-SA 4.0**이 적용된다. [공식 자료와 일곱 연주](https://github.com/fosfrancesco/asap-dataset/tree/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Ravel/Gaspard_de_la_Nuit/1_Ondine) · [저자의 라이선스 표기](https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/README.md#license) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+ASAP의 연주 식별자는 `Albright01`, `GarritsonL05`, `KharselM09`, `KotysV11`, `Ladid03`, `LiYZ08`, `WangY09`이다. 이들의 타건 31,649개를 화음 안의 음높이 순서로 정리하고 각 타건의 기보 위치를 4분음표의 1/48 단위로 반올림했다. 배포 파일에는 연주별 음높이·기보 위치, 연주 식별자, 동일 MIDI 대조용 타건 지문을 담았다. 대상 연주 자신의 지문과 중복 지문은 제외하며, 다른 연주자 세 명 이상이 같은 기보 위치를 지지해야 결과에 사용할 수 있다.
+
+원자료는 커밋 `afc815c75c42e83a79c03feb6da8a35e77d4c6b8`의 연주 MIDI 7개, 연주 주석 7개, 악보 MIDI·그 주석·MusicXML까지 17개다. 빌더는 각 파일의 크기와 SHA-256을 확인한 뒤, 검증된 파일만 별도 디렉터리에 옮겨 작업한다. 대상 판본 MusicXML의 SHA-256은 `b5d4c208aa1824dceeea9e223d36a27a7dac347c1eeef338d31c9fe13b3fe143`이다. 독립 빌드 두 번에서 배포 NPZ는 60,839바이트, SHA-256 `558b1b2adb0e2dfbc2c2c6eadc9d458ac5ccb0d461ba9022f73652cbd9d28b1d`로 일치했다. 프로젝트 루트에서 `uv run --frozen python scripts/build_performance_templates.py`로 재생성할 수 있다. [17개 입력 목록](../benchmarks/performance_transfer_manifest.json) · [빌더](../scripts/build_performance_templates.py)
