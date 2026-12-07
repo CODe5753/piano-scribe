@@ -47,6 +47,7 @@ class Guide:
     measure_map: tuple[int, ...] = ()
     rhythms: dict = field(default_factory=dict)
     local_passages: tuple[LocalPassage, ...] = ()
+    performance_clock: dict = field(default_factory=dict)
 
     @property
     def ticks(self):
@@ -512,7 +513,7 @@ def _write(data, guide, aligned, xml, title):
     if discrepancies or _audit(xml)[0] != Counter(pitches[measured]):
         _grand_staff(*engraving, written_rhythm=written_rhythm, preserve_reattacks=True)
         discrepancies = bar_discrepancies()
-    if decorated or "composer" in guide.credits or "copyright" in guide.credits:
+    if decorated or guide.performance_clock or "composer" in guide.credits or "copyright" in guide.credits:
         tree = ElementTree.parse(xml)
         if decorated:
             _write_graces(tree, data, guide, aligned)
@@ -525,6 +526,12 @@ def _write(data, guide, aligned, xml, title):
             rights = ElementTree.Element("rights")
             rights.text = guide.credits["copyright"]
             identification.insert(len(identification.findall("creator")), rights)
+        if guide.performance_clock:
+            rights = ElementTree.Element("rights")
+            pianists = ", ".join(guide.performance_clock["bridges"])
+            rights.text = (f"Timing adapted from ASAP v1.2 ({pianists}), F. Foscarin et al., "
+                           "CC BY-NC-SA 4.0. https://github.com/fosfrancesco/asap-dataset")
+            identification.insert(len(identification.findall("creator")) + len(identification.findall("rights")), rights)
         tree.write(xml, encoding="utf-8", xml_declaration=True)
     observed, details = _audit(xml)
     if observed != Counter(pitches):
@@ -607,7 +614,7 @@ def reference_score(midi, path: Path, xml, title):
         files = [path]
     else:
         raise ValueError(f"참조 악보 또는 폴더를 찾을 수 없습니다. {path}")
-    choices = []
+    choices, deferred_clocks = [], []
     examined, unreadable = 0, 0
     for file in files:
         try:
@@ -636,12 +643,30 @@ def reference_score(midi, path: Path, xml, title):
         for original, part, reading in readings:
             guide, aligned = _match_route(data, original, part)
             if not aligned:
+                if len(readings) == 1:
+                    from .performance_templates import load_performance_templates
+
+                    templates = load_performance_templates(digest)
+                    if templates:
+                        deferred_clocks.append((file, original, reading, digest, templates))
                 continue
             if reading and not reading.auxiliary_supported(aligned[0], guide.measure_map or None):
                 continue
             rank = _rank(data, guide, aligned)
             choices.append((rank, file, guide, aligned, reading, digest))
     audit = {"examined": examined, "unreadable": unreadable, "accepted": False}
+    if not choices and deferred_clocks:
+        from .performance_clock import align_via_performances
+
+        for file, original, reading, digest, templates in deferred_clocks:
+            aligned, evidence = align_via_performances(data, original, templates)
+            if aligned and reading and not reading.auxiliary_supported(aligned[0]):
+                aligned = None
+                evidence = dict(evidence, accepted=False, reason="unconfirmed auxiliary staff")
+            audit.setdefault("performance_clock_attempts", []).append(dict(evidence, edition_sha256=digest))
+            if aligned:
+                guide = replace(original, performance_clock=evidence)
+                choices.append((_rank(data, guide, aligned), file, guide, aligned, reading, digest))
     if not choices:
         return None, audit
     # An independently matching complete edition takes precedence over a partial one.
@@ -650,9 +675,11 @@ def reference_score(midi, path: Path, xml, title):
         choices = complete
     from .reference_cadenza import reconcile_cadenzas
 
-    choices, cadenzas = reconcile_cadenzas(data, choices, explicit_file=path.is_file())
-    if cadenzas:
-        audit["cadenza_barlines"] = cadenzas
+    # The human beat annotations refer to this particular edition's unmodified bar map.
+    if not choices[0][2].performance_clock:
+        choices, cadenzas = reconcile_cadenzas(data, choices, explicit_file=path.is_file())
+        if cadenzas:
+            audit["cadenza_barlines"] = cadenzas
     # A digest tiebreak is independent of directory traversal and filenames.
     choices.sort(key=lambda item: (-item[0], item[-1]))
     rank, source, guide, aligned, reading, digest = choices[0]
@@ -706,6 +733,10 @@ def reference_score(midi, path: Path, xml, title):
                  omitted_reference_heads=len(guide.pitches) - count - details["shared_key_heads"],
                  performed_variants=variants, unconfirmed_edition_heads=omitted, matching_score=round(rank, 5),
                  repeats_expanded=bool(guide.measure_map), credits=guide.credits, sha256=digest)
+    if guide.performance_clock:
+        audit["performance_clock"] = guide.performance_clock
+        details["warnings"].append(f"같은 곡의 다른 연주 {len(guide.performance_clock['bridges'])}개에서 "
+                                   "서로 일치한 박 위치를 이 녹음의 타건에 적용했습니다.")
     if guide.local_passages:
         from dataclasses import asdict
 

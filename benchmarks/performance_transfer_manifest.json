@@ -1,0 +1,91 @@
+{
+  "repository": "https://github.com/fosfrancesco/asap-dataset",
+  "commit": "afc815c75c42e83a79c03feb6da8a35e77d4c6b8",
+  "files": [
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/Albright01.mid",
+      "bytes": 65865,
+      "sha256": "48495e4a2395de75f02d7085e9b6151fc69f06b3f7a5f18fa8d0be74bc450025"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/Albright01_annotations.txt",
+      "bytes": 9242,
+      "sha256": "cd997009c28bd26ab09d14240c4b6166a74476033cd94c085890fd5a692c242d"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/GarritsonL05.mid",
+      "bytes": 46074,
+      "sha256": "408401da1844ae4a83db5379a6ca326570b82fa1dd2b902f81468bab3e07ff62"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/GarritsonL05_annotations.txt",
+      "bytes": 9224,
+      "sha256": "c57db090af5208b258f18a0c80a896cbbc4dba675fc358e69cb21e5818c273fc"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/KharselM09.mid",
+      "bytes": 51016,
+      "sha256": "6a30a3c44da6218f2465ce7be7e1b7c3e64ec6af2ac954464dd0617a59c662f8"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/KharselM09_annotations.txt",
+      "bytes": 9246,
+      "sha256": "e4063f9825b4ec7ad6a5c985a1bc0a0776ba612539f767d44f644f90285acda1"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/KotysV11.mid",
+      "bytes": 65300,
+      "sha256": "270bd502d619ec07f9b4b34e977d42088a048d59768861771367805dbf9184a5"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/KotysV11_annotations.txt",
+      "bytes": 9286,
+      "sha256": "120331144aaeae1da71e8fc949fe885bd3941ea8f1d027dafdd884c6e752af28"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/Ladid03.mid",
+      "bytes": 66222,
+      "sha256": "ebd5caad9912e7e832807b88bf6fcae186db3fd1425863d9459b4da1a2db6682"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/Ladid03_annotations.txt",
+      "bytes": 9118,
+      "sha256": "31ebb51959ba23adfef0cbbe60824dc9fde8254f4a9ce0ae36ac5cdde1c600a0"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/LiYZ08.mid",
+      "bytes": 53952,
+      "sha256": "76ea8b311f5faaaa3909af5fbf6ee781aae4244dde4c8d09da2360b7cd81b3ab"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/LiYZ08_annotations.txt",
+      "bytes": 8766,
+      "sha256": "3d5610b3bf021665e8dc38c0533d789c9d6dcfd507886a5665641e6e2ded4fe1"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/WangY09.mid",
+      "bytes": 50887,
+      "sha256": "3fca287ef29bd1f5b45ff504f9d09163135bb4d87623baa15ef2c50702f4e9fe"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/WangY09_annotations.txt",
+      "bytes": 9130,
+      "sha256": "e6c61faf9bf4f0f4821cfe07f4e4c48387b757de606dc772c627622758b5d966"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/midi_score.mid",
+      "bytes": 31569,
+      "sha256": "1da2690630f5d11101e20f03cac7e6360ef3644fa3a3aef82f2694165caed346"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/midi_score_annotations.txt",
+      "bytes": 7484,
+      "sha256": "0163af02712e57e0df364eb750e44bbcd17063c97ed614b5b125e93185e4ee79"
+    },
+    {
+      "path": "Ravel/Gaspard_de_la_Nuit/1_Ondine/xml_score.musicxml",
+      "bytes": 2378311,
+      "sha256": "b5d4c208aa1824dceeea9e223d36a27a7dac347c1eeef338d31c9fe13b3fe143"
+    }
+  ]
+}
