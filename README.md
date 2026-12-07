@@ -88,22 +88,11 @@ Transkun detects the piano key strikes. Piano Scribe checks their sequence local
 | Compare the timing of two releases of the same take | `--timing-reference 'master.flac'` compares waveform excerpts. The report records verified timing differences such as a start delay, drift or a local edit. |
 | Get a second interpretation from the audio | `--compare-rubato` writes `rubato.pdf` and `rubato.musicxml`. The first comparison downloads about 816 MB of additional model weights. |
 
-## Accuracy and limitations
+## Reviewing your score
 
-Across **26 works and 28 complete recordings**, version 0.5.1 produced 28 main PDFs with 189 verified pages. Each work counts equally. An estimated note matches the independent reference edition when its pitch is correct and its start is within 1/16 of a quarter note, after aligning the first sounding note. The two readers below evaluated the same generated scores. [Full benchmark](benchmarks/release-051.md) · [Per-work counts and file hashes](benchmarks/release-051-results.json)
+A correctly detected key strike can still land on the wrong beat in the score. Check fast inner voices, tuplets and passages with rubato against the recording. If a passage sounds different when you play it from the PDF, you can correct its rhythm or bar lines in `score.musicxml`.
 
-| How the generated score was read | 0.4.1 mean note F1 | 0.5.1 mean note F1 | Works at or above 99% in 0.5.1 |
-| --- | ---: | ---: | ---: |
-| Written note positions in MusicXML, read by music21 | 57.97% | 66.41% | 3 of 26 |
-| Note positions interpreted by Verovio, the PDF engraver | 36.57% | 43.29% | 2 of 26 |
-
-In 14 recordings with Disklavier sensors, detected key strikes reached **99.01% F1** within 50 ms. Including key releases lowered F1 to **75.69%**. Turning those attacks into written rhythm remains harder. [Sensor results](benchmarks/broader_notation.md) · [Codec, packet loss and stereo tests](benchmarks/input-stress.md)
-
-The recording and the printed edition can differ in repeats, ornaments and phrasing. In a same-take control, Bach’s first Goldberg variation scored 99.91% against the same edition from both the studio FLAC and its YouTube upload. For Joplin’s *Maple Leaf Rag*, the same generated score scored 21.35% against the reference in printed order and 98.91% when its repeats were unfolded into performance order. In Mozart K.265, feeding in the actual sensor MIDI raised agreement with the printed edition from 6.28% to 6.30% for the full performance. Taking only the first visit to each bar yielded 91.02% and 91.20%, respectively. [Paired sensor test](benchmarks/mozart265-sensor-control.json)
-
-The program can also misplace notes within a bar or misread a rhythmic subdivision. Review those passages before using the PDF to learn a piece. [Recording and repeat controls](benchmarks/field-inputs.md) · [Rhythm comparison with the published ICARUS preview](benchmarks/icarus-preview.md)
-
-Each of three recordings of Ravel’s *Ondine* produced 95 bars and 16 pages. Against an independent edition, music21 scores ranged from **34.71% to 36.43%**, averaging **35.71%**. Verovio averaged **43.60%**. The guide and reference editions assigned different lengths to the 28th measure, shifting later passages. In one passage, all 36 notes in the two editions matched after a shift of 0.75 quarter notes. These recordings have no accompanying keyboard-sensor data to verify individual attacks. Check fast inner lines, ornaments, repeats, overlapping voices, rubato and cadenzas against the recording before printing. [*Ondine* analysis](benchmarks/ondine-audit-05.md) · [Benchmark protocol](benchmarks/README.md)
+Performers can change ornaments or vary a passage on a repeat. The full score follows the order played, so its bar numbers can differ from a printed edition. The benchmarks measure key detection and agreement with a reference score separately. [Evaluation methods and results](benchmarks/README.md)
 
 ## Licence and components
 
