@@ -8,13 +8,14 @@ import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import pikepdf
 from catalogue_evaluation import gold_events, sha256, verify_pdf
 from engraved_events import engraved_events
 from goldberg import MIDI_SHA256, gold
-from smd import metric_counts, pitchwise_matching, written_events
+from reference_audit import extract_first_movement
+from smd import EDITIONS, PIECES, metric_counts, pitchwise_matching, written_events
 
 from piano_scribe.recording_clock import compare_recordings
 
@@ -22,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 LOCK = json.loads((HERE / "field-input-lockbox.json").read_text())
 MASTER_NAME = "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 02 Variatio 1 a 1 Clav..flac"
 MASTER_URL = "https://archive.org/download/OpenGoldbergVariations/" + quote(MASTER_NAME)
+MUTOPIA_URL = "https://www.mutopiaproject.org/ftp/BachJS/BWV988/bwv-988-v01/bwv-988-v01.mid"
 
 
 def artifact(cache, url, digest, name):
@@ -31,7 +33,8 @@ def artifact(cache, url, digest, name):
     with NamedTemporaryFile(dir=cache, delete=False) as target:
         scratch = Path(target.name)
         try:
-            with urlopen(url, timeout=40) as stream:
+            request = Request(url, headers={"User-Agent": "Piano-Scribe/0.5 (+https://github.com/CODe5753/piano-scribe)"})
+            with urlopen(request, timeout=40) as stream:
                 while block := stream.read(262144):
                     target.write(block)
             target.flush()
@@ -101,19 +104,47 @@ def time_controls(master, cache):
     return results
 
 
+def historical_cases(cache, ondine):
+    previous = json.loads((HERE / "release-041-results.json").read_text())
+    if not ondine.is_file():
+        book = artifact(cache, "https://scorebase.org/scores/209605/file/mxl?download=true",
+                        "4553590fe01cfd00ca950ec778c773dceccdab81e6ac20400e72030f919c6e79", "gaspard.mxl")
+        ondine = cache / "ondine-first-movement.musicxml"
+        extract_first_movement(book, ondine)
+    if sha256(ondine) != previous["independent_ondine_edition_sha256"]:
+        raise ValueError("The Ondine edition differs from the release-041 evaluation")
+    for case in previous["ravel_youtube_recordings"]:
+        yield Path(case["current"]["output"]).name, case["source_url"], ondine, gold_events(ondine)
+    for case in previous["other_youtube_performances"]:
+        digest = case["reference_sha256"]
+        if digest == MIDI_SHA256:
+            edition = artifact(cache, MUTOPIA_URL, digest, "goldberg-mutopia.mid")
+            notes = gold(edition)
+        else:
+            piece = next(p for p in PIECES.values() if p.edition_hash == digest)
+            edition = artifact(cache, EDITIONS + piece.edition, digest, piece.edition)
+            notes = gold_events(edition)
+        yield Path(case["output"]).name, case["source_url"], edition, notes
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("group", choices=["ragtime", "timing"])
+    parser.add_argument("group", choices=["ragtime", "timing", "historical"])
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--json", required=True, type=Path)
     parser.add_argument("--score-only", action="store_true", help="audit already rendered folders of the fixed titles")
     parser.add_argument("--cache", type=Path, default=Path(".benchmark-cache/input-study"))
+    parser.add_argument("--ondine", type=Path, default=Path(".benchmark-cache/independent-editions/ravel-ondine-pdmx.musicxml"))
     args = parser.parse_args()
     args.cache.mkdir(exist_ok=True, parents=True)
     args.output.mkdir(exist_ok=True, parents=True)
     rows = []
     data = {"register_sha256": sha256(HERE / "field-input-lockbox.json"), "recordings": rows}
-    if args.group == "ragtime":
+    if args.group == "historical":
+        data["historical_results_sha256"] = sha256(HERE / "release-041-results.json")
+        for name, media, edition, notes in historical_cases(args.cache, args.ondine):
+            rows.append(run_case(args.output, name, media, notes, edition, score_only=args.score_only))
+    elif args.group == "ragtime":
         for work in LOCK["works"]:
             url = f"https://raw.githubusercontent.com/craigsapp/joplin/{LOCK['scores_commit']}/{work['score']}"
             edition = artifact(args.cache, url, work["score_sha256"], Path(work["score"]).name)
@@ -123,8 +154,7 @@ def main():
     else:
         controls = LOCK["timing_controls"]
         master = artifact(args.cache, MASTER_URL, controls["master_sha256"], "goldberg-master.flac").resolve()
-        edition = artifact(args.cache, "https://www.mutopiaproject.org/ftp/BachJS/BWV988/bwv-988-v01/bwv-988-v01.mid",
-                           MIDI_SHA256, "goldberg-mutopia.mid")
+        edition = artifact(args.cache, MUTOPIA_URL, MIDI_SHA256, "goldberg-mutopia.mid")
         notes = gold(edition)
         for title, media in [("Goldberg - studio FLAC", str(master)),
                              ("Goldberg - studio YouTube", "https://www.youtube.com/watch?v=" + controls["probable_same_take"]),
