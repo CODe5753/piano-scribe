@@ -1,0 +1,940 @@
+{
+  "frozen_product": "34808f3dfbb1b2aa9f8592b6e8b18c13e71ebdda",
+  "archives_sha256": {
+    "lilypond-2.26.0-darwin-arm64.tar.gz": "18ffc454fef3753c26a015d95a3c232f89b22f052b897c046e0198740a1221be",
+    "musescore-4.7.8.dmg": "9d6f24d9cdf7293a1c6e9c5486e8f281ea18c91bf6794c48bc20ded255e63207"
+  },
+  "lilypond_version": "GNU LilyPond 2.26.0 (running Guile 3.0)",
+  "cases": {
+    "bwv875": {
+      "input": {
+        "sha256": "8853a0601d2c614de298b3d80b7ab3fe13e588eba6a3d56545d9a3836a83b04f",
+        "measures": 27,
+        "measure_length_counts_quarters": {
+          "4": 27
+        },
+        "duration_quarters": "108",
+        "last_quarter": "106",
+        "heads": 800,
+        "unique_key_attacks": 791,
+        "head_count_by_staff": {
+          "1": 467,
+          "2": 333
+        },
+        "last_heads": [
+          [
+            62,
+            "1",
+            "1"
+          ],
+          [
+            62,
+            "1",
+            "2"
+          ],
+          [
+            38,
+            "2",
+            "5"
+          ]
+        ],
+        "duplicate_groups_same_staff": 8,
+        "duplicate_groups_multiple_staves": 1,
+        "grace_heads": 10,
+        "tie_starts": 36,
+        "tie_stops": 36,
+        "repeat_elements": 0,
+        "ending_elements": 0,
+        "jump_marks": 0
+      },
+      "lilypond": {
+        "original": {
+          "conversion_status": 0,
+          "conversion_warnings": 1297,
+          "negative_skip_warnings": 1295,
+          "input_xml_sha256": "8853a0601d2c614de298b3d80b7ab3fe13e588eba6a3d56545d9a3836a83b04f",
+          "engraving_status": 1,
+          "engraving_warnings": 0,
+          "errors": [
+            "converted.ly:102:22: error: unknown command: `\\slashed'",
+            "converted.ly:102:22: error: string outside of text script or \\lyricmode",
+            "ice-9/eval.scm:159:9: Throw to key `numerical-overflow' with args `(\"divide\" \"Numerical overflow\" #f #f)'."
+          ]
+        },
+        "round_tempo": {
+          "conversion_status": 0,
+          "conversion_warnings": 1297,
+          "negative_skip_warnings": 1295,
+          "input_xml_sha256": "8853a0601d2c614de298b3d80b7ab3fe13e588eba6a3d56545d9a3836a83b04f",
+          "engraving_status": 1,
+          "engraving_warnings": 0,
+          "errors": [
+            "converted.ly:102:22: error: unknown command: `\\slashed'",
+            "converted.ly:102:22: error: string outside of text script or \\lyricmode",
+            "ice-9/eval.scm:159:9: Throw to key `numerical-overflow' with args `(\"divide\" \"Numerical overflow\" #f #f)'."
+          ]
+        },
+        "separate_voices_and_round_tempo": {
+          "conversion_status": 0,
+          "conversion_warnings": 3,
+          "negative_skip_warnings": 0,
+          "input_xml_sha256": "94b2456f9ef1f31c585e6af096a79391ea60deebb91bb57383f40d2d42128a78",
+          "engraving_status": 0,
+          "engraving_warnings": 5,
+          "errors": [],
+          "midi": {
+            "sha256": "9fb627ec3a730febd94ecc9e96ff28d5c033ee6be0d85f5a54f04b47b3bf0a2d",
+            "format": 1,
+            "ticks_per_quarter": 384,
+            "tempos": [
+              {
+                "track": 0,
+                "tick": 0,
+                "us_per_quarter": 500000
+              }
+            ],
+            "tracks_with_notes": [
+              {
+                "track": 1,
+                "channels": [
+                  0
+                ],
+                "note_ons": 471,
+                "first_on_tick": 0,
+                "last_on_tick": 40704,
+                "end_tick": 41472,
+                "matched_input_heads_by_staff": {
+                  "1": 460,
+                  "2": 1
+                }
+              },
+              {
+                "track": 2,
+                "channels": [
+                  1
+                ],
+                "note_ons": 333,
+                "first_on_tick": 7488,
+                "last_on_tick": 40704,
+                "end_tick": 41472,
+                "matched_input_heads_by_staff": {
+                  "1": 1,
+                  "2": 332
+                }
+              }
+            ],
+            "last_quarter": "106",
+            "all_written_heads": {
+              "reference": 800,
+              "estimated": 804,
+              "matched": 792,
+              "f1": 0.9875311720698254
+            },
+            "unique_piano_keys": {
+              "reference": 791,
+              "estimated": 803,
+              "matched": 791,
+              "f1": 0.9924717691342535
+            }
+          },
+          "pdf": {
+            "pages": 2,
+            "sha256": "b7d7695fba844e6c50d73ed60a3cc06ebb53ec598d7a252869ab087b56d64cce"
+          }
+        },
+        "remove_grace_and_round_tempo": {
+          "conversion_status": 0,
+          "conversion_warnings": 1290,
+          "negative_skip_warnings": 1289,
+          "input_xml_sha256": "06f56e713b78d5bacd76932e77cd55edf94fb386f28274518092b41cae46db68",
+          "engraving_status": 0,
+          "engraving_warnings": 31,
+          "errors": [],
+          "midi": {
+            "sha256": "141de271a4eba91686c8fce5bc6d7c207b1a299c75366de1169830f2c3aec6f6",
+            "format": 1,
+            "ticks_per_quarter": 384,
+            "tempos": [
+              {
+                "track": 0,
+                "tick": 0,
+                "us_per_quarter": 500000
+              }
+            ],
+            "tracks_with_notes": [
+              {
+                "track": 1,
+                "channels": [
+                  0
+                ],
+                "note_ons": 466,
+                "first_on_tick": 0,
+                "last_on_tick": 50912,
+                "end_tick": 51680,
+                "matched_input_heads_by_staff": {
+                  "1": 121,
+                  "2": 1
+                }
+              },
+              {
+                "track": 2,
+                "channels": [
+                  1
+                ],
+                "note_ons": 330,
+                "first_on_tick": 7488,
+                "last_on_tick": 50048,
+                "end_tick": 50144,
+                "matched_input_heads_by_staff": {
+                  "1": 0,
+                  "2": 219
+                }
+              }
+            ],
+            "last_quarter": "1591/12",
+            "all_written_heads": {
+              "reference": 800,
+              "estimated": 796,
+              "matched": 340,
+              "f1": 0.42606516290726815
+            },
+            "unique_piano_keys": {
+              "reference": 791,
+              "estimated": 796,
+              "matched": 340,
+              "f1": 0.428481411468179
+            }
+          },
+          "pdf": {
+            "pages": 1,
+            "sha256": "ee16c19b24adcd8176644cf6d1ce60d0e16d6d4872eef2fe1ff09fc0845885f7"
+          }
+        },
+        "separate_voices_remove_grace_and_round_tempo": {
+          "conversion_status": 0,
+          "conversion_warnings": 3,
+          "negative_skip_warnings": 0,
+          "input_xml_sha256": "d744a967be92610fbc3357bab30718447bf4b30e5c441ce2fce9a400c8dacd97",
+          "engraving_status": 0,
+          "engraving_warnings": 4,
+          "errors": [],
+          "midi": {
+            "sha256": "37e51f0add6b575f488418ba72af745bd24b4e6c233eaa300fe7c28479424c47",
+            "format": 1,
+            "ticks_per_quarter": 384,
+            "tempos": [
+              {
+                "track": 0,
+                "tick": 0,
+                "us_per_quarter": 500000
+              }
+            ],
+            "tracks_with_notes": [
+              {
+                "track": 1,
+                "channels": [
+                  0
+                ],
+                "note_ons": 460,
+                "first_on_tick": 0,
+                "last_on_tick": 40704,
+                "end_tick": 41472,
+                "matched_input_heads_by_staff": {
+                  "1": 460,
+                  "2": 1
+                }
+              },
+              {
+                "track": 2,
+                "channels": [
+                  1
+                ],
+                "note_ons": 333,
+                "first_on_tick": 7488,
+                "last_on_tick": 40704,
+                "end_tick": 41472,
+                "matched_input_heads_by_staff": {
+                  "1": 1,
+                  "2": 332
+                }
+              }
+            ],
+            "last_quarter": "106",
+            "all_written_heads": {
+              "reference": 800,
+              "estimated": 793,
+              "matched": 792,
+              "f1": 0.9943502824858758
+            },
+            "unique_piano_keys": {
+              "reference": 791,
+              "estimated": 792,
+              "matched": 791,
+              "f1": 0.9993682880606444
+            }
+          },
+          "pdf": {
+            "pages": 2,
+            "sha256": "897acc46bf42aa1f9ed3ca79b0d0a00249cdb4fad3d1c0b1851838e372f05a3d"
+          }
+        }
+      },
+      "musescore": {
+        "standard": {
+          "exit_status": 23,
+          "version": "4.7.8, build: 261202124",
+          "import_errors": [
+            "Element outside measure: Full score, measure 25, staff 2. Found at: 400/384. Expected between 0 and 4/4.",
+            "Incomplete measure: Full score, measure 14, staff 1. Found: 49/48. Expected: 131/128.",
+            "Incomplete measure: Full score, measure 14, staff 2. Found: 53/48. Expected: 131/128.",
+            "Incomplete measure: Full score, measure 25, staff 2. Found: 480/384. Expected: 4/4."
+          ]
+        },
+        "forced": {
+          "exit_status": 0,
+          "version": "4.7.8, build: 261202124",
+          "import_errors": [],
+          "midi": {
+            "sha256": "0563401b51d6d224fb161547d5db039f9d6a003862af8f0d511a2edcacffb9f1",
+            "format": 1,
+            "ticks_per_quarter": 480,
+            "tempos": [
+              {
+                "track": 0,
+                "tick": 0,
+                "us_per_quarter": 1063830
+              }
+            ],
+            "tracks_with_notes": [
+              {
+                "track": 0,
+                "channels": [
+                  0
+                ],
+                "note_ons": 467,
+                "first_on_tick": 0,
+                "last_on_tick": 50925,
+                "end_tick": 51885,
+                "matched_input_heads_by_staff": {
+                  "1": 255,
+                  "2": 1
+                }
+              },
+              {
+                "track": 1,
+                "channels": [
+                  0
+                ],
+                "note_ons": 296,
+                "first_on_tick": 9360,
+                "last_on_tick": 50925,
+                "end_tick": 51885,
+                "matched_input_heads_by_staff": {
+                  "1": 2,
+                  "2": 96
+                }
+              }
+            ],
+            "last_quarter": "3395/32",
+            "all_written_heads": {
+              "reference": 800,
+              "estimated": 763,
+              "matched": 352,
+              "f1": 0.4504158669225848
+            },
+            "unique_piano_keys": {
+              "reference": 791,
+              "estimated": 754,
+              "matched": 349,
+              "f1": 0.4517799352750809
+            }
+          },
+          "pdf": {
+            "pages": 3,
+            "sha256": "697d5ecc85a1340dbd9b513c25a7805a6a27e4c69f6b09613619d4c5c56ca685"
+          },
+          "exported_xml": {
+            "sha256": "675eccd64308649f236caffab9880a999dd1ad4d12877ba5925b1ffb199a157d",
+            "measures": 27,
+            "measure_length_counts_quarters": {
+              "4": 25,
+              "53/12": 1,
+              "5": 1
+            },
+            "duration_quarters": "1313/12",
+            "last_quarter": "1289/12",
+            "heads": 753,
+            "unique_key_attacks": 745,
+            "head_count_by_staff": {
+              "1": 467,
+              "2": 286
+            },
+            "last_heads": [
+              [
+                62,
+                "1",
+                "1"
+              ],
+              [
+                62,
+                "1",
+                "2"
+              ],
+              [
+                38,
+                "2",
+                "7"
+              ]
+            ],
+            "duplicate_groups_same_staff": 7,
+            "duplicate_groups_multiple_staves": 1,
+            "grace_heads": 10,
+            "tie_starts": 33,
+            "tie_stops": 33,
+            "repeat_elements": 0,
+            "ending_elements": 0,
+            "jump_marks": 0,
+            "against_input": {
+              "reference": 800,
+              "estimated": 753,
+              "matched": 353,
+              "f1": 0.45460399227301995
+            }
+          }
+        },
+        "separate_voices": {
+          "exit_status": 23,
+          "version": "4.7.8, build: 261202124",
+          "import_errors": [
+            "Incomplete measure: Full score, measure 14, staff 1. Found: 49/48. Expected: 131/128."
+          ]
+        }
+      }
+    },
+    "maple_leaf": {
+      "input": {
+        "sha256": "6092d4290d9b3a174911a15cf6b4dbf9972517b6309dbc52efa96533a78b2197",
+        "measures": 145,
+        "measure_length_counts_quarters": {
+          "1/2": 1,
+          "2": 143,
+          "3/2": 1
+        },
+        "duration_quarters": "288",
+        "last_quarter": "575/2",
+        "heads": 2576,
+        "unique_key_attacks": 2576,
+        "head_count_by_staff": {
+          "1": 1216,
+          "2": 1360
+        },
+        "last_heads": [
+          [
+            72,
+            "1",
+            "1"
+          ],
+          [
+            80,
+            "1",
+            "1"
+          ],
+          [
+            68,
+            "1",
+            "1"
+          ],
+          [
+            75,
+            "1",
+            "1"
+          ],
+          [
+            44,
+            "2",
+            "2"
+          ],
+          [
+            32,
+            "2",
+            "2"
+          ]
+        ],
+        "duplicate_groups_same_staff": 0,
+        "duplicate_groups_multiple_staves": 0,
+        "grace_heads": 0,
+        "tie_starts": 168,
+        "tie_stops": 168,
+        "repeat_elements": 0,
+        "ending_elements": 0,
+        "jump_marks": 0
+      },
+      "lilypond": {
+        "original": {
+          "conversion_status": 0,
+          "conversion_warnings": 4802,
+          "negative_skip_warnings": 4801,
+          "input_xml_sha256": "6092d4290d9b3a174911a15cf6b4dbf9972517b6309dbc52efa96533a78b2197",
+          "engraving_status": 1,
+          "engraving_warnings": 374,
+          "errors": [
+            "converted.ly:762:22: error: syntax error, unexpected REAL",
+            "converted.ly:763:2: error: Unfinished main input",
+            "fatal error: failed files: \"converted.ly\""
+          ],
+          "midi": {
+            "sha256": "6429d1fb0977e328e6b27e81c24b960ffe290f2b18617384a64c68cb86bd6338",
+            "format": 1,
+            "ticks_per_quarter": 384,
+            "tempos": [
+              {
+                "track": 0,
+                "tick": 0,
+                "us_per_quarter": 1000000
+              }
+            ],
+            "tracks_with_notes": [
+              {
+                "track": 1,
+                "channels": [
+                  0
+                ],
+                "note_ons": 1378,
+                "first_on_tick": 288,
+                "last_on_tick": 172704,
+                "end_tick": 172896,
+                "matched_input_heads_by_staff": {
+                  "1": 349,
+                  "2": 3
+                }
+              },
+              {
+                "track": 2,
+                "channels": [
+                  1
+                ],
+                "note_ons": 1362,
+                "first_on_tick": 0,
+                "last_on_tick": 220592,
+                "end_tick": 220784,
+                "matched_input_heads_by_staff": {
+                  "1": 3,
+                  "2": 432
+                }
+              }
+            ],
+            "last_quarter": "13787/24",
+            "all_written_heads": {
+              "reference": 2576,
+              "estimated": 2740,
+              "matched": 787,
+              "f1": 0.29608728367193377
+            },
+            "unique_piano_keys": {
+              "reference": 2576,
+              "estimated": 2740,
+              "matched": 787,
+              "f1": 0.29608728367193377
+            }
+          },
+          "pdf": {
+            "pages": 2,
+            "sha256": "a40c4e035c3ed29443e2355e4267e1ecbc09a26d4863c57be2da0bf5aa7c017a"
+          }
+        },
+        "round_tempo": {
+          "conversion_status": 0,
+          "conversion_warnings": 4802,
+          "negative_skip_warnings": 4801,
+          "input_xml_sha256": "6092d4290d9b3a174911a15cf6b4dbf9972517b6309dbc52efa96533a78b2197",
+          "engraving_status": 0,
+          "engraving_warnings": 374,
+          "errors": [],
+          "midi": {
+            "sha256": "e9757ace44ce1caa03cbe033582a5ec1d9263ba3c17bac01b51de38e06672137",
+            "format": 1,
+            "ticks_per_quarter": 384,
+            "tempos": [
+              {
+                "track": 0,
+                "tick": 0,
+                "us_per_quarter": 500000
+              }
+            ],
+            "tracks_with_notes": [
+              {
+                "track": 1,
+                "channels": [
+                  0
+                ],
+                "note_ons": 1378,
+                "first_on_tick": 288,
+                "last_on_tick": 172704,
+                "end_tick": 172896,
+                "matched_input_heads_by_staff": {
+                  "1": 349,
+                  "2": 3
+                }
+              },
+              {
+                "track": 2,
+                "channels": [
+                  1
+                ],
+                "note_ons": 1362,
+                "first_on_tick": 0,
+                "last_on_tick": 220592,
+                "end_tick": 220784,
+                "matched_input_heads_by_staff": {
+                  "1": 3,
+                  "2": 432
+                }
+              }
+            ],
+            "last_quarter": "13787/24",
+            "all_written_heads": {
+              "reference": 2576,
+              "estimated": 2740,
+              "matched": 787,
+              "f1": 0.29608728367193377
+            },
+            "unique_piano_keys": {
+              "reference": 2576,
+              "estimated": 2740,
+              "matched": 787,
+              "f1": 0.29608728367193377
+            }
+          },
+          "pdf": {
+            "pages": 2,
+            "sha256": "2d3c80c02842624264ee60eaeb0304107a47a139344c03c0b4dfe04d585a3723"
+          }
+        },
+        "separate_voices_and_round_tempo": {
+          "conversion_status": 0,
+          "conversion_warnings": 2891,
+          "negative_skip_warnings": 2890,
+          "input_xml_sha256": "900b5624730a31cfd71a3518bf6c47aa2c1e1db69758a4080c37b9b71dbcf1e8",
+          "engraving_status": 0,
+          "engraving_warnings": 234,
+          "errors": [],
+          "midi": {
+            "sha256": "796bd6cc1a38e057e85847c706898870d288df294fa3f622abb85c9dd3ed5e04",
+            "format": 1,
+            "ticks_per_quarter": 384,
+            "tempos": [
+              {
+                "track": 0,
+                "tick": 0,
+                "us_per_quarter": 500000
+              }
+            ],
+            "tracks_with_notes": [
+              {
+                "track": 1,
+                "channels": [
+                  0
+                ],
+                "note_ons": 1380,
+                "first_on_tick": 288,
+                "last_on_tick": 110400,
+                "end_tick": 110592,
+                "matched_input_heads_by_staff": {
+                  "1": 1216,
+                  "2": 0
+                }
+              },
+              {
+                "track": 2,
+                "channels": [
+                  1
+                ],
+                "note_ons": 1360,
+                "first_on_tick": 0,
+                "last_on_tick": 211184,
+                "end_tick": 211376,
+                "matched_input_heads_by_staff": {
+                  "1": 3,
+                  "2": 421
+                }
+              }
+            ],
+            "last_quarter": "13199/24",
+            "all_written_heads": {
+              "reference": 2576,
+              "estimated": 2740,
+              "matched": 1637,
+              "f1": 0.6158765989465764
+            },
+            "unique_piano_keys": {
+              "reference": 2576,
+              "estimated": 2740,
+              "matched": 1637,
+              "f1": 0.6158765989465764
+            }
+          },
+          "pdf": {
+            "pages": 2,
+            "sha256": "63c255e97dc4c26d9b24593610808f75d8d56f32751ce5fc955bffdaab5e80a6"
+          }
+        }
+      },
+      "musescore": {
+        "standard": {
+          "exit_status": 0,
+          "version": "4.7.8, build: 261202124",
+          "import_errors": [],
+          "midi": {
+            "sha256": "8e10e25f359303c0c9b6b857a3ea6b54c59120977ccce24c85df2c8a49236542",
+            "format": 1,
+            "ticks_per_quarter": 480,
+            "tempos": [
+              {
+                "track": 0,
+                "tick": 0,
+                "us_per_quarter": 667408
+              }
+            ],
+            "tracks_with_notes": [
+              {
+                "track": 0,
+                "channels": [
+                  0
+                ],
+                "note_ons": 1216,
+                "first_on_tick": 360,
+                "last_on_tick": 138000,
+                "end_tick": 138240,
+                "matched_input_heads_by_staff": {
+                  "1": 1216,
+                  "2": 0
+                }
+              },
+              {
+                "track": 1,
+                "channels": [
+                  0
+                ],
+                "note_ons": 1360,
+                "first_on_tick": 0,
+                "last_on_tick": 138000,
+                "end_tick": 138240,
+                "matched_input_heads_by_staff": {
+                  "1": 0,
+                  "2": 1360
+                }
+              }
+            ],
+            "last_quarter": "575/2",
+            "all_written_heads": {
+              "reference": 2576,
+              "estimated": 2576,
+              "matched": 2576,
+              "f1": 1.0
+            },
+            "unique_piano_keys": {
+              "reference": 2576,
+              "estimated": 2576,
+              "matched": 2576,
+              "f1": 1.0
+            }
+          },
+          "pdf": {
+            "pages": 6,
+            "sha256": "46c6f837503e686996cd761ca3b02cab5c3c5d482ae82fffd721d986ef5a3c2b"
+          },
+          "exported_xml": {
+            "sha256": "4b7e05a2ca8ced27f72c82cc86041ac94fa11c4de446bc2fe87ea674352142b7",
+            "measures": 145,
+            "measure_length_counts_quarters": {
+              "1/2": 1,
+              "2": 143,
+              "3/2": 1
+            },
+            "duration_quarters": "288",
+            "last_quarter": "575/2",
+            "heads": 2576,
+            "unique_key_attacks": 2576,
+            "head_count_by_staff": {
+              "1": 1216,
+              "2": 1360
+            },
+            "last_heads": [
+              [
+                68,
+                "1",
+                "1"
+              ],
+              [
+                72,
+                "1",
+                "1"
+              ],
+              [
+                75,
+                "1",
+                "1"
+              ],
+              [
+                80,
+                "1",
+                "1"
+              ],
+              [
+                32,
+                "2",
+                "8"
+              ],
+              [
+                44,
+                "2",
+                "8"
+              ]
+            ],
+            "duplicate_groups_same_staff": 0,
+            "duplicate_groups_multiple_staves": 0,
+            "grace_heads": 0,
+            "tie_starts": 168,
+            "tie_stops": 168,
+            "repeat_elements": 0,
+            "ending_elements": 0,
+            "jump_marks": 0,
+            "against_input": {
+              "reference": 2576,
+              "estimated": 2576,
+              "matched": 2576,
+              "f1": 1.0
+            }
+          }
+        },
+        "separate_voices": {
+          "exit_status": 0,
+          "version": "4.7.8, build: 261202124",
+          "import_errors": [],
+          "midi": {
+            "sha256": "6cc4287586f262421825ecc4654cc6374ac639f6395d7d4abb6d45a6eaef90ed",
+            "format": 1,
+            "ticks_per_quarter": 480,
+            "tempos": [
+              {
+                "track": 0,
+                "tick": 0,
+                "us_per_quarter": 667408
+              }
+            ],
+            "tracks_with_notes": [
+              {
+                "track": 0,
+                "channels": [
+                  0
+                ],
+                "note_ons": 1216,
+                "first_on_tick": 360,
+                "last_on_tick": 138000,
+                "end_tick": 138240,
+                "matched_input_heads_by_staff": {
+                  "1": 1216,
+                  "2": 0
+                }
+              },
+              {
+                "track": 1,
+                "channels": [
+                  0
+                ],
+                "note_ons": 1360,
+                "first_on_tick": 0,
+                "last_on_tick": 138000,
+                "end_tick": 138240,
+                "matched_input_heads_by_staff": {
+                  "1": 0,
+                  "2": 1360
+                }
+              }
+            ],
+            "last_quarter": "575/2",
+            "all_written_heads": {
+              "reference": 2576,
+              "estimated": 2576,
+              "matched": 2576,
+              "f1": 1.0
+            },
+            "unique_piano_keys": {
+              "reference": 2576,
+              "estimated": 2576,
+              "matched": 2576,
+              "f1": 1.0
+            }
+          },
+          "pdf": {
+            "pages": 6,
+            "sha256": "a52a273f9283663d510924b6d6a1e67023dca3a3da5d0fed293f56f7c8d47e89"
+          },
+          "exported_xml": {
+            "sha256": "47572045ac73721ebd1493d9fde3583935dd6500c7449621b55322775e9af42c",
+            "measures": 145,
+            "measure_length_counts_quarters": {
+              "1/2": 1,
+              "2": 143,
+              "3/2": 1
+            },
+            "duration_quarters": "288",
+            "last_quarter": "575/2",
+            "heads": 2576,
+            "unique_key_attacks": 2576,
+            "head_count_by_staff": {
+              "1": 1216,
+              "2": 1360
+            },
+            "last_heads": [
+              [
+                68,
+                "1",
+                "1"
+              ],
+              [
+                72,
+                "1",
+                "1"
+              ],
+              [
+                75,
+                "1",
+                "1"
+              ],
+              [
+                80,
+                "1",
+                "1"
+              ],
+              [
+                32,
+                "2",
+                "6"
+              ],
+              [
+                44,
+                "2",
+                "6"
+              ]
+            ],
+            "duplicate_groups_same_staff": 0,
+            "duplicate_groups_multiple_staves": 0,
+            "grace_heads": 0,
+            "tie_starts": 168,
+            "tie_stops": 168,
+            "repeat_elements": 0,
+            "ending_elements": 0,
+            "jump_marks": 0,
+            "against_input": {
+              "reference": 2576,
+              "estimated": 2576,
+              "matched": 2576,
+              "f1": 1.0
+            }
+          }
+        }
+      }
+    }
+  }
+}
