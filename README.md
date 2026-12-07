@@ -1,6 +1,6 @@
 # ![Piano Scribe](docs/assets/cover.png)
 
-[![0.6.0rc1 release candidate](https://img.shields.io/badge/version-0.6.0rc1-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
+[![Version 0.6.0](https://img.shields.io/badge/version-0.6.0-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
 
 **English** · [한국어](README.ko.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 

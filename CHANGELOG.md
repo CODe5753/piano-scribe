@@ -4,6 +4,10 @@ This history follows the Python package versions. Versions 0.1.0 through 0.5.2 w
 
 ## Unreleased
 
+## 0.6.0 · 2026-12-07
+
+First stable GitHub release in the private repository. This release packages the cross-platform transcription, PDF rendering and contributor changes listed under 0.6.0rc1. The release assets include the wheel, source distribution, a four-note MIDI input, its expected PDF and SHA-256 checksums. [Release and installation](https://github.com/CODe5753/piano-scribe/releases/tag/v0.6.0) · [Tested candidate](https://github.com/CODe5753/piano-scribe/releases/tag/v0.6.0-rc.1)
+
 ## 0.6.0rc1 · Release candidate · 2026-12-07
 
 - Added Linux x86-64, Linux ARM64 and Windows x64 support. Verovio engraves the music on all platforms. Linux and Windows assemble the A4 PDF with Typst, and macOS uses Cairo and Quartz. The CLI finds the system Music and cache folders, accepts Windows-safe output names and opens the score with the system PDF viewer. [Installation and system requirements](README.md#installation)
