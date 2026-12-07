@@ -138,8 +138,9 @@ def index_entry(entry, data):
     staff_count = sum(max((int(el.text) for el in part.findall("measure/attributes/staves")), default=1)
                       for part in parts)
     if staff_count != 2:
-        if (entry["collection"] != "ASAP" or digest not in VERIFIED_MULTISTAFF
-                or not eligible_multistaff_xml(root, certified_solo_piano=True)):
+        certified = entry["collection"] == "ASAP" and digest in VERIFIED_MULTISTAFF
+        declared = entry["collection"] in {"ATEPP", "PDMX"}
+        if not (certified or declared) or not eligible_multistaff_xml(root, certified_solo_piano=certified):
             return None
         entry = dict(entry, verified_solo_piano=True, source_staves=staff_count)
     if entry["collection"] in {"Noctave", "Artform"}:

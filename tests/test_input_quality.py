@@ -116,6 +116,35 @@ def test_recording_clock_requires_same_waveform_and_keeps_excerpt_origin(tmp_pat
     assert compare_recordings(other, master)["status"] == "unverified"
 
 
+def test_clock_search_ignores_silent_reference_windows_and_keeps_a_real_offset(tmp_path):
+    rate = 8000
+    rng = np.random.default_rng(2763)
+    t = np.arange(rate // 3) / rate
+    notes = np.concatenate([np.sin(2 * np.pi * rng.uniform(110, 1550) * t) * np.exp(-9*t)
+                            for _ in range(90)]) * 6800
+    clip = np.concatenate([notes, np.zeros(5 * rate)])
+    master, delayed = tmp_path / "master.wav", tmp_path / "delayed.wav"
+    write_audio(master, clip, rate)
+    write_audio(delayed, np.concatenate([np.zeros(rate // 2), clip]), rate)
+    result = compare_recordings(delayed, master)
+    assert result["status"] == "constant_offset"
+    assert result["offset_seconds"] == pytest.approx(.5, abs=.004)
+    assert len(result["anchors"]) >= .8 * result["eligible_windows"]
+    assert all(a["spectral_correlation"] <= 1 for a in result["anchors"])
+
+
+def test_clock_verifies_a_repeating_waveform_at_the_same_times_and_rejects_silence(tmp_path):
+    rate = 8000
+    t = np.arange(rate) / rate
+    repeated = np.tile(4000 * np.sin(2 * np.pi * 360 * t) * np.exp(-8 * t), 16)
+    a, b = tmp_path / "a.wav", tmp_path / "b.wav"
+    write_audio(a, repeated, rate)
+    write_audio(b, repeated * 0.82, rate)
+    assert compare_recordings(a, b)["status"] == "consistent"
+    write_audio(b, np.zeros_like(repeated), rate)
+    assert compare_recordings(b, b)["status"] == "unverified"
+
+
 @pytest.mark.parametrize("message", ["fragment 4 not found", "HTTP Error 404: File not found. Giving up after 3 retries"])
 def test_missing_youtube_fragments_retry_with_clean_direct_output(tmp_path, monkeypatch, message):
     from yt_dlp.utils import DownloadError

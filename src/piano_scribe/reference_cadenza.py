@@ -92,6 +92,8 @@ def _candidate(guide):
 
 
 def _meter_witness(file, guide, repairs):
+    if file.suffix.lower() == ".krn":
+        return False
     if any(what != "overfull" for _, _, what, _ in repairs):
         return False
     if file.suffix.lower() == ".mxl":

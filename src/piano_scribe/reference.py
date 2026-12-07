@@ -48,6 +48,7 @@ class Guide:
     rhythms: dict = field(default_factory=dict)
     local_passages: tuple[LocalPassage, ...] = ()
     performance_clock: dict = field(default_factory=dict)
+    chord_clock: dict = field(default_factory=dict)
 
     @property
     def ticks(self):
@@ -598,29 +599,51 @@ def _match_route(data, original, part):
     return fallback()
 
 
+def read_edition(path):
+    from music21 import converter
+
+    if path.suffix.lower() == ".krn":
+        import verovio
+        from music21.exceptions21 import Music21Exception
+
+        # Verovio keeps Humdrum repeat barlines and separate spines in its MEI.
+        engraver = verovio.toolkit()
+        if not engraver.loadData(path.read_text(encoding="utf-8")):
+            raise ValueError("Humdrum 악보를 읽을 수 없습니다.")
+        try:
+            return converter.parseData(engraver.getMEI(), format="mei")
+        except (AttributeError, Music21Exception):
+            # Some valid MEI tuplets begin or end on a rest, which music21
+            # attempts to beam. Its independent native Kern parser can read them.
+            try:
+                return converter.parse(str(path), format="humdrum", forceSource=True)
+            except AttributeError as exc:
+                raise ValueError("Humdrum의 성부 또는 잇단음표를 읽을 수 없습니다.") from exc
+    return converter.parse(str(path), forceSource=True)
+
+
 def reference_score(midi, path: Path, xml, title):
     """Try a file or a local collection. Return None when no complete performance matches."""
     from duet.midi import read_performance_midi
-    from music21 import converter
     from music21.exceptions21 import Music21Exception
 
     data = read_performance_midi(midi)
-    extensions = {".musicxml", ".mxl", ".xml"}
+    extensions = {".musicxml", ".mxl", ".xml", ".krn"}
     if path.is_dir():
         files = sorted(p for p in path.rglob("*") if p.suffix.lower() in extensions and p.is_file())
     elif path.is_file():
         if path.suffix.lower() not in extensions:
-            raise ValueError(f"참조 악보는 MusicXML 또는 MXL 파일이어야 합니다. {path.name}")
+            raise ValueError(f"참조 악보는 MusicXML, MXL 또는 Humdrum KERN 파일이어야 합니다. {path.name}")
         files = [path]
     else:
         raise ValueError(f"참조 악보 또는 폴더를 찾을 수 없습니다. {path}")
-    choices, deferred_clocks = [], []
+    choices, deferred_clocks, deferred_chords = [], [], []
     examined, unreadable = 0, 0
     for file in files:
         try:
             with file.open("rb") as handle:
                 digest = file_digest(handle, "sha256").hexdigest()
-            score = converter.parse(str(file), forceSource=True)
+            score = read_edition(file)
             if len(score.parts) == 2:
                 readings = [(read_guide(score), score.parts[0], None)]
             else:
@@ -644,6 +667,7 @@ def reference_score(midi, path: Path, xml, title):
             guide, aligned = _match_route(data, original, part)
             if not aligned:
                 if len(readings) == 1:
+                    deferred_chords.append((file, original, reading, digest))
                     from .performance_templates import load_performance_templates
 
                     templates = load_performance_templates(digest)
@@ -666,6 +690,18 @@ def reference_score(midi, path: Path, xml, title):
             audit.setdefault("performance_clock_attempts", []).append(dict(evidence, edition_sha256=digest))
             if aligned:
                 guide = replace(original, performance_clock=evidence)
+                choices.append((_rank(data, guide, aligned), file, guide, aligned, reading, digest))
+    if not choices and deferred_chords:
+        from .reference_chords import align_chords
+
+        for file, original, reading, digest in deferred_chords:
+            aligned, evidence = align_chords(data, original)
+            if aligned and reading and not reading.auxiliary_supported(aligned[0]):
+                aligned = None
+                evidence = dict(evidence, accepted=False, reason="unconfirmed auxiliary staff")
+            audit.setdefault("chord_clock_attempts", []).append(dict(evidence, edition_sha256=digest))
+            if aligned:
+                guide = replace(original, chord_clock=evidence)
                 choices.append((_rank(data, guide, aligned), file, guide, aligned, reading, digest))
     if not choices:
         return None, audit
@@ -737,6 +773,8 @@ def reference_score(midi, path: Path, xml, title):
         audit["performance_clock"] = guide.performance_clock
         details["warnings"].append(f"같은 곡의 다른 연주 {len(guide.performance_clock['bridges'])}개에서 "
                                    "서로 일치한 박 위치를 이 녹음의 타건에 적용했습니다.")
+    if guide.chord_clock:
+        audit["chord_clock"] = guide.chord_clock
     if guide.local_passages:
         from dataclasses import asdict
 

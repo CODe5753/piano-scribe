@@ -51,7 +51,7 @@ def run_case(root, name, source, notes, edition, *, score_only, timing_reference
     row = {"title": name, "source": source, "edition_sha256": sha256(edition)}
     try:
         if not score_only:
-            command = [sys.executable, "-m", "piano_scribe.cli", source, "--title", name, "-o", str(root)]
+            command = [sys.executable, str(HERE / "public_cli.py"), source, "--title", name, "-o", str(root)]
             if timing_reference:
                 command.extend(["--timing-reference", str(timing_reference)])
             run = subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE)

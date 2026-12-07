@@ -19,6 +19,32 @@ def _samples(path: Path):
     return np.frombuffer(run.stdout, dtype="<i2").astype(np.float32) / 32768
 
 
+def _synchronous_waveform(target, reference):
+    # Repeated music can make all global search positions ambiguous. Check
+    # whether the two releases already agree at every active half second.
+    if abs(len(target) - len(reference)) > RATE * 0.020:
+        return None
+    shared = min(len(target), len(reference))
+    correlations = []
+    for start in range(0, shared, RATE // 2):
+        a = target[start:min(start + RATE // 2, shared)]
+        b = reference[start:start + len(a)]
+        a, b = a - a.mean(), b - b.mean()
+        powers = (np.sum(a * a), np.sum(b * b))
+        if max(powers) < len(a) * 1e-7:
+            continue
+        corr = abs(np.sum(a * b)) / max(1e-12, np.sqrt(powers[0] * powers[1]))
+        if corr < 0.90:
+            return None
+        correlations.append(corr)
+    if len(correlations) < 6 or np.median(correlations) < 0.985:
+        return None
+    return {"method": "synchronous_waveform_4khz", "active_half_seconds": len(correlations),
+            "minimum_correlation": round(float(min(correlations)), 5),
+            "median_correlation": round(float(np.median(correlations)), 5),
+            "compared_seconds": round(shared / RATE, 5)}
+
+
 def _spectral_changes(audio):
     frames = np.lib.stride_tricks.sliding_window_view(audio, WINDOW)[::HOP]
     changes = np.empty((len(frames), 12), dtype=np.float32)
@@ -82,7 +108,11 @@ def compare_recordings(input_wav: Path, reference_wav: Path, input_start: float 
             continue
         eligible += 1
         cross = signal.fftconvolve(ref_change, query[::-1], mode="valid", axes=0).sum(axis=1)
-        matches = cross / np.sqrt(ref_energy * query_energy)
+        # An FFT roundoff residual divided by the energy of silence can
+        # outscore the identical passage. Both sides must contain attacks.
+        matches = np.full(cross.shape, -1.)
+        np.divide(cross, np.sqrt(ref_energy * query_energy), out=matches, where=ref_energy >= 8)
+        np.clip(matches, -1., 1., out=matches)
         best = int(np.argmax(matches))
         spectral = float(matches[best])
         if spectral < 0.70:
@@ -100,6 +130,12 @@ def compare_recordings(input_wav: Path, reference_wav: Path, input_start: float 
                         "spectral_correlation": round(spectral, 3), "waveform_correlation": round(waveform, 3)})
     report["eligible_windows"] = eligible
     if len(anchors) < max(3, 0.6 * eligible):
+        synchronous = _synchronous_waveform(target, ref)
+        if synchronous is not None:
+            offset = input_start - reference_start
+            report.update(status="constant_offset" if abs(offset) >= 0.050 else "consistent",
+                          waveform_evidence=synchronous, offset_seconds=round(offset, 5),
+                          rate_difference_ppm=0., accumulated_difference_seconds=0.)
         return report
     source_times = np.array([a["input_seconds"] for a in anchors])
     ref_times = np.array([a["reference_seconds"] for a in anchors])
