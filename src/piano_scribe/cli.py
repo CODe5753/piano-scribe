@@ -91,7 +91,10 @@ def _work(args) -> Path:
         title = " ".join((args.title or src.title).split())
         midi = result / "performance.mid"
         audio_seconds = None
+        input_quality = None
         if src.is_midi:
+            if args.timing_reference is not None:
+                raise ValueError("--timing-reference에는 비교할 두 연주 음원이 필요합니다.")
             if args.compare_rubato:
                 raise ValueError("--compare-rubato에는 피아노 오디오 또는 영상이 필요합니다.")
             if args.start or args.duration is not None:
@@ -101,7 +104,33 @@ def _work(args) -> Path:
             print("[2/4] 입력 MIDI의 연주 음표를 사용합니다.", file=sys.stderr, flush=True)
         else:
             wav = workspace / "piano.wav"
-            audio_seconds = decode_audio(src.path, wav, args.start, args.duration)
+            input_quality = {}
+            audio_seconds = decode_audio(src.path, wav, args.start, args.duration, quality=input_quality)
+            if src.delivery:
+                input_quality["youtube_format"] = src.delivery
+            if args.timing_reference is not None:
+                from .recording_clock import compare_recordings
+
+                other = args.timing_reference.expanduser().resolve()
+                comparison_wav = workspace / "timing-reference.wav"
+                try:
+                    decode_audio(other, comparison_wav, 0, None)
+                    clock = compare_recordings(wav, comparison_wav, args.start)
+                except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                    clock = {"status": "unavailable", "error": str(exc)}
+                clock["reference"] = str(other)
+                input_quality["recording_comparison"] = clock
+                descriptions = {
+                    "consistent": "같은 연주의 대응 구간에서 시간축이 일치합니다.",
+                    "constant_offset": "같은 연주의 두 음원에서 고정된 시작 시각 차이가 측정됐습니다.",
+                    "rate_difference": "같은 연주의 두 음원에서 시간이 흐를수록 시각 차이가 누적됩니다.",
+                    "local_timing_change": "같은 파형이 있는 구간 사이에서 두 음원의 시각 차이가 달라집니다.",
+                    "unverified": "두 음원에서 같은 테이크임을 확인할 파형이 충분하지 않습니다.",
+                    "unavailable": "비교 음원을 읽을 수 없습니다. 상세 오류를 보고서에 기록했습니다.",
+                }
+                print("시간축 대조 · " + descriptions[clock["status"]], file=sys.stderr)
+            for warning in input_quality["warnings"]:
+                print("입력 음원 · " + warning, file=sys.stderr)
             timings["input"] = perf_counter() - started
             print(f"[2/4] {audio_seconds:.1f}초 연주의 음과 페달을 검출합니다.", file=sys.stderr, flush=True)
             started = perf_counter()
@@ -194,6 +223,8 @@ def _work(args) -> Path:
         if comparison is not None:
             report["rubato_comparison"] = comparison
             report["versions"]["rubato-transcription"] = version("rubato-transcription")
+        if input_quality is not None:
+            report["input_quality"] = input_quality
         (result / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         folder = _publish(result, output, title)
     amount = f"{diagnostics['score_notes']}음"
@@ -227,6 +258,8 @@ def main(argv=None) -> int:
     refs.add_argument("--no-reference", action="store_true", help="로컬 보관함과 공개 악보 검색을 끄고 연주만으로 채보")
     parser.add_argument("--start", type=_seconds, default=0.0, help="시작 시각, 초 또는 분:초")
     parser.add_argument("--duration", type=_seconds, help="변환할 구간의 길이, 초 또는 분:초")
+    parser.add_argument("--timing-reference", type=Path, metavar="음원",
+                        help="같은 테이크의 로컬 음원과 대조해 시작 시각·속도·구간별 차이를 보고")
     parser.add_argument("--compare-rubato", action="store_true",
                         help="같은 음원을 Rubato로도 채보해 비교용 rubato.pdf와 MusicXML 저장")
     parser.add_argument("--open", action="store_true", help="완료 후 macOS에서 PDF 열기")

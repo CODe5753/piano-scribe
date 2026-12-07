@@ -1,0 +1,103 @@
+import subprocess
+import wave
+
+import numpy as np
+import pytest
+
+from piano_scribe.recording_clock import compare_recordings
+from piano_scribe.source import acquire, decode_audio
+
+
+def write_audio(path, samples, rate):
+    with wave.open(str(path), "wb") as stream:
+        channels = samples.shape[1] if samples.ndim == 2 else 1
+        stream.setparams((channels, 2, rate, 0, "NONE", ""))
+        stream.writeframes(samples.astype("<i2").tobytes())
+
+
+@pytest.mark.parametrize("polarity,expected", [(1., "standard"), (-1., "left"), (-0.98, "left")])
+def test_destructive_downmix_keeps_the_actual_waveform(tmp_path, polarity, expected):
+    t = np.arange(44100) / 44100
+    left = (4000 * np.sin(2 * np.pi * 440 * t)).astype("<i2")
+    source = tmp_path / "recording.wav"
+    write_audio(source, np.column_stack((left, polarity * left)), 44100)
+    out = tmp_path / "model.wav"
+    report = {}
+    decode_audio(source, out, 0, None, quality=report)
+    assert report["stereo"]["mode"] == expected
+    assert report["presentation_clock"]["status"] == "continuous"
+    with wave.open(str(out)) as stream:
+        mono = np.frombuffer(stream.readframes(stream.getnframes()), dtype="<i2")
+    np.testing.assert_allclose(mono, left, atol=1)
+
+
+def test_known_packet_gap_preserves_elapsed_time_in_whole_file_and_excerpt(tmp_path):
+    source = tmp_path / "missing-packets.mka"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=400:duration=4",
+                    "-af", r"asetnsamples=n=441,aselect=not(between(t\,1\,1.49))",
+                    "-c:a", "pcm_s16le", str(source)], check=True)
+    out = tmp_path / "model.wav"
+    for start, length in [(0, None), (1.1, 0.2), (2, 0.5)]:
+        report = {}
+        assert decode_audio(source, out, start, length, quality=report) == pytest.approx(length or 4, abs=0.001)
+        clock = report["presentation_clock"]
+        if start >= 2:
+            assert clock["status"] == "continuous"
+        else:
+            assert clock["gap_count"] == 1
+            assert clock["positive_gap_seconds"] == pytest.approx(0.5)
+            assert clock["decode_policy"] == "fill_timestamp_gaps"
+        if start == 1.1:
+            assert report["levels"]["peak_dbfs"] is None
+
+
+def test_recording_clock_requires_same_waveform_and_keeps_excerpt_origin(tmp_path):
+    rate = 8000
+    rng = np.random.default_rng(427)
+    # Varying tone, level and attack envelope give each passage a distinct identity.
+    def passage():
+        t = np.arange(4000) / rate
+        return np.concatenate([6000 * np.sin(2 * np.pi * rng.uniform(80, 1200) * t)
+                               * np.exp(-rng.uniform(3, 10) * t) for _ in range(52)])
+    master, delayed, other = (tmp_path / f"{name}.wav" for name in ("master", "delayed", "other"))
+    notes = passage()
+    write_audio(master, notes, rate)
+    write_audio(delayed, notes[4*rate:20*rate], rate)
+    write_audio(other, passage(), rate)
+    verified = compare_recordings(delayed, master, input_start=5.5)
+    assert verified["status"] == "constant_offset"
+    assert verified["offset_seconds"] == pytest.approx(1.5, abs=0.012)
+    assert compare_recordings(other, master)["status"] == "unverified"
+
+
+def test_missing_youtube_fragments_retry_with_clean_direct_output(tmp_path, monkeypatch):
+    from yt_dlp.utils import DownloadError
+
+    attempts = []
+    class FakeDownloader:
+        def __init__(self, options):
+            self.options = dict(options)
+            attempts.append(self.options)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            pass
+
+        def extract_info(self, url, download):
+            assert self.options["skip_unavailable_fragments"] is False
+            if len(attempts) == 1:
+                raise DownloadError("fragment 4 not found, unable to continue")
+            return {"id": "8c8Bn0T4RFo", "format_id": "251"}
+
+        def prepare_filename(self, info):
+            media = tmp_path / "direct.webm"
+            media.touch()
+            return str(media)
+
+    monkeypatch.setattr("yt_dlp.YoutubeDL", FakeDownloader)
+    retrieved = acquire("https://youtu.be/8c8Bn0T4RFo", tmp_path)
+    assert attempts[0]["outtmpl"] != attempts[1]["outtmpl"]
+    assert "[protocol=https]" in attempts[1]["format"]
+    assert retrieved.delivery["retried_as_direct_file"] is True
