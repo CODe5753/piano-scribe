@@ -1,0 +1,691 @@
+{
+  "versions": {
+    "v050": "1f0d72b33093aa4330144e811a47f4b49dc04172",
+    "v051": "34808f3dfbb1b2aa9f8592b6e8b18c13e71ebdda"
+  },
+  "maple_source_measure_lengths": {
+    "inside_bars_of_exactly_two_quarters": 143,
+    "pickup_quarters": 0.5,
+    "final_bar_quarters": 1.5,
+    "number_of_notes_and_rests_with_duration_disagreement": 0
+  },
+  "maple_missing_tuplets": {
+    "score": {
+      "repairs": [
+        [
+          "34",
+          [
+            "1",
+            "2"
+          ],
+          "1",
+          "17/16",
+          "1/16"
+        ],
+        [
+          "39",
+          [
+            "1",
+            "1"
+          ],
+          "1",
+          "17/16",
+          "1/16"
+        ],
+        [
+          "53",
+          [
+            "1",
+            "1"
+          ],
+          "1",
+          "17/16",
+          "1/16"
+        ],
+        [
+          "57",
+          [
+            "1",
+            "1"
+          ],
+          "1",
+          "17/16",
+          "1/16"
+        ],
+        [
+          "58",
+          [
+            "1",
+            "2"
+          ],
+          "1",
+          "17/16",
+          "1/16"
+        ],
+        [
+          "59",
+          [
+            "1",
+            "1"
+          ],
+          "1",
+          "17/16",
+          "1/16"
+        ],
+        [
+          "63",
+          [
+            "1",
+            "1"
+          ],
+          "7/4",
+          "29/16",
+          "1/16"
+        ],
+        [
+          "74",
+          [
+            "1",
+            "1"
+          ],
+          "1/2",
+          "9/16",
+          "1/16"
+        ],
+        [
+          "88",
+          [
+            "1",
+            "1"
+          ],
+          "3/2",
+          "25/16",
+          "1/16"
+        ],
+        [
+          "92",
+          [
+            "1",
+            "1"
+          ],
+          "3/4",
+          "13/16",
+          "1/16"
+        ],
+        [
+          "142",
+          [
+            "1",
+            "1"
+          ],
+          "1",
+          "17/16",
+          "1/16"
+        ]
+      ],
+      "skipped": []
+    },
+    "practice": {
+      "repairs": [
+        [
+          "19",
+          [
+            "1",
+            "2"
+          ],
+          "1",
+          "17/16",
+          "1/16"
+        ],
+        [
+          "24",
+          [
+            "1",
+            "1"
+          ],
+          "1",
+          "17/16",
+          "1/16"
+        ],
+        [
+          "44",
+          [
+            "1",
+            "1"
+          ],
+          "1/2",
+          "9/16",
+          "1/16"
+        ],
+        [
+          "58",
+          [
+            "1",
+            "1"
+          ],
+          "3/2",
+          "25/16",
+          "1/16"
+        ],
+        [
+          "62",
+          [
+            "1",
+            "1"
+          ],
+          "3/4",
+          "13/16",
+          "1/16"
+        ]
+      ],
+      "skipped": []
+    }
+  },
+  "maple_measure_drift_changes": {
+    "score original": [
+      {
+        "measure": "0",
+        "raw_start": 0.0,
+        "verovio_start": 0,
+        "drift": 0.0
+      },
+      {
+        "measure": "35",
+        "raw_start": 68.5,
+        "verovio_start": 68.53125,
+        "drift": 0.03125
+      },
+      {
+        "measure": "40",
+        "raw_start": 78.5,
+        "verovio_start": 78.5625,
+        "drift": 0.0625
+      },
+      {
+        "measure": "54",
+        "raw_start": 106.5,
+        "verovio_start": 106.59375,
+        "drift": 0.09375
+      },
+      {
+        "measure": "58",
+        "raw_start": 114.5,
+        "verovio_start": 114.625,
+        "drift": 0.125
+      },
+      {
+        "measure": "59",
+        "raw_start": 116.5,
+        "verovio_start": 116.65625,
+        "drift": 0.15625
+      },
+      {
+        "measure": "60",
+        "raw_start": 118.5,
+        "verovio_start": 118.6875,
+        "drift": 0.1875
+      },
+      {
+        "measure": "64",
+        "raw_start": 126.5,
+        "verovio_start": 126.71875,
+        "drift": 0.21875
+      },
+      {
+        "measure": "75",
+        "raw_start": 148.5,
+        "verovio_start": 148.75,
+        "drift": 0.25
+      },
+      {
+        "measure": "89",
+        "raw_start": 176.5,
+        "verovio_start": 176.78125,
+        "drift": 0.28125
+      },
+      {
+        "measure": "93",
+        "raw_start": 184.5,
+        "verovio_start": 184.8125,
+        "drift": 0.3125
+      },
+      {
+        "measure": "143",
+        "raw_start": 284.5,
+        "verovio_start": 284.84375,
+        "drift": 0.34375
+      }
+    ],
+    "score boundaries": [
+      {
+        "measure": "0",
+        "raw_start": 0.0,
+        "verovio_start": 0,
+        "drift": 0.0
+      }
+    ],
+    "practice original": [
+      {
+        "measure": "0",
+        "raw_start": 0.0,
+        "verovio_start": 0,
+        "drift": 0.0
+      },
+      {
+        "measure": "20",
+        "raw_start": 38.5,
+        "verovio_start": 38.53125,
+        "drift": 0.03125
+      },
+      {
+        "measure": "25",
+        "raw_start": 48.5,
+        "verovio_start": 48.5625,
+        "drift": 0.0625
+      },
+      {
+        "measure": "45",
+        "raw_start": 88.5,
+        "verovio_start": 88.59375,
+        "drift": 0.09375
+      },
+      {
+        "measure": "59",
+        "raw_start": 116.5,
+        "verovio_start": 116.625,
+        "drift": 0.125
+      },
+      {
+        "measure": "63",
+        "raw_start": 124.5,
+        "verovio_start": 124.65625,
+        "drift": 0.15625
+      }
+    ],
+    "practice boundaries": [
+      {
+        "measure": "0",
+        "raw_start": 0.0,
+        "verovio_start": 0,
+        "drift": 0.0
+      }
+    ]
+  },
+  "maple_vs_independent_kernscores": {
+    "score original": {
+      "music21": {
+        "matched": 2544,
+        "ref": 2568,
+        "pred": 2576,
+        "f1": 0.9891135303265941,
+        "max_onset": 287.5
+      },
+      "verovio": {
+        "matched": 937,
+        "ref": 2568,
+        "pred": 2576,
+        "f1": 0.3643079315707621,
+        "max_onset": 287.84375
+      },
+      "readers": {
+        "matched": 953,
+        "ref": 2576,
+        "pred": 2576,
+        "f1": 0.36995341614906835,
+        "max_onset": 287.84375
+      }
+    },
+    "score tuplet": {
+      "music21": {
+        "matched": 2544,
+        "ref": 2568,
+        "pred": 2576,
+        "f1": 0.9891135303265941,
+        "max_onset": 287.5
+      },
+      "verovio": {
+        "matched": 2544,
+        "ref": 2568,
+        "pred": 2576,
+        "f1": 0.9891135303265941,
+        "max_onset": 287.5
+      },
+      "readers": {
+        "matched": 2576,
+        "ref": 2576,
+        "pred": 2576,
+        "f1": 1.0,
+        "max_onset": 287.5
+      },
+      "verified_pages": 5
+    },
+    "practice original": {
+      "music21": {
+        "matched": 1477,
+        "ref": 1489,
+        "pred": 1498,
+        "f1": 0.9889521258788082,
+        "max_onset": 167.5
+      },
+      "verovio": {
+        "matched": 747,
+        "ref": 1489,
+        "pred": 1498,
+        "f1": 0.5001673920321392,
+        "max_onset": 167.65625
+      },
+      "readers": {
+        "matched": 759,
+        "ref": 1498,
+        "pred": 1498,
+        "f1": 0.5066755674232309,
+        "max_onset": 167.65625
+      }
+    },
+    "practice tuplet": {
+      "music21": {
+        "matched": 1477,
+        "ref": 1489,
+        "pred": 1498,
+        "f1": 0.9889521258788082,
+        "max_onset": 167.5
+      },
+      "verovio": {
+        "matched": 1477,
+        "ref": 1489,
+        "pred": 1498,
+        "f1": 0.9889521258788082,
+        "max_onset": 167.5
+      },
+      "readers": {
+        "matched": 1498,
+        "ref": 1498,
+        "pred": 1498,
+        "f1": 1.0,
+        "max_onset": 167.5
+      }
+    }
+  },
+  "idempotence_and_preservation": {
+    "etude10-3-score": {
+      "groups": 9,
+      "notes_and_rests": 2015,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "b2574f301337afed2bcd15769d89ffce13cbec2e0cc49e2d9e61dfbe3fb7b263",
+      "output_xml_sha256": "54107249dcaf9aad56f7dfdc01c0db056947161e326dabfb0173176b943008b0"
+    },
+    "prelude28-4-score": {
+      "groups": 0,
+      "notes_and_rests": 618,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "d7a02741ef8abd145806d08b9eebe8be2ba689a434507ecb7e3f6af0681ab852",
+      "output_xml_sha256": "d7a02741ef8abd145806d08b9eebe8be2ba689a434507ecb7e3f6af0681ab852"
+    },
+    "bwv875-score": {
+      "groups": 4,
+      "notes_and_rests": 920,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "406aebc42107466f99f7ef6bc97f25a419cd8111ca1bbc430d13570718af1620",
+      "output_xml_sha256": "44d3ae06ae294c35deeb39744cb89a3a548cc037f9c127b51d1082b12115495a"
+    },
+    "beethoven17-2-score": {
+      "groups": 17,
+      "notes_and_rests": 2060,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "432fb39be0886467df8e6e20db6556a17cae83246e6cefd87dfc76f74c696835",
+      "output_xml_sha256": "aa01031bccc03788c273017ac54f5a36783ac861db61f98eb28873309f09cb6c"
+    },
+    "mozart265-score": {
+      "groups": 34,
+      "notes_and_rests": 4840,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "810ab290c84ec734453a4d7fe93192dd9fb9c7ed5e9931fdd031d35b86391c91",
+      "output_xml_sha256": "10dfd28b83339e3136e96a6d23f4c5fb741a3d177eec74029899e2f42560cd2f"
+    },
+    "mozart265-practice": {
+      "groups": 27,
+      "notes_and_rests": 3721,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "1ca0afd95b8369db56f0de748abe0e431e4bb82b9f70f85d6ec862b4355487a8",
+      "output_xml_sha256": "47063bcae75b1afc5119892ad192abb89188a8892085d0d5711f1a8b29bb73c0"
+    },
+    "polonaise26-1-score": {
+      "groups": 33,
+      "notes_and_rests": 4247,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "8c1c3285823a38745122417ae93417386f31cd923f6f8dd2fa894d5a7d512a00",
+      "output_xml_sha256": "5c917b0060302281d5a63f7243abe523a065319a07d51e8d4984af952ab181d9"
+    },
+    "polonaise26-1-practice": {
+      "groups": 12,
+      "notes_and_rests": 2290,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "8c0eac11c215aa854f5734557fabe446b4cf766ef9fff5ec87b96b4f94c410fd",
+      "output_xml_sha256": "c9cd6a5fcc02098adbea1d5ac9891e58de3c1b6c4a9da292a37288bb7da86a91"
+    },
+    "haydn52-score": {
+      "groups": 26,
+      "notes_and_rests": 5057,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "a3a75e0dbf4e75d144f9d8c7bf36041e8e532726c202138c04f6ea926f2f9060",
+      "output_xml_sha256": "6c4a3488f4426799d4203bbbc85af1dec42ee7290aab23bfccfab1c875184174"
+    },
+    "haydn52-practice": {
+      "groups": 17,
+      "notes_and_rests": 3689,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "2e8250bda63f196fca26dd1c4b52e07156aa181b27a79bdf65aa0ffe39aaaffd",
+      "output_xml_sha256": "29840d97e44824ed72660bc17cb4e71fb74282f507fdbc32b68ff25999f8069e"
+    },
+    "bwv888-score": {
+      "groups": 0,
+      "notes_and_rests": 854,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "55d7706d9218f044f74993b2fd48ead5a169c0925317de054a8d0d6eaa24bf66",
+      "output_xml_sha256": "55d7706d9218f044f74993b2fd48ead5a169c0925317de054a8d0d6eaa24bf66"
+    },
+    "jeux-score": {
+      "groups": 22,
+      "notes_and_rests": 4691,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "c232cd0b905e885a2a08155c1ac1f9a2361d9f9f3159891118d1118a826533d6",
+      "output_xml_sha256": "a9189ae1b93c65a5914e23fa7a83b4641c19ca649dac5e676cb3c20dd1bead94"
+    },
+    "nocturne48-1-score": {
+      "groups": 5,
+      "notes_and_rests": 2982,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "3427720130023b8233d04b29dfc5578f7523bc73c012e041eecd935c93a1da17",
+      "output_xml_sha256": "dfe6fa187401ed9e2631b604706aec963e84de94a68db6cb45aa3763b22a20a7"
+    },
+    "brahms10-1-score": {
+      "groups": 1,
+      "notes_and_rests": 1782,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "f5b3e211c3d91fc71196a5780ee40fa2dc7ff9669244c15695c7b31ca46d8367",
+      "output_xml_sha256": "c54771e8b7338a3eea8dddffd57474e85ccba2e834cffcc9323ae3f941567a23"
+    },
+    "prelude28-11-score": {
+      "groups": 0,
+      "notes_and_rests": 320,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "ddfd42c01cb412278d1af32b7759a7957b1cdf726fd6bc1328dd57ca404a0b12",
+      "output_xml_sha256": "ddfd42c01cb412278d1af32b7759a7957b1cdf726fd6bc1328dd57ca404a0b12"
+    },
+    "beethoven13-3-score": {
+      "groups": 1,
+      "notes_and_rests": 938,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "7d38b037a2e8037430b99870a02c0a0f951242549278f9392c1ff8e0753325d5",
+      "output_xml_sha256": "903204788cbf876f4676b6e043805c0a81665994d7fa6a8a3765a86d5772362c"
+    },
+    "tableau39-1-score": {
+      "groups": 42,
+      "notes_and_rests": 3506,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "e69adf0253b747cd248e61ef50f07069f68580354edcc4af55e72387a37d9ae2",
+      "output_xml_sha256": "dfa45537334eff90d11385208a397c3f6d268faabc990651433dbfba92fbcd53"
+    },
+    "rubato-1": {
+      "groups": 0,
+      "notes_and_rests": 307,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "ec022ba0f339e2bc00a7cde56ee9cdf5983b3f1473fb7184d90de5983d51c513",
+      "output_xml_sha256": "ec022ba0f339e2bc00a7cde56ee9cdf5983b3f1473fb7184d90de5983d51c513"
+    },
+    "rubato-2": {
+      "groups": 0,
+      "notes_and_rests": 855,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "66684fb4e5adfae8bd54875757b47df1e3558bc0b2182a26e89bc15da9ba798b",
+      "output_xml_sha256": "66684fb4e5adfae8bd54875757b47df1e3558bc0b2182a26e89bc15da9ba798b"
+    },
+    "rubato-3": {
+      "groups": 0,
+      "notes_and_rests": 3029,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "da8abb7691a6184d8433cd11fd4d786e8f152d77339048746c5bc55fe3b35eed",
+      "output_xml_sha256": "da8abb7691a6184d8433cd11fd4d786e8f152d77339048746c5bc55fe3b35eed"
+    },
+    "maple-score": {
+      "groups": 11,
+      "notes_and_rests": 2934,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "da2d95518cf00b846d2bc2dc990dd38c2ae1d19f373001f3fcbbd78da03be223",
+      "output_xml_sha256": "6092d4290d9b3a174911a15cf6b4dbf9972517b6309dbc52efa96533a78b2197"
+    },
+    "maple-practice": {
+      "groups": 5,
+      "notes_and_rests": 1697,
+      "only_boundary_elements_changed": true,
+      "second_pass_groups": 0,
+      "input_xml_sha256": "f1795b34f54c80b1d0ab35f0e1978c73885bb5162d0a250a4311076a4fc353be",
+      "output_xml_sha256": "65c9533cc431cfd48f0472e389cfc0ce2c9a75488398a195e12bb06d74181219"
+    }
+  },
+  "alternative_reader_checks": {
+    "bwv875-score": {
+      "music21_events_identical": true,
+      "old_reader_agreement": {
+        "reference": 800,
+        "predicted": 800,
+        "matched": 60,
+        "f1": 0.075,
+        "max_onset": 121.78125
+      },
+      "new_reader_agreement": {
+        "reference": 800,
+        "predicted": 800,
+        "matched": 60,
+        "f1": 0.075,
+        "max_onset": 121.5
+      }
+    },
+    "beethoven13-3-score": {
+      "music21_events_identical": true,
+      "old_reader_agreement": {
+        "reference": 829,
+        "predicted": 829,
+        "matched": 222,
+        "f1": 0.2677925211097708,
+        "max_onset": 87.99541330645161
+      },
+      "new_reader_agreement": {
+        "reference": 829,
+        "predicted": 829,
+        "matched": 229,
+        "f1": 0.2762364294330519,
+        "max_onset": 87.96416330645161
+      }
+    },
+    "prelude28-11-score": {
+      "music21_events_identical": true,
+      "old_reader_agreement": {
+        "reference": 297,
+        "predicted": 297,
+        "matched": 297,
+        "f1": 1.0,
+        "max_onset": 78.0
+      },
+      "new_reader_agreement": {
+        "reference": 297,
+        "predicted": 297,
+        "matched": 297,
+        "f1": 1.0,
+        "max_onset": 78.0
+      }
+    },
+    "rubato-1": {
+      "music21_events_identical": true,
+      "old_reader_agreement": {
+        "reference": 298,
+        "predicted": 298,
+        "matched": 290,
+        "f1": 0.9731543624161074,
+        "max_onset": 38.0
+      },
+      "new_reader_agreement": {
+        "reference": 298,
+        "predicted": 298,
+        "matched": 290,
+        "f1": 0.9731543624161074,
+        "max_onset": 38.0
+      }
+    },
+    "maple-score": {
+      "music21_events_identical": true,
+      "old_reader_agreement": {
+        "reference": 2576,
+        "predicted": 2576,
+        "matched": 953,
+        "f1": 0.36995341614906835,
+        "max_onset": 287.84375
+      },
+      "new_reader_agreement": {
+        "reference": 2576,
+        "predicted": 2576,
+        "matched": 2576,
+        "f1": 1.0,
+        "max_onset": 287.5
+      }
+    },
+    "maple-practice": {
+      "music21_events_identical": true,
+      "old_reader_agreement": {
+        "reference": 1498,
+        "predicted": 1498,
+        "matched": 759,
+        "f1": 0.5066755674232309,
+        "max_onset": 167.65625
+      },
+      "new_reader_agreement": {
+        "reference": 1498,
+        "predicted": 1498,
+        "matched": 1498,
+        "f1": 1.0,
+        "max_onset": 167.5
+      }
+    }
+  }
+}

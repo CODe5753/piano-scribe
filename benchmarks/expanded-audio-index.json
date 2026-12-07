@@ -1,0 +1,208 @@
+{
+  "frozen_candidate": "1f0d72b33093aa4330144e811a47f4b49dc04172",
+  "audited_at": "2026-12-07T14:12:14+09:00",
+  "old_entries": 2441,
+  "combined_entries": 3735,
+  "distinct_combined_edition_bytes": 3634,
+  "new_distinct_edition_bytes": 1193,
+  "baseline_entry_multiset_sha256": "c29cf9603823cb54a86e373a60d365c0b14cd9ec4f68e9aa9e0de45983f97e81",
+  "candidate_entry_multiset_sha256": "f7ca0c70b2eb2774218bb4dea5d5a898cc1c37d924f185ff69c52f6bda31351a",
+  "normalized_index_hash_method": "SHA-256 of sorted edition SHA-256 strings, with duplicates, joined using linefeeds and no trailing linefeed.",
+  "candidate_raw_index_sha256": {
+    "score-catalogue.json.gz": "5774f84d3987650875377fa2754831edb6ac63ce77e603ab7fcd7031a1619504",
+    "public-score-index.json.gz": "d7853a9d767afaf4080325dfab48433cd103ea71e120f14cc9383506a93ee915"
+  },
+  "method": "Audit after candidate Git freeze, before viewing candidate scores. Combined catalogue_entries includes all original + supplementary ATEPP/PDMX/Sapp entries and is the one sequence supplied to production repertoire retrieval. Search titles, composer, opus/catalogue identifiers and aliases; independently compare four within-chord pitch orders of gold to every score sketch (all entries, no audio, no candidate outcome; manually check every result at >=30% of sketch) to catch uncredited or ambiguous titles. Read candidate source XML credits to decide the precommitted unknown/common lineage rules. Baseline masks preserved. Default rendering and the product never receive gold score or gold-derived pitches.",
+  "ATEPP_source": "https://www.huanz.space/assets/ATEPP__a_dataset_of_automatically_transcribed_expressive_piano_performance.pdf#page=5",
+  "candidate_outcome_seen_before_masks": false,
+  "cases": [
+    {
+      "case": 1,
+      "added_exclusions": [
+        {
+          "collection": "ATEPP",
+          "title": "Johann Sebastian Bach · The Well-Tempered Clavier, Book I · No. 13 in F-Sharp Major, BWV 858: Prelude",
+          "sha256": "818855663600b98f29bdc2adc7d26cc6bd9908e90278993e11541f559869e1cc",
+          "page": "https://zenodo.org/records/7182820",
+          "url": "https://zenodo.org/api/records/7182820/files/ATEPP-1.1.zip/content",
+          "source_member": "Johann_Sebastian_Bach/The_Well-Tempered_Clavier,_Book_I/No._13_in_F-Sharp_Major,_BWV_858:_Prelude/musicxml_cleaned.musicxml",
+          "original_source": "",
+          "decompressed_musicxml_sha256": "818855663600b98f29bdc2adc7d26cc6bd9908e90278993e11541f559869e1cc"
+        }
+      ],
+      "reason": "ATEPP cleaned MusicXML declares MuseScore 2.3.2 and BWV 858, with no original source URL or identified prior print. Remove as unresolved alongside the two older possible relatives.",
+      "all_excluded_sha256": [
+        "818855663600b98f29bdc2adc7d26cc6bd9908e90278993e11541f559869e1cc",
+        "add21b9e896976286179be237544cdce737f452bfacd9182b45e2c4f4427deb5",
+        "f03dbc8f1fcfa1b38d76d33b5e13c1da85d382bad52309cf3680ab6f1a3806da"
+      ],
+      "excluded_index_rows": 3,
+      "all_score_probe_matches": [
+        {
+          "overlap": 0.9219,
+          "sha256": "f03dbc8f1fcfa1b38d76d33b5e13c1da85d382bad52309cf3680ab6f1a3806da",
+          "title": "Johann Sebastian Bach · Prelude in F-sharp major, BWV 858 (Well-Tempered Clavier I, No. 13)",
+          "page": "https://noctavepiano.com/en/free-library/bach-prelude-in-f-sharp-major-bwv-858-well/",
+          "collection": "Noctave"
+        },
+        {
+          "overlap": 0.8281,
+          "sha256": "add21b9e896976286179be237544cdce737f452bfacd9182b45e2c4f4427deb5",
+          "title": "Bach/Prelude/bwv 858",
+          "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Prelude/bwv_858/xml_score.musicxml",
+          "collection": "ASAP"
+        },
+        {
+          "overlap": 0.8281,
+          "sha256": "818855663600b98f29bdc2adc7d26cc6bd9908e90278993e11541f559869e1cc",
+          "title": "Johann Sebastian Bach · The Well-Tempered Clavier, Book I · No. 13 in F-Sharp Major, BWV 858: Prelude",
+          "page": "https://zenodo.org/records/7182820",
+          "collection": "ATEPP"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "added_exclusions": [
+        {
+          "collection": "ATEPP",
+          "title": "Wolfgang Amadeus Mozart · Piano Sonata No. 2 in F Major, K. 280 · II. Adagio",
+          "sha256": "9f2ddfe7833aa4e0fb999cc9faa3b180a7f1769a89a986ad1747afc42a766884",
+          "page": "https://zenodo.org/records/7182820",
+          "url": "https://zenodo.org/api/records/7182820/files/ATEPP-1.1.zip/content",
+          "source_member": "Wolfgang_Amadeus_Mozart/Piano_Sonata_No._2_in_F_Major,_K._280/II._Adagio/Sonata_No._2_2nd_Movement_K._280.mxl",
+          "original_source": "https://musescore.com/user/34104354/scores/6710345",
+          "decompressed_musicxml_sha256": "5e67879373b311145ed942d13ea088ed298bbc1603dcad5b33b78c4018e27e1a"
+        }
+      ],
+      "reason": "ATEPP MuseScore #6710345 and its XML identify the uploader source and MuseScore 3.6.1, but no physical edition. The Batik score uses the Neue Mozart-Ausgabe; an independent historical/digital origin for this guide could not be established. Remove conservatively. Neighboring movements I and III remain.",
+      "all_excluded_sha256": [
+        "9f2ddfe7833aa4e0fb999cc9faa3b180a7f1769a89a986ad1747afc42a766884"
+      ],
+      "excluded_index_rows": 1,
+      "all_score_probe_matches": [
+        {
+          "overlap": 0.8906,
+          "sha256": "9f2ddfe7833aa4e0fb999cc9faa3b180a7f1769a89a986ad1747afc42a766884",
+          "title": "Wolfgang Amadeus Mozart · Piano Sonata No. 2 in F Major, K. 280 · II. Adagio",
+          "page": "https://zenodo.org/records/7182820",
+          "collection": "ATEPP"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "added_exclusions": [],
+      "reason": "The ATEPP row for this exact movement is byte-identical to the already blocked ASAP SHA and has the same digital ancestor as the DCML gold. The corresponding II and III are different movements.",
+      "all_excluded_sha256": [
+        "efb81d5c9c2d4ef4d998f6de28ccac245a169c0d9c6e21ed591baddb8d33cdef"
+      ],
+      "excluded_index_rows": 2,
+      "all_score_probe_matches": [
+        {
+          "overlap": 0.9609,
+          "sha256": "efb81d5c9c2d4ef4d998f6de28ccac245a169c0d9c6e21ed591baddb8d33cdef",
+          "title": "Beethoven/Piano Sonatas/10-1",
+          "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Beethoven/Piano_Sonatas/10-1/xml_score.musicxml",
+          "collection": "ASAP"
+        },
+        {
+          "overlap": 0.9609,
+          "sha256": "efb81d5c9c2d4ef4d998f6de28ccac245a169c0d9c6e21ed591baddb8d33cdef",
+          "title": "Ludwig van Beethoven · Piano Sonata No. 10 in G Major, Op. 14 No. 2 · I. Allegro",
+          "page": "https://zenodo.org/records/7182820",
+          "collection": "ATEPP"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "added_exclusions": [
+        {
+          "collection": "PDMX",
+          "title": "Revolutionary Etude",
+          "sha256": "26891fb38d6217bf407aa40f0c21801b61ecd6b1a0e509a1bb1d56904561eafb",
+          "page": "https://musescore.com/forsythe/scores/6275940",
+          "url": "https://zenodo.org/api/records/15571083/files/mxl.tar.gz/content",
+          "source_member": "./mxl/5/39/QmfQKXZf9jRfYbvmZU8usVRg2ktCbtqbsJG6inTLH19D6g.mxl",
+          "original_source": "https://musescore.com/forsythe/scores/6275940",
+          "decompressed_musicxml_sha256": "a9e292ef2238ede4feed29dcc8da03359d76d0521aff9096db9fa2c2a6d46709"
+        }
+      ],
+      "reason": "PDMX score titled simply Revolutionary Etude is verified as Op.10 No.12 by its internal work subtitle. It credits MuseScore #6275940 and no earlier edition. Remove conservatively. Retain the documented different Peters/Scholtz/Goretzki edition, and retain the unrelated Op.25 No.12.",
+      "all_excluded_sha256": [
+        "26891fb38d6217bf407aa40f0c21801b61ecd6b1a0e509a1bb1d56904561eafb",
+        "cdeb860e81cd19b040435603d6a24d74ca35dd9bbb5418204cff671a71a8f111"
+      ],
+      "excluded_index_rows": 2,
+      "all_score_probe_matches": [
+        {
+          "overlap": 0.9141,
+          "sha256": "cdeb860e81cd19b040435603d6a24d74ca35dd9bbb5418204cff671a71a8f111",
+          "title": "Chopin/Etudes op 10/12",
+          "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Chopin/Etudes_op_10/12/xml_score.musicxml",
+          "collection": "ASAP"
+        },
+        {
+          "overlap": 0.9141,
+          "sha256": "44791f6095c480af1728a736008c88f184bf12314b6c1e89882f6c358409b753",
+          "title": "Frédéric Chopin · “Revolutionary” Étude in C minor, Op. 10 No. 12",
+          "page": "https://noctavepiano.com/en/sheet-music/chopin-etude-op10-12/",
+          "collection": "Noctave"
+        },
+        {
+          "overlap": 0.8906,
+          "sha256": "26891fb38d6217bf407aa40f0c21801b61ecd6b1a0e509a1bb1d56904561eafb",
+          "title": "Revolutionary Etude",
+          "page": "https://musescore.com/forsythe/scores/6275940",
+          "collection": "PDMX"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "added_exclusions": [
+        {
+          "collection": "PDMX",
+          "title": "Debussy - Préludes - Book I - VI",
+          "sha256": "f4f1ab9d4e442e305fda250050aaf3d37246eb13537b2db921f8b3191878bd44",
+          "page": "https://musescore.com/nicolas/scores/86941",
+          "url": "https://zenodo.org/api/records/15571083/files/mxl.tar.gz/content",
+          "source_member": "./mxl/10/1/QmS2kfB8xQJurJy5PjCYMPqjiFvVyRpGTyxGC4LyZuLdoM.mxl",
+          "original_source": "https://musescore.com/nicolas/scores/86941",
+          "decompressed_musicxml_sha256": "24ab4a8c003f8201200d5db5a44296ff20935084e2c53f5f411ff424f92a05a8"
+        }
+      ],
+      "reason": "PDMX MuseScore #86941 gives the identical source URL in its XML as the underlying DCML score. Remove this different hash of the same digital engraving as well. Book II No.6 is a different composition.",
+      "all_excluded_sha256": [
+        "7699f9655fc1509bd18c95cbbb00aa46db0224525f900f23cb36e2084b306979",
+        "f4f1ab9d4e442e305fda250050aaf3d37246eb13537b2db921f8b3191878bd44"
+      ],
+      "excluded_index_rows": 2,
+      "all_score_probe_matches": [
+        {
+          "overlap": 0.9688,
+          "sha256": "7699f9655fc1509bd18c95cbbb00aa46db0224525f900f23cb36e2084b306979",
+          "title": "Claude Debussy · Preludes, Book I · VI. Des pas sur la neige, L. 117",
+          "page": "https://noctavepiano.com/en/free-library/debussy-preludes-book-i-vi-des-pas-sur/",
+          "collection": "Noctave"
+        },
+        {
+          "overlap": 0.9688,
+          "sha256": "f4f1ab9d4e442e305fda250050aaf3d37246eb13537b2db921f8b3191878bd44",
+          "title": "Debussy - Préludes - Book I - VI",
+          "page": "https://musescore.com/nicolas/scores/86941",
+          "collection": "PDMX"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "added_exclusions": [],
+      "reason": "No K.96/L.465 among newly named Scarlatti scores and no anonymous candidate reached the independent notated pitch-sequence audit threshold.",
+      "all_excluded_sha256": [],
+      "excluded_index_rows": 0,
+      "all_score_probe_matches": []
+    }
+  ]
+}

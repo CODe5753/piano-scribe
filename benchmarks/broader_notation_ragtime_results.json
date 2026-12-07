@@ -1,0 +1,468 @@
+{
+  "generation": {
+    "input_attacks": 2636,
+    "edition_attacks_in_play_order": 2623,
+    "observed_guide_exact_matches": 2497,
+    "exact_within_eighth_quarter": 2495,
+    "pitch_class_matches": 2596,
+    "outside_variant_exact_fraction": 0.983704974271012,
+    "clock_disagreement_quarters": {
+      "0.5": 0.0,
+      "0.9": 0.0018594307161166057,
+      "0.95": 0.007173753524135407,
+      "0.99": 0.1239570332018947
+    },
+    "repeat_sections": [
+      {
+        "played_bars": [
+          21,
+          35
+        ],
+        "source_bars": [
+          5,
+          19
+        ],
+        "heard": 284,
+        "printed": 285,
+        "exact": 284,
+        "strong_pitch_class": 284,
+        "first_visit_exact_fraction": 0.9929577464788732,
+        "clock_disagreement_q95": 0.0,
+        "pitch_differences_semitones": {
+          "-36": 2,
+          "-24": 3,
+          "-12": 62,
+          "0": 153,
+          "12": 58,
+          "24": 2,
+          "36": 4
+        },
+        "best_hand_octaves": [
+          0,
+          0
+        ],
+        "best_hand_hits": 284,
+        "single_register_accepted": false,
+        "repeat_clock_accepted": false
+      },
+      {
+        "played_bars": [
+          53,
+          67
+        ],
+        "source_bars": [
+          22,
+          36
+        ],
+        "heard": 304,
+        "printed": 298,
+        "exact": 201,
+        "strong_pitch_class": 298,
+        "first_visit_exact_fraction": 0.9933333333333333,
+        "clock_disagreement_q95": 0.006137501243077279,
+        "pitch_differences_semitones": {
+          "-24": 1,
+          "-12": 18,
+          "0": 167,
+          "12": 77,
+          "24": 34,
+          "36": 1
+        },
+        "best_hand_octaves": [
+          12,
+          0
+        ],
+        "best_hand_hits": 260,
+        "single_register_accepted": false,
+        "repeat_clock_accepted": true
+      },
+      {
+        "played_bars": [
+          101,
+          115
+        ],
+        "source_bars": [
+          55,
+          69
+        ],
+        "heard": 238,
+        "printed": 223,
+        "exact": 214,
+        "strong_pitch_class": 213,
+        "first_visit_exact_fraction": 0.9863636363636363,
+        "clock_disagreement_q95": 0.016427089395392596,
+        "pitch_differences_semitones": {
+          "-36": 3,
+          "-24": 11,
+          "-12": 23,
+          "0": 145,
+          "12": 21,
+          "24": 8,
+          "36": 4
+        },
+        "best_hand_octaves": [
+          0,
+          0
+        ],
+        "best_hand_hits": 214,
+        "single_register_accepted": false,
+        "repeat_clock_accepted": false
+      },
+      {
+        "played_bars": [
+          137,
+          151
+        ],
+        "source_bars": [
+          76,
+          90
+        ],
+        "heard": 249,
+        "printed": 249,
+        "exact": 247,
+        "strong_pitch_class": 247,
+        "first_visit_exact_fraction": 1.0,
+        "clock_disagreement_q95": 0.02469954169688435,
+        "pitch_differences_semitones": {
+          "-24": 10,
+          "-12": 16,
+          "0": 195,
+          "12": 16,
+          "24": 10
+        },
+        "best_hand_octaves": [
+          0,
+          0
+        ],
+        "best_hand_hits": 247,
+        "single_register_accepted": false,
+        "repeat_clock_accepted": false
+      }
+    ],
+    "accepted": true,
+    "midi_sha256": "eceac7733b57035748a2f581f36c06006050ef931f702bda802b672fce89851b",
+    "candidate": {
+      "sha256": "9d103a2542bcf6bea7b6af833bb1dd2af6b37ff339bae6051bf4f827074df877",
+      "title": "Scott Joplin · The Entertainer",
+      "credit": "Noctave edition, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Composition: Scott Joplin (1868–1917), public domain. Source: Mutopia Project (Chris Sawer), d'après l'édition originale (1902) https://www.mutopiaproject.org/ftp/JoplinS/entertainer/. Made into this edition by Noctave (details: https://noctavepiano.com/partitions/joplin-the-entertainer/).",
+      "license": "CC0 1.0",
+      "page": "https://noctavepiano.com/en/sheet-music/joplin-the-entertainer/"
+    },
+    "fingerprint_fraction": 0.9609375,
+    "edition_written_bars": 92,
+    "performed_bars": 152,
+    "primary": {
+      "engraving": {
+        "score_notes": 2638,
+        "staff_notes": {
+          "upper": 1411,
+          "lower": 1227
+        },
+        "measures": 152,
+        "repeat_layout": {
+          "folded": false,
+          "measure_visits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            91
+          ],
+          "different_written_bars": []
+        },
+        "playback_score_heads": 2638,
+        "engine": "performance + reference MusicXML",
+        "input_notes": 2636,
+        "shared_key_heads": 2,
+        "grace_attacks": 0,
+        "meter": "2/4",
+        "bpm": 60.8,
+        "sustain_spans": 295,
+        "midi_input_cleanup": {
+          "nonpositive_duration_notes": 0,
+          "unmatched_note_off_events": 0,
+          "unclosed_note_on_events": 0,
+          "input_note_on_events": 2636,
+          "retained_notes": 2636
+        },
+        "warnings": []
+      },
+      "pages": 6
+    },
+    "practice": {
+      "measures": 92,
+      "omitted_repeat_visits": 60,
+      "selection": "first performed visit",
+      "pages": 3
+    }
+  },
+  "grading": {
+    "gold_sha256": "a9e35c08fc1c835a8bfa638732e5fb73b94d6e55cf72bb09e6c432a69121dd77",
+    "printings": {
+      "baseline": {
+        "xml_sha256": "172393e8509b40c3923ead12a1f1fd0b44b27b78a8845e251f70bc1fd55e139f",
+        "pdf_sha256": "fa09283d2b4e7e3290c9fcf5654a1dd2060a99dbbab3555c5440645753edc348",
+        "pages": 6,
+        "reader_agreement": {
+          "reference": 2636,
+          "predicted": 2636,
+          "matched": 1979,
+          "f1": 0.7507587253414264
+        },
+        "music21": {
+          "written_order": {
+            "reference": 1572,
+            "predicted": 2636,
+            "matched": 85,
+            "f1": 0.040399239543726234
+          },
+          "performed_order": {
+            "reference": 2629,
+            "predicted": 2636,
+            "matched": 142,
+            "f1": 0.053941120607787274
+          }
+        },
+        "verovio": {
+          "written_order": {
+            "reference": 1572,
+            "predicted": 2636,
+            "matched": 85,
+            "f1": 0.040399239543726234
+          },
+          "performed_order": {
+            "reference": 2629,
+            "predicted": 2636,
+            "matched": 142,
+            "f1": 0.053941120607787274
+          }
+        }
+      },
+      "performed": {
+        "xml_sha256": "d25e3c63dd78053edd4ef0d3dfc000f3290201859d457de97f22913f6f48fa69",
+        "pdf_sha256": "fc1682637d0ed123806ba779aec9f3c4b39e87e4d9a232884887115f4b9b31d2",
+        "pages": 6,
+        "reader_agreement": {
+          "reference": 2638,
+          "predicted": 2638,
+          "matched": 1200,
+          "f1": 0.45489006823351025
+        },
+        "music21": {
+          "written_order": {
+            "reference": 1572,
+            "predicted": 2638,
+            "matched": 558,
+            "f1": 0.26508313539192396
+          },
+          "performed_order": {
+            "reference": 2629,
+            "predicted": 2638,
+            "matched": 2494,
+            "f1": 0.9470286690715778
+          }
+        },
+        "verovio": {
+          "written_order": {
+            "reference": 1572,
+            "predicted": 2638,
+            "matched": 518,
+            "f1": 0.24608076009501187
+          },
+          "performed_order": {
+            "reference": 2629,
+            "predicted": 2638,
+            "matched": 1192,
+            "f1": 0.4526295804063034
+          }
+        }
+      },
+      "first_visits": {
+        "xml_sha256": "7fcc9faa37d40f005d37019d99d7d4df74eca85cf86346eec7a92ed57d74e459",
+        "pdf_sha256": "8ac7d1ac9ce74a8d23ce467ce4a1b6be4e7078d71fb60549b3f27076e7848be2",
+        "pages": 3,
+        "reader_agreement": {
+          "reference": 1567,
+          "predicted": 1567,
+          "matched": 1567,
+          "f1": 1.0
+        },
+        "music21": {
+          "written_order": {
+            "reference": 1572,
+            "predicted": 1567,
+            "matched": 1549,
+            "f1": 0.9869385154507805
+          },
+          "performed_order": {
+            "reference": 2629,
+            "predicted": 1567,
+            "matched": 561,
+            "f1": 0.26739752144899903
+          }
+        },
+        "verovio": {
+          "written_order": {
+            "reference": 1572,
+            "predicted": 1567,
+            "matched": 1549,
+            "f1": 0.9869385154507805
+          },
+          "performed_order": {
+            "reference": 2629,
+            "predicted": 1567,
+            "matched": 561,
+            "f1": 0.26739752144899903
+          }
+        }
+      }
+    }
+  }
+}

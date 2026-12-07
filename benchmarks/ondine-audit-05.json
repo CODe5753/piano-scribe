@@ -1,0 +1,5479 @@
+{
+  "raw_unit": "quarter from first regular note; same MIDI pitch and onset within 1/16, one-to-one; ties continued and grace attacks excluded",
+  "diagnostic_clock": "from both printed editions only, exact and globally unique 9-pitch sequence centers in monotone matching blocks; linear interpolation of their shifts",
+  "editions": {
+    "score_sha256": [
+      "b5d4c208aa1824dceeea9e223d36a27a7dac347c1eeef338d31c9fe13b3fe143",
+      "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71"
+    ],
+    "contents": {
+      "ASAP": {
+        "heads": 4955,
+        "unique_key_onsets": 4881,
+        "heads_above_unique_key_onsets": 74,
+        "by_staff": {
+          "1": 432,
+          "2": 3132,
+          "3": 1391
+        },
+        "last_attack_quarter": 317.5
+      },
+      "PDMX": {
+        "heads": 5099,
+        "unique_key_onsets": 4970,
+        "heads_above_unique_key_onsets": 129,
+        "by_staff": {
+          "1": 438,
+          "2": 3193,
+          "3": 1468
+        },
+        "last_attack_quarter": 324.0229166666667
+      }
+    },
+    "measure_elements": [
+      95,
+      99
+    ],
+    "unaltered": {
+      "reference": 5099,
+      "predicted": 4955,
+      "matched": 1963,
+      "precision": 0.3962,
+      "recall": 0.385,
+      "f1": 0.3905
+    },
+    "pitch_count_ceiling": {
+      "printed": 5099,
+      "played": 4955,
+      "maximum_same_key_matches": 4900,
+      "surplus_printed": 199,
+      "surplus_played": 55,
+      "maximum_f1_ignoring_all_times": 0.974736
+    },
+    "clock_anchors": 1149,
+    "anchor_range_asap": [
+      5.75,
+      317.25
+    ],
+    "largest_anchor_gap_quarters": 11.375,
+    "reprojected": {
+      "reference": 5099,
+      "predicted": 4955,
+      "matched": 4378,
+      "precision": 0.8836,
+      "recall": 0.8586,
+      "f1": 0.8709
+    }
+  },
+  "recordings": {
+    "Bertrand Chamayou": {
+      "url": "https://www.youtube.com/watch?v=h95vM_zxe2M",
+      "audio_seconds": 387.6933333333333,
+      "pdf_pages": 16,
+      "reported_version": "0.5.0",
+      "pts_status": "continuous",
+      "pts_clock_divergence": false,
+      "stereo_handling": "standard",
+      "current_full_audio": true,
+      "files_050": {
+        "folder": "outputs/accuracy-v05/youtube/Bertrand Chamayou - Ravel Ondine",
+        "midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df",
+        "xml_sha256": "bac187896e9e65b0345be319cf8fe855b0ae187435c1914c64abf1dfd96bef9f",
+        "parts_sha256": "2dcb997d52db7923fe69a2eb4398ce9f299c6cae28a5d20bbf377a12ab9ea657",
+        "pdf_sha256": "f32929b03c1ef1f77664914f6aee9850bfe96d8d9de42a49711dc18ab07641c2",
+        "pdf_verified_pages": 16
+      },
+      "files_041": {
+        "folder": "outputs/accuracy-v041/youtube/Bertrand Chamayou - Ravel Ondine",
+        "midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df",
+        "xml_sha256": "cbf4b6736dbbfb27d83dbf5869357ac17e2d23ae61742bbfd71b36f1bfa06b61",
+        "parts_sha256": "2dcb997d52db7923fe69a2eb4398ce9f299c6cae28a5d20bbf377a12ab9ea657",
+        "pdf_sha256": "0670f2e3d908c6c6694a9a7dbad7dff04b6c32ff6c4d5b3117829e6208ace997",
+        "pdf_verified_pages": 16
+      },
+      "same_acoustic_midi": true,
+      "same_musical_parts": true,
+      "midi_events_041_vs_050": {
+        "attacks_with_same_pitch_onset_velocity": 4592,
+        "note_rows_with_same_pedal_independent_key_end": 4592,
+        "old_and_new_cc_count": [
+          152,
+          152
+        ],
+        "identical_cc": true,
+        "old_note_row_examples": [],
+        "new_note_row_examples": [],
+        "row_order": [
+          "instrument",
+          "pitch",
+          "seconds",
+          "velocity",
+          "end_seconds"
+        ]
+      },
+      "detected_event_density": {
+        "attacks_per_second": 11.84,
+        "peak_attacks_in_one_second": 30,
+        "peak_simultaneously_held_keys": 7,
+        "shortest_same_pitch_reattack_ms": 80.2
+      },
+      "input_notes": 4592,
+      "shared_key_heads": 69,
+      "grace_attacks": 47,
+      "score_notes": 4661,
+      "measures": 95,
+      "guide_accepted": {
+        "matched_attacks": 4369,
+        "performance_only": 223,
+        "reference_only": 586,
+        "omitted_reference_heads": 517,
+        "locally_inferred_passages": [
+          {
+            "start": 183.0,
+            "stop": 187.75,
+            "first_measure": 58,
+            "last_measure": 59,
+            "first_second": 204.39453124999983,
+            "last_second": 209.48229166666647,
+            "corroborated": 36,
+            "inferred": 43
+          }
+        ]
+      },
+      "output_contents": {
+        "heads": 4614,
+        "unique_key_onsets": 4541,
+        "heads_above_unique_key_onsets": 73,
+        "by_staff": {
+          "1": 3257,
+          "2": 1357
+        },
+        "last_attack_quarter": 317.5
+      },
+      "vs_guide": {
+        "reference": 4955,
+        "predicted": 4614,
+        "matched": 4463,
+        "precision": 0.9673,
+        "recall": 0.9007,
+        "f1": 0.9328
+      },
+      "vs_gold": {
+        "reference": 5099,
+        "predicted": 4614,
+        "matched": 1769,
+        "precision": 0.3834,
+        "recall": 0.3469,
+        "f1": 0.3643
+      },
+      "vs_gold_pitch_count_ceiling": {
+        "printed": 5099,
+        "played": 4614,
+        "maximum_same_key_matches": 4607,
+        "surplus_printed": 492,
+        "surplus_played": 7,
+        "maximum_f1_ignoring_all_times": 0.948626
+      },
+      "vs_gold_after_edition_clock": {
+        "reference": 5099,
+        "predicted": 4614,
+        "matched": 4086,
+        "precision": 0.8856,
+        "recall": 0.8013,
+        "f1": 0.8413
+      }
+    },
+    "Samson François": {
+      "url": "https://www.youtube.com/watch?v=NwMr_hVBQGQ",
+      "audio_seconds": 440.2,
+      "pdf_pages": 16,
+      "reported_version": "0.5.0",
+      "pts_status": "continuous",
+      "pts_clock_divergence": false,
+      "stereo_handling": "standard",
+      "current_full_audio": true,
+      "files_050": {
+        "folder": "outputs/accuracy-v05/youtube/Samson François - Ravel Ondine",
+        "midi_sha256": "ee658e93a76f046dafe3062e966a00455d2d67084b2954dbdbfe86d78c806295",
+        "xml_sha256": "75a0a360f3b627e1dd376477f2cde19fe127eeb0f9a0ab49d71a5454090a71b9",
+        "parts_sha256": "5a8bae62f342ee120c440e2fc051b0abb1af56fd87997b45fe925edd121c6875",
+        "pdf_sha256": "f0adbf744bcd1838e922c222d1e2d9a7fcb018d5c3ea3120d3799ee954d6d6e8",
+        "pdf_verified_pages": 16
+      },
+      "files_041": {
+        "folder": "outputs/accuracy-v041/youtube/Samson François - Ravel Ondine",
+        "midi_sha256": "3db72e3803cde4fb574a65bf1a542c62dad89c717a01f4323ba4987071fafebe",
+        "xml_sha256": "769962235e1ce51966c0f7271da396ceacc8fd913c51d35cba4167bbba0a504a",
+        "parts_sha256": "5a8bae62f342ee120c440e2fc051b0abb1af56fd87997b45fe925edd121c6875",
+        "pdf_sha256": "40c6dfa1e995c4ad6a829b5bf2fbf3429457ee7fa369ed9d9cce8618c3187ab4",
+        "pdf_verified_pages": 16
+      },
+      "same_acoustic_midi": false,
+      "same_musical_parts": true,
+      "midi_events_041_vs_050": {
+        "attacks_with_same_pitch_onset_velocity": 4559,
+        "note_rows_with_same_pedal_independent_key_end": 4558,
+        "old_and_new_cc_count": [
+          310,
+          310
+        ],
+        "identical_cc": true,
+        "old_note_row_examples": [
+          [
+            0,
+            75,
+            284.316666667,
+            90,
+            284.5484375
+          ]
+        ],
+        "new_note_row_examples": [
+          [
+            0,
+            75,
+            284.316666667,
+            90,
+            284.547916667
+          ]
+        ],
+        "row_order": [
+          "instrument",
+          "pitch",
+          "seconds",
+          "velocity",
+          "end_seconds"
+        ]
+      },
+      "detected_event_density": {
+        "attacks_per_second": 10.36,
+        "peak_attacks_in_one_second": 37,
+        "peak_simultaneously_held_keys": 8,
+        "shortest_same_pitch_reattack_ms": 60.9
+      },
+      "input_notes": 4559,
+      "shared_key_heads": 64,
+      "grace_attacks": 55,
+      "score_notes": 4623,
+      "measures": 95,
+      "guide_accepted": {
+        "matched_attacks": 4277,
+        "performance_only": 282,
+        "reference_only": 678,
+        "omitted_reference_heads": 614,
+        "performance_clock": {
+          "mode": "consensus",
+          "attacks": 4559,
+          "eligible": 7,
+          "bridges": [
+            "Albright01",
+            "GarritsonL05",
+            "KharselM09",
+            "KotysV11",
+            "Ladid03",
+            "LiYZ08",
+            "WangY09"
+          ],
+          "disagreement_q95": 0.1042,
+          "performance_coverage": 0.9546,
+          "minimum_target_window": 0.7778,
+          "minimum_template_window": 0.619,
+          "end_error_quarters": 0.026,
+          "endpoint_support": 0.875,
+          "accepted": true,
+          "matched": 4277,
+          "ornaments": 55
+        }
+      },
+      "output_contents": {
+        "heads": 4568,
+        "unique_key_onsets": 4493,
+        "heads_above_unique_key_onsets": 75,
+        "by_staff": {
+          "1": 3215,
+          "2": 1353
+        },
+        "last_attack_quarter": 317.5
+      },
+      "vs_guide": {
+        "reference": 4955,
+        "predicted": 4568,
+        "matched": 4341,
+        "precision": 0.9503,
+        "recall": 0.8761,
+        "f1": 0.9117
+      },
+      "vs_gold": {
+        "reference": 5099,
+        "predicted": 4568,
+        "matched": 1740,
+        "precision": 0.3809,
+        "recall": 0.3412,
+        "f1": 0.36
+      },
+      "vs_gold_pitch_count_ceiling": {
+        "printed": 5099,
+        "played": 4568,
+        "maximum_same_key_matches": 4557,
+        "surplus_printed": 542,
+        "surplus_played": 11,
+        "maximum_f1_ignoring_all_times": 0.942795
+      },
+      "vs_gold_after_edition_clock": {
+        "reference": 5099,
+        "predicted": 4568,
+        "matched": 3942,
+        "precision": 0.863,
+        "recall": 0.7731,
+        "f1": 0.8156
+      }
+    },
+    "Martha Argerich": {
+      "url": "https://www.youtube.com/watch?v=LzYgGvq2I8Q",
+      "audio_seconds": 380.7733333333333,
+      "pdf_pages": 16,
+      "reported_version": "0.5.0",
+      "pts_status": "continuous",
+      "pts_clock_divergence": false,
+      "stereo_handling": "standard",
+      "current_full_audio": true,
+      "files_050": {
+        "folder": "outputs/accuracy-v05/youtube/Martha Argerich - Ravel Ondine",
+        "midi_sha256": "1ee44145a1594dddfa88ba62fde2b26254873b7d3a3847bcbc20fe72a3faabb7",
+        "xml_sha256": "65f1988b997d294ae44b827a1c01b98962246b60afac365e741e078596e15dd4",
+        "parts_sha256": "5383d6d5a07f2bdeaa10f2961705c313eccfb7a1697faa5af46882b8dfb10901",
+        "pdf_sha256": "7bc3212deca4a4eebdd2c19141a587a6c2e9830a557d3e2fe48afec828168ee8",
+        "pdf_verified_pages": 16
+      },
+      "files_041": {
+        "folder": "outputs/accuracy-v041/youtube/Martha Argerich - Ravel Ondine",
+        "midi_sha256": "1ee44145a1594dddfa88ba62fde2b26254873b7d3a3847bcbc20fe72a3faabb7",
+        "xml_sha256": "75beb3418a58424f7b9db8470d1aaffb0898245502c9cdd5b0aee5451535ae32",
+        "parts_sha256": "5383d6d5a07f2bdeaa10f2961705c313eccfb7a1697faa5af46882b8dfb10901",
+        "pdf_sha256": "cdd45e41d6e5992a0b7d2c044aeece763561de9a10878b2562f2b0920e4ce917",
+        "pdf_verified_pages": 16
+      },
+      "same_acoustic_midi": true,
+      "same_musical_parts": true,
+      "midi_events_041_vs_050": {
+        "attacks_with_same_pitch_onset_velocity": 4444,
+        "note_rows_with_same_pedal_independent_key_end": 4444,
+        "old_and_new_cc_count": [
+          190,
+          190
+        ],
+        "identical_cc": true,
+        "old_note_row_examples": [],
+        "new_note_row_examples": [],
+        "row_order": [
+          "instrument",
+          "pitch",
+          "seconds",
+          "velocity",
+          "end_seconds"
+        ]
+      },
+      "detected_event_density": {
+        "attacks_per_second": 11.67,
+        "peak_attacks_in_one_second": 30,
+        "peak_simultaneously_held_keys": 8,
+        "shortest_same_pitch_reattack_ms": 76.0
+      },
+      "input_notes": 4444,
+      "shared_key_heads": 68,
+      "grace_attacks": 57,
+      "score_notes": 4512,
+      "measures": 95,
+      "guide_accepted": {
+        "matched_attacks": 4231,
+        "performance_only": 213,
+        "reference_only": 724,
+        "omitted_reference_heads": 656,
+        "performance_clock": {
+          "mode": "consensus",
+          "attacks": 4444,
+          "eligible": 7,
+          "bridges": [
+            "Albright01",
+            "GarritsonL05",
+            "KharselM09",
+            "KotysV11",
+            "Ladid03",
+            "LiYZ08",
+            "WangY09"
+          ],
+          "disagreement_q95": 0.0978,
+          "performance_coverage": 0.9721,
+          "minimum_target_window": 0.7353,
+          "minimum_template_window": 0.5455,
+          "end_error_quarters": 0.008,
+          "endpoint_support": 0.8333,
+          "accepted": true,
+          "matched": 4231,
+          "ornaments": 57
+        }
+      },
+      "output_contents": {
+        "heads": 4455,
+        "unique_key_onsets": 4382,
+        "heads_above_unique_key_onsets": 73,
+        "by_staff": {
+          "1": 3185,
+          "2": 1270
+        },
+        "last_attack_quarter": 317.5
+      },
+      "vs_guide": {
+        "reference": 4955,
+        "predicted": 4455,
+        "matched": 4299,
+        "precision": 0.965,
+        "recall": 0.8676,
+        "f1": 0.9137
+      },
+      "vs_gold": {
+        "reference": 5099,
+        "predicted": 4455,
+        "matched": 1658,
+        "precision": 0.3722,
+        "recall": 0.3252,
+        "f1": 0.3471
+      },
+      "vs_gold_pitch_count_ceiling": {
+        "printed": 5099,
+        "played": 4455,
+        "maximum_same_key_matches": 4438,
+        "surplus_printed": 661,
+        "surplus_played": 17,
+        "maximum_f1_ignoring_all_times": 0.929035
+      },
+      "vs_gold_after_edition_clock": {
+        "reference": 5099,
+        "predicted": 4455,
+        "matched": 3899,
+        "precision": 0.8752,
+        "recall": 0.7647,
+        "f1": 0.8162
+      }
+    }
+  },
+  "absolute_quarter_ranges": [
+    {
+      "start": 0,
+      "stop": 60,
+      "raw": {
+        "ASAP": {
+          "reference": 1021,
+          "predicted": 1011,
+          "matched": 1002,
+          "precision": 0.9911,
+          "recall": 0.9814,
+          "f1": 0.9862
+        },
+        "Bertrand Chamayou": {
+          "reference": 1021,
+          "predicted": 869,
+          "matched": 859,
+          "precision": 0.9885,
+          "recall": 0.8413,
+          "f1": 0.909
+        },
+        "Samson François": {
+          "reference": 1021,
+          "predicted": 881,
+          "matched": 872,
+          "precision": 0.9898,
+          "recall": 0.8541,
+          "f1": 0.9169
+        },
+        "Martha Argerich": {
+          "reference": 1021,
+          "predicted": 811,
+          "matched": 800,
+          "precision": 0.9864,
+          "recall": 0.7835,
+          "f1": 0.8734
+        }
+      }
+    },
+    {
+      "start": 60,
+      "stop": 63,
+      "raw": {
+        "ASAP": {
+          "reference": 29,
+          "predicted": 31,
+          "matched": 6,
+          "precision": 0.1935,
+          "recall": 0.2069,
+          "f1": 0.2
+        },
+        "Bertrand Chamayou": {
+          "reference": 29,
+          "predicted": 28,
+          "matched": 11,
+          "precision": 0.3929,
+          "recall": 0.3793,
+          "f1": 0.386
+        },
+        "Samson François": {
+          "reference": 29,
+          "predicted": 29,
+          "matched": 13,
+          "precision": 0.4483,
+          "recall": 0.4483,
+          "f1": 0.4483
+        },
+        "Martha Argerich": {
+          "reference": 29,
+          "predicted": 29,
+          "matched": 12,
+          "precision": 0.4138,
+          "recall": 0.4138,
+          "f1": 0.4138
+        }
+      }
+    },
+    {
+      "start": 63,
+      "stop": 84,
+      "raw": {
+        "ASAP": {
+          "reference": 411,
+          "predicted": 392,
+          "matched": 372,
+          "precision": 0.949,
+          "recall": 0.9051,
+          "f1": 0.9265
+        },
+        "Bertrand Chamayou": {
+          "reference": 411,
+          "predicted": 373,
+          "matched": 353,
+          "precision": 0.9464,
+          "recall": 0.8589,
+          "f1": 0.9005
+        },
+        "Samson François": {
+          "reference": 411,
+          "predicted": 364,
+          "matched": 346,
+          "precision": 0.9505,
+          "recall": 0.8418,
+          "f1": 0.8929
+        },
+        "Martha Argerich": {
+          "reference": 411,
+          "predicted": 354,
+          "matched": 336,
+          "precision": 0.9492,
+          "recall": 0.8175,
+          "f1": 0.8784
+        }
+      }
+    },
+    {
+      "start": 84,
+      "stop": 183,
+      "raw": {
+        "ASAP": {
+          "reference": 1492,
+          "predicted": 1479,
+          "matched": 248,
+          "precision": 0.1677,
+          "recall": 0.1662,
+          "f1": 0.1669
+        },
+        "Bertrand Chamayou": {
+          "reference": 1492,
+          "predicted": 1405,
+          "matched": 221,
+          "precision": 0.1573,
+          "recall": 0.1481,
+          "f1": 0.1526
+        },
+        "Samson François": {
+          "reference": 1492,
+          "predicted": 1369,
+          "matched": 200,
+          "precision": 0.1461,
+          "recall": 0.134,
+          "f1": 0.1398
+        },
+        "Martha Argerich": {
+          "reference": 1492,
+          "predicted": 1351,
+          "matched": 195,
+          "precision": 0.1443,
+          "recall": 0.1307,
+          "f1": 0.1372
+        }
+      }
+    },
+    {
+      "start": 183,
+      "stop": 201,
+      "raw": {
+        "ASAP": {
+          "reference": 387,
+          "predicted": 383,
+          "matched": 9,
+          "precision": 0.0235,
+          "recall": 0.0233,
+          "f1": 0.0234
+        },
+        "Bertrand Chamayou": {
+          "reference": 387,
+          "predicted": 345,
+          "matched": 9,
+          "precision": 0.0261,
+          "recall": 0.0233,
+          "f1": 0.0246
+        },
+        "Samson François": {
+          "reference": 387,
+          "predicted": 351,
+          "matched": 7,
+          "precision": 0.0199,
+          "recall": 0.0181,
+          "f1": 0.019
+        },
+        "Martha Argerich": {
+          "reference": 387,
+          "predicted": 375,
+          "matched": 9,
+          "precision": 0.024,
+          "recall": 0.0233,
+          "f1": 0.0236
+        }
+      }
+    },
+    {
+      "start": 201,
+      "stop": 229.5,
+      "raw": {
+        "ASAP": {
+          "reference": 482,
+          "predicted": 464,
+          "matched": 31,
+          "precision": 0.0668,
+          "recall": 0.0643,
+          "f1": 0.0655
+        },
+        "Bertrand Chamayou": {
+          "reference": 482,
+          "predicted": 451,
+          "matched": 30,
+          "precision": 0.0665,
+          "recall": 0.0622,
+          "f1": 0.0643
+        },
+        "Samson François": {
+          "reference": 482,
+          "predicted": 459,
+          "matched": 30,
+          "precision": 0.0654,
+          "recall": 0.0622,
+          "f1": 0.0638
+        },
+        "Martha Argerich": {
+          "reference": 482,
+          "predicted": 434,
+          "matched": 31,
+          "precision": 0.0714,
+          "recall": 0.0643,
+          "f1": 0.0677
+        }
+      }
+    },
+    {
+      "start": 229.5,
+      "stop": 292.5,
+      "raw": {
+        "ASAP": {
+          "reference": 806,
+          "predicted": 726,
+          "matched": 240,
+          "precision": 0.3306,
+          "recall": 0.2978,
+          "f1": 0.3133
+        },
+        "Bertrand Chamayou": {
+          "reference": 806,
+          "predicted": 696,
+          "matched": 233,
+          "precision": 0.3348,
+          "recall": 0.2891,
+          "f1": 0.3103
+        },
+        "Samson François": {
+          "reference": 806,
+          "predicted": 689,
+          "matched": 219,
+          "precision": 0.3179,
+          "recall": 0.2717,
+          "f1": 0.293
+        },
+        "Martha Argerich": {
+          "reference": 806,
+          "predicted": 687,
+          "matched": 231,
+          "precision": 0.3362,
+          "recall": 0.2866,
+          "f1": 0.3094
+        }
+      }
+    },
+    {
+      "start": 292.5,
+      "stop": null,
+      "raw": {
+        "ASAP": {
+          "reference": 471,
+          "predicted": 469,
+          "matched": 55,
+          "precision": 0.1173,
+          "recall": 0.1168,
+          "f1": 0.117
+        },
+        "Bertrand Chamayou": {
+          "reference": 471,
+          "predicted": 447,
+          "matched": 53,
+          "precision": 0.1186,
+          "recall": 0.1125,
+          "f1": 0.1155
+        },
+        "Samson François": {
+          "reference": 471,
+          "predicted": 426,
+          "matched": 53,
+          "precision": 0.1244,
+          "recall": 0.1125,
+          "f1": 0.1182
+        },
+        "Martha Argerich": {
+          "reference": 471,
+          "predicted": 414,
+          "matched": 44,
+          "precision": 0.1063,
+          "recall": 0.0934,
+          "f1": 0.0994
+        }
+      }
+    }
+  ],
+  "per_guide_bar": [
+    {
+      "asap_ordinal": 1,
+      "asap_printed": "0",
+      "asap_start": 0.0,
+      "asap_stop": 2.0,
+      "anchor_count": 0,
+      "pdmx_median_anchor_measure": null,
+      "median_pdmx_minus_asap_quarters": null,
+      "shift_range": [],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 37,
+          "predicted": 36,
+          "matched": 36,
+          "precision": 1.0,
+          "recall": 0.973,
+          "f1": 0.9863
+        },
+        "Bertrand Chamayou": {
+          "reference": 37,
+          "predicted": 29,
+          "matched": 29,
+          "precision": 1.0,
+          "recall": 0.7838,
+          "f1": 0.8788
+        },
+        "Samson François": {
+          "reference": 37,
+          "predicted": 33,
+          "matched": 33,
+          "precision": 1.0,
+          "recall": 0.8919,
+          "f1": 0.9429
+        },
+        "Martha Argerich": {
+          "reference": 37,
+          "predicted": 27,
+          "matched": 27,
+          "precision": 1.0,
+          "recall": 0.7297,
+          "f1": 0.8438
+        }
+      }
+    },
+    {
+      "asap_ordinal": 2,
+      "asap_printed": "1",
+      "asap_start": 2.0,
+      "asap_stop": 6.0,
+      "anchor_count": 2,
+      "pdmx_median_anchor_measure": "2",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 72,
+          "predicted": 72,
+          "matched": 72,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 72,
+          "predicted": 66,
+          "matched": 66,
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565
+        },
+        "Samson François": {
+          "reference": 72,
+          "predicted": 64,
+          "matched": 64,
+          "precision": 1.0,
+          "recall": 0.8889,
+          "f1": 0.9412
+        },
+        "Martha Argerich": {
+          "reference": 72,
+          "predicted": 46,
+          "matched": 46,
+          "precision": 1.0,
+          "recall": 0.6389,
+          "f1": 0.7797
+        }
+      }
+    },
+    {
+      "asap_ordinal": 3,
+      "asap_printed": "2",
+      "asap_start": 6.0,
+      "asap_stop": 10.0,
+      "anchor_count": 1,
+      "pdmx_median_anchor_measure": "3",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 73,
+          "predicted": 73,
+          "matched": 73,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 73,
+          "predicted": 63,
+          "matched": 63,
+          "precision": 1.0,
+          "recall": 0.863,
+          "f1": 0.9265
+        },
+        "Samson François": {
+          "reference": 73,
+          "predicted": 58,
+          "matched": 58,
+          "precision": 1.0,
+          "recall": 0.7945,
+          "f1": 0.8855
+        },
+        "Martha Argerich": {
+          "reference": 73,
+          "predicted": 49,
+          "matched": 49,
+          "precision": 1.0,
+          "recall": 0.6712,
+          "f1": 0.8033
+        }
+      }
+    },
+    {
+      "asap_ordinal": 4,
+      "asap_printed": "3",
+      "asap_start": 10.0,
+      "asap_stop": 14.0,
+      "anchor_count": 0,
+      "pdmx_median_anchor_measure": null,
+      "median_pdmx_minus_asap_quarters": null,
+      "shift_range": [],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 73,
+          "predicted": 73,
+          "matched": 73,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 73,
+          "predicted": 63,
+          "matched": 63,
+          "precision": 1.0,
+          "recall": 0.863,
+          "f1": 0.9265
+        },
+        "Samson François": {
+          "reference": 73,
+          "predicted": 58,
+          "matched": 58,
+          "precision": 1.0,
+          "recall": 0.7945,
+          "f1": 0.8855
+        },
+        "Martha Argerich": {
+          "reference": 73,
+          "predicted": 47,
+          "matched": 47,
+          "precision": 1.0,
+          "recall": 0.6438,
+          "f1": 0.7833
+        }
+      }
+    },
+    {
+      "asap_ordinal": 5,
+      "asap_printed": "4",
+      "asap_start": 14.0,
+      "asap_stop": 18.0,
+      "anchor_count": 11,
+      "pdmx_median_anchor_measure": "5",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 71,
+          "predicted": 68,
+          "matched": 67,
+          "precision": 0.9853,
+          "recall": 0.9437,
+          "f1": 0.964
+        },
+        "Bertrand Chamayou": {
+          "reference": 71,
+          "predicted": 52,
+          "matched": 49,
+          "precision": 0.9423,
+          "recall": 0.6901,
+          "f1": 0.7967
+        },
+        "Samson François": {
+          "reference": 71,
+          "predicted": 55,
+          "matched": 54,
+          "precision": 0.9818,
+          "recall": 0.7606,
+          "f1": 0.8571
+        },
+        "Martha Argerich": {
+          "reference": 71,
+          "predicted": 54,
+          "matched": 53,
+          "precision": 0.9815,
+          "recall": 0.7465,
+          "f1": 0.848
+        }
+      }
+    },
+    {
+      "asap_ordinal": 6,
+      "asap_printed": "5",
+      "asap_start": 18.0,
+      "asap_stop": 22.0,
+      "anchor_count": 7,
+      "pdmx_median_anchor_measure": "6",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 68,
+          "predicted": 68,
+          "matched": 68,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 68,
+          "predicted": 65,
+          "matched": 65,
+          "precision": 1.0,
+          "recall": 0.9559,
+          "f1": 0.9774
+        },
+        "Samson François": {
+          "reference": 68,
+          "predicted": 64,
+          "matched": 64,
+          "precision": 1.0,
+          "recall": 0.9412,
+          "f1": 0.9697
+        },
+        "Martha Argerich": {
+          "reference": 68,
+          "predicted": 60,
+          "matched": 60,
+          "precision": 1.0,
+          "recall": 0.8824,
+          "f1": 0.9375
+        }
+      }
+    },
+    {
+      "asap_ordinal": 7,
+      "asap_printed": "6",
+      "asap_start": 22.0,
+      "asap_stop": 25.0,
+      "anchor_count": 12,
+      "pdmx_median_anchor_measure": "7",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 52,
+          "predicted": 52,
+          "matched": 52,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 52,
+          "predicted": 47,
+          "matched": 47,
+          "precision": 1.0,
+          "recall": 0.9038,
+          "f1": 0.9495
+        },
+        "Samson François": {
+          "reference": 52,
+          "predicted": 51,
+          "matched": 51,
+          "precision": 1.0,
+          "recall": 0.9808,
+          "f1": 0.9903
+        },
+        "Martha Argerich": {
+          "reference": 52,
+          "predicted": 50,
+          "matched": 49,
+          "precision": 0.98,
+          "recall": 0.9423,
+          "f1": 0.9608
+        }
+      }
+    },
+    {
+      "asap_ordinal": 8,
+      "asap_printed": "7",
+      "asap_start": 25.0,
+      "asap_stop": 28.0,
+      "anchor_count": 10,
+      "pdmx_median_anchor_measure": "8",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 50,
+          "predicted": 50,
+          "matched": 50,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 50,
+          "predicted": 45,
+          "matched": 45,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9474
+        },
+        "Samson François": {
+          "reference": 50,
+          "predicted": 45,
+          "matched": 45,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9474
+        },
+        "Martha Argerich": {
+          "reference": 50,
+          "predicted": 42,
+          "matched": 41,
+          "precision": 0.9762,
+          "recall": 0.82,
+          "f1": 0.8913
+        }
+      }
+    },
+    {
+      "asap_ordinal": 9,
+      "asap_printed": "8",
+      "asap_start": 28.0,
+      "asap_stop": 32.0,
+      "anchor_count": 3,
+      "pdmx_median_anchor_measure": "9",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 75,
+          "predicted": 77,
+          "matched": 74,
+          "precision": 0.961,
+          "recall": 0.9867,
+          "f1": 0.9737
+        },
+        "Bertrand Chamayou": {
+          "reference": 75,
+          "predicted": 64,
+          "matched": 62,
+          "precision": 0.9688,
+          "recall": 0.8267,
+          "f1": 0.8921
+        },
+        "Samson François": {
+          "reference": 75,
+          "predicted": 64,
+          "matched": 61,
+          "precision": 0.9531,
+          "recall": 0.8133,
+          "f1": 0.8777
+        },
+        "Martha Argerich": {
+          "reference": 75,
+          "predicted": 57,
+          "matched": 55,
+          "precision": 0.9649,
+          "recall": 0.7333,
+          "f1": 0.8333
+        }
+      }
+    },
+    {
+      "asap_ordinal": 10,
+      "asap_printed": "9",
+      "asap_start": 32.0,
+      "asap_stop": 36.0,
+      "anchor_count": 1,
+      "pdmx_median_anchor_measure": "10",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 75,
+          "predicted": 77,
+          "matched": 74,
+          "precision": 0.961,
+          "recall": 0.9867,
+          "f1": 0.9737
+        },
+        "Bertrand Chamayou": {
+          "reference": 75,
+          "predicted": 65,
+          "matched": 64,
+          "precision": 0.9846,
+          "recall": 0.8533,
+          "f1": 0.9143
+        },
+        "Samson François": {
+          "reference": 75,
+          "predicted": 69,
+          "matched": 66,
+          "precision": 0.9565,
+          "recall": 0.88,
+          "f1": 0.9167
+        },
+        "Martha Argerich": {
+          "reference": 75,
+          "predicted": 53,
+          "matched": 50,
+          "precision": 0.9434,
+          "recall": 0.6667,
+          "f1": 0.7812
+        }
+      }
+    },
+    {
+      "asap_ordinal": 11,
+      "asap_printed": "10",
+      "asap_start": 36.0,
+      "asap_stop": 39.0,
+      "anchor_count": 12,
+      "pdmx_median_anchor_measure": "11",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 49,
+          "predicted": 50,
+          "matched": 48,
+          "precision": 0.96,
+          "recall": 0.9796,
+          "f1": 0.9697
+        },
+        "Bertrand Chamayou": {
+          "reference": 49,
+          "predicted": 41,
+          "matched": 39,
+          "precision": 0.9512,
+          "recall": 0.7959,
+          "f1": 0.8667
+        },
+        "Samson François": {
+          "reference": 49,
+          "predicted": 47,
+          "matched": 45,
+          "precision": 0.9574,
+          "recall": 0.9184,
+          "f1": 0.9375
+        },
+        "Martha Argerich": {
+          "reference": 49,
+          "predicted": 37,
+          "matched": 35,
+          "precision": 0.9459,
+          "recall": 0.7143,
+          "f1": 0.814
+        }
+      }
+    },
+    {
+      "asap_ordinal": 12,
+      "asap_printed": "11",
+      "asap_start": 39.0,
+      "asap_stop": 42.0,
+      "anchor_count": 14,
+      "pdmx_median_anchor_measure": "12",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 55,
+          "predicted": 55,
+          "matched": 55,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 55,
+          "predicted": 48,
+          "matched": 48,
+          "precision": 1.0,
+          "recall": 0.8727,
+          "f1": 0.932
+        },
+        "Samson François": {
+          "reference": 55,
+          "predicted": 45,
+          "matched": 45,
+          "precision": 1.0,
+          "recall": 0.8182,
+          "f1": 0.9
+        },
+        "Martha Argerich": {
+          "reference": 55,
+          "predicted": 48,
+          "matched": 48,
+          "precision": 1.0,
+          "recall": 0.8727,
+          "f1": 0.932
+        }
+      }
+    },
+    {
+      "asap_ordinal": 13,
+      "asap_printed": "12",
+      "asap_start": 42.0,
+      "asap_stop": 45.0,
+      "anchor_count": 11,
+      "pdmx_median_anchor_measure": "13",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 54,
+          "predicted": 54,
+          "matched": 54,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 54,
+          "predicted": 35,
+          "matched": 35,
+          "precision": 1.0,
+          "recall": 0.6481,
+          "f1": 0.7865
+        },
+        "Samson François": {
+          "reference": 54,
+          "predicted": 46,
+          "matched": 46,
+          "precision": 1.0,
+          "recall": 0.8519,
+          "f1": 0.92
+        },
+        "Martha Argerich": {
+          "reference": 54,
+          "predicted": 48,
+          "matched": 48,
+          "precision": 1.0,
+          "recall": 0.8889,
+          "f1": 0.9412
+        }
+      }
+    },
+    {
+      "asap_ordinal": 14,
+      "asap_printed": "13",
+      "asap_start": 45.0,
+      "asap_stop": 47.0,
+      "anchor_count": 10,
+      "pdmx_median_anchor_measure": "14",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 38,
+          "predicted": 38,
+          "matched": 38,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 38,
+          "predicted": 25,
+          "matched": 25,
+          "precision": 1.0,
+          "recall": 0.6579,
+          "f1": 0.7937
+        },
+        "Samson François": {
+          "reference": 38,
+          "predicted": 28,
+          "matched": 28,
+          "precision": 1.0,
+          "recall": 0.7368,
+          "f1": 0.8485
+        },
+        "Martha Argerich": {
+          "reference": 38,
+          "predicted": 33,
+          "matched": 33,
+          "precision": 1.0,
+          "recall": 0.8684,
+          "f1": 0.9296
+        }
+      }
+    },
+    {
+      "asap_ordinal": 15,
+      "asap_printed": "14",
+      "asap_start": 47.0,
+      "asap_stop": 51.0,
+      "anchor_count": 4,
+      "pdmx_median_anchor_measure": "15",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 58,
+          "predicted": 54,
+          "matched": 54,
+          "precision": 1.0,
+          "recall": 0.931,
+          "f1": 0.9643
+        },
+        "Bertrand Chamayou": {
+          "reference": 58,
+          "predicted": 51,
+          "matched": 51,
+          "precision": 1.0,
+          "recall": 0.8793,
+          "f1": 0.9358
+        },
+        "Samson François": {
+          "reference": 58,
+          "predicted": 48,
+          "matched": 48,
+          "precision": 1.0,
+          "recall": 0.8276,
+          "f1": 0.9057
+        },
+        "Martha Argerich": {
+          "reference": 58,
+          "predicted": 51,
+          "matched": 51,
+          "precision": 1.0,
+          "recall": 0.8793,
+          "f1": 0.9358
+        }
+      }
+    },
+    {
+      "asap_ordinal": 16,
+      "asap_printed": "15",
+      "asap_start": 51.0,
+      "asap_stop": 55.0,
+      "anchor_count": 2,
+      "pdmx_median_anchor_measure": "16",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 58,
+          "predicted": 54,
+          "matched": 54,
+          "precision": 1.0,
+          "recall": 0.931,
+          "f1": 0.9643
+        },
+        "Bertrand Chamayou": {
+          "reference": 58,
+          "predicted": 49,
+          "matched": 49,
+          "precision": 1.0,
+          "recall": 0.8448,
+          "f1": 0.9159
+        },
+        "Samson François": {
+          "reference": 58,
+          "predicted": 46,
+          "matched": 46,
+          "precision": 1.0,
+          "recall": 0.7931,
+          "f1": 0.8846
+        },
+        "Martha Argerich": {
+          "reference": 58,
+          "predicted": 49,
+          "matched": 49,
+          "precision": 1.0,
+          "recall": 0.8448,
+          "f1": 0.9159
+        }
+      }
+    },
+    {
+      "asap_ordinal": 17,
+      "asap_printed": "16",
+      "asap_start": 55.0,
+      "asap_stop": 58.0,
+      "anchor_count": 4,
+      "pdmx_median_anchor_measure": "17",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 32,
+          "predicted": 29,
+          "matched": 29,
+          "precision": 1.0,
+          "recall": 0.9062,
+          "f1": 0.9508
+        },
+        "Bertrand Chamayou": {
+          "reference": 32,
+          "predicted": 30,
+          "matched": 29,
+          "precision": 0.9667,
+          "recall": 0.9062,
+          "f1": 0.9355
+        },
+        "Samson François": {
+          "reference": 32,
+          "predicted": 29,
+          "matched": 29,
+          "precision": 1.0,
+          "recall": 0.9062,
+          "f1": 0.9508
+        },
+        "Martha Argerich": {
+          "reference": 32,
+          "predicted": 29,
+          "matched": 28,
+          "precision": 0.9655,
+          "recall": 0.875,
+          "f1": 0.918
+        }
+      }
+    },
+    {
+      "asap_ordinal": 18,
+      "asap_printed": "17",
+      "asap_start": 58.0,
+      "asap_stop": 60.0,
+      "anchor_count": 7,
+      "pdmx_median_anchor_measure": "18",
+      "median_pdmx_minus_asap_quarters": -0.00137,
+      "shift_range": [
+        -0.00371,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 31,
+          "predicted": 31,
+          "matched": 31,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 31,
+          "predicted": 31,
+          "matched": 30,
+          "precision": 0.9677,
+          "recall": 0.9677,
+          "f1": 0.9677
+        },
+        "Samson François": {
+          "reference": 31,
+          "predicted": 31,
+          "matched": 31,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Martha Argerich": {
+          "reference": 31,
+          "predicted": 31,
+          "matched": 31,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "asap_ordinal": 19,
+      "asap_printed": "18",
+      "asap_start": 60.0,
+      "asap_stop": 63.0,
+      "anchor_count": 0,
+      "pdmx_median_anchor_measure": null,
+      "median_pdmx_minus_asap_quarters": null,
+      "shift_range": [],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 29,
+          "predicted": 31,
+          "matched": 6,
+          "precision": 0.1935,
+          "recall": 0.2069,
+          "f1": 0.2
+        },
+        "Bertrand Chamayou": {
+          "reference": 29,
+          "predicted": 28,
+          "matched": 11,
+          "precision": 0.3929,
+          "recall": 0.3793,
+          "f1": 0.386
+        },
+        "Samson François": {
+          "reference": 29,
+          "predicted": 29,
+          "matched": 13,
+          "precision": 0.4483,
+          "recall": 0.4483,
+          "f1": 0.4483
+        },
+        "Martha Argerich": {
+          "reference": 29,
+          "predicted": 29,
+          "matched": 12,
+          "precision": 0.4138,
+          "recall": 0.4138,
+          "f1": 0.4138
+        }
+      }
+    },
+    {
+      "asap_ordinal": 20,
+      "asap_printed": "19",
+      "asap_start": 63.0,
+      "asap_stop": 65.0,
+      "anchor_count": 10,
+      "pdmx_median_anchor_measure": "20",
+      "median_pdmx_minus_asap_quarters": -0.00303,
+      "shift_range": [
+        -0.00449,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 31,
+          "predicted": 31,
+          "matched": 30,
+          "precision": 0.9677,
+          "recall": 0.9677,
+          "f1": 0.9677
+        },
+        "Bertrand Chamayou": {
+          "reference": 31,
+          "predicted": 31,
+          "matched": 30,
+          "precision": 0.9677,
+          "recall": 0.9677,
+          "f1": 0.9677
+        },
+        "Samson François": {
+          "reference": 31,
+          "predicted": 31,
+          "matched": 30,
+          "precision": 0.9677,
+          "recall": 0.9677,
+          "f1": 0.9677
+        },
+        "Martha Argerich": {
+          "reference": 31,
+          "predicted": 31,
+          "matched": 29,
+          "precision": 0.9355,
+          "recall": 0.9355,
+          "f1": 0.9355
+        }
+      }
+    },
+    {
+      "asap_ordinal": 21,
+      "asap_printed": "20",
+      "asap_start": 65.0,
+      "asap_stop": 68.0,
+      "anchor_count": 15,
+      "pdmx_median_anchor_measure": "21",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        -0.00039,
+        0.00039
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 41,
+          "predicted": 38,
+          "matched": 37,
+          "precision": 0.9737,
+          "recall": 0.9024,
+          "f1": 0.9367
+        },
+        "Bertrand Chamayou": {
+          "reference": 41,
+          "predicted": 40,
+          "matched": 37,
+          "precision": 0.925,
+          "recall": 0.9024,
+          "f1": 0.9136
+        },
+        "Samson François": {
+          "reference": 41,
+          "predicted": 38,
+          "matched": 37,
+          "precision": 0.9737,
+          "recall": 0.9024,
+          "f1": 0.9367
+        },
+        "Martha Argerich": {
+          "reference": 41,
+          "predicted": 38,
+          "matched": 37,
+          "precision": 0.9737,
+          "recall": 0.9024,
+          "f1": 0.9367
+        }
+      }
+    },
+    {
+      "asap_ordinal": 22,
+      "asap_printed": "21",
+      "asap_start": 68.0,
+      "asap_stop": 71.0,
+      "anchor_count": 28,
+      "pdmx_median_anchor_measure": "22",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        -0.00033,
+        0.00033
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 43,
+          "predicted": 43,
+          "matched": 43,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 43,
+          "predicted": 40,
+          "matched": 40,
+          "precision": 1.0,
+          "recall": 0.9302,
+          "f1": 0.9639
+        },
+        "Samson François": {
+          "reference": 43,
+          "predicted": 40,
+          "matched": 40,
+          "precision": 1.0,
+          "recall": 0.9302,
+          "f1": 0.9639
+        },
+        "Martha Argerich": {
+          "reference": 43,
+          "predicted": 42,
+          "matched": 42,
+          "precision": 1.0,
+          "recall": 0.9767,
+          "f1": 0.9882
+        }
+      }
+    },
+    {
+      "asap_ordinal": 23,
+      "asap_printed": "22",
+      "asap_start": 71.0,
+      "asap_stop": 73.0,
+      "anchor_count": 27,
+      "pdmx_median_anchor_measure": "23",
+      "median_pdmx_minus_asap_quarters": -0.00905,
+      "shift_range": [
+        -0.01992,
+        0.00033
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 35,
+          "predicted": 35,
+          "matched": 35,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 35,
+          "predicted": 34,
+          "matched": 34,
+          "precision": 1.0,
+          "recall": 0.9714,
+          "f1": 0.9855
+        },
+        "Samson François": {
+          "reference": 35,
+          "predicted": 34,
+          "matched": 34,
+          "precision": 1.0,
+          "recall": 0.9714,
+          "f1": 0.9855
+        },
+        "Martha Argerich": {
+          "reference": 35,
+          "predicted": 33,
+          "matched": 33,
+          "precision": 1.0,
+          "recall": 0.9429,
+          "f1": 0.9706
+        }
+      }
+    },
+    {
+      "asap_ordinal": 24,
+      "asap_printed": "23",
+      "asap_start": 73.0,
+      "asap_stop": 76.0,
+      "anchor_count": 1,
+      "pdmx_median_anchor_measure": "24",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 78,
+          "predicted": 72,
+          "matched": 68,
+          "precision": 0.9444,
+          "recall": 0.8718,
+          "f1": 0.9067
+        },
+        "Bertrand Chamayou": {
+          "reference": 78,
+          "predicted": 66,
+          "matched": 66,
+          "precision": 1.0,
+          "recall": 0.8462,
+          "f1": 0.9167
+        },
+        "Samson François": {
+          "reference": 78,
+          "predicted": 63,
+          "matched": 61,
+          "precision": 0.9683,
+          "recall": 0.7821,
+          "f1": 0.8652
+        },
+        "Martha Argerich": {
+          "reference": 78,
+          "predicted": 57,
+          "matched": 56,
+          "precision": 0.9825,
+          "recall": 0.7179,
+          "f1": 0.8296
+        }
+      }
+    },
+    {
+      "asap_ordinal": 25,
+      "asap_printed": "24",
+      "asap_start": 76.0,
+      "asap_stop": 79.0,
+      "anchor_count": 6,
+      "pdmx_median_anchor_measure": "25",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 79,
+          "predicted": 73,
+          "matched": 72,
+          "precision": 0.9863,
+          "recall": 0.9114,
+          "f1": 0.9474
+        },
+        "Bertrand Chamayou": {
+          "reference": 79,
+          "predicted": 64,
+          "matched": 63,
+          "precision": 0.9844,
+          "recall": 0.7975,
+          "f1": 0.8811
+        },
+        "Samson François": {
+          "reference": 79,
+          "predicted": 63,
+          "matched": 62,
+          "precision": 0.9841,
+          "recall": 0.7848,
+          "f1": 0.8732
+        },
+        "Martha Argerich": {
+          "reference": 79,
+          "predicted": 62,
+          "matched": 61,
+          "precision": 0.9839,
+          "recall": 0.7722,
+          "f1": 0.8652
+        }
+      }
+    },
+    {
+      "asap_ordinal": 26,
+      "asap_printed": "25",
+      "asap_start": 79.0,
+      "asap_stop": 82.0,
+      "anchor_count": 11,
+      "pdmx_median_anchor_measure": "26",
+      "median_pdmx_minus_asap_quarters": 0.0,
+      "shift_range": [
+        0.0,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 74,
+          "predicted": 70,
+          "matched": 68,
+          "precision": 0.9714,
+          "recall": 0.9189,
+          "f1": 0.9444
+        },
+        "Bertrand Chamayou": {
+          "reference": 74,
+          "predicted": 66,
+          "matched": 65,
+          "precision": 0.9848,
+          "recall": 0.8784,
+          "f1": 0.9286
+        },
+        "Samson François": {
+          "reference": 74,
+          "predicted": 66,
+          "matched": 64,
+          "precision": 0.9697,
+          "recall": 0.8649,
+          "f1": 0.9143
+        },
+        "Martha Argerich": {
+          "reference": 74,
+          "predicted": 61,
+          "matched": 59,
+          "precision": 0.9672,
+          "recall": 0.7973,
+          "f1": 0.8741
+        }
+      }
+    },
+    {
+      "asap_ordinal": 27,
+      "asap_printed": "26",
+      "asap_start": 82.0,
+      "asap_stop": 84.0,
+      "anchor_count": 7,
+      "pdmx_median_anchor_measure": "27",
+      "median_pdmx_minus_asap_quarters": -0.03613,
+      "shift_range": [
+        -0.09245,
+        0.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 30,
+          "predicted": 30,
+          "matched": 19,
+          "precision": 0.6333,
+          "recall": 0.6333,
+          "f1": 0.6333
+        },
+        "Bertrand Chamayou": {
+          "reference": 30,
+          "predicted": 32,
+          "matched": 18,
+          "precision": 0.5625,
+          "recall": 0.6,
+          "f1": 0.5806
+        },
+        "Samson François": {
+          "reference": 30,
+          "predicted": 29,
+          "matched": 18,
+          "precision": 0.6207,
+          "recall": 0.6,
+          "f1": 0.6102
+        },
+        "Martha Argerich": {
+          "reference": 30,
+          "predicted": 30,
+          "matched": 19,
+          "precision": 0.6333,
+          "recall": 0.6333,
+          "f1": 0.6333
+        }
+      }
+    },
+    {
+      "asap_ordinal": 28,
+      "asap_printed": "27",
+      "asap_start": 84.0,
+      "asap_stop": 88.0,
+      "anchor_count": 11,
+      "pdmx_median_anchor_measure": "28",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 87,
+          "predicted": 83,
+          "matched": 26,
+          "precision": 0.3133,
+          "recall": 0.2989,
+          "f1": 0.3059
+        },
+        "Bertrand Chamayou": {
+          "reference": 87,
+          "predicted": 83,
+          "matched": 26,
+          "precision": 0.3133,
+          "recall": 0.2989,
+          "f1": 0.3059
+        },
+        "Samson François": {
+          "reference": 87,
+          "predicted": 69,
+          "matched": 21,
+          "precision": 0.3043,
+          "recall": 0.2414,
+          "f1": 0.2692
+        },
+        "Martha Argerich": {
+          "reference": 87,
+          "predicted": 74,
+          "matched": 24,
+          "precision": 0.3243,
+          "recall": 0.2759,
+          "f1": 0.2981
+        }
+      }
+    },
+    {
+      "asap_ordinal": 29,
+      "asap_printed": "28",
+      "asap_start": 88.0,
+      "asap_stop": 90.0,
+      "anchor_count": 27,
+      "pdmx_median_anchor_measure": "29",
+      "median_pdmx_minus_asap_quarters": 0.11712,
+      "shift_range": [
+        0.10879,
+        0.12454
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 35,
+          "predicted": 33,
+          "matched": 5,
+          "precision": 0.1515,
+          "recall": 0.1429,
+          "f1": 0.1471
+        },
+        "Bertrand Chamayou": {
+          "reference": 35,
+          "predicted": 34,
+          "matched": 6,
+          "precision": 0.1765,
+          "recall": 0.1714,
+          "f1": 0.1739
+        },
+        "Samson François": {
+          "reference": 35,
+          "predicted": 35,
+          "matched": 5,
+          "precision": 0.1429,
+          "recall": 0.1429,
+          "f1": 0.1429
+        },
+        "Martha Argerich": {
+          "reference": 35,
+          "predicted": 32,
+          "matched": 4,
+          "precision": 0.125,
+          "recall": 0.1143,
+          "f1": 0.1194
+        }
+      }
+    },
+    {
+      "asap_ordinal": 30,
+      "asap_printed": "29",
+      "asap_start": 90.0,
+      "asap_stop": 93.0,
+      "anchor_count": 16,
+      "pdmx_median_anchor_measure": "30",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 30,
+          "predicted": 30,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 30,
+          "predicted": 31,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Samson François": {
+          "reference": 30,
+          "predicted": 30,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Martha Argerich": {
+          "reference": 30,
+          "predicted": 30,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "asap_ordinal": 31,
+      "asap_printed": "30",
+      "asap_start": 93.0,
+      "asap_stop": 95.0,
+      "anchor_count": 0,
+      "pdmx_median_anchor_measure": null,
+      "median_pdmx_minus_asap_quarters": null,
+      "shift_range": [],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 35,
+          "predicted": 36,
+          "matched": 10,
+          "precision": 0.2778,
+          "recall": 0.2857,
+          "f1": 0.2817
+        },
+        "Bertrand Chamayou": {
+          "reference": 35,
+          "predicted": 28,
+          "matched": 7,
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222
+        },
+        "Samson François": {
+          "reference": 35,
+          "predicted": 33,
+          "matched": 9,
+          "precision": 0.2727,
+          "recall": 0.2571,
+          "f1": 0.2647
+        },
+        "Martha Argerich": {
+          "reference": 35,
+          "predicted": 32,
+          "matched": 8,
+          "precision": 0.25,
+          "recall": 0.2286,
+          "f1": 0.2388
+        }
+      }
+    },
+    {
+      "asap_ordinal": 32,
+      "asap_printed": "31",
+      "asap_start": 95.0,
+      "asap_stop": 99.0,
+      "anchor_count": 0,
+      "pdmx_median_anchor_measure": null,
+      "median_pdmx_minus_asap_quarters": null,
+      "shift_range": [],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 72,
+          "predicted": 72,
+          "matched": 24,
+          "precision": 0.3333,
+          "recall": 0.3333,
+          "f1": 0.3333
+        },
+        "Bertrand Chamayou": {
+          "reference": 72,
+          "predicted": 71,
+          "matched": 23,
+          "precision": 0.3239,
+          "recall": 0.3194,
+          "f1": 0.3217
+        },
+        "Samson François": {
+          "reference": 72,
+          "predicted": 63,
+          "matched": 19,
+          "precision": 0.3016,
+          "recall": 0.2639,
+          "f1": 0.2815
+        },
+        "Martha Argerich": {
+          "reference": 72,
+          "predicted": 63,
+          "matched": 19,
+          "precision": 0.3016,
+          "recall": 0.2639,
+          "f1": 0.2815
+        }
+      }
+    },
+    {
+      "asap_ordinal": 33,
+      "asap_printed": "32",
+      "asap_start": 99.0,
+      "asap_stop": 103.0,
+      "anchor_count": 20,
+      "pdmx_median_anchor_measure": "33",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 74,
+          "predicted": 74,
+          "matched": 23,
+          "precision": 0.3108,
+          "recall": 0.3108,
+          "f1": 0.3108
+        },
+        "Bertrand Chamayou": {
+          "reference": 74,
+          "predicted": 61,
+          "matched": 19,
+          "precision": 0.3115,
+          "recall": 0.2568,
+          "f1": 0.2815
+        },
+        "Samson François": {
+          "reference": 74,
+          "predicted": 52,
+          "matched": 12,
+          "precision": 0.2308,
+          "recall": 0.1622,
+          "f1": 0.1905
+        },
+        "Martha Argerich": {
+          "reference": 74,
+          "predicted": 63,
+          "matched": 16,
+          "precision": 0.254,
+          "recall": 0.2162,
+          "f1": 0.2336
+        }
+      }
+    },
+    {
+      "asap_ordinal": 34,
+      "asap_printed": "33",
+      "asap_start": 103.0,
+      "asap_stop": 106.0,
+      "anchor_count": 7,
+      "pdmx_median_anchor_measure": "34",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 57,
+          "predicted": 57,
+          "matched": 18,
+          "precision": 0.3158,
+          "recall": 0.3158,
+          "f1": 0.3158
+        },
+        "Bertrand Chamayou": {
+          "reference": 57,
+          "predicted": 48,
+          "matched": 13,
+          "precision": 0.2708,
+          "recall": 0.2281,
+          "f1": 0.2476
+        },
+        "Samson François": {
+          "reference": 57,
+          "predicted": 47,
+          "matched": 14,
+          "precision": 0.2979,
+          "recall": 0.2456,
+          "f1": 0.2692
+        },
+        "Martha Argerich": {
+          "reference": 57,
+          "predicted": 49,
+          "matched": 14,
+          "precision": 0.2857,
+          "recall": 0.2456,
+          "f1": 0.2642
+        }
+      }
+    },
+    {
+      "asap_ordinal": 35,
+      "asap_printed": "34",
+      "asap_start": 106.0,
+      "asap_stop": 109.0,
+      "anchor_count": 5,
+      "pdmx_median_anchor_measure": "35",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 56,
+          "predicted": 58,
+          "matched": 17,
+          "precision": 0.2931,
+          "recall": 0.3036,
+          "f1": 0.2982
+        },
+        "Bertrand Chamayou": {
+          "reference": 56,
+          "predicted": 49,
+          "matched": 12,
+          "precision": 0.2449,
+          "recall": 0.2143,
+          "f1": 0.2286
+        },
+        "Samson François": {
+          "reference": 56,
+          "predicted": 48,
+          "matched": 12,
+          "precision": 0.25,
+          "recall": 0.2143,
+          "f1": 0.2308
+        },
+        "Martha Argerich": {
+          "reference": 56,
+          "predicted": 46,
+          "matched": 10,
+          "precision": 0.2174,
+          "recall": 0.1786,
+          "f1": 0.1961
+        }
+      }
+    },
+    {
+      "asap_ordinal": 36,
+      "asap_printed": "35",
+      "asap_start": 109.0,
+      "asap_stop": 111.0,
+      "anchor_count": 6,
+      "pdmx_median_anchor_measure": "36",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 38,
+          "predicted": 38,
+          "matched": 12,
+          "precision": 0.3158,
+          "recall": 0.3158,
+          "f1": 0.3158
+        },
+        "Bertrand Chamayou": {
+          "reference": 38,
+          "predicted": 30,
+          "matched": 7,
+          "precision": 0.2333,
+          "recall": 0.1842,
+          "f1": 0.2059
+        },
+        "Samson François": {
+          "reference": 38,
+          "predicted": 29,
+          "matched": 6,
+          "precision": 0.2069,
+          "recall": 0.1579,
+          "f1": 0.1791
+        },
+        "Martha Argerich": {
+          "reference": 38,
+          "predicted": 23,
+          "matched": 5,
+          "precision": 0.2174,
+          "recall": 0.1316,
+          "f1": 0.1639
+        }
+      }
+    },
+    {
+      "asap_ordinal": 37,
+      "asap_printed": "36",
+      "asap_start": 111.0,
+      "asap_stop": 113.0,
+      "anchor_count": 6,
+      "pdmx_median_anchor_measure": "37",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 21,
+          "predicted": 22,
+          "matched": 3,
+          "precision": 0.1364,
+          "recall": 0.1429,
+          "f1": 0.1395
+        },
+        "Bertrand Chamayou": {
+          "reference": 21,
+          "predicted": 22,
+          "matched": 3,
+          "precision": 0.1364,
+          "recall": 0.1429,
+          "f1": 0.1395
+        },
+        "Samson François": {
+          "reference": 21,
+          "predicted": 22,
+          "matched": 3,
+          "precision": 0.1364,
+          "recall": 0.1429,
+          "f1": 0.1395
+        },
+        "Martha Argerich": {
+          "reference": 21,
+          "predicted": 22,
+          "matched": 2,
+          "precision": 0.0909,
+          "recall": 0.0952,
+          "f1": 0.093
+        }
+      }
+    },
+    {
+      "asap_ordinal": 38,
+      "asap_printed": "37",
+      "asap_start": 113.0,
+      "asap_stop": 117.0,
+      "anchor_count": 20,
+      "pdmx_median_anchor_measure": "38",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 65,
+          "predicted": 67,
+          "matched": 4,
+          "precision": 0.0597,
+          "recall": 0.0615,
+          "f1": 0.0606
+        },
+        "Bertrand Chamayou": {
+          "reference": 65,
+          "predicted": 66,
+          "matched": 4,
+          "precision": 0.0606,
+          "recall": 0.0615,
+          "f1": 0.0611
+        },
+        "Samson François": {
+          "reference": 65,
+          "predicted": 66,
+          "matched": 4,
+          "precision": 0.0606,
+          "recall": 0.0615,
+          "f1": 0.0611
+        },
+        "Martha Argerich": {
+          "reference": 65,
+          "predicted": 64,
+          "matched": 4,
+          "precision": 0.0625,
+          "recall": 0.0615,
+          "f1": 0.062
+        }
+      }
+    },
+    {
+      "asap_ordinal": 39,
+      "asap_printed": "38",
+      "asap_start": 117.0,
+      "asap_stop": 120.0,
+      "anchor_count": 22,
+      "pdmx_median_anchor_measure": "39",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 56,
+          "predicted": 56,
+          "matched": 10,
+          "precision": 0.1786,
+          "recall": 0.1786,
+          "f1": 0.1786
+        },
+        "Bertrand Chamayou": {
+          "reference": 56,
+          "predicted": 56,
+          "matched": 9,
+          "precision": 0.1607,
+          "recall": 0.1607,
+          "f1": 0.1607
+        },
+        "Samson François": {
+          "reference": 56,
+          "predicted": 53,
+          "matched": 9,
+          "precision": 0.1698,
+          "recall": 0.1607,
+          "f1": 0.1651
+        },
+        "Martha Argerich": {
+          "reference": 56,
+          "predicted": 46,
+          "matched": 5,
+          "precision": 0.1087,
+          "recall": 0.0893,
+          "f1": 0.098
+        }
+      }
+    },
+    {
+      "asap_ordinal": 40,
+      "asap_printed": "39",
+      "asap_start": 120.0,
+      "asap_stop": 122.0,
+      "anchor_count": 16,
+      "pdmx_median_anchor_measure": "40",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.12467,
+        0.12578
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 32,
+          "predicted": 31,
+          "matched": 3,
+          "precision": 0.0968,
+          "recall": 0.0938,
+          "f1": 0.0952
+        },
+        "Bertrand Chamayou": {
+          "reference": 32,
+          "predicted": 30,
+          "matched": 4,
+          "precision": 0.1333,
+          "recall": 0.125,
+          "f1": 0.129
+        },
+        "Samson François": {
+          "reference": 32,
+          "predicted": 31,
+          "matched": 3,
+          "precision": 0.0968,
+          "recall": 0.0938,
+          "f1": 0.0952
+        },
+        "Martha Argerich": {
+          "reference": 32,
+          "predicted": 29,
+          "matched": 3,
+          "precision": 0.1034,
+          "recall": 0.0938,
+          "f1": 0.0984
+        }
+      }
+    },
+    {
+      "asap_ordinal": 41,
+      "asap_printed": "40",
+      "asap_start": 122.0,
+      "asap_stop": 126.0,
+      "anchor_count": 37,
+      "pdmx_median_anchor_measure": "41",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.12467,
+        0.12721
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 71,
+          "predicted": 71,
+          "matched": 10,
+          "precision": 0.1408,
+          "recall": 0.1408,
+          "f1": 0.1408
+        },
+        "Bertrand Chamayou": {
+          "reference": 71,
+          "predicted": 71,
+          "matched": 10,
+          "precision": 0.1408,
+          "recall": 0.1408,
+          "f1": 0.1408
+        },
+        "Samson François": {
+          "reference": 71,
+          "predicted": 67,
+          "matched": 8,
+          "precision": 0.1194,
+          "recall": 0.1127,
+          "f1": 0.1159
+        },
+        "Martha Argerich": {
+          "reference": 71,
+          "predicted": 65,
+          "matched": 7,
+          "precision": 0.1077,
+          "recall": 0.0986,
+          "f1": 0.1029
+        }
+      }
+    },
+    {
+      "asap_ordinal": 42,
+      "asap_printed": "41",
+      "asap_start": 126.0,
+      "asap_stop": 131.0,
+      "anchor_count": 22,
+      "pdmx_median_anchor_measure": "42",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 58,
+          "predicted": 58,
+          "matched": 8,
+          "precision": 0.1379,
+          "recall": 0.1379,
+          "f1": 0.1379
+        },
+        "Bertrand Chamayou": {
+          "reference": 58,
+          "predicted": 59,
+          "matched": 8,
+          "precision": 0.1356,
+          "recall": 0.1379,
+          "f1": 0.1368
+        },
+        "Samson François": {
+          "reference": 58,
+          "predicted": 55,
+          "matched": 8,
+          "precision": 0.1455,
+          "recall": 0.1379,
+          "f1": 0.1416
+        },
+        "Martha Argerich": {
+          "reference": 58,
+          "predicted": 53,
+          "matched": 6,
+          "precision": 0.1132,
+          "recall": 0.1034,
+          "f1": 0.1081
+        }
+      }
+    },
+    {
+      "asap_ordinal": 43,
+      "asap_printed": "42",
+      "asap_start": 131.0,
+      "asap_stop": 135.0,
+      "anchor_count": 1,
+      "pdmx_median_anchor_measure": "43",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 48,
+          "predicted": 48,
+          "matched": 10,
+          "precision": 0.2083,
+          "recall": 0.2083,
+          "f1": 0.2083
+        },
+        "Bertrand Chamayou": {
+          "reference": 48,
+          "predicted": 47,
+          "matched": 10,
+          "precision": 0.2128,
+          "recall": 0.2083,
+          "f1": 0.2105
+        },
+        "Samson François": {
+          "reference": 48,
+          "predicted": 48,
+          "matched": 10,
+          "precision": 0.2083,
+          "recall": 0.2083,
+          "f1": 0.2083
+        },
+        "Martha Argerich": {
+          "reference": 48,
+          "predicted": 47,
+          "matched": 10,
+          "precision": 0.2128,
+          "recall": 0.2083,
+          "f1": 0.2105
+        }
+      }
+    },
+    {
+      "asap_ordinal": 44,
+      "asap_printed": "42X1",
+      "asap_start": 135.0,
+      "asap_stop": 139.0,
+      "anchor_count": 1,
+      "pdmx_median_anchor_measure": "43X1",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 48,
+          "predicted": 48,
+          "matched": 10,
+          "precision": 0.2083,
+          "recall": 0.2083,
+          "f1": 0.2083
+        },
+        "Bertrand Chamayou": {
+          "reference": 48,
+          "predicted": 48,
+          "matched": 10,
+          "precision": 0.2083,
+          "recall": 0.2083,
+          "f1": 0.2083
+        },
+        "Samson François": {
+          "reference": 48,
+          "predicted": 48,
+          "matched": 10,
+          "precision": 0.2083,
+          "recall": 0.2083,
+          "f1": 0.2083
+        },
+        "Martha Argerich": {
+          "reference": 48,
+          "predicted": 46,
+          "matched": 10,
+          "precision": 0.2174,
+          "recall": 0.2083,
+          "f1": 0.2128
+        }
+      }
+    },
+    {
+      "asap_ordinal": 45,
+      "asap_printed": "43",
+      "asap_start": 139.0,
+      "asap_stop": 143.0,
+      "anchor_count": 18,
+      "pdmx_median_anchor_measure": "45",
+      "median_pdmx_minus_asap_quarters": 0.12256,
+      "shift_range": [
+        0.12044,
+        0.12533
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 50,
+          "predicted": 50,
+          "matched": 2,
+          "precision": 0.04,
+          "recall": 0.04,
+          "f1": 0.04
+        },
+        "Bertrand Chamayou": {
+          "reference": 50,
+          "predicted": 46,
+          "matched": 2,
+          "precision": 0.0435,
+          "recall": 0.04,
+          "f1": 0.0417
+        },
+        "Samson François": {
+          "reference": 50,
+          "predicted": 47,
+          "matched": 2,
+          "precision": 0.0426,
+          "recall": 0.04,
+          "f1": 0.0412
+        },
+        "Martha Argerich": {
+          "reference": 50,
+          "predicted": 47,
+          "matched": 2,
+          "precision": 0.0426,
+          "recall": 0.04,
+          "f1": 0.0412
+        }
+      }
+    },
+    {
+      "asap_ordinal": 46,
+      "asap_printed": "44",
+      "asap_start": 143.0,
+      "asap_stop": 147.0,
+      "anchor_count": 34,
+      "pdmx_median_anchor_measure": "46",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.12461,
+        0.12539
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 48,
+          "predicted": 48,
+          "matched": 6,
+          "precision": 0.125,
+          "recall": 0.125,
+          "f1": 0.125
+        },
+        "Bertrand Chamayou": {
+          "reference": 48,
+          "predicted": 42,
+          "matched": 6,
+          "precision": 0.1429,
+          "recall": 0.125,
+          "f1": 0.1333
+        },
+        "Samson François": {
+          "reference": 48,
+          "predicted": 43,
+          "matched": 6,
+          "precision": 0.1395,
+          "recall": 0.125,
+          "f1": 0.1319
+        },
+        "Martha Argerich": {
+          "reference": 48,
+          "predicted": 44,
+          "matched": 5,
+          "precision": 0.1136,
+          "recall": 0.1042,
+          "f1": 0.1087
+        }
+      }
+    },
+    {
+      "asap_ordinal": 47,
+      "asap_printed": "45",
+      "asap_start": 147.0,
+      "asap_stop": 150.0,
+      "anchor_count": 24,
+      "pdmx_median_anchor_measure": "47",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 38,
+          "predicted": 38,
+          "matched": 3,
+          "precision": 0.0789,
+          "recall": 0.0789,
+          "f1": 0.0789
+        },
+        "Bertrand Chamayou": {
+          "reference": 38,
+          "predicted": 35,
+          "matched": 3,
+          "precision": 0.0857,
+          "recall": 0.0789,
+          "f1": 0.0822
+        },
+        "Samson François": {
+          "reference": 38,
+          "predicted": 33,
+          "matched": 3,
+          "precision": 0.0909,
+          "recall": 0.0789,
+          "f1": 0.0845
+        },
+        "Martha Argerich": {
+          "reference": 38,
+          "predicted": 37,
+          "matched": 3,
+          "precision": 0.0811,
+          "recall": 0.0789,
+          "f1": 0.08
+        }
+      }
+    },
+    {
+      "asap_ordinal": 48,
+      "asap_printed": "46",
+      "asap_start": 150.0,
+      "asap_stop": 154.0,
+      "anchor_count": 1,
+      "pdmx_median_anchor_measure": "48",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 55,
+          "predicted": 56,
+          "matched": 6,
+          "precision": 0.1071,
+          "recall": 0.1091,
+          "f1": 0.1081
+        },
+        "Bertrand Chamayou": {
+          "reference": 55,
+          "predicted": 52,
+          "matched": 7,
+          "precision": 0.1346,
+          "recall": 0.1273,
+          "f1": 0.1308
+        },
+        "Samson François": {
+          "reference": 55,
+          "predicted": 51,
+          "matched": 5,
+          "precision": 0.098,
+          "recall": 0.0909,
+          "f1": 0.0943
+        },
+        "Martha Argerich": {
+          "reference": 55,
+          "predicted": 53,
+          "matched": 6,
+          "precision": 0.1132,
+          "recall": 0.1091,
+          "f1": 0.1111
+        }
+      }
+    },
+    {
+      "asap_ordinal": 49,
+      "asap_printed": "47",
+      "asap_start": 154.0,
+      "asap_stop": 158.0,
+      "anchor_count": 1,
+      "pdmx_median_anchor_measure": "49",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 56,
+          "predicted": 56,
+          "matched": 7,
+          "precision": 0.125,
+          "recall": 0.125,
+          "f1": 0.125
+        },
+        "Bertrand Chamayou": {
+          "reference": 56,
+          "predicted": 52,
+          "matched": 6,
+          "precision": 0.1154,
+          "recall": 0.1071,
+          "f1": 0.1111
+        },
+        "Samson François": {
+          "reference": 56,
+          "predicted": 52,
+          "matched": 5,
+          "precision": 0.0962,
+          "recall": 0.0893,
+          "f1": 0.0926
+        },
+        "Martha Argerich": {
+          "reference": 56,
+          "predicted": 53,
+          "matched": 6,
+          "precision": 0.1132,
+          "recall": 0.1071,
+          "f1": 0.1101
+        }
+      }
+    },
+    {
+      "asap_ordinal": 50,
+      "asap_printed": "48",
+      "asap_start": 158.0,
+      "asap_stop": 162.0,
+      "anchor_count": 6,
+      "pdmx_median_anchor_measure": "50",
+      "median_pdmx_minus_asap_quarters": 0.12604,
+      "shift_range": [
+        0.12533,
+        0.12708
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 61,
+          "predicted": 60,
+          "matched": 4,
+          "precision": 0.0667,
+          "recall": 0.0656,
+          "f1": 0.0661
+        },
+        "Bertrand Chamayou": {
+          "reference": 61,
+          "predicted": 56,
+          "matched": 3,
+          "precision": 0.0536,
+          "recall": 0.0492,
+          "f1": 0.0513
+        },
+        "Samson François": {
+          "reference": 61,
+          "predicted": 57,
+          "matched": 3,
+          "precision": 0.0526,
+          "recall": 0.0492,
+          "f1": 0.0508
+        },
+        "Martha Argerich": {
+          "reference": 61,
+          "predicted": 58,
+          "matched": 3,
+          "precision": 0.0517,
+          "recall": 0.0492,
+          "f1": 0.0504
+        }
+      }
+    },
+    {
+      "asap_ordinal": 51,
+      "asap_printed": "49",
+      "asap_start": 162.0,
+      "asap_stop": 166.0,
+      "anchor_count": 13,
+      "pdmx_median_anchor_measure": "51",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.12461,
+        0.12539
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 60,
+          "predicted": 51,
+          "matched": 7,
+          "precision": 0.1373,
+          "recall": 0.1167,
+          "f1": 0.1261
+        },
+        "Bertrand Chamayou": {
+          "reference": 60,
+          "predicted": 49,
+          "matched": 6,
+          "precision": 0.1224,
+          "recall": 0.1,
+          "f1": 0.1101
+        },
+        "Samson François": {
+          "reference": 60,
+          "predicted": 51,
+          "matched": 7,
+          "precision": 0.1373,
+          "recall": 0.1167,
+          "f1": 0.1261
+        },
+        "Martha Argerich": {
+          "reference": 60,
+          "predicted": 44,
+          "matched": 7,
+          "precision": 0.1591,
+          "recall": 0.1167,
+          "f1": 0.1346
+        }
+      }
+    },
+    {
+      "asap_ordinal": 52,
+      "asap_printed": "50",
+      "asap_start": 166.0,
+      "asap_stop": 169.0,
+      "anchor_count": 7,
+      "pdmx_median_anchor_measure": "52",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 40,
+          "predicted": 36,
+          "matched": 6,
+          "precision": 0.1667,
+          "recall": 0.15,
+          "f1": 0.1579
+        },
+        "Bertrand Chamayou": {
+          "reference": 40,
+          "predicted": 31,
+          "matched": 5,
+          "precision": 0.1613,
+          "recall": 0.125,
+          "f1": 0.1408
+        },
+        "Samson François": {
+          "reference": 40,
+          "predicted": 35,
+          "matched": 4,
+          "precision": 0.1143,
+          "recall": 0.1,
+          "f1": 0.1067
+        },
+        "Martha Argerich": {
+          "reference": 40,
+          "predicted": 36,
+          "matched": 5,
+          "precision": 0.1389,
+          "recall": 0.125,
+          "f1": 0.1316
+        }
+      }
+    },
+    {
+      "asap_ordinal": 53,
+      "asap_printed": "51",
+      "asap_start": 169.0,
+      "asap_stop": 173.0,
+      "anchor_count": 37,
+      "pdmx_median_anchor_measure": "54",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.12467,
+        0.12533
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 61,
+          "predicted": 61,
+          "matched": 4,
+          "precision": 0.0656,
+          "recall": 0.0656,
+          "f1": 0.0656
+        },
+        "Bertrand Chamayou": {
+          "reference": 61,
+          "predicted": 61,
+          "matched": 4,
+          "precision": 0.0656,
+          "recall": 0.0656,
+          "f1": 0.0656
+        },
+        "Samson François": {
+          "reference": 61,
+          "predicted": 58,
+          "matched": 4,
+          "precision": 0.069,
+          "recall": 0.0656,
+          "f1": 0.0672
+        },
+        "Martha Argerich": {
+          "reference": 61,
+          "predicted": 57,
+          "matched": 3,
+          "precision": 0.0526,
+          "recall": 0.0492,
+          "f1": 0.0508
+        }
+      }
+    },
+    {
+      "asap_ordinal": 54,
+      "asap_printed": "52",
+      "asap_start": 173.0,
+      "asap_stop": 176.0,
+      "anchor_count": 21,
+      "pdmx_median_anchor_measure": "55",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.12467,
+        0.12533
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 42,
+          "predicted": 42,
+          "matched": 3,
+          "precision": 0.0714,
+          "recall": 0.0714,
+          "f1": 0.0714
+        },
+        "Bertrand Chamayou": {
+          "reference": 42,
+          "predicted": 42,
+          "matched": 3,
+          "precision": 0.0714,
+          "recall": 0.0714,
+          "f1": 0.0714
+        },
+        "Samson François": {
+          "reference": 42,
+          "predicted": 42,
+          "matched": 3,
+          "precision": 0.0714,
+          "recall": 0.0714,
+          "f1": 0.0714
+        },
+        "Martha Argerich": {
+          "reference": 42,
+          "predicted": 42,
+          "matched": 3,
+          "precision": 0.0714,
+          "recall": 0.0714,
+          "f1": 0.0714
+        }
+      }
+    },
+    {
+      "asap_ordinal": 55,
+      "asap_printed": "53",
+      "asap_start": 176.0,
+      "asap_stop": 178.0,
+      "anchor_count": 13,
+      "pdmx_median_anchor_measure": "56",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.12467,
+        0.12533
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 30,
+          "predicted": 30,
+          "matched": 2,
+          "precision": 0.0667,
+          "recall": 0.0667,
+          "f1": 0.0667
+        },
+        "Bertrand Chamayou": {
+          "reference": 30,
+          "predicted": 28,
+          "matched": 2,
+          "precision": 0.0714,
+          "recall": 0.0667,
+          "f1": 0.069
+        },
+        "Samson François": {
+          "reference": 30,
+          "predicted": 30,
+          "matched": 2,
+          "precision": 0.0667,
+          "recall": 0.0667,
+          "f1": 0.0667
+        },
+        "Martha Argerich": {
+          "reference": 30,
+          "predicted": 28,
+          "matched": 2,
+          "precision": 0.0714,
+          "recall": 0.0667,
+          "f1": 0.069
+        }
+      }
+    },
+    {
+      "asap_ordinal": 56,
+      "asap_printed": "54",
+      "asap_start": 178.0,
+      "asap_stop": 181.0,
+      "anchor_count": 1,
+      "pdmx_median_anchor_measure": "57",
+      "median_pdmx_minus_asap_quarters": 0.125,
+      "shift_range": [
+        0.125,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 43,
+          "predicted": 43,
+          "matched": 1,
+          "precision": 0.0233,
+          "recall": 0.0233,
+          "f1": 0.0233
+        },
+        "Bertrand Chamayou": {
+          "reference": 43,
+          "predicted": 45,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Samson François": {
+          "reference": 43,
+          "predicted": 45,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Martha Argerich": {
+          "reference": 43,
+          "predicted": 41,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "asap_ordinal": 57,
+      "asap_printed": "55",
+      "asap_start": 181.0,
+      "asap_stop": 183.0,
+      "anchor_count": 5,
+      "pdmx_median_anchor_measure": "58",
+      "median_pdmx_minus_asap_quarters": 0.12318,
+      "shift_range": [
+        0.11608,
+        0.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 25,
+          "predicted": 26,
+          "matched": 2,
+          "precision": 0.0769,
+          "recall": 0.08,
+          "f1": 0.0784
+        },
+        "Bertrand Chamayou": {
+          "reference": 25,
+          "predicted": 32,
+          "matched": 2,
+          "precision": 0.0625,
+          "recall": 0.08,
+          "f1": 0.0702
+        },
+        "Samson François": {
+          "reference": 25,
+          "predicted": 29,
+          "matched": 1,
+          "precision": 0.0345,
+          "recall": 0.04,
+          "f1": 0.037
+        },
+        "Martha Argerich": {
+          "reference": 25,
+          "predicted": 27,
+          "matched": 1,
+          "precision": 0.037,
+          "recall": 0.04,
+          "f1": 0.0385
+        }
+      }
+    },
+    {
+      "asap_ordinal": 58,
+      "asap_printed": "56",
+      "asap_start": 183.0,
+      "asap_stop": 187.0,
+      "anchor_count": 0,
+      "pdmx_median_anchor_measure": null,
+      "median_pdmx_minus_asap_quarters": null,
+      "shift_range": [],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 69,
+          "predicted": 83,
+          "matched": 2,
+          "precision": 0.0241,
+          "recall": 0.029,
+          "f1": 0.0263
+        },
+        "Bertrand Chamayou": {
+          "reference": 69,
+          "predicted": 69,
+          "matched": 3,
+          "precision": 0.0435,
+          "recall": 0.0435,
+          "f1": 0.0435
+        },
+        "Samson François": {
+          "reference": 69,
+          "predicted": 74,
+          "matched": 2,
+          "precision": 0.027,
+          "recall": 0.029,
+          "f1": 0.028
+        },
+        "Martha Argerich": {
+          "reference": 69,
+          "predicted": 80,
+          "matched": 3,
+          "precision": 0.0375,
+          "recall": 0.0435,
+          "f1": 0.0403
+        }
+      }
+    },
+    {
+      "asap_ordinal": 59,
+      "asap_printed": "57",
+      "asap_start": 187.0,
+      "asap_stop": 191.0,
+      "anchor_count": 0,
+      "pdmx_median_anchor_measure": null,
+      "median_pdmx_minus_asap_quarters": null,
+      "shift_range": [],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 86,
+          "predicted": 83,
+          "matched": 3,
+          "precision": 0.0361,
+          "recall": 0.0349,
+          "f1": 0.0355
+        },
+        "Bertrand Chamayou": {
+          "reference": 86,
+          "predicted": 69,
+          "matched": 2,
+          "precision": 0.029,
+          "recall": 0.0233,
+          "f1": 0.0258
+        },
+        "Samson François": {
+          "reference": 86,
+          "predicted": 69,
+          "matched": 2,
+          "precision": 0.029,
+          "recall": 0.0233,
+          "f1": 0.0258
+        },
+        "Martha Argerich": {
+          "reference": 86,
+          "predicted": 82,
+          "matched": 3,
+          "precision": 0.0366,
+          "recall": 0.0349,
+          "f1": 0.0357
+        }
+      }
+    },
+    {
+      "asap_ordinal": 60,
+      "asap_printed": "58",
+      "asap_start": 191.0,
+      "asap_stop": 194.0,
+      "anchor_count": 1,
+      "pdmx_median_anchor_measure": "61",
+      "median_pdmx_minus_asap_quarters": 1.125,
+      "shift_range": [
+        1.125,
+        1.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 70,
+          "predicted": 66,
+          "matched": 1,
+          "precision": 0.0152,
+          "recall": 0.0143,
+          "f1": 0.0147
+        },
+        "Bertrand Chamayou": {
+          "reference": 70,
+          "predicted": 63,
+          "matched": 1,
+          "precision": 0.0159,
+          "recall": 0.0143,
+          "f1": 0.015
+        },
+        "Samson François": {
+          "reference": 70,
+          "predicted": 59,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Martha Argerich": {
+          "reference": 70,
+          "predicted": 64,
+          "matched": 1,
+          "precision": 0.0156,
+          "recall": 0.0143,
+          "f1": 0.0149
+        }
+      }
+    },
+    {
+      "asap_ordinal": 61,
+      "asap_printed": "59",
+      "asap_start": 194.0,
+      "asap_stop": 198.0,
+      "anchor_count": 13,
+      "pdmx_median_anchor_measure": "62",
+      "median_pdmx_minus_asap_quarters": 1.125,
+      "shift_range": [
+        1.125,
+        1.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 90,
+          "predicted": 85,
+          "matched": 2,
+          "precision": 0.0235,
+          "recall": 0.0222,
+          "f1": 0.0229
+        },
+        "Bertrand Chamayou": {
+          "reference": 90,
+          "predicted": 81,
+          "matched": 2,
+          "precision": 0.0247,
+          "recall": 0.0222,
+          "f1": 0.0234
+        },
+        "Samson François": {
+          "reference": 90,
+          "predicted": 81,
+          "matched": 1,
+          "precision": 0.0123,
+          "recall": 0.0111,
+          "f1": 0.0117
+        },
+        "Martha Argerich": {
+          "reference": 90,
+          "predicted": 84,
+          "matched": 1,
+          "precision": 0.0119,
+          "recall": 0.0111,
+          "f1": 0.0115
+        }
+      }
+    },
+    {
+      "asap_ordinal": 62,
+      "asap_printed": "60",
+      "asap_start": 198.0,
+      "asap_stop": 201.0,
+      "anchor_count": 13,
+      "pdmx_median_anchor_measure": "63",
+      "median_pdmx_minus_asap_quarters": 1.125,
+      "shift_range": [
+        1.125,
+        1.125
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 72,
+          "predicted": 66,
+          "matched": 1,
+          "precision": 0.0152,
+          "recall": 0.0139,
+          "f1": 0.0145
+        },
+        "Bertrand Chamayou": {
+          "reference": 72,
+          "predicted": 63,
+          "matched": 1,
+          "precision": 0.0159,
+          "recall": 0.0139,
+          "f1": 0.0148
+        },
+        "Samson François": {
+          "reference": 72,
+          "predicted": 68,
+          "matched": 2,
+          "precision": 0.0294,
+          "recall": 0.0278,
+          "f1": 0.0286
+        },
+        "Martha Argerich": {
+          "reference": 72,
+          "predicted": 65,
+          "matched": 1,
+          "precision": 0.0154,
+          "recall": 0.0139,
+          "f1": 0.0146
+        }
+      }
+    },
+    {
+      "asap_ordinal": 63,
+      "asap_printed": "61",
+      "asap_start": 201.0,
+      "asap_stop": 204.5,
+      "anchor_count": 12,
+      "pdmx_median_anchor_measure": "64",
+      "median_pdmx_minus_asap_quarters": 1.25,
+      "shift_range": [
+        1.24967,
+        1.25033
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 58,
+          "predicted": 37,
+          "matched": 2,
+          "precision": 0.0541,
+          "recall": 0.0345,
+          "f1": 0.0421
+        },
+        "Bertrand Chamayou": {
+          "reference": 58,
+          "predicted": 35,
+          "matched": 2,
+          "precision": 0.0571,
+          "recall": 0.0345,
+          "f1": 0.043
+        },
+        "Samson François": {
+          "reference": 58,
+          "predicted": 34,
+          "matched": 2,
+          "precision": 0.0588,
+          "recall": 0.0345,
+          "f1": 0.0435
+        },
+        "Martha Argerich": {
+          "reference": 58,
+          "predicted": 34,
+          "matched": 2,
+          "precision": 0.0588,
+          "recall": 0.0345,
+          "f1": 0.0435
+        }
+      }
+    },
+    {
+      "asap_ordinal": 64,
+      "asap_printed": "62",
+      "asap_start": 204.5,
+      "asap_stop": 207.5,
+      "anchor_count": 18,
+      "pdmx_median_anchor_measure": "65",
+      "median_pdmx_minus_asap_quarters": 0.75,
+      "shift_range": [
+        0.74967,
+        0.75033
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 36,
+          "predicted": 36,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 36,
+          "predicted": 36,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Samson François": {
+          "reference": 36,
+          "predicted": 37,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Martha Argerich": {
+          "reference": 36,
+          "predicted": 35,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "asap_ordinal": 65,
+      "asap_printed": "63",
+      "asap_start": 207.5,
+      "asap_stop": 210.5,
+      "anchor_count": 18,
+      "pdmx_median_anchor_measure": "66",
+      "median_pdmx_minus_asap_quarters": 0.75,
+      "shift_range": [
+        0.74967,
+        0.75033
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 38,
+          "predicted": 39,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 38,
+          "predicted": 39,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Samson François": {
+          "reference": 38,
+          "predicted": 41,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Martha Argerich": {
+          "reference": 38,
+          "predicted": 40,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "asap_ordinal": 66,
+      "asap_printed": "64",
+      "asap_start": 210.5,
+      "asap_stop": 213.5,
+      "anchor_count": 16,
+      "pdmx_median_anchor_measure": "67",
+      "median_pdmx_minus_asap_quarters": 0.75,
+      "shift_range": [
+        0.74967,
+        0.75033
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 45,
+          "predicted": 48,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 45,
+          "predicted": 46,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Samson François": {
+          "reference": 45,
+          "predicted": 45,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Martha Argerich": {
+          "reference": 45,
+          "predicted": 47,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "asap_ordinal": 67,
+      "asap_printed": "65",
+      "asap_start": 213.5,
+      "asap_stop": 217.5,
+      "anchor_count": 22,
+      "pdmx_median_anchor_measure": "68",
+      "median_pdmx_minus_asap_quarters": 0.74495,
+      "shift_range": [
+        0.73717,
+        0.74909
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 96,
+          "predicted": 102,
+          "matched": 5,
+          "precision": 0.049,
+          "recall": 0.0521,
+          "f1": 0.0505
+        },
+        "Bertrand Chamayou": {
+          "reference": 96,
+          "predicted": 99,
+          "matched": 5,
+          "precision": 0.0505,
+          "recall": 0.0521,
+          "f1": 0.0513
+        },
+        "Samson François": {
+          "reference": 96,
+          "predicted": 103,
+          "matched": 4,
+          "precision": 0.0388,
+          "recall": 0.0417,
+          "f1": 0.0402
+        },
+        "Martha Argerich": {
+          "reference": 96,
+          "predicted": 91,
+          "matched": 5,
+          "precision": 0.0549,
+          "recall": 0.0521,
+          "f1": 0.0535
+        }
+      }
+    },
+    {
+      "asap_ordinal": 68,
+      "asap_printed": "66",
+      "asap_start": 217.5,
+      "asap_stop": 221.5,
+      "anchor_count": 70,
+      "pdmx_median_anchor_measure": "69",
+      "median_pdmx_minus_asap_quarters": 0.75,
+      "shift_range": [
+        0.74961,
+        0.75039
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 93,
+          "predicted": 94,
+          "matched": 4,
+          "precision": 0.0426,
+          "recall": 0.043,
+          "f1": 0.0428
+        },
+        "Bertrand Chamayou": {
+          "reference": 93,
+          "predicted": 89,
+          "matched": 4,
+          "precision": 0.0449,
+          "recall": 0.043,
+          "f1": 0.044
+        },
+        "Samson François": {
+          "reference": 93,
+          "predicted": 93,
+          "matched": 4,
+          "precision": 0.043,
+          "recall": 0.043,
+          "f1": 0.043
+        },
+        "Martha Argerich": {
+          "reference": 93,
+          "predicted": 88,
+          "matched": 4,
+          "precision": 0.0455,
+          "recall": 0.043,
+          "f1": 0.0442
+        }
+      }
+    },
+    {
+      "asap_ordinal": 69,
+      "asap_printed": "67",
+      "asap_start": 221.5,
+      "asap_stop": 225.5,
+      "anchor_count": 32,
+      "pdmx_median_anchor_measure": "70",
+      "median_pdmx_minus_asap_quarters": 0.75,
+      "shift_range": [
+        0.75,
+        0.75
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 59,
+          "predicted": 51,
+          "matched": 9,
+          "precision": 0.1765,
+          "recall": 0.1525,
+          "f1": 0.1636
+        },
+        "Bertrand Chamayou": {
+          "reference": 59,
+          "predicted": 50,
+          "matched": 9,
+          "precision": 0.18,
+          "recall": 0.1525,
+          "f1": 0.1651
+        },
+        "Samson François": {
+          "reference": 59,
+          "predicted": 51,
+          "matched": 9,
+          "precision": 0.1765,
+          "recall": 0.1525,
+          "f1": 0.1636
+        },
+        "Martha Argerich": {
+          "reference": 59,
+          "predicted": 47,
+          "matched": 9,
+          "precision": 0.1915,
+          "recall": 0.1525,
+          "f1": 0.1698
+        }
+      }
+    },
+    {
+      "asap_ordinal": 70,
+      "asap_printed": "68",
+      "asap_start": 225.5,
+      "asap_stop": 229.5,
+      "anchor_count": 29,
+      "pdmx_median_anchor_measure": "71",
+      "median_pdmx_minus_asap_quarters": 0.75,
+      "shift_range": [
+        0.75,
+        0.75
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 57,
+          "predicted": 57,
+          "matched": 11,
+          "precision": 0.193,
+          "recall": 0.193,
+          "f1": 0.193
+        },
+        "Bertrand Chamayou": {
+          "reference": 57,
+          "predicted": 57,
+          "matched": 10,
+          "precision": 0.1754,
+          "recall": 0.1754,
+          "f1": 0.1754
+        },
+        "Samson François": {
+          "reference": 57,
+          "predicted": 55,
+          "matched": 11,
+          "precision": 0.2,
+          "recall": 0.193,
+          "f1": 0.1964
+        },
+        "Martha Argerich": {
+          "reference": 57,
+          "predicted": 52,
+          "matched": 11,
+          "precision": 0.2115,
+          "recall": 0.193,
+          "f1": 0.2018
+        }
+      }
+    },
+    {
+      "asap_ordinal": 71,
+      "asap_printed": "69",
+      "asap_start": 229.5,
+      "asap_stop": 233.5,
+      "anchor_count": 18,
+      "pdmx_median_anchor_measure": "72",
+      "median_pdmx_minus_asap_quarters": 1.0,
+      "shift_range": [
+        1.0,
+        1.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 66,
+          "predicted": 54,
+          "matched": 32,
+          "precision": 0.5926,
+          "recall": 0.4848,
+          "f1": 0.5333
+        },
+        "Bertrand Chamayou": {
+          "reference": 66,
+          "predicted": 51,
+          "matched": 29,
+          "precision": 0.5686,
+          "recall": 0.4394,
+          "f1": 0.4957
+        },
+        "Samson François": {
+          "reference": 66,
+          "predicted": 52,
+          "matched": 29,
+          "precision": 0.5577,
+          "recall": 0.4394,
+          "f1": 0.4915
+        },
+        "Martha Argerich": {
+          "reference": 66,
+          "predicted": 48,
+          "matched": 28,
+          "precision": 0.5833,
+          "recall": 0.4242,
+          "f1": 0.4912
+        }
+      }
+    },
+    {
+      "asap_ordinal": 72,
+      "asap_printed": "70",
+      "asap_start": 233.5,
+      "asap_stop": 237.5,
+      "anchor_count": 15,
+      "pdmx_median_anchor_measure": "73",
+      "median_pdmx_minus_asap_quarters": 1.0,
+      "shift_range": [
+        1.0,
+        1.0
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 60,
+          "predicted": 51,
+          "matched": 44,
+          "precision": 0.8627,
+          "recall": 0.7333,
+          "f1": 0.7928
+        },
+        "Bertrand Chamayou": {
+          "reference": 60,
+          "predicted": 50,
+          "matched": 41,
+          "precision": 0.82,
+          "recall": 0.6833,
+          "f1": 0.7455
+        },
+        "Samson François": {
+          "reference": 60,
+          "predicted": 44,
+          "matched": 38,
+          "precision": 0.8636,
+          "recall": 0.6333,
+          "f1": 0.7308
+        },
+        "Martha Argerich": {
+          "reference": 60,
+          "predicted": 48,
+          "matched": 41,
+          "precision": 0.8542,
+          "recall": 0.6833,
+          "f1": 0.7593
+        }
+      }
+    },
+    {
+      "asap_ordinal": 73,
+      "asap_printed": "71",
+      "asap_start": 237.5,
+      "asap_stop": 239.5,
+      "anchor_count": 24,
+      "pdmx_median_anchor_measure": "74",
+      "median_pdmx_minus_asap_quarters": 0.9543,
+      "shift_range": [
+        0.53008,
+        1.37852
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 41,
+          "predicted": 34,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 41,
+          "predicted": 34,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Samson François": {
+          "reference": 41,
+          "predicted": 33,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Martha Argerich": {
+          "reference": 41,
+          "predicted": 34,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "asap_ordinal": 74,
+      "asap_printed": "71X2",
+      "asap_start": 239.5,
+      "asap_stop": 243.5,
+      "anchor_count": 18,
+      "pdmx_median_anchor_measure": "75",
+      "median_pdmx_minus_asap_quarters": 0.52021,
+      "shift_range": [
+        0.46875,
+        0.52305
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 87,
+          "predicted": 76,
+          "matched": 4,
+          "precision": 0.0526,
+          "recall": 0.046,
+          "f1": 0.0491
+        },
+        "Bertrand Chamayou": {
+          "reference": 87,
+          "predicted": 66,
+          "matched": 5,
+          "precision": 0.0758,
+          "recall": 0.0575,
+          "f1": 0.0654
+        },
+        "Samson François": {
+          "reference": 87,
+          "predicted": 63,
+          "matched": 4,
+          "precision": 0.0635,
+          "recall": 0.046,
+          "f1": 0.0533
+        },
+        "Martha Argerich": {
+          "reference": 87,
+          "predicted": 72,
+          "matched": 4,
+          "precision": 0.0556,
+          "recall": 0.046,
+          "f1": 0.0503
+        }
+      }
+    },
+    {
+      "asap_ordinal": 75,
+      "asap_printed": "72",
+      "asap_start": 243.5,
+      "asap_stop": 245.5,
+      "anchor_count": 18,
+      "pdmx_median_anchor_measure": "76",
+      "median_pdmx_minus_asap_quarters": 0.52897,
+      "shift_range": [
+        0.52259,
+        0.53757
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 29,
+          "predicted": 28,
+          "matched": 1,
+          "precision": 0.0357,
+          "recall": 0.0345,
+          "f1": 0.0351
+        },
+        "Bertrand Chamayou": {
+          "reference": 29,
+          "predicted": 26,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Samson François": {
+          "reference": 29,
+          "predicted": 24,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Martha Argerich": {
+          "reference": 29,
+          "predicted": 25,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "asap_ordinal": 76,
+      "asap_printed": "73",
+      "asap_start": 245.5,
+      "asap_stop": 248.5,
+      "anchor_count": 16,
+      "pdmx_median_anchor_measure": "77",
+      "median_pdmx_minus_asap_quarters": 0.52292,
+      "shift_range": [
+        0.52253,
+        0.52337
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 45,
+          "predicted": 50,
+          "matched": 20,
+          "precision": 0.4,
+          "recall": 0.4444,
+          "f1": 0.4211
+        },
+        "Bertrand Chamayou": {
+          "reference": 45,
+          "predicted": 48,
+          "matched": 19,
+          "precision": 0.3958,
+          "recall": 0.4222,
+          "f1": 0.4086
+        },
+        "Samson François": {
+          "reference": 45,
+          "predicted": 49,
+          "matched": 17,
+          "precision": 0.3469,
+          "recall": 0.3778,
+          "f1": 0.3617
+        },
+        "Martha Argerich": {
+          "reference": 45,
+          "predicted": 46,
+          "matched": 20,
+          "precision": 0.4348,
+          "recall": 0.4444,
+          "f1": 0.4396
+        }
+      }
+    },
+    {
+      "asap_ordinal": 77,
+      "asap_printed": "74",
+      "asap_start": 248.5,
+      "asap_stop": 251.5,
+      "anchor_count": 11,
+      "pdmx_median_anchor_measure": "78",
+      "median_pdmx_minus_asap_quarters": 0.52292,
+      "shift_range": [
+        0.52259,
+        0.52324
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 61,
+          "predicted": 60,
+          "matched": 42,
+          "precision": 0.7,
+          "recall": 0.6885,
+          "f1": 0.6942
+        },
+        "Bertrand Chamayou": {
+          "reference": 61,
+          "predicted": 58,
+          "matched": 41,
+          "precision": 0.7069,
+          "recall": 0.6721,
+          "f1": 0.6891
+        },
+        "Samson François": {
+          "reference": 61,
+          "predicted": 67,
+          "matched": 41,
+          "precision": 0.6119,
+          "recall": 0.6721,
+          "f1": 0.6406
+        },
+        "Martha Argerich": {
+          "reference": 61,
+          "predicted": 57,
+          "matched": 41,
+          "precision": 0.7193,
+          "recall": 0.6721,
+          "f1": 0.6949
+        }
+      }
+    },
+    {
+      "asap_ordinal": 78,
+      "asap_printed": "75",
+      "asap_start": 251.5,
+      "asap_stop": 254.5,
+      "anchor_count": 13,
+      "pdmx_median_anchor_measure": "79",
+      "median_pdmx_minus_asap_quarters": 0.52292,
+      "shift_range": [
+        0.52259,
+        0.52324
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 65,
+          "predicted": 61,
+          "matched": 29,
+          "precision": 0.4754,
+          "recall": 0.4462,
+          "f1": 0.4603
+        },
+        "Bertrand Chamayou": {
+          "reference": 65,
+          "predicted": 58,
+          "matched": 29,
+          "precision": 0.5,
+          "recall": 0.4462,
+          "f1": 0.4715
+        },
+        "Samson François": {
+          "reference": 65,
+          "predicted": 63,
+          "matched": 28,
+          "precision": 0.4444,
+          "recall": 0.4308,
+          "f1": 0.4375
+        },
+        "Martha Argerich": {
+          "reference": 65,
+          "predicted": 60,
+          "matched": 29,
+          "precision": 0.4833,
+          "recall": 0.4462,
+          "f1": 0.464
+        }
+      }
+    },
+    {
+      "asap_ordinal": 79,
+      "asap_printed": "76",
+      "asap_start": 254.5,
+      "asap_stop": 257.5,
+      "anchor_count": 11,
+      "pdmx_median_anchor_measure": "80",
+      "median_pdmx_minus_asap_quarters": 0.52292,
+      "shift_range": [
+        0.52259,
+        0.52324
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 67,
+          "predicted": 64,
+          "matched": 45,
+          "precision": 0.7031,
+          "recall": 0.6716,
+          "f1": 0.687
+        },
+        "Bertrand Chamayou": {
+          "reference": 67,
+          "predicted": 67,
+          "matched": 46,
+          "precision": 0.6866,
+          "recall": 0.6866,
+          "f1": 0.6866
+        },
+        "Samson François": {
+          "reference": 67,
+          "predicted": 63,
+          "matched": 42,
+          "precision": 0.6667,
+          "recall": 0.6269,
+          "f1": 0.6462
+        },
+        "Martha Argerich": {
+          "reference": 67,
+          "predicted": 63,
+          "matched": 45,
+          "precision": 0.7143,
+          "recall": 0.6716,
+          "f1": 0.6923
+        }
+      }
+    },
+    {
+      "asap_ordinal": 80,
+      "asap_printed": "76X3",
+      "asap_start": 257.5,
+      "asap_stop": 260.5,
+      "anchor_count": 12,
+      "pdmx_median_anchor_measure": "81",
+      "median_pdmx_minus_asap_quarters": 1.018,
+      "shift_range": [
+        0.961,
+        1.02116
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 48,
+          "predicted": 33,
+          "matched": 3,
+          "precision": 0.0909,
+          "recall": 0.0625,
+          "f1": 0.0741
+        },
+        "Bertrand Chamayou": {
+          "reference": 48,
+          "predicted": 32,
+          "matched": 3,
+          "precision": 0.0938,
+          "recall": 0.0625,
+          "f1": 0.075
+        },
+        "Samson François": {
+          "reference": 48,
+          "predicted": 36,
+          "matched": 3,
+          "precision": 0.0833,
+          "recall": 0.0625,
+          "f1": 0.0714
+        },
+        "Martha Argerich": {
+          "reference": 48,
+          "predicted": 37,
+          "matched": 3,
+          "precision": 0.0811,
+          "recall": 0.0625,
+          "f1": 0.0706
+        }
+      }
+    },
+    {
+      "asap_ordinal": 81,
+      "asap_printed": "77",
+      "asap_start": 260.5,
+      "asap_stop": 264.5,
+      "anchor_count": 1,
+      "pdmx_median_anchor_measure": "82",
+      "median_pdmx_minus_asap_quarters": 1.52292,
+      "shift_range": [
+        1.52292,
+        1.52292
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 47,
+          "predicted": 52,
+          "matched": 3,
+          "precision": 0.0577,
+          "recall": 0.0638,
+          "f1": 0.0606
+        },
+        "Bertrand Chamayou": {
+          "reference": 47,
+          "predicted": 51,
+          "matched": 3,
+          "precision": 0.0588,
+          "recall": 0.0638,
+          "f1": 0.0612
+        },
+        "Samson François": {
+          "reference": 47,
+          "predicted": 48,
+          "matched": 3,
+          "precision": 0.0625,
+          "recall": 0.0638,
+          "f1": 0.0632
+        },
+        "Martha Argerich": {
+          "reference": 47,
+          "predicted": 45,
+          "matched": 3,
+          "precision": 0.0667,
+          "recall": 0.0638,
+          "f1": 0.0652
+        }
+      }
+    },
+    {
+      "asap_ordinal": 82,
+      "asap_printed": "78",
+      "asap_start": 264.5,
+      "asap_stop": 268.5,
+      "anchor_count": 0,
+      "pdmx_median_anchor_measure": null,
+      "median_pdmx_minus_asap_quarters": null,
+      "shift_range": [],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 52,
+          "predicted": 51,
+          "matched": 4,
+          "precision": 0.0784,
+          "recall": 0.0769,
+          "f1": 0.0777
+        },
+        "Bertrand Chamayou": {
+          "reference": 52,
+          "predicted": 48,
+          "matched": 4,
+          "precision": 0.0833,
+          "recall": 0.0769,
+          "f1": 0.08
+        },
+        "Samson François": {
+          "reference": 52,
+          "predicted": 47,
+          "matched": 3,
+          "precision": 0.0638,
+          "recall": 0.0577,
+          "f1": 0.0606
+        },
+        "Martha Argerich": {
+          "reference": 52,
+          "predicted": 47,
+          "matched": 4,
+          "precision": 0.0851,
+          "recall": 0.0769,
+          "f1": 0.0808
+        }
+      }
+    },
+    {
+      "asap_ordinal": 83,
+      "asap_printed": "79",
+      "asap_start": 268.5,
+      "asap_stop": 273.5,
+      "anchor_count": 26,
+      "pdmx_median_anchor_measure": "85",
+      "median_pdmx_minus_asap_quarters": 1.52292,
+      "shift_range": [
+        1.52292,
+        1.52292
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 66,
+          "predicted": 62,
+          "matched": 8,
+          "precision": 0.129,
+          "recall": 0.1212,
+          "f1": 0.125
+        },
+        "Bertrand Chamayou": {
+          "reference": 66,
+          "predicted": 58,
+          "matched": 8,
+          "precision": 0.1379,
+          "recall": 0.1212,
+          "f1": 0.129
+        },
+        "Samson François": {
+          "reference": 66,
+          "predicted": 51,
+          "matched": 6,
+          "precision": 0.1176,
+          "recall": 0.0909,
+          "f1": 0.1026
+        },
+        "Martha Argerich": {
+          "reference": 66,
+          "predicted": 59,
+          "matched": 8,
+          "precision": 0.1356,
+          "recall": 0.1212,
+          "f1": 0.128
+        }
+      }
+    },
+    {
+      "asap_ordinal": 84,
+      "asap_printed": "80",
+      "asap_start": 273.5,
+      "asap_stop": 277.5,
+      "anchor_count": 14,
+      "pdmx_median_anchor_measure": "86",
+      "median_pdmx_minus_asap_quarters": 2.02292,
+      "shift_range": [
+        2.02292,
+        2.02292
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 54,
+          "predicted": 34,
+          "matched": 1,
+          "precision": 0.0294,
+          "recall": 0.0185,
+          "f1": 0.0227
+        },
+        "Bertrand Chamayou": {
+          "reference": 54,
+          "predicted": 32,
+          "matched": 1,
+          "precision": 0.0312,
+          "recall": 0.0185,
+          "f1": 0.0233
+        },
+        "Samson François": {
+          "reference": 54,
+          "predicted": 33,
+          "matched": 1,
+          "precision": 0.0303,
+          "recall": 0.0185,
+          "f1": 0.023
+        },
+        "Martha Argerich": {
+          "reference": 54,
+          "predicted": 32,
+          "matched": 1,
+          "precision": 0.0312,
+          "recall": 0.0185,
+          "f1": 0.0233
+        }
+      }
+    },
+    {
+      "asap_ordinal": 85,
+      "asap_printed": "81",
+      "asap_start": 277.5,
+      "asap_stop": 280.5,
+      "anchor_count": 4,
+      "pdmx_median_anchor_measure": "87",
+      "median_pdmx_minus_asap_quarters": 2.02292,
+      "shift_range": [
+        2.02292,
+        2.02292
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 3,
+          "predicted": 4,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 3,
+          "predicted": 4,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Samson François": {
+          "reference": 3,
+          "predicted": 4,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Martha Argerich": {
+          "reference": 3,
+          "predicted": 2,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "asap_ordinal": 86,
+      "asap_printed": "82",
+      "asap_start": 280.5,
+      "asap_stop": 284.5,
+      "anchor_count": 4,
+      "pdmx_median_anchor_measure": "88",
+      "median_pdmx_minus_asap_quarters": 2.02292,
+      "shift_range": [
+        2.02292,
+        2.02292
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 5,
+          "predicted": 4,
+          "matched": 1,
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222
+        },
+        "Bertrand Chamayou": {
+          "reference": 5,
+          "predicted": 4,
+          "matched": 1,
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222
+        },
+        "Samson François": {
+          "reference": 5,
+          "predicted": 4,
+          "matched": 1,
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222
+        },
+        "Martha Argerich": {
+          "reference": 5,
+          "predicted": 4,
+          "matched": 1,
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222
+        }
+      }
+    },
+    {
+      "asap_ordinal": 87,
+      "asap_printed": "83",
+      "asap_start": 284.5,
+      "asap_stop": 288.5,
+      "anchor_count": 4,
+      "pdmx_median_anchor_measure": "89",
+      "median_pdmx_minus_asap_quarters": 1.02292,
+      "shift_range": [
+        1.02292,
+        1.02292
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 7,
+          "predicted": 5,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 7,
+          "predicted": 5,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Samson François": {
+          "reference": 7,
+          "predicted": 5,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Martha Argerich": {
+          "reference": 7,
+          "predicted": 5,
+          "matched": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "asap_ordinal": 88,
+      "asap_printed": "84",
+      "asap_start": 288.5,
+      "asap_stop": 292.5,
+      "anchor_count": 0,
+      "pdmx_median_anchor_measure": null,
+      "median_pdmx_minus_asap_quarters": null,
+      "shift_range": [],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 3,
+          "predicted": 3,
+          "matched": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Bertrand Chamayou": {
+          "reference": 3,
+          "predicted": 4,
+          "matched": 3,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571
+        },
+        "Samson François": {
+          "reference": 3,
+          "predicted": 3,
+          "matched": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Martha Argerich": {
+          "reference": 3,
+          "predicted": 3,
+          "matched": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "asap_ordinal": 89,
+      "asap_printed": "85",
+      "asap_start": 292.5,
+      "asap_stop": 296.5,
+      "anchor_count": 9,
+      "pdmx_median_anchor_measure": "91",
+      "median_pdmx_minus_asap_quarters": 0.26849,
+      "shift_range": [
+        0.26576,
+        0.27324
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 79,
+          "predicted": 71,
+          "matched": 18,
+          "precision": 0.2535,
+          "recall": 0.2278,
+          "f1": 0.24
+        },
+        "Bertrand Chamayou": {
+          "reference": 79,
+          "predicted": 67,
+          "matched": 16,
+          "precision": 0.2388,
+          "recall": 0.2025,
+          "f1": 0.2192
+        },
+        "Samson François": {
+          "reference": 79,
+          "predicted": 73,
+          "matched": 18,
+          "precision": 0.2466,
+          "recall": 0.2278,
+          "f1": 0.2368
+        },
+        "Martha Argerich": {
+          "reference": 79,
+          "predicted": 52,
+          "matched": 10,
+          "precision": 0.1923,
+          "recall": 0.1266,
+          "f1": 0.1527
+        }
+      }
+    },
+    {
+      "asap_ordinal": 90,
+      "asap_printed": "85X4",
+      "asap_start": 296.5,
+      "asap_stop": 300.5,
+      "anchor_count": 14,
+      "pdmx_median_anchor_measure": "91",
+      "median_pdmx_minus_asap_quarters": -1.20833,
+      "shift_range": [
+        -1.61458,
+        -0.80208
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 74,
+          "predicted": 68,
+          "matched": 6,
+          "precision": 0.0882,
+          "recall": 0.0811,
+          "f1": 0.0845
+        },
+        "Bertrand Chamayou": {
+          "reference": 74,
+          "predicted": 61,
+          "matched": 6,
+          "precision": 0.0984,
+          "recall": 0.0811,
+          "f1": 0.0889
+        },
+        "Samson François": {
+          "reference": 74,
+          "predicted": 63,
+          "matched": 5,
+          "precision": 0.0794,
+          "recall": 0.0676,
+          "f1": 0.073
+        },
+        "Martha Argerich": {
+          "reference": 74,
+          "predicted": 59,
+          "matched": 4,
+          "precision": 0.0678,
+          "recall": 0.0541,
+          "f1": 0.0602
+        }
+      }
+    },
+    {
+      "asap_ordinal": 91,
+      "asap_printed": "86",
+      "asap_start": 300.5,
+      "asap_stop": 304.5,
+      "anchor_count": 33,
+      "pdmx_median_anchor_measure": "91X4",
+      "median_pdmx_minus_asap_quarters": 0.71042,
+      "shift_range": [
+        -0.72708,
+        1.46042
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 63,
+          "predicted": 99,
+          "matched": 8,
+          "precision": 0.0808,
+          "recall": 0.127,
+          "f1": 0.0988
+        },
+        "Bertrand Chamayou": {
+          "reference": 63,
+          "predicted": 94,
+          "matched": 8,
+          "precision": 0.0851,
+          "recall": 0.127,
+          "f1": 0.1019
+        },
+        "Samson François": {
+          "reference": 63,
+          "predicted": 73,
+          "matched": 7,
+          "precision": 0.0959,
+          "recall": 0.1111,
+          "f1": 0.1029
+        },
+        "Martha Argerich": {
+          "reference": 63,
+          "predicted": 84,
+          "matched": 8,
+          "precision": 0.0952,
+          "recall": 0.127,
+          "f1": 0.1088
+        }
+      }
+    },
+    {
+      "asap_ordinal": 92,
+      "asap_printed": "86X5",
+      "asap_start": 304.5,
+      "asap_stop": 308.5,
+      "anchor_count": 25,
+      "pdmx_median_anchor_measure": "91X5",
+      "median_pdmx_minus_asap_quarters": 5.21042,
+      "shift_range": [
+        4.46042,
+        5.96042
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 42,
+          "predicted": 77,
+          "matched": 11,
+          "precision": 0.1429,
+          "recall": 0.2619,
+          "f1": 0.1849
+        },
+        "Bertrand Chamayou": {
+          "reference": 42,
+          "predicted": 75,
+          "matched": 11,
+          "precision": 0.1467,
+          "recall": 0.2619,
+          "f1": 0.188
+        },
+        "Samson François": {
+          "reference": 42,
+          "predicted": 74,
+          "matched": 11,
+          "precision": 0.1486,
+          "recall": 0.2619,
+          "f1": 0.1897
+        },
+        "Martha Argerich": {
+          "reference": 42,
+          "predicted": 76,
+          "matched": 10,
+          "precision": 0.1316,
+          "recall": 0.2381,
+          "f1": 0.1695
+        }
+      }
+    },
+    {
+      "asap_ordinal": 93,
+      "asap_printed": "87",
+      "asap_start": 308.5,
+      "asap_stop": 312.5,
+      "anchor_count": 0,
+      "pdmx_median_anchor_measure": null,
+      "median_pdmx_minus_asap_quarters": null,
+      "shift_range": [],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 39,
+          "predicted": 66,
+          "matched": 3,
+          "precision": 0.0455,
+          "recall": 0.0769,
+          "f1": 0.0571
+        },
+        "Bertrand Chamayou": {
+          "reference": 39,
+          "predicted": 65,
+          "matched": 3,
+          "precision": 0.0462,
+          "recall": 0.0769,
+          "f1": 0.0577
+        },
+        "Samson François": {
+          "reference": 39,
+          "predicted": 63,
+          "matched": 3,
+          "precision": 0.0476,
+          "recall": 0.0769,
+          "f1": 0.0588
+        },
+        "Martha Argerich": {
+          "reference": 39,
+          "predicted": 64,
+          "matched": 3,
+          "precision": 0.0469,
+          "recall": 0.0769,
+          "f1": 0.0583
+        }
+      }
+    },
+    {
+      "asap_ordinal": 94,
+      "asap_printed": "88",
+      "asap_start": 312.5,
+      "asap_stop": 316.5,
+      "anchor_count": 0,
+      "pdmx_median_anchor_measure": null,
+      "median_pdmx_minus_asap_quarters": null,
+      "shift_range": [],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 47,
+          "predicted": 66,
+          "matched": 6,
+          "precision": 0.0909,
+          "recall": 0.1277,
+          "f1": 0.1062
+        },
+        "Bertrand Chamayou": {
+          "reference": 47,
+          "predicted": 65,
+          "matched": 6,
+          "precision": 0.0923,
+          "recall": 0.1277,
+          "f1": 0.1071
+        },
+        "Samson François": {
+          "reference": 47,
+          "predicted": 63,
+          "matched": 6,
+          "precision": 0.0952,
+          "recall": 0.1277,
+          "f1": 0.1091
+        },
+        "Martha Argerich": {
+          "reference": 47,
+          "predicted": 63,
+          "matched": 6,
+          "precision": 0.0952,
+          "recall": 0.1277,
+          "f1": 0.1091
+        }
+      }
+    },
+    {
+      "asap_ordinal": 95,
+      "asap_printed": "89",
+      "asap_start": 316.5,
+      "asap_stop": 320.5,
+      "anchor_count": 1,
+      "pdmx_median_anchor_measure": "94",
+      "median_pdmx_minus_asap_quarters": 6.52292,
+      "shift_range": [
+        6.52292,
+        6.52292
+      ],
+      "raw_same_absolute_quarter_window": {
+        "ASAP": {
+          "reference": 66,
+          "predicted": 22,
+          "matched": 3,
+          "precision": 0.1364,
+          "recall": 0.0455,
+          "f1": 0.0682
+        },
+        "Bertrand Chamayou": {
+          "reference": 66,
+          "predicted": 20,
+          "matched": 3,
+          "precision": 0.15,
+          "recall": 0.0455,
+          "f1": 0.0698
+        },
+        "Samson François": {
+          "reference": 66,
+          "predicted": 17,
+          "matched": 3,
+          "precision": 0.1765,
+          "recall": 0.0455,
+          "f1": 0.0723
+        },
+        "Martha Argerich": {
+          "reference": 66,
+          "predicted": 16,
+          "matched": 3,
+          "precision": 0.1875,
+          "recall": 0.0455,
+          "f1": 0.0732
+        }
+      }
+    }
+  ],
+  "edition_clock_other_widths": {
+    "7": {
+      "anchor_count": 1162,
+      "reprojected_counts": {
+        "ASAP": {
+          "reference": 5099,
+          "predicted": 4955,
+          "matched": 4379,
+          "precision": 0.8838,
+          "recall": 0.8588,
+          "f1": 0.8711
+        },
+        "Bertrand Chamayou": {
+          "reference": 5099,
+          "predicted": 4614,
+          "matched": 4085,
+          "precision": 0.8853,
+          "recall": 0.8011,
+          "f1": 0.8411
+        },
+        "Samson François": {
+          "reference": 5099,
+          "predicted": 4568,
+          "matched": 3944,
+          "precision": 0.8634,
+          "recall": 0.7735,
+          "f1": 0.816
+        },
+        "Martha Argerich": {
+          "reference": 5099,
+          "predicted": 4455,
+          "matched": 3900,
+          "precision": 0.8754,
+          "recall": 0.7649,
+          "f1": 0.8164
+        }
+      }
+    },
+    "11": {
+      "anchor_count": 1161,
+      "reprojected_counts": {
+        "ASAP": {
+          "reference": 5099,
+          "predicted": 4955,
+          "matched": 4373,
+          "precision": 0.8825,
+          "recall": 0.8576,
+          "f1": 0.8699
+        },
+        "Bertrand Chamayou": {
+          "reference": 5099,
+          "predicted": 4614,
+          "matched": 4080,
+          "precision": 0.8843,
+          "recall": 0.8002,
+          "f1": 0.8401
+        },
+        "Samson François": {
+          "reference": 5099,
+          "predicted": 4568,
+          "matched": 3939,
+          "precision": 0.8623,
+          "recall": 0.7725,
+          "f1": 0.8149
+        },
+        "Martha Argerich": {
+          "reference": 5099,
+          "predicted": 4455,
+          "matched": 3894,
+          "precision": 0.8741,
+          "recall": 0.7637,
+          "f1": 0.8152
+        }
+      }
+    }
+  },
+  "fixed_offset_examples": [
+    {
+      "start": 90,
+      "stop": 93,
+      "pdmx_minus_asap_quarters": 0.125,
+      "grades": {
+        "ASAP": {
+          "same_absolute_time": {
+            "reference": 30,
+            "predicted": 30,
+            "matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "translated": {
+            "reference": 30,
+            "predicted": 30,
+            "matched": 28,
+            "precision": 0.9333,
+            "recall": 0.9333,
+            "f1": 0.9333
+          }
+        },
+        "Bertrand Chamayou": {
+          "same_absolute_time": {
+            "reference": 30,
+            "predicted": 31,
+            "matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "translated": {
+            "reference": 30,
+            "predicted": 31,
+            "matched": 28,
+            "precision": 0.9032,
+            "recall": 0.9333,
+            "f1": 0.918
+          }
+        },
+        "Samson François": {
+          "same_absolute_time": {
+            "reference": 30,
+            "predicted": 30,
+            "matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "translated": {
+            "reference": 30,
+            "predicted": 30,
+            "matched": 28,
+            "precision": 0.9333,
+            "recall": 0.9333,
+            "f1": 0.9333
+          }
+        },
+        "Martha Argerich": {
+          "same_absolute_time": {
+            "reference": 30,
+            "predicted": 30,
+            "matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "translated": {
+            "reference": 30,
+            "predicted": 30,
+            "matched": 28,
+            "precision": 0.9333,
+            "recall": 0.9333,
+            "f1": 0.9333
+          }
+        }
+      }
+    },
+    {
+      "start": 204.5,
+      "stop": 207.5,
+      "pdmx_minus_asap_quarters": 0.75,
+      "grades": {
+        "ASAP": {
+          "same_absolute_time": {
+            "reference": 36,
+            "predicted": 36,
+            "matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "translated": {
+            "reference": 36,
+            "predicted": 36,
+            "matched": 36,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "Bertrand Chamayou": {
+          "same_absolute_time": {
+            "reference": 36,
+            "predicted": 36,
+            "matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "translated": {
+            "reference": 36,
+            "predicted": 36,
+            "matched": 36,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "Samson François": {
+          "same_absolute_time": {
+            "reference": 36,
+            "predicted": 37,
+            "matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "translated": {
+            "reference": 36,
+            "predicted": 37,
+            "matched": 35,
+            "precision": 0.9459,
+            "recall": 0.9722,
+            "f1": 0.9589
+          }
+        },
+        "Martha Argerich": {
+          "same_absolute_time": {
+            "reference": 36,
+            "predicted": 35,
+            "matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "translated": {
+            "reference": 36,
+            "predicted": 35,
+            "matched": 34,
+            "precision": 0.9714,
+            "recall": 0.9444,
+            "f1": 0.9577
+          }
+        }
+      }
+    }
+  ],
+  "previous_target_supplied_diagnostics": {
+    "Bertrand Chamayou": {
+      "release": "0.4.0",
+      "files": {
+        "folder": "outputs/accuracy-v040/diagnostics/Ondine - supplied target edition",
+        "midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df",
+        "xml_sha256": "b943f7a1245a058fe0af688907ceb050b2bfaf7c76783bc33707ebac9cc64c83",
+        "parts_sha256": "892119769ed0a6b8302e62234af4b56f06a95011f620794c5bc904e3b759ed13",
+        "pdf_sha256": "3efec2ebc3d8aafc66e05897071a488810db6c844c0db149cf27cfcdbfb7dc19",
+        "pdf_verified_pages": 17
+      },
+      "mode": "reference-assisted",
+      "same_midi_as_041": true,
+      "regraded_with_target": {
+        "reference": 5099,
+        "predicted": 4715,
+        "matched": 4661,
+        "precision": 0.9885,
+        "recall": 0.9141,
+        "f1": 0.9499
+      }
+    },
+    "Samson François": {
+      "release": "0.4.0",
+      "files": {
+        "folder": "outputs/accuracy-v040/diagnostics/François - supplied target edition",
+        "midi_sha256": "3db72e3803cde4fb574a65bf1a542c62dad89c717a01f4323ba4987071fafebe",
+        "xml_sha256": "339a4b5a70a1f52f5f83c10756052aeed4d19642d947fc9d941cdbfccf2932ce",
+        "parts_sha256": "924377e76e6df6f8e9fcad3ec8ea9866bba17def65c40004b0d19d8725d6708c",
+        "pdf_sha256": "3ad4cf66e255cecb3c5ae9289e7e4f61321565af4eb9ef5673272fc70b2bc232",
+        "pdf_verified_pages": 15
+      },
+      "mode": "blind",
+      "same_midi_as_041": true,
+      "regraded_with_target": {
+        "reference": 5099,
+        "predicted": 4559,
+        "matched": 116,
+        "precision": 0.0254,
+        "recall": 0.0227,
+        "f1": 0.024
+      }
+    }
+  }
+}

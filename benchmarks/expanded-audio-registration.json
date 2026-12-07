@@ -1,0 +1,149 @@
+{
+  "registered_at": "2026-12-07T12:06:54+09:00",
+  "baseline_commit": "85b4b0cd64b6c60157552c2eb4d4358a2c2fec85",
+  "repository_head": "63c4405b49823a5b6ba945a4eb3187be8c5a2d8c",
+  "selection": "Six purposive complete works or individually published full movements, six composers, three audio collections. No product inference on these recordings, no consultation of output or gold-to-product score, no new product candidate snapshot known at registration. Independent from the fourteen earlier SMD and six earlier YouTube recordings, degrees of model-training and reported digital lineage independence are disclosed. MusicNet-performance note labels and the classical replay subset will be distinguished from the four original MAESTRO v3 test performances.",
+  "protocol": "Same untrimmed anonymous WAV files through default baseline/candidate CLI to PDF, neutral per-case titles, no supplied tempo/meter/score hints, user guide library absent, corpus data never used by product, primary PDF score.musicxml as engraved (each bar once), one initial note anchor and same MIDI pitch within +/- 1/16 quarter, one-to-one F1. Report raw matched/gold/predicted, macro over every registered recording and micro, >=99%, zero for missing/invalid PDF. Verify whole score identity from source metadata and evidence independent of product. True sensor MIDI single-key onset F1 +/-50 ms; MusicNet CSV expressed in samples at 44.1 kHz is separately identified as score-aligned annotation, never called a sensor reading. Default versus score-blind supplementary on detected MIDI where feasible; hold out any same-origin or plausibly derivative product catalogue scores in separately reported same-MIDI control. Original written artifacts passed to the grader only; if a gold cannot be acquired, keep case reported and unreplaced, conservative all-registered macro with no credit and count specifically. For Humdrum use original native Verovio. For DCML use quarterbeats_all_endings, or absolute quarterbeats across sequential engraved bars from measure lengths plus per-measure offset where that optional column was not emitted. Remove grace notes and tie continuations. Preserve scoring code from the prior protocol except source-adapter handling. No choosing mode, edition or best output after viewing F1. Only evaluator sees identities/results until new product source is frozen.",
+  "cases": [
+    {
+      "case": 1,
+      "work": "J. S. Bach: Well-Tempered Clavier I, Prelude XIII in F-sharp major, BWV 858",
+      "corpus": "MusicNet #2194, Kimiko Ishizaka, complete acoustic solo piano. MusicNet DTW labels with human verification; no instrument sensor. Keep its acoustic measure separate.",
+      "assets": [
+        {
+          "file": "input.wav",
+          "url": "https://huggingface.co/datasets/DreamyWanderer/MusicNet/resolve/15078b3037afe83bdcacb9cea14232e4debffd2b/data/train/2194.wav"
+        },
+        {
+          "file": "keys.csv",
+          "url": "https://huggingface.co/datasets/DreamyWanderer/MusicNet/resolve/15078b3037afe83bdcacb9cea14232e4debffd2b/data/train/2194.csv"
+        },
+        {
+          "file": "score.krn",
+          "url": "https://raw.githubusercontent.com/humdrum-tools/bach-wtc/0b4f4d84b90b254615e7ac09730ec473c9611cb6/kern/wtc1p13.krn"
+        }
+      ],
+      "metadata": "https://zenodo.org/records/5120004"
+    },
+    {
+      "case": 2,
+      "work": "W. A. Mozart: Piano Sonata in F major K.280, II Adagio, F minor",
+      "corpus": "Batik plays Mozart, Matchmaker locked evaluation branch. Human Roland Batik instrument performance replayed on an acoustic Yamaha Disklavier and recorded at JKU; the commercial Bösendorfer session audio is not this file. Decode entire supplied MP3 into anonymous WAV, preserving source sample rate and channels.",
+      "assets": [
+        {
+          "file": "original.mp3",
+          "url": "https://raw.githubusercontent.com/pymatchmaker/matchmaker-benchmark-data/03b51262b9bce7993203044fa45c9be9dadebd34/batik/audio/k280_2.mp3"
+        },
+        {
+          "file": "keys.mid",
+          "url": "https://raw.githubusercontent.com/pymatchmaker/matchmaker-benchmark-data/03b51262b9bce7993203044fa45c9be9dadebd34/batik/midi/kv280_2.mid"
+        },
+        {
+          "file": "score.musicxml",
+          "url": "https://raw.githubusercontent.com/huispaty/batik_plays_mozart/9c5f7004c5ab1f15d64e959d011dbdf3b7863c3e/scores/kv280_2.musicxml"
+        }
+      ],
+      "metadata": "https://github.com/pymatchmaker/matchmaker-benchmark-data/blob/03b51262b9bce7993203044fa45c9be9dadebd34/batik/ATTRIBUTION.md"
+    },
+    {
+      "case": 3,
+      "work": "L. van Beethoven: Piano Sonata No. 10 in G major, Op. 14 No. 2, I Allegro",
+      "corpus": "MAESTRO v3.0.0 official instrument-synchronized concert WAV and performance MIDI, test split",
+      "assets": [
+        {
+          "file": "input.wav",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2011/MIDI-Unprocessed_09_R1_2011_MID--AUDIO_R1-D3_13_Track13_wav.wav"
+        },
+        {
+          "file": "keys.mid",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2011/MIDI-Unprocessed_09_R1_2011_MID--AUDIO_R1-D3_13_Track13_wav.midi"
+        },
+        {
+          "file": "score.tsv",
+          "url": "https://raw.githubusercontent.com/DCMLab/beethoven_piano_sonatas/ea7181bff88abc8713257234f7ec4033178c57a9/notes/10-1.notes.tsv"
+        },
+        {
+          "file": "score.measures.tsv",
+          "url": "https://raw.githubusercontent.com/DCMLab/beethoven_piano_sonatas/ea7181bff88abc8713257234f7ec4033178c57a9/measures/10-1.measures.tsv"
+        }
+      ],
+      "canonical_title": "Sonata No. 10 in G Major, Op. 14 No. 2, First Movement"
+    },
+    {
+      "case": 4,
+      "work": "F. Chopin: Étude Op. 10 No. 12 in C minor",
+      "corpus": "MAESTRO v3.0.0 official instrument-synchronized concert WAV and performance MIDI, test split",
+      "assets": [
+        {
+          "file": "input.wav",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2015/MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_05_R1_2015_wav--4.wav"
+        },
+        {
+          "file": "keys.mid",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2015/MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_05_R1_2015_wav--4.midi"
+        },
+        {
+          "file": "score.krn",
+          "url": "https://raw.githubusercontent.com/pl-wnifc/humdrum-chopin-first-editions/95dfb105c1669c72d10b04088566154f12d3dc1c/kern/010-1b-Sm-012.krn"
+        }
+      ],
+      "canonical_title": "Etude Op. 10 No. 12"
+    },
+    {
+      "case": 5,
+      "work": "C. Debussy: Préludes I No. 6, Des pas sur la neige",
+      "corpus": "MAESTRO v3.0.0 official instrument-synchronized concert WAV and performance MIDI, test split",
+      "assets": [
+        {
+          "file": "input.wav",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2018/MIDI-Unprocessed_Recital16_MID--AUDIO_16_R1_2018_wav--3.wav"
+        },
+        {
+          "file": "keys.mid",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2018/MIDI-Unprocessed_Recital16_MID--AUDIO_16_R1_2018_wav--3.midi"
+        },
+        {
+          "file": "score.tsv",
+          "url": "https://raw.githubusercontent.com/DCMLab/debussy_preludes/1d3d5d2fad9bc80029bce10aa8af486efe983b7f/notes/l117-06_preludes_pas.tsv"
+        },
+        {
+          "file": "score.measures.tsv",
+          "url": "https://raw.githubusercontent.com/DCMLab/debussy_preludes/1d3d5d2fad9bc80029bce10aa8af486efe983b7f/measures/l117-06_preludes_pas.tsv"
+        }
+      ],
+      "canonical_title": "Prelude No. 6, Book I, \"Des pas sur la neige\""
+    },
+    {
+      "case": 6,
+      "work": "D. Scarlatti: Sonata in D major, K.96 (L.465)",
+      "corpus": "MAESTRO v3.0.0 official instrument-synchronized concert WAV and performance MIDI, test split",
+      "assets": [
+        {
+          "file": "input.wav",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2008/MIDI-Unprocessed_10_R2_2008_01-05_ORIG_MID--AUDIO_10_R2_2008_wav--2.wav"
+        },
+        {
+          "file": "keys.mid",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2008/MIDI-Unprocessed_10_R2_2008_01-05_ORIG_MID--AUDIO_10_R2_2008_wav--2.midi"
+        },
+        {
+          "file": "score.tsv",
+          "url": "https://raw.githubusercontent.com/DCMLab/scarlatti_sonatas/7750a6086db69c48e5e65f71565d24bd0f68513a/notes/K096.notes.tsv"
+        },
+        {
+          "file": "score.measures.tsv",
+          "url": "https://raw.githubusercontent.com/DCMLab/scarlatti_sonatas/7750a6086db69c48e5e65f71565d24bd0f68513a/measures/K096.measures.tsv"
+        }
+      ],
+      "canonical_title": "Sonata in D Major, K. 96 L. 465"
+    }
+  ]
+}

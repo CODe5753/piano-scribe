@@ -1,0 +1,72 @@
+{
+  "frozen_at": "2026-12-07T12:10:49+09:00",
+  "registration": "d3cefce8ad9810140910606d8e0b53ea49d524bc10a52caa732bd3d7c22d1033",
+  "catalogue_file_sha256": "5774f84d3987650875377fa2754831edb6ac63ce77e603ab7fcd7031a1619504",
+  "method": "Provenance audit fixed from source metadata before inspecting any product score, outcome or grade. Baseline default audio was already executing. Use for both candidates, re-audit newly introduced catalogue content if index changes. Confirmed or uncertain same-lineage candidates are excluded. Stronger full WAV-to-PDF independently masked variant in addition to ordinary full waveform when feasible; identical acoustic MIDI must be audited. No test data is given to product.",
+  "cases": [
+    {
+      "case": 1,
+      "excluded": [
+        {
+          "sha256": "add21b9e896976286179be237544cdce737f452bfacd9182b45e2c4f4427deb5",
+          "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Prelude/bwv_858/xml_score.musicxml",
+          "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Bach/Prelude/bwv_858/xml_score.musicxml",
+          "title": "Bach/Prelude/bwv 858"
+        },
+        {
+          "sha256": "f03dbc8f1fcfa1b38d76d33b5e13c1da85d382bad52309cf3680ab6f1a3806da",
+          "url": "https://noctavepiano.com/bibliotheque-libre/bach-prelude-in-f-sharp-major-bwv-858-well/bach-prelude-in-f-sharp-major-bwv-858-well.mxl",
+          "page": "https://noctavepiano.com/en/free-library/bach-prelude-in-f-sharp-major-bwv-858-well/",
+          "title": "Johann Sebastian Bach · Prelude in F-sharp major, BWV 858 (Well-Tempered Clavier I, No. 13)"
+        }
+      ],
+      "reason": "Bach gold is Walter Hewlett MuseData, translated to Humdrum in 2000 from Bach-Gesellschaft XIV. ASAP credit indicates Finale 2014 with no original edition, and Noctave/PDMX MuseScore #5830763 did not establish the input edition. Both same-work candidates are conservatively removed. The distinct BWV 858 fugue is retained."
+    },
+    {
+      "case": 2,
+      "excluded": [],
+      "reason": "Batik source is the original NMA-based MusicXML published with the Batik performance alignment. No target Mozart Sonata K.280 II was identified in the 2441-score product index. The choice of movement and source was validated against the complete author-identified movement independently of product output."
+    },
+    {
+      "case": 3,
+      "excluded": [
+        {
+          "sha256": "efb81d5c9c2d4ef4d998f6de28ccac245a169c0d9c6e21ed591baddb8d33cdef",
+          "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Beethoven/Piano_Sonatas/10-1/xml_score.musicxml",
+          "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Beethoven/Piano_Sonatas/10-1/xml_score.musicxml",
+          "title": "Beethoven/Piano Sonatas/10-1"
+        }
+      ],
+      "reason": "Confirmed common digital ancestor: DCML source MS3/10-1.mscx and the bundled ASAP 10-1 XML identify the same MuseScore #118150. Exclude ASAP in the strict independent mode."
+    },
+    {
+      "case": 4,
+      "excluded": [
+        {
+          "sha256": "cdeb860e81cd19b040435603d6a24d74ca35dd9bbb5418204cff671a71a8f111",
+          "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Chopin/Etudes_op_10/12/xml_score.musicxml",
+          "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Chopin/Etudes_op_10/12/xml_score.musicxml",
+          "title": "Chopin/Etudes op 10/12"
+        }
+      ],
+      "reason": "NIFC score names the Schlesinger Paris first edition, independently entered by Mateusz Mrugas (2018). Noctave explicitly credits a different Peters/Scholtz print independently entered by Roland Goretzki (Mutopia), so it remains eligible. ASAP points to MuseScore #72961; its historical source was not established and it is excluded conservatively."
+    },
+    {
+      "case": 5,
+      "excluded": [
+        {
+          "sha256": "7699f9655fc1509bd18c95cbbb00aa46db0224525f900f23cb36e2084b306979",
+          "url": "https://noctavepiano.com/bibliotheque-libre/debussy-preludes-book-i-vi-des-pas-sur/debussy-preludes-book-i-vi-des-pas-sur.mxl",
+          "page": "https://noctavepiano.com/en/free-library/debussy-preludes-book-i-vi-des-pas-sur/",
+          "title": "Claude Debussy · Preludes, Book I · VI. Des pas sur la neige, L. 117"
+        }
+      ],
+      "reason": "Confirmed common digital ancestor: DCML MS3/l117-06_preludes_pas.mscx points to Nicolas/MuseScore #86941, as does the bundled Noctave/PDMX score. Exclude Noctave in the strict independent mode."
+    },
+    {
+      "case": 6,
+      "excluded": [],
+      "reason": "DCML K096, no corresponding Scarlatti K.96/L.465 was identified in the index. Read original score and note positions separately from the MAESTRO test concert."
+    }
+  ]
+}

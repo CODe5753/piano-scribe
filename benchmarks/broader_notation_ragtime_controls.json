@@ -1,0 +1,451 @@
+{
+  "source_sha256": "9d103a2542bcf6bea7b6af833bb1dd2af6b37ff339bae6051bf4f827074df877",
+  "midi_sha256": "eceac7733b57035748a2f581f36c06006050ef931f702bda802b672fce89851b",
+  "wrong_midi_sha256": "99831e6f6999d916495ec98235b503c208e56b9351b858f1b42a3a53d4172dc8",
+  "controls": {
+    "different_actual_work": {
+      "real_retrieval_top": "Scott Joplin · Maple Leaf Rag",
+      "accepted_with_original_candidate_fixed": false,
+      "details": {
+        "input_attacks": 2576,
+        "edition_attacks_in_play_order": 2623,
+        "observed_guide_exact_matches": 410,
+        "exact_within_eighth_quarter": 274,
+        "pitch_class_matches": 738,
+        "outside_variant_exact_fraction": 0.1063664596273292,
+        "clock_disagreement_quarters": {
+          "0.5": 0.20971823372026321,
+          "0.9": 9.404326395105588,
+          "0.95": 12.41330562340098,
+          "0.99": 16.18465120887832
+        },
+        "repeat_sections": [
+          {
+            "played_bars": [
+              21,
+              35
+            ],
+            "source_bars": [
+              5,
+              19
+            ],
+            "heard": 216,
+            "printed": 285,
+            "exact": 51,
+            "strong_pitch_class": 57,
+            "first_visit_exact_fraction": 0.09280742459396751,
+            "clock_disagreement_q95": 10.154320373139456,
+            "pitch_differences_semitones": {
+              "-36": 1,
+              "-24": 7,
+              "-12": 11,
+              "0": 29,
+              "12": 9,
+              "24": 7,
+              "36": 6
+            },
+            "best_hand_octaves": [
+              0,
+              0
+            ],
+            "best_hand_hits": 51,
+            "single_register_accepted": false,
+            "repeat_clock_accepted": false
+          },
+          {
+            "played_bars": [
+              53,
+              67
+            ],
+            "source_bars": [
+              22,
+              36
+            ],
+            "heard": 181,
+            "printed": 298,
+            "exact": 42,
+            "strong_pitch_class": 39,
+            "first_visit_exact_fraction": 0.11522633744855967,
+            "clock_disagreement_q95": 0.0,
+            "pitch_differences_semitones": {
+              "-36": 1,
+              "-24": 7,
+              "-12": 9,
+              "0": 24,
+              "12": 13,
+              "24": 4,
+              "36": 2
+            },
+            "best_hand_octaves": [
+              0,
+              0
+            ],
+            "best_hand_hits": 42,
+            "single_register_accepted": false,
+            "repeat_clock_accepted": false
+          },
+          {
+            "played_bars": [
+              101,
+              115
+            ],
+            "source_bars": [
+              55,
+              69
+            ],
+            "heard": 151,
+            "printed": 223,
+            "exact": 27,
+            "strong_pitch_class": 54,
+            "first_visit_exact_fraction": 0.10289389067524116,
+            "clock_disagreement_q95": 0.29031921064952826,
+            "pitch_differences_semitones": {
+              "-48": 1,
+              "-36": 2,
+              "-24": 5,
+              "-12": 16,
+              "0": 14,
+              "12": 12,
+              "24": 6,
+              "36": 3
+            },
+            "best_hand_octaves": [
+              -12,
+              12
+            ],
+            "best_hand_hits": 37,
+            "single_register_accepted": false,
+            "repeat_clock_accepted": false
+          },
+          {
+            "played_bars": [
+              137,
+              151
+            ],
+            "source_bars": [
+              76,
+              90
+            ],
+            "heard": 320,
+            "printed": 249,
+            "exact": 40,
+            "strong_pitch_class": 67,
+            "first_visit_exact_fraction": 0.09486166007905138,
+            "clock_disagreement_q95": 9.09781412610193,
+            "pitch_differences_semitones": {
+              "-24": 11,
+              "-12": 21,
+              "0": 22,
+              "12": 16,
+              "24": 11,
+              "36": 2
+            },
+            "best_hand_octaves": [
+              -12,
+              24
+            ],
+            "best_hand_hits": 49,
+            "single_register_accepted": false,
+            "repeat_clock_accepted": false
+          }
+        ],
+        "accepted": false
+      }
+    },
+    "remove_middle_quarter": {
+      "real_retrieval_top": "Scott Joplin · The Entertainer",
+      "accepted_with_original_candidate_fixed": false,
+      "details": {
+        "input_attacks": 1977,
+        "edition_attacks_in_play_order": 2623,
+        "observed_guide_exact_matches": 1926,
+        "exact_within_eighth_quarter": 1921,
+        "pitch_class_matches": 1942,
+        "outside_variant_exact_fraction": 0.9716742539200809,
+        "clock_disagreement_quarters": {
+          "0.5": 0.0,
+          "0.9": 0.005186351395207119,
+          "0.95": 0.1723614487171913,
+          "0.99": 35.999999999999986
+        },
+        "repeat_sections": [
+          {
+            "played_bars": [
+              21,
+              35
+            ],
+            "source_bars": [
+              5,
+              19
+            ],
+            "heard": 284,
+            "printed": 285,
+            "exact": 284,
+            "strong_pitch_class": 284,
+            "first_visit_exact_fraction": 0.9929577464788732,
+            "clock_disagreement_q95": 0.0,
+            "pitch_differences_semitones": {
+              "-36": 2,
+              "-24": 3,
+              "-12": 62,
+              "0": 153,
+              "12": 58,
+              "24": 2,
+              "36": 4
+            },
+            "best_hand_octaves": [
+              0,
+              0
+            ],
+            "best_hand_hits": 284,
+            "single_register_accepted": false,
+            "repeat_clock_accepted": false
+          },
+          {
+            "played_bars": [
+              53,
+              67
+            ],
+            "source_bars": [
+              22,
+              36
+            ],
+            "heard": 26,
+            "printed": 298,
+            "exact": 12,
+            "strong_pitch_class": 22,
+            "first_visit_exact_fraction": 0.9933333333333333,
+            "clock_disagreement_q95": 36.5,
+            "pitch_differences_semitones": {
+              "-36": 1,
+              "-24": 1,
+              "-12": 4,
+              "0": 5,
+              "12": 9,
+              "24": 3,
+              "48": 1
+            },
+            "best_hand_octaves": [
+              12,
+              0
+            ],
+            "best_hand_hits": 22,
+            "single_register_accepted": false,
+            "repeat_clock_accepted": false
+          },
+          {
+            "played_bars": [
+              101,
+              115
+            ],
+            "source_bars": [
+              55,
+              69
+            ],
+            "heard": 238,
+            "printed": 223,
+            "exact": 214,
+            "strong_pitch_class": 213,
+            "first_visit_exact_fraction": 0.9738562091503268,
+            "clock_disagreement_q95": 0.016427089395392596,
+            "pitch_differences_semitones": {
+              "-36": 3,
+              "-24": 11,
+              "-12": 23,
+              "0": 145,
+              "12": 21,
+              "24": 8,
+              "36": 4
+            },
+            "best_hand_octaves": [
+              0,
+              0
+            ],
+            "best_hand_hits": 214,
+            "single_register_accepted": false,
+            "repeat_clock_accepted": false
+          },
+          {
+            "played_bars": [
+              137,
+              151
+            ],
+            "source_bars": [
+              76,
+              90
+            ],
+            "heard": 249,
+            "printed": 249,
+            "exact": 247,
+            "strong_pitch_class": 247,
+            "first_visit_exact_fraction": 1.0,
+            "clock_disagreement_q95": 0.02469954169688435,
+            "pitch_differences_semitones": {
+              "-24": 10,
+              "-12": 16,
+              "0": 195,
+              "12": 16,
+              "24": 10
+            },
+            "best_hand_octaves": [
+              0,
+              0
+            ],
+            "best_hand_hits": 247,
+            "single_register_accepted": false,
+            "repeat_clock_accepted": false
+          }
+        ],
+        "accepted": false
+      }
+    },
+    "reverse_middle_quarter_pitch_order": {
+      "real_retrieval_top": "Scott Joplin · The Entertainer",
+      "accepted_with_original_candidate_fixed": false,
+      "details": {
+        "input_attacks": 2636,
+        "edition_attacks_in_play_order": 2623,
+        "observed_guide_exact_matches": 2120,
+        "exact_within_eighth_quarter": 2051,
+        "pitch_class_matches": 2263,
+        "outside_variant_exact_fraction": 0.7780728376327769,
+        "clock_disagreement_quarters": {
+          "0.5": 0.0,
+          "0.9": 0.17013326483741764,
+          "0.95": 2.25,
+          "0.99": 6.0
+        },
+        "repeat_sections": [
+          {
+            "played_bars": [
+              21,
+              35
+            ],
+            "source_bars": [
+              5,
+              19
+            ],
+            "heard": 284,
+            "printed": 285,
+            "exact": 284,
+            "strong_pitch_class": 284,
+            "first_visit_exact_fraction": 0.9929577464788732,
+            "clock_disagreement_q95": 0.0,
+            "pitch_differences_semitones": {
+              "-36": 2,
+              "-24": 3,
+              "-12": 62,
+              "0": 153,
+              "12": 58,
+              "24": 2,
+              "36": 4
+            },
+            "best_hand_octaves": [
+              0,
+              0
+            ],
+            "best_hand_hits": 284,
+            "single_register_accepted": false,
+            "repeat_clock_accepted": false
+          },
+          {
+            "played_bars": [
+              53,
+              67
+            ],
+            "source_bars": [
+              22,
+              36
+            ],
+            "heard": 274,
+            "printed": 298,
+            "exact": 85,
+            "strong_pitch_class": 126,
+            "first_visit_exact_fraction": 0.9933333333333333,
+            "clock_disagreement_q95": 4.0,
+            "pitch_differences_semitones": {
+              "-36": 3,
+              "-24": 10,
+              "-12": 25,
+              "0": 43,
+              "12": 36,
+              "24": 23,
+              "36": 5,
+              "48": 1
+            },
+            "best_hand_octaves": [
+              12,
+              0
+            ],
+            "best_hand_hits": 87,
+            "single_register_accepted": false,
+            "repeat_clock_accepted": false
+          },
+          {
+            "played_bars": [
+              101,
+              115
+            ],
+            "source_bars": [
+              55,
+              69
+            ],
+            "heard": 238,
+            "printed": 223,
+            "exact": 214,
+            "strong_pitch_class": 213,
+            "first_visit_exact_fraction": 0.7463414634146341,
+            "clock_disagreement_q95": 0.016427089395392596,
+            "pitch_differences_semitones": {
+              "-36": 3,
+              "-24": 11,
+              "-12": 23,
+              "0": 145,
+              "12": 21,
+              "24": 8,
+              "36": 4
+            },
+            "best_hand_octaves": [
+              0,
+              0
+            ],
+            "best_hand_hits": 214,
+            "single_register_accepted": false,
+            "repeat_clock_accepted": false
+          },
+          {
+            "played_bars": [
+              137,
+              151
+            ],
+            "source_bars": [
+              76,
+              90
+            ],
+            "heard": 249,
+            "printed": 249,
+            "exact": 247,
+            "strong_pitch_class": 247,
+            "first_visit_exact_fraction": 1.0,
+            "clock_disagreement_q95": 0.02469954169688435,
+            "pitch_differences_semitones": {
+              "-24": 10,
+              "-12": 16,
+              "0": 195,
+              "12": 16,
+              "24": 10
+            },
+            "best_hand_octaves": [
+              0,
+              0
+            ],
+            "best_hand_hits": 247,
+            "single_register_accepted": false,
+            "repeat_clock_accepted": false
+          }
+        ],
+        "accepted": false
+      }
+    }
+  }
+}

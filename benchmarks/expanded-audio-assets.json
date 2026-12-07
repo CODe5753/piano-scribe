@@ -1,0 +1,1261 @@
+{
+  "preregistration_sha256": "d3cefce8ad9810140910606d8e0b53ea49d524bc10a52caa732bd3d7c22d1033",
+  "lineage_preregistration_sha256": "5143f8f8d527dfae829eff4a6435cc96fe56f9c59064565cf97eb1a927c2da24",
+  "source_edition_masks": "expanded-audio-lineage.json",
+  "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "cases": [
+    {
+      "case": 1,
+      "work": "J. S. Bach: Well-Tempered Clavier I, Prelude XIII in F-sharp major, BWV 858",
+      "corpus": "MusicNet #2194, Kimiko Ishizaka, complete acoustic solo piano. MusicNet DTW labels with human verification; no instrument sensor. Keep its acoustic measure separate.",
+      "assets": [
+        {
+          "file": "input.wav",
+          "url": "https://huggingface.co/datasets/DreamyWanderer/MusicNet/resolve/15078b3037afe83bdcacb9cea14232e4debffd2b/data/train/2194.wav",
+          "sha256": "138171e364ef1b182f1ff1cef855ae2b9b5550ad103beff3140d95a31b449f3f",
+          "bytes": 17657914
+        },
+        {
+          "file": "keys.csv",
+          "url": "https://huggingface.co/datasets/DreamyWanderer/MusicNet/resolve/15078b3037afe83bdcacb9cea14232e4debffd2b/data/train/2194.csv",
+          "sha256": "1b46249bb24e1f7960f609508abaa67a1e253dd8969d043c111ff8bfdedbb26f",
+          "bytes": 23730
+        },
+        {
+          "file": "score.krn",
+          "url": "https://raw.githubusercontent.com/humdrum-tools/bach-wtc/0b4f4d84b90b254615e7ac09730ec473c9611cb6/kern/wtc1p13.krn",
+          "sha256": "3bed05308ebca5c2af10cfde3d02a1505c132f8fc0e320282b8453b416d400b0",
+          "bytes": 4888
+        }
+      ],
+      "metadata": "https://zenodo.org/records/5120004",
+      "seconds": 100.101224,
+      "registered_wav_sha256": "138171e364ef1b182f1ff1cef855ae2b9b5550ad103beff3140d95a31b449f3f",
+      "native_pcm_sha256": "650d3bb2ef767e758d7e9eeb6e8e5e0526b2e5546541b3655755cd075866df2b",
+      "original_printed_structure": {
+        "case": 1,
+        "engraved_measures": 30,
+        "engraved_meters_by_measure": {
+          "12/16": 30
+        },
+        "printed_repeat_markings": [],
+        "printed_repeat_traversal_note_count": 402,
+        "score_repeat_traversal_vs_performance_pitch_multiset": {
+          "printed": 402,
+          "played": 499,
+          "maximum_same_key_matches": 402,
+          "surplus_printed": 0,
+          "surplus_played": 97,
+          "maximum_f1_ignoring_all_times": 0.892342
+        }
+      },
+      "catalogue_mask": [
+        "add21b9e896976286179be237544cdce737f452bfacd9182b45e2c4f4427deb5",
+        "f03dbc8f1fcfa1b38d76d33b5e13c1da85d382bad52309cf3680ab6f1a3806da"
+      ],
+      "additional_masked_wave": false,
+      "independent_source_pair_audit": {
+        "case": 1,
+        "waveform_info": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "pcm_f32le",
+              "sample_rate": "44100",
+              "channels": 1
+            }
+          ],
+          "format": {
+            "duration": "100.101224"
+          }
+        },
+        "printed_heads": 402,
+        "performance_labels": 499,
+        "opening_engraved_pitch_groups": [
+          {
+            "q": 0.0,
+            "keys": [
+              66
+            ]
+          },
+          {
+            "q": 0.25,
+            "keys": [
+              70
+            ]
+          },
+          {
+            "q": 0.5,
+            "keys": [
+              73
+            ]
+          },
+          {
+            "q": 0.75,
+            "keys": [
+              70
+            ]
+          }
+        ],
+        "opening_played_65ms_pitch_groups": [
+          {
+            "seconds": 0.74227,
+            "keys": [
+              66
+            ]
+          },
+          {
+            "seconds": 1.20667,
+            "keys": [
+              70
+            ]
+          },
+          {
+            "seconds": 1.45048,
+            "keys": [
+              73
+            ]
+          },
+          {
+            "seconds": 1.72912,
+            "keys": [
+              70
+            ]
+          }
+        ],
+        "ending_engraved_pitch_groups": [
+          {
+            "q": 88.75,
+            "keys": [
+              73
+            ]
+          },
+          {
+            "q": 89.0,
+            "keys": [
+              70
+            ]
+          },
+          {
+            "q": 89.25,
+            "keys": [
+              66
+            ]
+          }
+        ],
+        "ending_played_65ms_pitch_groups": [
+          {
+            "seconds": 95.65383,
+            "keys": [
+              73
+            ]
+          },
+          {
+            "seconds": 95.94408,
+            "keys": [
+              70
+            ]
+          },
+          {
+            "seconds": 96.3156,
+            "keys": [
+              66
+            ]
+          }
+        ],
+        "pitch_multiset_upper_bound": {
+          "printed": 402,
+          "played": 499,
+          "maximum_same_key_matches": 402,
+          "surplus_printed": 0,
+          "surplus_played": 97,
+          "maximum_f1_ignoring_all_times": 0.892342
+        },
+        "official_musicnet_midi_source": {
+          "archive": "https://zenodo.org/api/records/5120004/files/musicnet_midis.tar.gz/content",
+          "member": "musicnet_midis/Bach/2194_prelude13.mid",
+          "archive_sha256": "943cc47731ec5f397bd6fbab4dff78342472890cd484bd30ffb2e16047eef908",
+          "registered_track_metadata_sha256": "1308d938bafb594e3b0471f2bdda3630da352f881857f265f92114cf398de7ca",
+          "midi_sha256": "424d29b6187a561a89429768affe0bd04eb42ad3d456f8d3ea53fa9d768fec4a",
+          "notes": 499,
+          "mirror_csv_note_count": 499,
+          "same_pitch_multiset": true,
+          "source_midi_reader": "Mido with strict data-byte validation, correcting only one oversized MTrk record length to the next marker, without changing event bytes",
+          "chunk_length_repaired": [
+            {
+              "byte_offset": 110,
+              "declared": 3434,
+              "actual": 2666
+            }
+          ]
+        }
+      },
+      "license_and_source": "Recording by Kimiko Ishizaka, public domain, original collection describes score-derived timing. https://kimikoishizaka.bandcamp.com/album/bach-well-tempered-clavier-book-1 and https://zenodo.org/records/5120004",
+      "same_recording_check": {
+        "source": "https://musicnet-inspector.github.io/videos/2194.mp4",
+        "official_link": "https://zenodo.org/records/5120004",
+        "access": "Compressed audiovisual inspection copy linked by the MusicNet authors, verified against the exact registered waveform. Stereo/mono and encoding differences normalized; no grade adjustments.",
+        "method": "2-second mono 8 kHz windows at fixed 15-second intervals, maximum normalized waveform correlation locally within 2 s of nominal time (pick on unnormalized numerator, then normalize window).",
+        "compressed_file_sha256": "e1897c82264f9f275a2962f32f9e439a0d83e70affaafcfbae1af7e2af84efb5",
+        "duration_seconds_8k": [
+          100.10125,
+          100.16
+        ],
+        "windows": [
+          {
+            "source_at_s": 5,
+            "inspector_offset_samples_8k": 0,
+            "normalized_correlation": 0.999951
+          },
+          {
+            "source_at_s": 20,
+            "inspector_offset_samples_8k": 0,
+            "normalized_correlation": 0.999974
+          },
+          {
+            "source_at_s": 35,
+            "inspector_offset_samples_8k": 0,
+            "normalized_correlation": 0.999973
+          },
+          {
+            "source_at_s": 50,
+            "inspector_offset_samples_8k": 0,
+            "normalized_correlation": 0.999975
+          },
+          {
+            "source_at_s": 65,
+            "inspector_offset_samples_8k": 0,
+            "normalized_correlation": 0.999988
+          },
+          {
+            "source_at_s": 80,
+            "inspector_offset_samples_8k": 0,
+            "normalized_correlation": 0.99995
+          },
+          {
+            "source_at_s": 95,
+            "inspector_offset_samples_8k": 0,
+            "normalized_correlation": 0.99998
+          }
+        ]
+      }
+    },
+    {
+      "case": 2,
+      "work": "W. A. Mozart: Piano Sonata in F major K.280, II Adagio, F minor",
+      "corpus": "Batik plays Mozart, Matchmaker locked evaluation branch. Human Roland Batik instrument performance replayed on an acoustic Yamaha Disklavier and recorded at JKU; the commercial Bösendorfer session audio is not this file. Decode entire supplied MP3 into anonymous WAV, preserving source sample rate and channels.",
+      "assets": [
+        {
+          "file": "original.mp3",
+          "url": "https://raw.githubusercontent.com/pymatchmaker/matchmaker-benchmark-data/03b51262b9bce7993203044fa45c9be9dadebd34/batik/audio/k280_2.mp3",
+          "sha256": "cfaa590c25b154a4414d1d2806fae7f1c8659540eefc855730674666b8c3c7a1",
+          "bytes": 6291799
+        },
+        {
+          "file": "keys.mid",
+          "url": "https://raw.githubusercontent.com/pymatchmaker/matchmaker-benchmark-data/03b51262b9bce7993203044fa45c9be9dadebd34/batik/midi/kv280_2.mid",
+          "sha256": "0149ed9f3cd444651073bd9c0eed102319b996c2bff492dada7b97e998e56bf3",
+          "bytes": 40136
+        },
+        {
+          "file": "score.musicxml",
+          "url": "https://raw.githubusercontent.com/huispaty/batik_plays_mozart/9c5f7004c5ab1f15d64e959d011dbdf3b7863c3e/scores/kv280_2.musicxml",
+          "sha256": "271930130bbc3e3646ce3541cd713bdc7bb66188bcc4c79492ef189e7a38e77e",
+          "bytes": 414381
+        }
+      ],
+      "metadata": "https://github.com/pymatchmaker/matchmaker-benchmark-data/blob/03b51262b9bce7993203044fa45c9be9dadebd34/batik/ATTRIBUTION.md",
+      "seconds": 344.0,
+      "registered_wav_sha256": "13c8f3803a54728ddc2a5e6e3fcf519a04fa605dbe527d2e31d1c174175d2b7a",
+      "native_pcm_sha256": "2841103975763bbfb9879f752d0bfe6b4ccc0291192e92cff479b02abb2f3654",
+      "original_printed_structure": {
+        "case": 2,
+        "engraved_measures": 60,
+        "engraved_meters_by_measure": {
+          "6/8": 60
+        },
+        "printed_repeat_markings": [
+          {
+            "measure": "24",
+            "direction": "backward"
+          },
+          {
+            "measure": "25",
+            "direction": "forward"
+          },
+          {
+            "measure": "60",
+            "direction": "backward"
+          }
+        ],
+        "printed_repeat_traversal_note_count": 1608,
+        "score_repeat_traversal_vs_performance_pitch_multiset": {
+          "printed": 1608,
+          "played": 1230,
+          "maximum_same_key_matches": 1219,
+          "surplus_printed": 389,
+          "surplus_played": 11,
+          "maximum_f1_ignoring_all_times": 0.859056
+        }
+      },
+      "catalogue_mask": [],
+      "additional_masked_wave": false,
+      "independent_source_pair_audit": {
+        "case": 2,
+        "waveform_info": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "pcm_s16le",
+              "sample_rate": "48000",
+              "channels": 2
+            }
+          ],
+          "format": {
+            "duration": "344.000000"
+          }
+        },
+        "printed_heads": 804,
+        "performance_labels": 1230,
+        "opening_engraved_pitch_groups": [
+          {
+            "q": 0.0,
+            "keys": [
+              53,
+              56,
+              72
+            ]
+          },
+          {
+            "q": 0.75,
+            "keys": [
+              73
+            ]
+          },
+          {
+            "q": 1.0,
+            "keys": [
+              72
+            ]
+          },
+          {
+            "q": 1.5,
+            "keys": [
+              72
+            ]
+          }
+        ],
+        "opening_played_65ms_pitch_groups": [
+          {
+            "seconds": 4.57083,
+            "keys": [
+              53,
+              56,
+              73
+            ]
+          },
+          {
+            "seconds": 4.66354,
+            "keys": [
+              72
+            ]
+          },
+          {
+            "seconds": 4.73438,
+            "keys": [
+              73
+            ]
+          },
+          {
+            "seconds": 4.80938,
+            "keys": [
+              72
+            ]
+          }
+        ],
+        "ending_engraved_pitch_groups": [
+          {
+            "q": 176.5,
+            "keys": [
+              48,
+              58,
+              64,
+              67
+            ]
+          },
+          {
+            "q": 177.0,
+            "keys": [
+              53,
+              58,
+              64,
+              67
+            ]
+          },
+          {
+            "q": 178.5,
+            "keys": [
+              41,
+              56,
+              60,
+              65
+            ]
+          }
+        ],
+        "ending_played_65ms_pitch_groups": [
+          {
+            "seconds": 333.25104,
+            "keys": [
+              48,
+              58,
+              64,
+              67
+            ]
+          },
+          {
+            "seconds": 334.29167,
+            "keys": [
+              53,
+              58,
+              64,
+              67
+            ]
+          },
+          {
+            "seconds": 337.59375,
+            "keys": [
+              41,
+              56,
+              65
+            ]
+          }
+        ],
+        "pitch_multiset_upper_bound": {
+          "printed": 804,
+          "played": 1230,
+          "maximum_same_key_matches": 804,
+          "surplus_printed": 0,
+          "surplus_played": 426,
+          "maximum_f1_ignoring_all_times": 0.79056
+        }
+      },
+      "license_and_source": "Batik symbolic data and separate JKU acoustic Disklavier recording, CC BY-NC-SA 4.0. https://github.com/pymatchmaker/matchmaker-benchmark-data/blob/03b51262b9bce7993203044fa45c9be9dadebd34/batik/ATTRIBUTION.md"
+    },
+    {
+      "case": 3,
+      "work": "L. van Beethoven: Piano Sonata No. 10 in G major, Op. 14 No. 2, I Allegro",
+      "corpus": "MAESTRO v3.0.0 official instrument-synchronized concert WAV and performance MIDI, test split",
+      "assets": [
+        {
+          "file": "input.wav",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2011/MIDI-Unprocessed_09_R1_2011_MID--AUDIO_R1-D3_13_Track13_wav.wav",
+          "sha256": "badbf4f510c71a47dbc4113eaf2473ac95654e3fe04f33ee56ab52c8e98ade6f",
+          "bytes": 49381536
+        },
+        {
+          "file": "keys.mid",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2011/MIDI-Unprocessed_09_R1_2011_MID--AUDIO_R1-D3_13_Track13_wav.midi",
+          "sha256": "944ed03d4781fa6945b712c80c6c22c2263834048779c83c5a391428d5044cbf",
+          "bytes": 34547
+        },
+        {
+          "file": "score.tsv",
+          "url": "https://raw.githubusercontent.com/DCMLab/beethoven_piano_sonatas/ea7181bff88abc8713257234f7ec4033178c57a9/notes/10-1.notes.tsv",
+          "sha256": "7e10fa5cb1ee4056066bda42b4f387434ac1596bb0f9be094aa686f392854c7b",
+          "bytes": 192421
+        },
+        {
+          "file": "score.measures.tsv",
+          "url": "https://raw.githubusercontent.com/DCMLab/beethoven_piano_sonatas/ea7181bff88abc8713257234f7ec4033178c57a9/measures/10-1.measures.tsv",
+          "sha256": "79c6b4b9f0ccedabe27c33e397a1e5cd80e959d8f24fca526c9cf913a0f8c22f",
+          "bytes": 7249
+        }
+      ],
+      "canonical_title": "Sonata No. 10 in G Major, Op. 14 No. 2, First Movement",
+      "seconds": 279.940431,
+      "registered_wav_sha256": "badbf4f510c71a47dbc4113eaf2473ac95654e3fe04f33ee56ab52c8e98ade6f",
+      "native_pcm_sha256": "98c8b9cdc9ab4bf866cd58cd443b07381680a2507eebc42ae544ce3b3fa2c542",
+      "original_printed_structure": {
+        "case": 3,
+        "engraved_measures": 202,
+        "engraved_meters_by_measure": {
+          "2/4": 202
+        },
+        "printed_repeat_markings": [
+          "end",
+          "firstMeasure",
+          "lastMeasure"
+        ],
+        "printed_repeat_traversal_note_count": 3421,
+        "score_repeat_traversal_vs_performance_pitch_multiset": {
+          "printed": 3421,
+          "played": 2609,
+          "maximum_same_key_matches": 2609,
+          "surplus_printed": 812,
+          "surplus_played": 0,
+          "maximum_f1_ignoring_all_times": 0.86534
+        }
+      },
+      "catalogue_mask": [
+        "efb81d5c9c2d4ef4d998f6de28ccac245a169c0d9c6e21ed591baddb8d33cdef"
+      ],
+      "additional_masked_wave": true,
+      "independent_source_pair_audit": {
+        "case": 3,
+        "waveform_info": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "pcm_s16le",
+              "sample_rate": "44100",
+              "channels": 2
+            }
+          ],
+          "format": {
+            "duration": "279.940431"
+          }
+        },
+        "printed_heads": 2621,
+        "performance_labels": 2609,
+        "opening_engraved_pitch_groups": [
+          {
+            "q": 0.0,
+            "keys": [
+              62
+            ]
+          },
+          {
+            "q": 0.25,
+            "keys": [
+              74
+            ]
+          },
+          {
+            "q": 0.5,
+            "keys": [
+              70
+            ]
+          },
+          {
+            "q": 0.75,
+            "keys": [
+              71
+            ]
+          }
+        ],
+        "opening_played_65ms_pitch_groups": [
+          {
+            "seconds": 1.0026,
+            "keys": [
+              62
+            ]
+          },
+          {
+            "seconds": 1.18359,
+            "keys": [
+              74
+            ]
+          },
+          {
+            "seconds": 1.33464,
+            "keys": [
+              70
+            ]
+          },
+          {
+            "seconds": 1.48698,
+            "keys": [
+              71
+            ]
+          }
+        ],
+        "ending_engraved_pitch_groups": [
+          {
+            "q": 398.5,
+            "keys": [
+              86
+            ]
+          },
+          {
+            "q": 398.625,
+            "keys": [
+              84
+            ]
+          },
+          {
+            "q": 398.75,
+            "keys": [
+              67,
+              79,
+              83
+            ]
+          }
+        ],
+        "ending_played_65ms_pitch_groups": [
+          {
+            "seconds": 278.00391,
+            "keys": [
+              86
+            ]
+          },
+          {
+            "seconds": 278.11068,
+            "keys": [
+              84
+            ]
+          },
+          {
+            "seconds": 278.20703,
+            "keys": [
+              67,
+              79,
+              83
+            ]
+          }
+        ],
+        "pitch_multiset_upper_bound": {
+          "printed": 2621,
+          "played": 2609,
+          "maximum_same_key_matches": 2561,
+          "surplus_printed": 60,
+          "surplus_played": 48,
+          "maximum_f1_ignoring_all_times": 0.97935
+        }
+      },
+      "license_and_source": "MAESTRO v3.0.0, credit International Piano-e-Competition and MAESTRO authors; CC BY-NC-SA 4.0. https://magenta.tensorflow.org/datasets/maestro",
+      "official_maestro_metadata": {
+        "canonical_composer": "Ludwig van Beethoven",
+        "canonical_title": "Sonata No. 10 in G Major, Op. 14 No. 2, First Movement",
+        "split": "test",
+        "year": "2011",
+        "midi_filename": "2011/MIDI-Unprocessed_09_R1_2011_MID--AUDIO_R1-D3_13_Track13_wav.midi",
+        "audio_filename": "2011/MIDI-Unprocessed_09_R1_2011_MID--AUDIO_R1-D3_13_Track13_wav.wav",
+        "duration": "278.940693281"
+      }
+    },
+    {
+      "case": 4,
+      "work": "F. Chopin: Étude Op. 10 No. 12 in C minor",
+      "corpus": "MAESTRO v3.0.0 official instrument-synchronized concert WAV and performance MIDI, test split",
+      "assets": [
+        {
+          "file": "input.wav",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2015/MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_05_R1_2015_wav--4.wav",
+          "sha256": "07f4940fcdc4ff769594e693233d05969c49548b02ac2c5f2b9d7cbdfcdae12e",
+          "bytes": 27559420
+        },
+        {
+          "file": "keys.mid",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2015/MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_05_R1_2015_wav--4.midi",
+          "sha256": "a38cd312143e798b69ef7088a1eb5a326130090d65692ed8389af75274124d20",
+          "bytes": 23186
+        },
+        {
+          "file": "score.krn",
+          "url": "https://raw.githubusercontent.com/pl-wnifc/humdrum-chopin-first-editions/95dfb105c1669c72d10b04088566154f12d3dc1c/kern/010-1b-Sm-012.krn",
+          "sha256": "f60f09972cba95d88d650bfdcd31846828112335a1d3a27a06d0489042425695",
+          "bytes": 32573
+        }
+      ],
+      "canonical_title": "Etude Op. 10 No. 12",
+      "seconds": 156.23229,
+      "registered_wav_sha256": "07f4940fcdc4ff769594e693233d05969c49548b02ac2c5f2b9d7cbdfcdae12e",
+      "native_pcm_sha256": "adcd1ef677b84a1ae84af7500cec1826a05ba78a9e4c8f46dcbbdf1046753366",
+      "original_printed_structure": {
+        "case": 4,
+        "engraved_measures": 84,
+        "engraved_meters_by_measure": {
+          "2/2": 84
+        },
+        "printed_repeat_markings": [],
+        "printed_repeat_traversal_note_count": 2085,
+        "score_repeat_traversal_vs_performance_pitch_multiset": {
+          "printed": 2085,
+          "played": 2111,
+          "maximum_same_key_matches": 2047,
+          "surplus_printed": 38,
+          "surplus_played": 64,
+          "maximum_f1_ignoring_all_times": 0.975691
+        }
+      },
+      "catalogue_mask": [
+        "cdeb860e81cd19b040435603d6a24d74ca35dd9bbb5418204cff671a71a8f111"
+      ],
+      "additional_masked_wave": false,
+      "independent_source_pair_audit": {
+        "case": 4,
+        "waveform_info": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "pcm_s16le",
+              "sample_rate": "44100",
+              "channels": 2
+            }
+          ],
+          "format": {
+            "duration": "156.232290"
+          }
+        },
+        "printed_heads": 2085,
+        "performance_labels": 2111,
+        "opening_engraved_pitch_groups": [
+          {
+            "q": 0.0,
+            "keys": [
+              71,
+              74,
+              77,
+              79,
+              83
+            ]
+          },
+          {
+            "q": 0.5,
+            "keys": [
+              68
+            ]
+          },
+          {
+            "q": 0.75,
+            "keys": [
+              67
+            ]
+          },
+          {
+            "q": 1.0,
+            "keys": [
+              65
+            ]
+          }
+        ],
+        "opening_played_65ms_pitch_groups": [
+          {
+            "seconds": 0.99167,
+            "keys": [
+              71,
+              74,
+              77,
+              79,
+              83
+            ]
+          },
+          {
+            "seconds": 1.29479,
+            "keys": [
+              68
+            ]
+          },
+          {
+            "seconds": 1.40417,
+            "keys": [
+              67
+            ]
+          },
+          {
+            "seconds": 1.52396,
+            "keys": [
+              65
+            ]
+          }
+        ],
+        "ending_engraved_pitch_groups": [
+          {
+            "q": 330.0,
+            "keys": [
+              29,
+              41,
+              48,
+              53,
+              56,
+              60
+            ]
+          },
+          {
+            "q": 332.0,
+            "keys": [
+              24,
+              36,
+              48,
+              53,
+              55,
+              60
+            ]
+          },
+          {
+            "q": 333.0,
+            "keys": [
+              24,
+              36,
+              48,
+              52,
+              55,
+              60
+            ]
+          }
+        ],
+        "ending_played_65ms_pitch_groups": [
+          {
+            "seconds": 154.18437,
+            "keys": [
+              24,
+              36,
+              48,
+              53,
+              55,
+              60
+            ]
+          },
+          {
+            "seconds": 154.27187,
+            "keys": [
+              25
+            ]
+          },
+          {
+            "seconds": 154.72708,
+            "keys": [
+              24,
+              36,
+              48,
+              52,
+              55,
+              60
+            ]
+          }
+        ],
+        "pitch_multiset_upper_bound": {
+          "printed": 2085,
+          "played": 2111,
+          "maximum_same_key_matches": 2047,
+          "surplus_printed": 38,
+          "surplus_played": 64,
+          "maximum_f1_ignoring_all_times": 0.975691
+        }
+      },
+      "license_and_source": "MAESTRO v3.0.0, credit International Piano-e-Competition and MAESTRO authors; CC BY-NC-SA 4.0. https://magenta.tensorflow.org/datasets/maestro",
+      "official_maestro_metadata": {
+        "canonical_composer": "Frédéric Chopin",
+        "canonical_title": "Etude Op. 10 No. 12",
+        "split": "test",
+        "year": "2015",
+        "midi_filename": "2015/MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_05_R1_2015_wav--4.midi",
+        "audio_filename": "2015/MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_05_R1_2015_wav--4.wav",
+        "duration": "154.826041667"
+      }
+    },
+    {
+      "case": 5,
+      "work": "C. Debussy: Préludes I No. 6, Des pas sur la neige",
+      "corpus": "MAESTRO v3.0.0 official instrument-synchronized concert WAV and performance MIDI, test split",
+      "assets": [
+        {
+          "file": "input.wav",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2018/MIDI-Unprocessed_Recital16_MID--AUDIO_16_R1_2018_wav--3.wav",
+          "sha256": "f11bbc579d0110fbd38c9dd8a5c2889f226ffe502fe81866f30cefd6e8380651",
+          "bytes": 48322460
+        },
+        {
+          "file": "keys.mid",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2018/MIDI-Unprocessed_Recital16_MID--AUDIO_16_R1_2018_wav--3.midi",
+          "sha256": "c4326466835067c258adbec7c6343a8346a7a71a393854e24f617f6a94ef0cb5",
+          "bytes": 23294
+        },
+        {
+          "file": "score.tsv",
+          "url": "https://raw.githubusercontent.com/DCMLab/debussy_preludes/1d3d5d2fad9bc80029bce10aa8af486efe983b7f/notes/l117-06_preludes_pas.tsv",
+          "sha256": "fa419e56507b3feae9ba183cbbed4a9dc9535012a58a787bccab6df3eb07525c",
+          "bytes": 32453
+        },
+        {
+          "file": "score.measures.tsv",
+          "url": "https://raw.githubusercontent.com/DCMLab/debussy_preludes/1d3d5d2fad9bc80029bce10aa8af486efe983b7f/measures/l117-06_preludes_pas.tsv",
+          "sha256": "95a785d28d914f15e09a0be6c7fe4f0fcb6d67ae3f7808dfd8d91df037f66a05",
+          "bytes": 1317
+        }
+      ],
+      "canonical_title": "Prelude No. 6, Book I, \"Des pas sur la neige\"",
+      "seconds": 251.67925,
+      "registered_wav_sha256": "f11bbc579d0110fbd38c9dd8a5c2889f226ffe502fe81866f30cefd6e8380651",
+      "native_pcm_sha256": "f74d6d0c8f203b2cfc48e54a042deee6ff5efe02963c22f7e53b1d80dd942663",
+      "original_printed_structure": {
+        "case": 5,
+        "engraved_measures": 36,
+        "engraved_meters_by_measure": {
+          "4/4": 35,
+          "2/4": 1
+        },
+        "printed_repeat_markings": [
+          "firstMeasure",
+          "lastMeasure"
+        ],
+        "printed_repeat_traversal_note_count": 391,
+        "score_repeat_traversal_vs_performance_pitch_multiset": {
+          "printed": 391,
+          "played": 366,
+          "maximum_same_key_matches": 358,
+          "surplus_printed": 33,
+          "surplus_played": 8,
+          "maximum_f1_ignoring_all_times": 0.945839
+        }
+      },
+      "catalogue_mask": [
+        "7699f9655fc1509bd18c95cbbb00aa46db0224525f900f23cb36e2084b306979"
+      ],
+      "additional_masked_wave": true,
+      "independent_source_pair_audit": {
+        "case": 5,
+        "waveform_info": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "pcm_s16le",
+              "sample_rate": "48000",
+              "channels": 2
+            }
+          ],
+          "format": {
+            "duration": "251.679250"
+          }
+        },
+        "printed_heads": 391,
+        "performance_labels": 366,
+        "opening_engraved_pitch_groups": [
+          {
+            "q": 0.0,
+            "keys": [
+              62,
+              62
+            ]
+          },
+          {
+            "q": 0.16667,
+            "keys": [
+              64
+            ]
+          },
+          {
+            "q": 2.0,
+            "keys": [
+              62,
+              64
+            ]
+          },
+          {
+            "q": 2.16667,
+            "keys": [
+              65
+            ]
+          }
+        ],
+        "opening_played_65ms_pitch_groups": [
+          {
+            "seconds": 0.97135,
+            "keys": [
+              62
+            ]
+          },
+          {
+            "seconds": 1.22917,
+            "keys": [
+              64
+            ]
+          },
+          {
+            "seconds": 4.62891,
+            "keys": [
+              62,
+              64
+            ]
+          },
+          {
+            "seconds": 4.91146,
+            "keys": [
+              65
+            ]
+          }
+        ],
+        "ending_engraved_pitch_groups": [
+          {
+            "q": 136.0,
+            "keys": [
+              38
+            ]
+          },
+          {
+            "q": 137.0,
+            "keys": [
+              31
+            ]
+          },
+          {
+            "q": 138.0,
+            "keys": [
+              26,
+              33,
+              77,
+              86,
+              89
+            ]
+          }
+        ],
+        "ending_played_65ms_pitch_groups": [
+          {
+            "seconds": 236.71224,
+            "keys": [
+              38
+            ]
+          },
+          {
+            "seconds": 239.36198,
+            "keys": [
+              31
+            ]
+          },
+          {
+            "seconds": 242.41797,
+            "keys": [
+              26,
+              33,
+              77,
+              86,
+              89
+            ]
+          }
+        ],
+        "pitch_multiset_upper_bound": {
+          "printed": 391,
+          "played": 366,
+          "maximum_same_key_matches": 358,
+          "surplus_printed": 33,
+          "surplus_played": 8,
+          "maximum_f1_ignoring_all_times": 0.945839
+        }
+      },
+      "license_and_source": "MAESTRO v3.0.0, credit International Piano-e-Competition and MAESTRO authors; CC BY-NC-SA 4.0. https://magenta.tensorflow.org/datasets/maestro",
+      "official_maestro_metadata": {
+        "canonical_composer": "Claude Debussy",
+        "canonical_title": "Prelude No. 6, Book I, \"Des pas sur la neige\"",
+        "split": "test",
+        "year": "2018",
+        "midi_filename": "2018/MIDI-Unprocessed_Recital16_MID--AUDIO_16_R1_2018_wav--3.midi",
+        "audio_filename": "2018/MIDI-Unprocessed_Recital16_MID--AUDIO_16_R1_2018_wav--3.wav",
+        "duration": "247.761504375"
+      }
+    },
+    {
+      "case": 6,
+      "work": "D. Scarlatti: Sonata in D major, K.96 (L.465)",
+      "corpus": "MAESTRO v3.0.0 official instrument-synchronized concert WAV and performance MIDI, test split",
+      "assets": [
+        {
+          "file": "input.wav",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2008/MIDI-Unprocessed_10_R2_2008_01-05_ORIG_MID--AUDIO_10_R2_2008_wav--2.wav",
+          "sha256": "83e0e263e16f3f15857b263d5dafffec9ba8bd7b7cd599e743ac00792e9fea9d",
+          "bytes": 24654700
+        },
+        {
+          "file": "keys.mid",
+          "zip": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0.zip",
+          "member": "maestro-v3.0.0/2008/MIDI-Unprocessed_10_R2_2008_01-05_ORIG_MID--AUDIO_10_R2_2008_wav--2.midi",
+          "sha256": "1a2cdfc253ad6acaed955cc21cc1c451c2b77fc13e3f6e954e98e22b2fa403bf",
+          "bytes": 13753
+        },
+        {
+          "file": "score.tsv",
+          "url": "https://raw.githubusercontent.com/DCMLab/scarlatti_sonatas/7750a6086db69c48e5e65f71565d24bd0f68513a/notes/K096.notes.tsv",
+          "sha256": "6b4a29a2d9a7edc669506af1933ea7568fbb9d50fee204134402753f721327c9",
+          "bytes": 102815
+        },
+        {
+          "file": "score.measures.tsv",
+          "url": "https://raw.githubusercontent.com/DCMLab/scarlatti_sonatas/7750a6086db69c48e5e65f71565d24bd0f68513a/measures/K096.measures.tsv",
+          "sha256": "759fb4741be039e8ce77f68361653c69187ff5b6e2687963934e1b293d296657",
+          "bytes": 7892
+        }
+      ],
+      "canonical_title": "Sonata in D Major, K. 96 L. 465",
+      "seconds": 139.765624,
+      "registered_wav_sha256": "83e0e263e16f3f15857b263d5dafffec9ba8bd7b7cd599e743ac00792e9fea9d",
+      "native_pcm_sha256": "80b78b912f87a09490cb813e3f215c1458c563574f9875b41f526f2507e6c318",
+      "original_printed_structure": {
+        "case": 6,
+        "engraved_measures": 211,
+        "engraved_meters_by_measure": {
+          "3/8": 211
+        },
+        "printed_repeat_markings": [
+          "end",
+          "firstMeasure",
+          "start"
+        ],
+        "printed_repeat_traversal_note_count": 3192,
+        "score_repeat_traversal_vs_performance_pitch_multiset": {
+          "printed": 3192,
+          "played": 1770,
+          "maximum_same_key_matches": 1766,
+          "surplus_printed": 1426,
+          "surplus_played": 4,
+          "maximum_f1_ignoring_all_times": 0.71181
+        }
+      },
+      "catalogue_mask": [],
+      "additional_masked_wave": false,
+      "independent_source_pair_audit": {
+        "case": 6,
+        "waveform_info": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "pcm_s16le",
+              "sample_rate": "44100",
+              "channels": 2
+            }
+          ],
+          "format": {
+            "duration": "139.765624"
+          }
+        },
+        "printed_heads": 1596,
+        "performance_labels": 1770,
+        "opening_engraved_pitch_groups": [
+          {
+            "q": 0.0,
+            "keys": [
+              78,
+              81
+            ]
+          },
+          {
+            "q": 0.5,
+            "keys": [
+              74,
+              78
+            ]
+          },
+          {
+            "q": 1.0,
+            "keys": [
+              69,
+              76
+            ]
+          },
+          {
+            "q": 1.5,
+            "keys": [
+              66,
+              74
+            ]
+          }
+        ],
+        "opening_played_65ms_pitch_groups": [
+          {
+            "seconds": 1.02474,
+            "keys": [
+              78,
+              81
+            ]
+          },
+          {
+            "seconds": 1.22266,
+            "keys": [
+              74,
+              78
+            ]
+          },
+          {
+            "seconds": 1.39583,
+            "keys": [
+              69,
+              76
+            ]
+          },
+          {
+            "seconds": 1.59896,
+            "keys": [
+              66,
+              74
+            ]
+          }
+        ],
+        "ending_engraved_pitch_groups": [
+          {
+            "q": 314.0,
+            "keys": [
+              38,
+              66,
+              74
+            ]
+          },
+          {
+            "q": 314.5,
+            "keys": [
+              69,
+              76
+            ]
+          },
+          {
+            "q": 315.0,
+            "keys": [
+              38,
+              66,
+              74
+            ]
+          }
+        ],
+        "ending_played_65ms_pitch_groups": [
+          {
+            "seconds": 136.79167,
+            "keys": [
+              74,
+              76
+            ]
+          },
+          {
+            "seconds": 136.94531,
+            "keys": [
+              76
+            ]
+          },
+          {
+            "seconds": 137.01953,
+            "keys": [
+              74
+            ]
+          }
+        ],
+        "pitch_multiset_upper_bound": {
+          "printed": 1596,
+          "played": 1770,
+          "maximum_same_key_matches": 1587,
+          "surplus_printed": 9,
+          "surplus_played": 183,
+          "maximum_f1_ignoring_all_times": 0.942959
+        }
+      },
+      "license_and_source": "MAESTRO v3.0.0, credit International Piano-e-Competition and MAESTRO authors; CC BY-NC-SA 4.0. https://magenta.tensorflow.org/datasets/maestro",
+      "official_maestro_metadata": {
+        "canonical_composer": "Domenico Scarlatti",
+        "canonical_title": "Sonata in D Major, K. 96 L. 465",
+        "split": "test",
+        "year": "2008",
+        "midi_filename": "2008/MIDI-Unprocessed_10_R2_2008_01-05_ORIG_MID--AUDIO_10_R2_2008_wav--2.midi",
+        "audio_filename": "2008/MIDI-Unprocessed_10_R2_2008_01-05_ORIG_MID--AUDIO_10_R2_2008_wav--2.wav",
+        "duration": "138.765886875"
+      }
+    }
+  ]
+}
