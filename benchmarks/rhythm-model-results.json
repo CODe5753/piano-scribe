@@ -1,0 +1,3144 @@
+{
+  "smd_11": {
+    "release_blind": {
+      "horizon": "full",
+      "macro_f1": 0.2111304560782269,
+      "micro_f1": 0.13909789726278116
+    },
+    "beat-this-small": {
+      "horizon": "full",
+      "macro_f1": 0.0647218712890799,
+      "micro_f1": 0.0567745084084023
+    },
+    "beat-this-final": {
+      "horizon": "full",
+      "macro_f1": 0.09490291087188384,
+      "micro_f1": 0.06539642515810236
+    },
+    "pm2s": {
+      "horizon": "full",
+      "macro_f1": 0.13041944407455686,
+      "micro_f1": 0.07601114342070481
+    },
+    "pm2s-native": {
+      "horizon": "full",
+      "macro_f1": 0.12040001237849389,
+      "micro_f1": 0.06698253248469813
+    },
+    "nakamura-notehmm": {
+      "horizon": "full",
+      "macro_f1": 0.017055600333912485,
+      "micro_f1": 0.015251031986497753
+    },
+    "midi2score": {
+      "horizon": "full",
+      "macro_f1": 0.20226041465064196,
+      "micro_f1": 0.10914741531130219
+    },
+    "nakamura-metrical128": {
+      "horizon": "opening_4_quarters",
+      "macro_f1": 0.3733377203035357,
+      "micro_f1": 0.35933806146572106
+    },
+    "blind_clock_consensus": {
+      "horizon": "full",
+      "macro_f1": 0.22521835493433764,
+      "micro_f1": 0.1438565095375605
+    },
+    "independent_score_agreement": {
+      "horizon": "full",
+      "macro_f1": 0.2971401243162155,
+      "micro_f1": 0.16965357309953416
+    }
+  },
+  "recordings": {
+    "ondine": {
+      "recording": "Gaspard de la nuit, M. 55: I. Ondine",
+      "midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df",
+      "wav_sha256": "1d887720731ae06513ef3f9fdd469473d10256abdbda88c61ad46f118c12c673",
+      "gold_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "blind_xml_sha256": "09f97f9c725f61bfe114f51cb86bf5469b54510f273405f39a8d9df4f79c8772",
+      "last_gold_quarter": 324.0229166666667,
+      "consensus": {
+        "scale": 1,
+        "audio_midi_ratio_p10_p50_p90": [
+          [
+            0.99088,
+            1.09446,
+            1.80828
+          ],
+          [
+            0.70735,
+            0.8877,
+            1.30719
+          ]
+        ]
+      },
+      "methods": {
+        "release_blind": {
+          "last_quarter": 626.0,
+          "opening_4_quarters": {
+            "matched": 14,
+            "reference": 73,
+            "predicted": 33,
+            "f1": 0.2641509433962264
+          },
+          "opening_16_quarters": {
+            "matched": 86,
+            "reference": 289,
+            "predicted": 129,
+            "f1": 0.41148325358851673
+          },
+          "full": {
+            "matched": 232,
+            "reference": 5099,
+            "predicted": 4592,
+            "f1": 0.04787947580229079
+          }
+        },
+        "beat-this-small": {
+          "seconds": 4.751,
+          "beats": 795,
+          "downbeats": 355,
+          "last_quarter": 794.0625,
+          "opening_4_quarters": {
+            "matched": 15,
+            "reference": 73,
+            "predicted": 30,
+            "f1": 0.2912621359223301
+          },
+          "opening_16_quarters": {
+            "matched": 75,
+            "reference": 289,
+            "predicted": 125,
+            "f1": 0.36231884057971014
+          },
+          "full": {
+            "matched": 246,
+            "reference": 5099,
+            "predicted": 4592,
+            "f1": 0.050768754514497985
+          }
+        },
+        "beat-this-final": {
+          "seconds": 14.566,
+          "beats": 774,
+          "downbeats": 335,
+          "last_quarter": 773.0625,
+          "opening_4_quarters": {
+            "matched": 18,
+            "reference": 73,
+            "predicted": 30,
+            "f1": 0.34951456310679613
+          },
+          "opening_16_quarters": {
+            "matched": 82,
+            "reference": 289,
+            "predicted": 125,
+            "f1": 0.3961352657004831
+          },
+          "full": {
+            "matched": 246,
+            "reference": 5099,
+            "predicted": 4592,
+            "f1": 0.050768754514497985
+          },
+          "exported": {
+            "full": {
+              "matched": 246,
+              "reference": 5099,
+              "predicted": 4592,
+              "f1": 0.050768754514497985
+            },
+            "xml_sha256": "02475afca8b60f8b006470aee14baaa80d49a00ec85cb832f112864b38e8224a",
+            "pdf_pages": 30
+          }
+        },
+        "pm2s": {
+          "seconds": 2.563,
+          "beats": 603,
+          "downbeats": 161,
+          "last_quarter": 604.0,
+          "opening_4_quarters": {
+            "matched": 21,
+            "reference": 73,
+            "predicted": 29,
+            "f1": 0.4117647058823529
+          },
+          "opening_16_quarters": {
+            "matched": 74,
+            "reference": 289,
+            "predicted": 125,
+            "f1": 0.357487922705314
+          },
+          "full": {
+            "matched": 255,
+            "reference": 5099,
+            "predicted": 4592,
+            "f1": 0.05262614797234547
+          },
+          "exported": {
+            "full": {
+              "matched": 255,
+              "reference": 5099,
+              "predicted": 4592,
+              "f1": 0.05262614797234547
+            },
+            "xml_sha256": "9215204785d6fbf704696169e7be192e2ebe77a49b36eae91685380d6d0ba334",
+            "pdf_pages": 25
+          }
+        },
+        "pm2s-native": {
+          "seconds": 5.574,
+          "last_quarter": 604.0,
+          "opening_4_quarters": {
+            "matched": 21,
+            "reference": 73,
+            "predicted": 29,
+            "f1": 0.4117647058823529
+          },
+          "opening_16_quarters": {
+            "matched": 65,
+            "reference": 289,
+            "predicted": 125,
+            "f1": 0.3140096618357488
+          },
+          "full": {
+            "matched": 215,
+            "reference": 5099,
+            "predicted": 4592,
+            "f1": 0.04437106593746775
+          }
+        },
+        "nakamura-notehmm": {
+          "seconds": 4.594,
+          "last_quarter": 1028.4583333333333,
+          "opening_4_quarters": {
+            "matched": 5,
+            "reference": 73,
+            "predicted": 29,
+            "f1": 0.09803921568627451
+          },
+          "opening_16_quarters": {
+            "matched": 19,
+            "reference": 289,
+            "predicted": 97,
+            "f1": 0.09844559585492228
+          },
+          "full": {
+            "matched": 62,
+            "reference": 5099,
+            "predicted": 4592,
+            "f1": 0.012795377154060468
+          }
+        },
+        "midi2score": {
+          "seconds": 35.258,
+          "xml_sha256": "9c6b154c4c0d3a7b7877b22a2d4b0560412811d9b66a3b14951f1b6e05ff4e56",
+          "last_quarter": 776.0,
+          "opening_4_quarters": {
+            "matched": 36,
+            "reference": 73,
+            "predicted": 48,
+            "f1": 0.5950413223140496
+          },
+          "opening_16_quarters": {
+            "matched": 108,
+            "reference": 289,
+            "predicted": 174,
+            "f1": 0.46652267818574517
+          },
+          "full": {
+            "matched": 231,
+            "reference": 5099,
+            "predicted": 4507,
+            "f1": 0.048094940662086194
+          },
+          "exported": {
+            "full": {
+              "matched": 231,
+              "reference": 5099,
+              "predicted": 4507,
+              "f1": 0.048094940662086194
+            },
+            "xml_sha256": "9c6b154c4c0d3a7b7877b22a2d4b0560412811d9b66a3b14951f1b6e05ff4e56",
+            "pdf_pages": 13
+          }
+        },
+        "nakamura-metrical128": {
+          "seconds": 31.972,
+          "last_quarter": 16.0,
+          "opening_4_quarters": {
+            "matched": 5,
+            "reference": 73,
+            "predicted": 29,
+            "f1": 0.09803921568627451
+          }
+        },
+        "blind_clock_consensus": {
+          "last_quarter": 626.0,
+          "opening_4_quarters": {
+            "matched": 14,
+            "reference": 73,
+            "predicted": 33,
+            "f1": 0.2641509433962264
+          },
+          "opening_16_quarters": {
+            "matched": 86,
+            "reference": 289,
+            "predicted": 129,
+            "f1": 0.41148325358851673
+          },
+          "full": {
+            "matched": 232,
+            "reference": 5099,
+            "predicted": 4592,
+            "f1": 0.04787947580229079
+          }
+        },
+        "independent_score_agreement": {
+          "selected": "release_blind",
+          "agreement": {
+            "matched": 270,
+            "reference": 4513,
+            "predicted": 4507,
+            "f1": 0.0598669623059867
+          },
+          "pitch_count_f1_vs_input": {
+            "midi2score": 0.9831849653808111,
+            "rubato": 0.9636463481603514
+          },
+          "rubato_xml_sha256": "18f6da4be797f85adbc1ec994d99067b9d489b1ed84fc7164bfd755333313637",
+          "last_quarter": 626.0,
+          "opening_4_quarters": {
+            "matched": 14,
+            "reference": 73,
+            "predicted": 33,
+            "f1": 0.2641509433962264
+          },
+          "opening_16_quarters": {
+            "matched": 86,
+            "reference": 289,
+            "predicted": 129,
+            "f1": 0.41148325358851673
+          },
+          "full": {
+            "matched": 232,
+            "reference": 5099,
+            "predicted": 4592,
+            "f1": 0.04787947580229079
+          }
+        }
+      }
+    },
+    "catalogue1": {
+      "recording": "Chopin_Op010-03_007_20100611-SMD",
+      "midi_sha256": "3b229f10bbc2044e0ad2e69b216d8d321f5eb0280576eb1dc4857591fd306021",
+      "wav_sha256": "090fd5c3d801929048c25893586eaa9da40a2a1fe1d36a98fee24c7b610cbe9a",
+      "gold_sha256": "a374d83beaf5353e851f2cb054655c015a382f1458b091c86ae93514eef155c9",
+      "blind_xml_sha256": "f37aa3d8deb23891c299a403a0955c35fb432ecf80e4bdd514e55e4445f53913",
+      "last_gold_quarter": 152.5,
+      "consensus": {
+        "scale": 1,
+        "audio_midi_ratio_p10_p50_p90": [
+          [
+            0.90722,
+            1.20439,
+            1.71272
+          ],
+          [
+            0.95188,
+            1.39344,
+            2.10294
+          ]
+        ]
+      },
+      "methods": {
+        "release_blind": {
+          "last_quarter": 152.5,
+          "opening_4_quarters": {
+            "matched": 16,
+            "reference": 41,
+            "predicted": 35,
+            "f1": 0.42105263157894735
+          },
+          "opening_16_quarters": {
+            "matched": 95,
+            "reference": 174,
+            "predicted": 152,
+            "f1": 0.5828220858895705
+          },
+          "full": {
+            "matched": 1050,
+            "reference": 1925,
+            "predicted": 1801,
+            "f1": 0.5636070853462157
+          }
+        },
+        "beat-this-small": {
+          "seconds": 3.594,
+          "beats": 208,
+          "downbeats": 147,
+          "last_quarter": 207.0,
+          "opening_4_quarters": {
+            "matched": 16,
+            "reference": 41,
+            "predicted": 30,
+            "f1": 0.4507042253521127
+          },
+          "opening_16_quarters": {
+            "matched": 56,
+            "reference": 174,
+            "predicted": 138,
+            "f1": 0.358974358974359
+          },
+          "full": {
+            "matched": 165,
+            "reference": 1925,
+            "predicted": 1801,
+            "f1": 0.08856682769726248
+          }
+        },
+        "beat-this-final": {
+          "seconds": 8.061,
+          "beats": 202,
+          "downbeats": 147,
+          "last_quarter": 201.5625,
+          "opening_4_quarters": {
+            "matched": 33,
+            "reference": 41,
+            "predicted": 36,
+            "f1": 0.8571428571428571
+          },
+          "opening_16_quarters": {
+            "matched": 105,
+            "reference": 174,
+            "predicted": 145,
+            "f1": 0.658307210031348
+          },
+          "full": {
+            "matched": 293,
+            "reference": 1925,
+            "predicted": 1801,
+            "f1": 0.15727321524422974
+          }
+        },
+        "pm2s": {
+          "seconds": 0.833,
+          "beats": 215,
+          "downbeats": 78,
+          "last_quarter": 217.08333333333334,
+          "opening_4_quarters": {
+            "matched": 2,
+            "reference": 41,
+            "predicted": 16,
+            "f1": 0.07017543859649122
+          },
+          "opening_16_quarters": {
+            "matched": 18,
+            "reference": 174,
+            "predicted": 86,
+            "f1": 0.13846153846153847
+          },
+          "full": {
+            "matched": 118,
+            "reference": 1925,
+            "predicted": 1801,
+            "f1": 0.06333870101986044
+          }
+        },
+        "pm2s-native": {
+          "seconds": 2.149,
+          "last_quarter": 217.125,
+          "opening_4_quarters": {
+            "matched": 1,
+            "reference": 41,
+            "predicted": 16,
+            "f1": 0.03508771929824561
+          },
+          "opening_16_quarters": {
+            "matched": 13,
+            "reference": 174,
+            "predicted": 86,
+            "f1": 0.1
+          },
+          "full": {
+            "matched": 93,
+            "reference": 1925,
+            "predicted": 1801,
+            "f1": 0.0499194847020934
+          }
+        },
+        "nakamura-notehmm": {
+          "seconds": 1.214,
+          "last_quarter": 415.4166666666667,
+          "opening_4_quarters": {
+            "matched": 1,
+            "reference": 41,
+            "predicted": 4,
+            "f1": 0.044444444444444446
+          },
+          "opening_16_quarters": {
+            "matched": 5,
+            "reference": 174,
+            "predicted": 27,
+            "f1": 0.04975124378109453
+          },
+          "full": {
+            "matched": 35,
+            "reference": 1925,
+            "predicted": 1801,
+            "f1": 0.01878690284487386
+          }
+        },
+        "midi2score": {
+          "seconds": 7.414,
+          "xml_sha256": "4bd07ca935c166842fc7f1c65ca7aa4505e76831903bbdd1c442b0544368acc1",
+          "last_quarter": 164.0,
+          "opening_4_quarters": {
+            "matched": 16,
+            "reference": 41,
+            "predicted": 30,
+            "f1": 0.4507042253521127
+          },
+          "opening_16_quarters": {
+            "matched": 32,
+            "reference": 174,
+            "predicted": 144,
+            "f1": 0.20125786163522014
+          },
+          "full": {
+            "matched": 256,
+            "reference": 1925,
+            "predicted": 1782,
+            "f1": 0.13811707580253574
+          }
+        },
+        "nakamura-metrical128": {
+          "seconds": 28.979,
+          "last_quarter": 24.75,
+          "opening_4_quarters": {
+            "matched": 4,
+            "reference": 41,
+            "predicted": 10,
+            "f1": 0.1568627450980392
+          }
+        },
+        "blind_clock_consensus": {
+          "last_quarter": 152.5,
+          "opening_4_quarters": {
+            "matched": 16,
+            "reference": 41,
+            "predicted": 35,
+            "f1": 0.42105263157894735
+          },
+          "opening_16_quarters": {
+            "matched": 95,
+            "reference": 174,
+            "predicted": 152,
+            "f1": 0.5828220858895705
+          },
+          "full": {
+            "matched": 1050,
+            "reference": 1925,
+            "predicted": 1801,
+            "f1": 0.5636070853462157
+          }
+        },
+        "independent_score_agreement": {
+          "selected": "release_blind",
+          "agreement": {
+            "matched": 103,
+            "reference": 1767,
+            "predicted": 1782,
+            "f1": 0.058044519582981124
+          },
+          "pitch_count_f1_vs_input": {
+            "midi2score": 0.9930226067541167,
+            "rubato": 0.9803811659192825
+          },
+          "rubato_xml_sha256": "0969556f3d35bae0009ef7e49a4fdffb6db4d8f70c795d0858722f03b1627554",
+          "last_quarter": 152.5,
+          "opening_4_quarters": {
+            "matched": 16,
+            "reference": 41,
+            "predicted": 35,
+            "f1": 0.42105263157894735
+          },
+          "opening_16_quarters": {
+            "matched": 95,
+            "reference": 174,
+            "predicted": 152,
+            "f1": 0.5828220858895705
+          },
+          "full": {
+            "matched": 1050,
+            "reference": 1925,
+            "predicted": 1801,
+            "f1": 0.5636070853462157
+          }
+        }
+      }
+    },
+    "catalogue2": {
+      "recording": "Chopin_Op028-04_003_20100611-SMD",
+      "midi_sha256": "6f103dadc74c381865e92b02f4619661680ed6ac7c5cb3ff1ad7c3fe036127ca",
+      "wav_sha256": "05ceb401b9311dfe13b4ac814f6ae3dda967bdd55b4386dd6362685a95edf478",
+      "gold_sha256": "1b206f9adbcb8f8b82219fb64ac0e79f8886d9e8be01bc5a69eb3784af21e011",
+      "blind_xml_sha256": "5cb2e79a644f35f41f062189d6e231810877a482538d41e1722a46ad78c4a83c",
+      "last_gold_quarter": 97.0,
+      "consensus": {
+        "scale": 1,
+        "audio_midi_ratio_p10_p50_p90": [
+          [
+            0.48901,
+            0.52997,
+            0.76357
+          ],
+          [
+            0.98417,
+            0.99843,
+            1.05026
+          ]
+        ]
+      },
+      "methods": {
+        "release_blind": {
+          "last_quarter": 97.0,
+          "opening_4_quarters": {
+            "matched": 21,
+            "reference": 21,
+            "predicted": 21,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 96,
+            "reference": 99,
+            "predicted": 96,
+            "f1": 0.9846153846153847
+          },
+          "full": {
+            "matched": 583,
+            "reference": 598,
+            "predicted": 595,
+            "f1": 0.9773679798826488
+          }
+        },
+        "beat-this-small": {
+          "seconds": 1.367,
+          "beats": 80,
+          "downbeats": 45,
+          "last_quarter": 79.75,
+          "opening_4_quarters": {
+            "matched": 16,
+            "reference": 21,
+            "predicted": 41,
+            "f1": 0.5161290322580645
+          },
+          "opening_16_quarters": {
+            "matched": 19,
+            "reference": 99,
+            "predicted": 169,
+            "f1": 0.1417910447761194
+          },
+          "full": {
+            "matched": 26,
+            "reference": 598,
+            "predicted": 597,
+            "f1": 0.04351464435146443
+          }
+        },
+        "beat-this-final": {
+          "seconds": 4.418,
+          "beats": 59,
+          "downbeats": 41,
+          "last_quarter": 58.0,
+          "opening_4_quarters": {
+            "matched": 13,
+            "reference": 21,
+            "predicted": 38,
+            "f1": 0.4406779661016949
+          },
+          "opening_16_quarters": {
+            "matched": 20,
+            "reference": 99,
+            "predicted": 172,
+            "f1": 0.14760147601476015
+          },
+          "full": {
+            "matched": 59,
+            "reference": 598,
+            "predicted": 597,
+            "f1": 0.09874476987447699
+          }
+        },
+        "pm2s": {
+          "seconds": 0.288,
+          "beats": 95,
+          "downbeats": 28,
+          "last_quarter": 95.25,
+          "opening_4_quarters": {
+            "matched": 17,
+            "reference": 21,
+            "predicted": 18,
+            "f1": 0.8717948717948718
+          },
+          "opening_16_quarters": {
+            "matched": 85,
+            "reference": 99,
+            "predicted": 96,
+            "f1": 0.8717948717948718
+          },
+          "full": {
+            "matched": 408,
+            "reference": 598,
+            "predicted": 597,
+            "f1": 0.6828451882845188
+          }
+        },
+        "pm2s-native": {
+          "seconds": 0.615,
+          "last_quarter": 95.25,
+          "opening_4_quarters": {
+            "matched": 15,
+            "reference": 21,
+            "predicted": 18,
+            "f1": 0.7692307692307693
+          },
+          "opening_16_quarters": {
+            "matched": 78,
+            "reference": 99,
+            "predicted": 96,
+            "f1": 0.8
+          },
+          "full": {
+            "matched": 381,
+            "reference": 598,
+            "predicted": 597,
+            "f1": 0.6376569037656904
+          }
+        },
+        "nakamura-notehmm": {
+          "seconds": 0.411,
+          "last_quarter": 137.0,
+          "opening_4_quarters": {
+            "matched": 4,
+            "reference": 21,
+            "predicted": 6,
+            "f1": 0.2962962962962963
+          },
+          "opening_16_quarters": {
+            "matched": 12,
+            "reference": 99,
+            "predicted": 41,
+            "f1": 0.17142857142857143
+          },
+          "full": {
+            "matched": 29,
+            "reference": 598,
+            "predicted": 597,
+            "f1": 0.048535564853556486
+          }
+        },
+        "midi2score": {
+          "seconds": 2.369,
+          "xml_sha256": "6991db92f3170655994fd7b9f14dc3e5f0a6748f84a8d86838001ca5b5f7c210",
+          "last_quarter": 90.0,
+          "opening_4_quarters": {
+            "matched": 21,
+            "reference": 21,
+            "predicted": 22,
+            "f1": 0.9767441860465116
+          },
+          "opening_16_quarters": {
+            "matched": 84,
+            "reference": 99,
+            "predicted": 100,
+            "f1": 0.8442211055276382
+          },
+          "full": {
+            "matched": 286,
+            "reference": 598,
+            "predicted": 593,
+            "f1": 0.4802686817800168
+          }
+        },
+        "nakamura-metrical128": {
+          "seconds": 29.727,
+          "last_quarter": 20.25,
+          "opening_4_quarters": {
+            "matched": 4,
+            "reference": 21,
+            "predicted": 15,
+            "f1": 0.2222222222222222
+          }
+        },
+        "blind_clock_consensus": {
+          "last_quarter": 97.0,
+          "opening_4_quarters": {
+            "matched": 21,
+            "reference": 21,
+            "predicted": 21,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 96,
+            "reference": 99,
+            "predicted": 96,
+            "f1": 0.9846153846153847
+          },
+          "full": {
+            "matched": 583,
+            "reference": 598,
+            "predicted": 595,
+            "f1": 0.9773679798826488
+          }
+        },
+        "independent_score_agreement": {
+          "selected": "release_blind",
+          "agreement": {
+            "matched": 141,
+            "reference": 594,
+            "predicted": 593,
+            "f1": 0.2375737152485257
+          },
+          "pitch_count_f1_vs_input": {
+            "midi2score": 0.9949579831932773,
+            "rubato": 0.9890848026868178
+          },
+          "rubato_xml_sha256": "d724bde9016d625dd8ee6cc8c91c6b2d7c7f7befc225c80a21c85082e39336dc",
+          "last_quarter": 97.0,
+          "opening_4_quarters": {
+            "matched": 21,
+            "reference": 21,
+            "predicted": 21,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 96,
+            "reference": 99,
+            "predicted": 96,
+            "f1": 0.9846153846153847
+          },
+          "full": {
+            "matched": 583,
+            "reference": 598,
+            "predicted": 595,
+            "f1": 0.9773679798826488
+          }
+        }
+      }
+    },
+    "catalogue3": {
+      "recording": "Bach_BWV875-02_002_20090916-SMD",
+      "midi_sha256": "a9c4a95c2761bfd05fe7add48e902571c73d05a233aa4e60f11a399dd0764f7a",
+      "wav_sha256": "b1a79b39f6e8b1b04daba9b19f6c4d15a99702a9bbaf309ebb8c2b46a2ae8b0a",
+      "gold_sha256": "f38d1fdd5b0f1bb04f92a282be8b8a8e65bd4026461f26e214e653a4a3fc01c3",
+      "blind_xml_sha256": "a86f2b94152d3b1e304aa99517d9252d5edffeb2c502104d300a631a190d2f32",
+      "last_gold_quarter": 106.0,
+      "consensus": {
+        "scale": 1,
+        "audio_midi_ratio_p10_p50_p90": [
+          [
+            0.48171,
+            0.50006,
+            0.51112
+          ],
+          [
+            0.49809,
+            0.50057,
+            0.60628
+          ]
+        ]
+      },
+      "methods": {
+        "release_blind": {
+          "last_quarter": 214.0,
+          "opening_4_quarters": {
+            "matched": 2,
+            "reference": 16,
+            "predicted": 10,
+            "f1": 0.15384615384615385
+          },
+          "opening_16_quarters": {
+            "matched": 5,
+            "reference": 68,
+            "predicted": 21,
+            "f1": 0.11235955056179775
+          },
+          "full": {
+            "matched": 28,
+            "reference": 800,
+            "predicted": 801,
+            "f1": 0.03497813866333541
+          }
+        },
+        "beat-this-small": {
+          "seconds": 1.437,
+          "beats": 138,
+          "downbeats": 93,
+          "last_quarter": 138.0625,
+          "opening_4_quarters": {
+            "matched": 2,
+            "reference": 16,
+            "predicted": 12,
+            "f1": 0.14285714285714285
+          },
+          "opening_16_quarters": {
+            "matched": 2,
+            "reference": 68,
+            "predicted": 23,
+            "f1": 0.04395604395604396
+          },
+          "full": {
+            "matched": 30,
+            "reference": 800,
+            "predicted": 802,
+            "f1": 0.03745318352059925
+          }
+        },
+        "beat-this-final": {
+          "seconds": 4.762,
+          "beats": 108,
+          "downbeats": 72,
+          "last_quarter": 107.0,
+          "opening_4_quarters": {
+            "matched": 16,
+            "reference": 16,
+            "predicted": 16,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 24,
+            "reference": 68,
+            "predicted": 65,
+            "f1": 0.3609022556390977
+          },
+          "full": {
+            "matched": 213,
+            "reference": 800,
+            "predicted": 802,
+            "f1": 0.26591760299625467
+          },
+          "exported": {
+            "full": {
+              "matched": 213,
+              "reference": 800,
+              "predicted": 802,
+              "f1": 0.26591760299625467
+            },
+            "xml_sha256": "5deaddfb0f4cdcbf0feab9b31ef19f0f22321b8750402969271d90a890e4d3fa",
+            "pdf_pages": 3
+          }
+        },
+        "pm2s": {
+          "seconds": 0.775,
+          "beats": 113,
+          "downbeats": 47,
+          "last_quarter": 113.25,
+          "opening_4_quarters": {
+            "matched": 10,
+            "reference": 16,
+            "predicted": 17,
+            "f1": 0.6060606060606061
+          },
+          "opening_16_quarters": {
+            "matched": 14,
+            "reference": 68,
+            "predicted": 55,
+            "f1": 0.22764227642276422
+          },
+          "full": {
+            "matched": 51,
+            "reference": 800,
+            "predicted": 802,
+            "f1": 0.06367041198501873
+          },
+          "exported": {
+            "full": {
+              "matched": 51,
+              "reference": 800,
+              "predicted": 802,
+              "f1": 0.06367041198501873
+            },
+            "xml_sha256": "5ad490cbfa34f1597bb9de74a336dbf1d7134de1db1601517a2bc992d8da848a",
+            "pdf_pages": 3
+          }
+        },
+        "pm2s-native": {
+          "seconds": 0.665,
+          "last_quarter": 113.25,
+          "opening_4_quarters": {
+            "matched": 10,
+            "reference": 16,
+            "predicted": 17,
+            "f1": 0.6060606060606061
+          },
+          "opening_16_quarters": {
+            "matched": 14,
+            "reference": 68,
+            "predicted": 55,
+            "f1": 0.22764227642276422
+          },
+          "full": {
+            "matched": 50,
+            "reference": 800,
+            "predicted": 802,
+            "f1": 0.062421972534332085
+          }
+        },
+        "nakamura-notehmm": {
+          "seconds": 0.6,
+          "last_quarter": 263.375,
+          "opening_4_quarters": {
+            "matched": 3,
+            "reference": 16,
+            "predicted": 13,
+            "f1": 0.20689655172413793
+          },
+          "opening_16_quarters": {
+            "matched": 4,
+            "reference": 68,
+            "predicted": 29,
+            "f1": 0.08247422680412371
+          },
+          "full": {
+            "matched": 20,
+            "reference": 800,
+            "predicted": 802,
+            "f1": 0.024968789013732832
+          }
+        },
+        "midi2score": {
+          "seconds": 7.01,
+          "xml_sha256": "fb6ced933c5c9da91651c7debb07f764a6888a242fa7825d5c2d33b696aea483",
+          "last_quarter": 106.0,
+          "opening_4_quarters": {
+            "matched": 16,
+            "reference": 16,
+            "predicted": 16,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 68,
+            "reference": 68,
+            "predicted": 68,
+            "f1": 1.0
+          },
+          "full": {
+            "matched": 778,
+            "reference": 800,
+            "predicted": 786,
+            "f1": 0.9810844892812106
+          },
+          "exported": {
+            "full": {
+              "matched": 778,
+              "reference": 800,
+              "predicted": 786,
+              "f1": 0.9810844892812106
+            },
+            "xml_sha256": "fb6ced933c5c9da91651c7debb07f764a6888a242fa7825d5c2d33b696aea483",
+            "pdf_pages": 3
+          }
+        },
+        "nakamura-metrical128": {
+          "seconds": 31.272,
+          "last_quarter": 23.0,
+          "opening_4_quarters": {
+            "matched": 14,
+            "reference": 16,
+            "predicted": 16,
+            "f1": 0.875
+          }
+        },
+        "blind_clock_consensus": {
+          "last_quarter": 214.0,
+          "opening_4_quarters": {
+            "matched": 2,
+            "reference": 16,
+            "predicted": 10,
+            "f1": 0.15384615384615385
+          },
+          "opening_16_quarters": {
+            "matched": 5,
+            "reference": 68,
+            "predicted": 21,
+            "f1": 0.11235955056179775
+          },
+          "full": {
+            "matched": 28,
+            "reference": 800,
+            "predicted": 801,
+            "f1": 0.03497813866333541
+          }
+        },
+        "independent_score_agreement": {
+          "selected": "midi2score",
+          "agreement": {
+            "matched": 775,
+            "reference": 784,
+            "predicted": 786,
+            "f1": 0.9872611464968153
+          },
+          "pitch_count_f1_vs_input": {
+            "midi2score": 0.9861460957178841,
+            "rubato": 0.978562421185372
+          },
+          "rubato_xml_sha256": "b502f921d6986a0ee1f5805354b6c1aae2f4fe6352af92cc6540b71e9acf4551",
+          "last_quarter": 106.0,
+          "opening_4_quarters": {
+            "matched": 16,
+            "reference": 16,
+            "predicted": 16,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 68,
+            "reference": 68,
+            "predicted": 68,
+            "f1": 1.0
+          },
+          "full": {
+            "matched": 778,
+            "reference": 800,
+            "predicted": 786,
+            "f1": 0.9810844892812106
+          }
+        }
+      }
+    },
+    "catalogue4": {
+      "recording": "Beethoven_Op031No2-02_002_20090916-SMD",
+      "midi_sha256": "ac77d6649185f2b485fc2c13a3f076f6454e87e82f509b94d513c3bc318e14f8",
+      "wav_sha256": "26d4c61d6bf3def9398365d1f968047bd52c2caf0f5cda0c1c6f20903376d241",
+      "gold_sha256": "4b68619c6fe12cbe27f30528a1b26e5a848ebc0dda6c1d096fc69cb6c95e0d78",
+      "blind_xml_sha256": "a016448477f97dc0a24ab5ade300570a78e443263df0aad409c89fa9aad2d40f",
+      "last_gold_quarter": 308.5,
+      "consensus": {
+        "scale": 1,
+        "audio_midi_ratio_p10_p50_p90": [
+          [
+            1.00057,
+            1.15583,
+            1.57654
+          ],
+          [
+            0.99965,
+            1.09265,
+            1.21783
+          ]
+        ]
+      },
+      "methods": {
+        "release_blind": {
+          "last_quarter": 307.0,
+          "opening_4_quarters": {
+            "matched": 3,
+            "reference": 8,
+            "predicted": 7,
+            "f1": 0.4
+          },
+          "opening_16_quarters": {
+            "matched": 18,
+            "reference": 34,
+            "predicted": 48,
+            "f1": 0.43902439024390244
+          },
+          "full": {
+            "matched": 303,
+            "reference": 1599,
+            "predicted": 1658,
+            "f1": 0.18606079214000615
+          }
+        },
+        "beat-this-small": {
+          "seconds": 7.258,
+          "beats": 541,
+          "downbeats": 270,
+          "last_quarter": 540.125,
+          "opening_4_quarters": {
+            "matched": 1,
+            "reference": 8,
+            "predicted": 6,
+            "f1": 0.14285714285714285
+          },
+          "opening_16_quarters": {
+            "matched": 1,
+            "reference": 34,
+            "predicted": 42,
+            "f1": 0.02631578947368421
+          },
+          "full": {
+            "matched": 12,
+            "reference": 1599,
+            "predicted": 1658,
+            "f1": 0.00736874424316856
+          }
+        },
+        "beat-this-final": {
+          "seconds": 19.57,
+          "beats": 370,
+          "downbeats": 240,
+          "last_quarter": 369.0,
+          "opening_4_quarters": {
+            "matched": 3,
+            "reference": 8,
+            "predicted": 14,
+            "f1": 0.2727272727272727
+          },
+          "opening_16_quarters": {
+            "matched": 3,
+            "reference": 34,
+            "predicted": 54,
+            "f1": 0.06818181818181818
+          },
+          "full": {
+            "matched": 179,
+            "reference": 1599,
+            "predicted": 1658,
+            "f1": 0.10991710162726435
+          }
+        },
+        "pm2s": {
+          "seconds": 0.948,
+          "beats": 341,
+          "downbeats": 130,
+          "last_quarter": 341.1666666666667,
+          "opening_4_quarters": {
+            "matched": 1,
+            "reference": 8,
+            "predicted": 5,
+            "f1": 0.15384615384615385
+          },
+          "opening_16_quarters": {
+            "matched": 11,
+            "reference": 34,
+            "predicted": 43,
+            "f1": 0.2857142857142857
+          },
+          "full": {
+            "matched": 196,
+            "reference": 1599,
+            "predicted": 1658,
+            "f1": 0.12035615597175314
+          }
+        },
+        "pm2s-native": {
+          "seconds": 1.484,
+          "last_quarter": 341.1666666666667,
+          "opening_4_quarters": {
+            "matched": 1,
+            "reference": 8,
+            "predicted": 5,
+            "f1": 0.15384615384615385
+          },
+          "opening_16_quarters": {
+            "matched": 11,
+            "reference": 34,
+            "predicted": 43,
+            "f1": 0.2857142857142857
+          },
+          "full": {
+            "matched": 187,
+            "reference": 1599,
+            "predicted": 1658,
+            "f1": 0.11482959778937672
+          }
+        },
+        "nakamura-notehmm": {
+          "seconds": 1.174,
+          "last_quarter": 741.6666666666666,
+          "opening_4_quarters": {
+            "matched": 0,
+            "reference": 8,
+            "predicted": 5,
+            "f1": 0.0
+          },
+          "opening_16_quarters": {
+            "matched": 0,
+            "reference": 34,
+            "predicted": 27,
+            "f1": 0.0
+          },
+          "full": {
+            "matched": 10,
+            "reference": 1599,
+            "predicted": 1658,
+            "f1": 0.006140620202640466
+          }
+        },
+        "midi2score": {
+          "seconds": 12.957,
+          "xml_sha256": "c535334f3af2ef53a29edafc5e80ade080875a5b22263910c28ba6cea342c5ba",
+          "last_quarter": 302.5,
+          "opening_4_quarters": {
+            "matched": 5,
+            "reference": 8,
+            "predicted": 8,
+            "f1": 0.625
+          },
+          "opening_16_quarters": {
+            "matched": 8,
+            "reference": 34,
+            "predicted": 48,
+            "f1": 0.1951219512195122
+          },
+          "full": {
+            "matched": 349,
+            "reference": 1599,
+            "predicted": 1594,
+            "f1": 0.21860319448794238
+          }
+        },
+        "nakamura-metrical128": {
+          "seconds": 31.047,
+          "last_quarter": 96.5,
+          "opening_4_quarters": {
+            "matched": 0,
+            "reference": 8,
+            "predicted": 5,
+            "f1": 0.0
+          }
+        },
+        "blind_clock_consensus": {
+          "last_quarter": 307.0,
+          "opening_4_quarters": {
+            "matched": 3,
+            "reference": 8,
+            "predicted": 7,
+            "f1": 0.4
+          },
+          "opening_16_quarters": {
+            "matched": 18,
+            "reference": 34,
+            "predicted": 48,
+            "f1": 0.43902439024390244
+          },
+          "full": {
+            "matched": 303,
+            "reference": 1599,
+            "predicted": 1658,
+            "f1": 0.18606079214000615
+          }
+        },
+        "independent_score_agreement": {
+          "selected": "release_blind",
+          "agreement": {
+            "matched": 40,
+            "reference": 1601,
+            "predicted": 1594,
+            "f1": 0.025039123630672927
+          },
+          "pitch_count_f1_vs_input": {
+            "midi2score": 0.9747847478474785,
+            "rubato": 0.9690088984351027
+          },
+          "rubato_xml_sha256": "8cc106e3ffc40b0d12cfe33e130767e20566890665654b6afdb116dd3f74ed77",
+          "last_quarter": 307.0,
+          "opening_4_quarters": {
+            "matched": 3,
+            "reference": 8,
+            "predicted": 7,
+            "f1": 0.4
+          },
+          "opening_16_quarters": {
+            "matched": 18,
+            "reference": 34,
+            "predicted": 48,
+            "f1": 0.43902439024390244
+          },
+          "full": {
+            "matched": 303,
+            "reference": 1599,
+            "predicted": 1658,
+            "f1": 0.18606079214000615
+          }
+        }
+      }
+    },
+    "catalogue5": {
+      "recording": "Mozart_KV265_006_20110315-SMD",
+      "midi_sha256": "47433b54fa8ec775eba6c0c50780ed652bc37eeabb15ce31b9efb6f78cee4ac7",
+      "wav_sha256": "4124a267f60fd57f10c8fea7a4da6995893b01c0c8713be1f446286544e12c37",
+      "gold_sha256": "caa7a05e7c6127d329e596b1a0bca51b2d56a9729a719897c2466f64c832c608",
+      "blind_xml_sha256": "510042357fcafb41082081d07db5bc1cfddc1ae5d7e4fa77e4ebbc94211ada6e",
+      "last_gold_quarter": 683.0,
+      "consensus": {
+        "scale": 1,
+        "audio_midi_ratio_p10_p50_p90": [
+          [
+            0.82363,
+            1.00089,
+            1.06874
+          ],
+          [
+            0.57034,
+            0.8776,
+            1.00929
+          ]
+        ]
+      },
+      "methods": {
+        "release_blind": {
+          "last_quarter": 963.0,
+          "opening_4_quarters": {
+            "matched": 8,
+            "reference": 8,
+            "predicted": 8,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 31,
+            "reference": 31,
+            "predicted": 34,
+            "f1": 0.9538461538461539
+          },
+          "full": {
+            "matched": 235,
+            "reference": 3174,
+            "predicted": 4172,
+            "f1": 0.0639803974952355
+          }
+        },
+        "beat-this-small": {
+          "seconds": 8.427,
+          "beats": 804,
+          "downbeats": 377,
+          "last_quarter": 803.25,
+          "opening_4_quarters": {
+            "matched": 6,
+            "reference": 8,
+            "predicted": 10,
+            "f1": 0.6666666666666666
+          },
+          "opening_16_quarters": {
+            "matched": 8,
+            "reference": 31,
+            "predicted": 46,
+            "f1": 0.2077922077922078
+          },
+          "full": {
+            "matched": 280,
+            "reference": 3174,
+            "predicted": 4172,
+            "f1": 0.07623196297304656
+          }
+        },
+        "beat-this-final": {
+          "seconds": 19.111,
+          "beats": 946,
+          "downbeats": 444,
+          "last_quarter": 945.625,
+          "opening_4_quarters": {
+            "matched": 8,
+            "reference": 8,
+            "predicted": 8,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 30,
+            "reference": 31,
+            "predicted": 34,
+            "f1": 0.9230769230769231
+          },
+          "full": {
+            "matched": 220,
+            "reference": 3174,
+            "predicted": 4172,
+            "f1": 0.05989654233596515
+          }
+        },
+        "pm2s": {
+          "seconds": 2.033,
+          "beats": 808,
+          "downbeats": 225,
+          "last_quarter": 807.875,
+          "opening_4_quarters": {
+            "matched": 3,
+            "reference": 8,
+            "predicted": 16,
+            "f1": 0.25
+          },
+          "opening_16_quarters": {
+            "matched": 4,
+            "reference": 31,
+            "predicted": 46,
+            "f1": 0.1038961038961039
+          },
+          "full": {
+            "matched": 143,
+            "reference": 3174,
+            "predicted": 4172,
+            "f1": 0.03893275251837735
+          }
+        },
+        "pm2s-native": {
+          "seconds": 4.467,
+          "last_quarter": 807.875,
+          "opening_4_quarters": {
+            "matched": 3,
+            "reference": 8,
+            "predicted": 16,
+            "f1": 0.25
+          },
+          "opening_16_quarters": {
+            "matched": 4,
+            "reference": 31,
+            "predicted": 46,
+            "f1": 0.1038961038961039
+          },
+          "full": {
+            "matched": 124,
+            "reference": 3174,
+            "predicted": 4172,
+            "f1": 0.033759869316634904
+          }
+        },
+        "nakamura-notehmm": {
+          "seconds": 3.177,
+          "last_quarter": 1259.0,
+          "opening_4_quarters": {
+            "matched": 8,
+            "reference": 8,
+            "predicted": 8,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 27,
+            "reference": 31,
+            "predicted": 34,
+            "f1": 0.8307692307692308
+          },
+          "full": {
+            "matched": 116,
+            "reference": 3174,
+            "predicted": 4172,
+            "f1": 0.031581813231690715
+          }
+        },
+        "midi2score": {
+          "seconds": 40.966,
+          "xml_sha256": "a912880ae89abb0fe46ef7013bfd7a63843d4b10e4945d48c3bf939e0c9b45be",
+          "last_quarter": 626.5,
+          "opening_4_quarters": {
+            "matched": 3,
+            "reference": 8,
+            "predicted": 16,
+            "f1": 0.25
+          },
+          "opening_16_quarters": {
+            "matched": 5,
+            "reference": 31,
+            "predicted": 62,
+            "f1": 0.10752688172043011
+          },
+          "full": {
+            "matched": 149,
+            "reference": 3174,
+            "predicted": 3953,
+            "f1": 0.04181282447032412
+          }
+        },
+        "nakamura-metrical128": {
+          "seconds": 29.119,
+          "last_quarter": 29.0,
+          "opening_4_quarters": {
+            "matched": 3,
+            "reference": 8,
+            "predicted": 16,
+            "f1": 0.25
+          }
+        },
+        "blind_clock_consensus": {
+          "last_quarter": 963.0,
+          "opening_4_quarters": {
+            "matched": 8,
+            "reference": 8,
+            "predicted": 8,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 31,
+            "reference": 31,
+            "predicted": 34,
+            "f1": 0.9538461538461539
+          },
+          "full": {
+            "matched": 235,
+            "reference": 3174,
+            "predicted": 4172,
+            "f1": 0.0639803974952355
+          }
+        },
+        "independent_score_agreement": {
+          "selected": "release_blind",
+          "agreement": {
+            "matched": 128,
+            "reference": 3955,
+            "predicted": 3953,
+            "f1": 0.03237228123419322
+          },
+          "pitch_count_f1_vs_input": {
+            "midi2score": 0.9656615384615385,
+            "rubato": 0.972068413928879
+          },
+          "rubato_xml_sha256": "e6ce3f8c3e176845eba0c40d501154e532380fde7afb20b2bca489d1332ce06a",
+          "last_quarter": 963.0,
+          "opening_4_quarters": {
+            "matched": 8,
+            "reference": 8,
+            "predicted": 8,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 31,
+            "reference": 31,
+            "predicted": 34,
+            "f1": 0.9538461538461539
+          },
+          "full": {
+            "matched": 235,
+            "reference": 3174,
+            "predicted": 4172,
+            "f1": 0.0639803974952355
+          }
+        }
+      }
+    },
+    "structure1": {
+      "recording": "Chopin_Op026No1_003_20100611-SMD",
+      "midi_sha256": "fd9a05d4bac042f0c2bb1402057edf9c40361780653634efcb7939089332e504",
+      "wav_sha256": "ef3f57c97d7edc1ee9a73e89f1d1bdc767c3cec79a3fe2d2e0a64b2aa5650b6c",
+      "gold_sha256": "115d17475b6b074cf3389ca4921185df84836aaf4cff9dd8dbaf3703536b416d",
+      "blind_xml_sha256": "6801af278cff054f1a7ee89235feea19782219f1caea64760f0ca322e2bed160",
+      "last_gold_quarter": 290.0,
+      "consensus": {
+        "scale": 1,
+        "audio_midi_ratio_p10_p50_p90": [
+          [
+            0.82428,
+            0.89484,
+            1.01924
+          ],
+          [
+            0.98218,
+            1.14802,
+            1.50044
+          ]
+        ]
+      },
+      "methods": {
+        "release_blind": {
+          "last_quarter": 556.0,
+          "opening_4_quarters": {
+            "matched": 6,
+            "reference": 24,
+            "predicted": 29,
+            "f1": 0.22641509433962265
+          },
+          "opening_16_quarters": {
+            "matched": 20,
+            "reference": 103,
+            "predicted": 107,
+            "f1": 0.19047619047619047
+          },
+          "full": {
+            "matched": 247,
+            "reference": 1910,
+            "predicted": 3543,
+            "f1": 0.09059233449477352
+          }
+        },
+        "beat-this-small": {
+          "seconds": 5.443,
+          "beats": 687,
+          "downbeats": 359,
+          "last_quarter": 686.0,
+          "opening_4_quarters": {
+            "matched": 12,
+            "reference": 24,
+            "predicted": 26,
+            "f1": 0.48
+          },
+          "opening_16_quarters": {
+            "matched": 22,
+            "reference": 103,
+            "predicted": 126,
+            "f1": 0.19213973799126638
+          },
+          "full": {
+            "matched": 89,
+            "reference": 1910,
+            "predicted": 3543,
+            "f1": 0.03264258206491839
+          }
+        },
+        "beat-this-final": {
+          "seconds": 15.871,
+          "beats": 510,
+          "downbeats": 300,
+          "last_quarter": 509.0,
+          "opening_4_quarters": {
+            "matched": 7,
+            "reference": 24,
+            "predicted": 29,
+            "f1": 0.2641509433962264
+          },
+          "opening_16_quarters": {
+            "matched": 15,
+            "reference": 103,
+            "predicted": 126,
+            "f1": 0.13100436681222707
+          },
+          "full": {
+            "matched": 158,
+            "reference": 1910,
+            "predicted": 3543,
+            "f1": 0.057949752429855124
+          }
+        },
+        "pm2s": {
+          "seconds": 1.646,
+          "beats": 660,
+          "downbeats": 206,
+          "last_quarter": 661.6875,
+          "opening_4_quarters": {
+            "matched": 15,
+            "reference": 24,
+            "predicted": 37,
+            "f1": 0.4918032786885246
+          },
+          "opening_16_quarters": {
+            "matched": 21,
+            "reference": 103,
+            "predicted": 116,
+            "f1": 0.1917808219178082
+          },
+          "full": {
+            "matched": 55,
+            "reference": 1910,
+            "predicted": 3543,
+            "f1": 0.020172382174949568
+          }
+        },
+        "pm2s-native": {
+          "seconds": 4.42,
+          "last_quarter": 661.75,
+          "opening_4_quarters": {
+            "matched": 13,
+            "reference": 24,
+            "predicted": 37,
+            "f1": 0.4262295081967213
+          },
+          "opening_16_quarters": {
+            "matched": 17,
+            "reference": 103,
+            "predicted": 116,
+            "f1": 0.1552511415525114
+          },
+          "full": {
+            "matched": 40,
+            "reference": 1910,
+            "predicted": 3543,
+            "f1": 0.014670823399963322
+          }
+        },
+        "nakamura-notehmm": {
+          "seconds": 2.543,
+          "last_quarter": 1198.0833333333333,
+          "opening_4_quarters": {
+            "matched": 0,
+            "reference": 24,
+            "predicted": 37,
+            "f1": 0.0
+          },
+          "opening_16_quarters": {
+            "matched": 7,
+            "reference": 103,
+            "predicted": 100,
+            "f1": 0.06896551724137931
+          },
+          "full": {
+            "matched": 19,
+            "reference": 1910,
+            "predicted": 3543,
+            "f1": 0.006968641114982578
+          }
+        },
+        "midi2score": {
+          "seconds": 34.408,
+          "xml_sha256": "31d108757069a932978920c68912ea01da535657e3432f1e6d401925e9043dbb",
+          "last_quarter": 517.5,
+          "opening_4_quarters": {
+            "matched": 6,
+            "reference": 24,
+            "predicted": 40,
+            "f1": 0.1875
+          },
+          "opening_16_quarters": {
+            "matched": 7,
+            "reference": 103,
+            "predicted": 135,
+            "f1": 0.058823529411764705
+          },
+          "full": {
+            "matched": 171,
+            "reference": 1910,
+            "predicted": 3384,
+            "f1": 0.0646014355874575
+          }
+        },
+        "nakamura-metrical128": {
+          "seconds": 28.083,
+          "last_quarter": 32.875,
+          "opening_4_quarters": {
+            "matched": 8,
+            "reference": 24,
+            "predicted": 23,
+            "f1": 0.3404255319148936
+          }
+        },
+        "blind_clock_consensus": {
+          "last_quarter": 556.0,
+          "opening_4_quarters": {
+            "matched": 6,
+            "reference": 24,
+            "predicted": 29,
+            "f1": 0.22641509433962265
+          },
+          "opening_16_quarters": {
+            "matched": 20,
+            "reference": 103,
+            "predicted": 107,
+            "f1": 0.19047619047619047
+          },
+          "full": {
+            "matched": 247,
+            "reference": 1910,
+            "predicted": 3543,
+            "f1": 0.09059233449477352
+          }
+        },
+        "independent_score_agreement": {
+          "selected": "release_blind",
+          "agreement": {
+            "matched": 152,
+            "reference": 3255,
+            "predicted": 3384,
+            "f1": 0.04579002861876789
+          },
+          "pitch_count_f1_vs_input": {
+            "midi2score": 0.9761801645734084,
+            "rubato": 0.9541041482789056
+          },
+          "rubato_xml_sha256": "8b2ae091d4a08c4223273d81ee918d93923ddd7274a675ba93b7dad1c8c01416",
+          "last_quarter": 556.0,
+          "opening_4_quarters": {
+            "matched": 6,
+            "reference": 24,
+            "predicted": 29,
+            "f1": 0.22641509433962265
+          },
+          "opening_16_quarters": {
+            "matched": 20,
+            "reference": 103,
+            "predicted": 107,
+            "f1": 0.19047619047619047
+          },
+          "full": {
+            "matched": 247,
+            "reference": 1910,
+            "predicted": 3543,
+            "f1": 0.09059233449477352
+          }
+        }
+      }
+    },
+    "structure2": {
+      "recording": "Haydn_HobXVINo52-01_008_20110315-SMD",
+      "midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+      "wav_sha256": "9582374c41bfbb81e282e717767f682f9257eb8eccca48383b722a60f72e21ca",
+      "gold_sha256": "7596b0b004e63952659a5bb844ac5fa7a680949e078b078ddb324aea31175ca4",
+      "blind_xml_sha256": "d3bead3127b3fe15d89e18378410f385f4145bc2bdfcef9a837bf68fa7908ec6",
+      "last_gold_quarter": 462.0,
+      "consensus": {
+        "scale": 1,
+        "audio_midi_ratio_p10_p50_p90": [
+          [
+            0.5082,
+            0.64775,
+            0.90461
+          ],
+          [
+            0.50855,
+            0.88306,
+            0.955
+          ]
+        ]
+      },
+      "methods": {
+        "release_blind": {
+          "last_quarter": 1224.0,
+          "opening_4_quarters": {
+            "matched": 9,
+            "reference": 31,
+            "predicted": 19,
+            "f1": 0.36
+          },
+          "opening_16_quarters": {
+            "matched": 13,
+            "reference": 97,
+            "predicted": 55,
+            "f1": 0.17105263157894737
+          },
+          "full": {
+            "matched": 105,
+            "reference": 3311,
+            "predicted": 4501,
+            "f1": 0.026881720430107527
+          }
+        },
+        "beat-this-small": {
+          "seconds": 5.839,
+          "beats": 912,
+          "downbeats": 350,
+          "last_quarter": 909.3125,
+          "opening_4_quarters": {
+            "matched": 3,
+            "reference": 31,
+            "predicted": 28,
+            "f1": 0.1016949152542373
+          },
+          "opening_16_quarters": {
+            "matched": 5,
+            "reference": 97,
+            "predicted": 87,
+            "f1": 0.05434782608695652
+          },
+          "full": {
+            "matched": 86,
+            "reference": 3311,
+            "predicted": 4501,
+            "f1": 0.022017409114183307
+          }
+        },
+        "beat-this-final": {
+          "seconds": 12.282,
+          "beats": 839,
+          "downbeats": 366,
+          "last_quarter": 836.1666666666666,
+          "opening_4_quarters": {
+            "matched": 4,
+            "reference": 31,
+            "predicted": 28,
+            "f1": 0.13559322033898305
+          },
+          "opening_16_quarters": {
+            "matched": 4,
+            "reference": 97,
+            "predicted": 89,
+            "f1": 0.043010752688172046
+          },
+          "full": {
+            "matched": 65,
+            "reference": 3311,
+            "predicted": 4501,
+            "f1": 0.016641065028161803
+          }
+        },
+        "pm2s": {
+          "seconds": 2.345,
+          "beats": 946,
+          "downbeats": 366,
+          "last_quarter": 947.3541666666666,
+          "opening_4_quarters": {
+            "matched": 6,
+            "reference": 31,
+            "predicted": 28,
+            "f1": 0.2033898305084746
+          },
+          "opening_16_quarters": {
+            "matched": 24,
+            "reference": 97,
+            "predicted": 90,
+            "f1": 0.25668449197860965
+          },
+          "full": {
+            "matched": 113,
+            "reference": 3311,
+            "predicted": 4501,
+            "f1": 0.028929851510496672
+          }
+        },
+        "pm2s-native": {
+          "seconds": 4.468,
+          "last_quarter": 947.3333333333333,
+          "opening_4_quarters": {
+            "matched": 7,
+            "reference": 31,
+            "predicted": 28,
+            "f1": 0.23728813559322035
+          },
+          "opening_16_quarters": {
+            "matched": 17,
+            "reference": 97,
+            "predicted": 91,
+            "f1": 0.18085106382978725
+          },
+          "full": {
+            "matched": 47,
+            "reference": 3311,
+            "predicted": 4501,
+            "f1": 0.012032770097286226
+          }
+        },
+        "nakamura-notehmm": {
+          "seconds": 3.378,
+          "last_quarter": 1084.4583333333333,
+          "opening_4_quarters": {
+            "matched": 2,
+            "reference": 31,
+            "predicted": 24,
+            "f1": 0.07272727272727272
+          },
+          "opening_16_quarters": {
+            "matched": 2,
+            "reference": 97,
+            "predicted": 59,
+            "f1": 0.02564102564102564
+          },
+          "full": {
+            "matched": 32,
+            "reference": 3311,
+            "predicted": 4501,
+            "f1": 0.00819252432155658
+          }
+        },
+        "midi2score": {
+          "seconds": 61.047,
+          "xml_sha256": "88140a1bf99761816d7c58bd2bf9be0e9ba91d97274380b6c0e5c38368166b01",
+          "last_quarter": 654.5,
+          "opening_4_quarters": {
+            "matched": 24,
+            "reference": 31,
+            "predicted": 28,
+            "f1": 0.8135593220338984
+          },
+          "opening_16_quarters": {
+            "matched": 63,
+            "reference": 97,
+            "predicted": 85,
+            "f1": 0.6923076923076923
+          },
+          "full": {
+            "matched": 258,
+            "reference": 3311,
+            "predicted": 4415,
+            "f1": 0.06678747087755631
+          }
+        },
+        "nakamura-metrical128": {
+          "seconds": 28.47,
+          "last_quarter": 37.25,
+          "opening_4_quarters": {
+            "matched": 2,
+            "reference": 31,
+            "predicted": 26,
+            "f1": 0.07017543859649122
+          }
+        },
+        "blind_clock_consensus": {
+          "last_quarter": 1224.0,
+          "opening_4_quarters": {
+            "matched": 9,
+            "reference": 31,
+            "predicted": 19,
+            "f1": 0.36
+          },
+          "opening_16_quarters": {
+            "matched": 13,
+            "reference": 97,
+            "predicted": 55,
+            "f1": 0.17105263157894737
+          },
+          "full": {
+            "matched": 105,
+            "reference": 3311,
+            "predicted": 4501,
+            "f1": 0.026881720430107527
+          }
+        },
+        "independent_score_agreement": {
+          "selected": "release_blind",
+          "agreement": {
+            "matched": 69,
+            "reference": 4375,
+            "predicted": 4415,
+            "f1": 0.015699658703071672
+          },
+          "pitch_count_f1_vs_input": {
+            "midi2score": 0.9878869448183042,
+            "rubato": 0.9826498422712934
+          },
+          "rubato_xml_sha256": "aeb63b4022341930e61aeba75398ce579466bab2225c630aae63ad00c3178b2f",
+          "last_quarter": 1224.0,
+          "opening_4_quarters": {
+            "matched": 9,
+            "reference": 31,
+            "predicted": 19,
+            "f1": 0.36
+          },
+          "opening_16_quarters": {
+            "matched": 13,
+            "reference": 97,
+            "predicted": 55,
+            "f1": 0.17105263157894737
+          },
+          "full": {
+            "matched": 105,
+            "reference": 3311,
+            "predicted": 4501,
+            "f1": 0.026881720430107527
+          }
+        }
+      }
+    },
+    "structure3": {
+      "recording": "Bach_BWV888-02_008_20110315-SMD",
+      "midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+      "wav_sha256": "17d6f1eea2d8044d2402a0a1467e1e529f98c0ca06f422317e5651ce9b85c4af",
+      "gold_sha256": "ac847c98ee384ebe5bcbb7eec94248d390c2086f0c7ee27680ec5b32c26b28be",
+      "blind_xml_sha256": "906238df640d64f3a1656e4d91adabe3bcc32ef5009a6148c4e6edfa1d855649",
+      "last_gold_quarter": 113.5,
+      "consensus": {
+        "scale": 0.5,
+        "audio_midi_ratio_p10_p50_p90": [
+          [
+            0.49801,
+            0.49963,
+            0.50266
+          ],
+          [
+            0.49763,
+            0.49988,
+            0.50199
+          ]
+        ]
+      },
+      "methods": {
+        "release_blind": {
+          "last_quarter": 228.0,
+          "opening_4_quarters": {
+            "matched": 2,
+            "reference": 12,
+            "predicted": 8,
+            "f1": 0.2
+          },
+          "opening_16_quarters": {
+            "matched": 7,
+            "reference": 76,
+            "predicted": 28,
+            "f1": 0.1346153846153846
+          },
+          "full": {
+            "matched": 24,
+            "reference": 753,
+            "predicted": 757,
+            "f1": 0.031788079470198675
+          }
+        },
+        "beat-this-small": {
+          "seconds": 1.0,
+          "beats": 118,
+          "downbeats": 50,
+          "last_quarter": 117.0625,
+          "opening_4_quarters": {
+            "matched": 12,
+            "reference": 12,
+            "predicted": 12,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 27,
+            "reference": 76,
+            "predicted": 73,
+            "f1": 0.3624161073825503
+          },
+          "full": {
+            "matched": 139,
+            "reference": 753,
+            "predicted": 757,
+            "f1": 0.18410596026490067
+          }
+        },
+        "beat-this-final": {
+          "seconds": 1.819,
+          "beats": 115,
+          "downbeats": 52,
+          "last_quarter": 114.0,
+          "opening_4_quarters": {
+            "matched": 12,
+            "reference": 12,
+            "predicted": 12,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 33,
+            "reference": 76,
+            "predicted": 73,
+            "f1": 0.4429530201342282
+          },
+          "full": {
+            "matched": 147,
+            "reference": 753,
+            "predicted": 757,
+            "f1": 0.1947019867549669
+          },
+          "exported": {
+            "full": {
+              "matched": 147,
+              "reference": 753,
+              "predicted": 757,
+              "f1": 0.1947019867549669
+            },
+            "xml_sha256": "7d4281e5e0f32cc7f942c8b55bac8027087d349b39cfb757a99e6ad1a5556e23",
+            "pdf_pages": 4
+          }
+        },
+        "pm2s": {
+          "seconds": 0.365,
+          "beats": 115,
+          "downbeats": 56,
+          "last_quarter": 115.0625,
+          "opening_4_quarters": {
+            "matched": 11,
+            "reference": 12,
+            "predicted": 14,
+            "f1": 0.8461538461538461
+          },
+          "opening_16_quarters": {
+            "matched": 21,
+            "reference": 76,
+            "predicted": 80,
+            "f1": 0.2692307692307692
+          },
+          "full": {
+            "matched": 134,
+            "reference": 753,
+            "predicted": 757,
+            "f1": 0.17748344370860927
+          },
+          "exported": {
+            "full": {
+              "matched": 134,
+              "reference": 753,
+              "predicted": 757,
+              "f1": 0.17748344370860927
+            },
+            "xml_sha256": "d1b78a29ffa4f0d316b7aecd6347b220740cba0af14cb3fd6be361364d2a950c",
+            "pdf_pages": 4
+          }
+        },
+        "pm2s-native": {
+          "seconds": 0.786,
+          "last_quarter": 115.0,
+          "opening_4_quarters": {
+            "matched": 11,
+            "reference": 12,
+            "predicted": 14,
+            "f1": 0.8461538461538461
+          },
+          "opening_16_quarters": {
+            "matched": 21,
+            "reference": 76,
+            "predicted": 80,
+            "f1": 0.2692307692307692
+          },
+          "full": {
+            "matched": 134,
+            "reference": 753,
+            "predicted": 757,
+            "f1": 0.17748344370860927
+          }
+        },
+        "nakamura-notehmm": {
+          "seconds": 0.564,
+          "last_quarter": 226.95833333333334,
+          "opening_4_quarters": {
+            "matched": 1,
+            "reference": 12,
+            "predicted": 9,
+            "f1": 0.09523809523809523
+          },
+          "opening_16_quarters": {
+            "matched": 1,
+            "reference": 76,
+            "predicted": 35,
+            "f1": 0.018018018018018018
+          },
+          "full": {
+            "matched": 1,
+            "reference": 753,
+            "predicted": 757,
+            "f1": 0.0013245033112582781
+          }
+        },
+        "midi2score": {
+          "seconds": 15.39,
+          "xml_sha256": "dfe65d0f29f1f0ee20c3c7b1815d0871907395228568b24c36c52586c785351e",
+          "last_quarter": 115.5,
+          "opening_4_quarters": {
+            "matched": 11,
+            "reference": 12,
+            "predicted": 11,
+            "f1": 0.9565217391304348
+          },
+          "opening_16_quarters": {
+            "matched": 14,
+            "reference": 76,
+            "predicted": 70,
+            "f1": 0.1917808219178082
+          },
+          "full": {
+            "matched": 75,
+            "reference": 753,
+            "predicted": 749,
+            "f1": 0.09986684420772303
+          },
+          "exported": {
+            "full": {
+              "matched": 75,
+              "reference": 753,
+              "predicted": 749,
+              "f1": 0.09986684420772303
+            },
+            "xml_sha256": "dfe65d0f29f1f0ee20c3c7b1815d0871907395228568b24c36c52586c785351e",
+            "pdf_pages": 2
+          }
+        },
+        "nakamura-metrical128": {
+          "seconds": 28.129,
+          "last_quarter": 23.0,
+          "opening_4_quarters": {
+            "matched": 8,
+            "reference": 12,
+            "predicted": 12,
+            "f1": 0.6666666666666666
+          }
+        },
+        "blind_clock_consensus": {
+          "last_quarter": 114.0,
+          "opening_4_quarters": {
+            "matched": 12,
+            "reference": 12,
+            "predicted": 12,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 26,
+            "reference": 76,
+            "predicted": 73,
+            "f1": 0.348993288590604
+          },
+          "full": {
+            "matched": 141,
+            "reference": 753,
+            "predicted": 757,
+            "f1": 0.18675496688741722
+          },
+          "exported": {
+            "full": {
+              "matched": 141,
+              "reference": 753,
+              "predicted": 757,
+              "f1": 0.18675496688741722
+            },
+            "xml_sha256": "e97fd9dd2a76917f5ebcf1297453bc89df5eb9dab6429c234d08eb6f5aba0e77",
+            "pdf_pages": 2
+          }
+        },
+        "independent_score_agreement": {
+          "selected": "release_blind",
+          "agreement": {
+            "matched": 75,
+            "reference": 747,
+            "predicted": 749,
+            "f1": 0.10026737967914438
+          },
+          "pitch_count_f1_vs_input": {
+            "midi2score": 0.9946879150066401,
+            "rubato": 0.9906914893617021
+          },
+          "rubato_xml_sha256": "30e56cb961be3df7efc4987a9cd7e89bc556e33eed7f6c7431a3be12a82eeb53",
+          "last_quarter": 228.0,
+          "opening_4_quarters": {
+            "matched": 2,
+            "reference": 12,
+            "predicted": 8,
+            "f1": 0.2
+          },
+          "opening_16_quarters": {
+            "matched": 7,
+            "reference": 76,
+            "predicted": 28,
+            "f1": 0.1346153846153846
+          },
+          "full": {
+            "matched": 24,
+            "reference": 753,
+            "predicted": 757,
+            "f1": 0.031788079470198675
+          }
+        }
+      }
+    },
+    "structure4": {
+      "recording": "Ravel_JeuxDEau_008_20110315-SMD",
+      "midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+      "wav_sha256": "80c389f13d050397b733fd6154c4a27e88a749c38f26087bce13b41642f20182",
+      "gold_sha256": "e8f09cb4154df1d54e4a7bfca999539f59a020801156aad19f8837987b8e3187",
+      "blind_xml_sha256": "bbe65716aa2e93ae48a946699f79fc06fb92265cb33f5e5ffc0f3dae4465f30c",
+      "last_gold_quarter": 331.875,
+      "consensus": {
+        "scale": 1,
+        "audio_midi_ratio_p10_p50_p90": [
+          [
+            0.60752,
+            1.05495,
+            1.27484
+          ],
+          [
+            0.49496,
+            0.57607,
+            0.88982
+          ]
+        ]
+      },
+      "methods": {
+        "release_blind": {
+          "last_quarter": 687.0,
+          "opening_4_quarters": {
+            "matched": 7,
+            "reference": 36,
+            "predicted": 17,
+            "f1": 0.2641509433962264
+          },
+          "opening_16_quarters": {
+            "matched": 16,
+            "reference": 147,
+            "predicted": 66,
+            "f1": 0.15023474178403756
+          },
+          "full": {
+            "matched": 73,
+            "reference": 4308,
+            "predicted": 3919,
+            "f1": 0.017746444633523765
+          }
+        },
+        "beat-this-small": {
+          "seconds": 3.759,
+          "beats": 635,
+          "downbeats": 283,
+          "last_quarter": 634.0833333333334,
+          "opening_4_quarters": {
+            "matched": 33,
+            "reference": 36,
+            "predicted": 34,
+            "f1": 0.9428571428571428
+          },
+          "opening_16_quarters": {
+            "matched": 134,
+            "reference": 147,
+            "predicted": 142,
+            "f1": 0.9273356401384083
+          },
+          "full": {
+            "matched": 231,
+            "reference": 4308,
+            "predicted": 3919,
+            "f1": 0.05615655767594506
+          }
+        },
+        "beat-this-final": {
+          "seconds": 7.597,
+          "beats": 640,
+          "downbeats": 242,
+          "last_quarter": 639.0,
+          "opening_4_quarters": {
+            "matched": 24,
+            "reference": 36,
+            "predicted": 41,
+            "f1": 0.6233766233766234
+          },
+          "opening_16_quarters": {
+            "matched": 44,
+            "reference": 147,
+            "predicted": 169,
+            "f1": 0.27848101265822783
+          },
+          "full": {
+            "matched": 136,
+            "reference": 4308,
+            "predicted": 3919,
+            "f1": 0.03306186945423605
+          }
+        },
+        "pm2s": {
+          "seconds": 1.831,
+          "beats": 443,
+          "downbeats": 135,
+          "last_quarter": 443.625,
+          "opening_4_quarters": {
+            "matched": 33,
+            "reference": 36,
+            "predicted": 33,
+            "f1": 0.9565217391304348
+          },
+          "opening_16_quarters": {
+            "matched": 114,
+            "reference": 147,
+            "predicted": 133,
+            "f1": 0.8142857142857143
+          },
+          "full": {
+            "matched": 254,
+            "reference": 4308,
+            "predicted": 3919,
+            "f1": 0.06174790324541145
+          }
+        },
+        "pm2s-native": {
+          "seconds": 4.148,
+          "last_quarter": 443.625,
+          "opening_4_quarters": {
+            "matched": 31,
+            "reference": 36,
+            "predicted": 33,
+            "f1": 0.8985507246376812
+          },
+          "opening_16_quarters": {
+            "matched": 103,
+            "reference": 147,
+            "predicted": 133,
+            "f1": 0.7357142857142858
+          },
+          "full": {
+            "matched": 218,
+            "reference": 4308,
+            "predicted": 3919,
+            "f1": 0.05299623191929014
+          }
+        },
+        "nakamura-notehmm": {
+          "seconds": 3.483,
+          "last_quarter": 848.8333333333334,
+          "opening_4_quarters": {
+            "matched": 2,
+            "reference": 36,
+            "predicted": 24,
+            "f1": 0.06666666666666667
+          },
+          "opening_16_quarters": {
+            "matched": 2,
+            "reference": 147,
+            "predicted": 88,
+            "f1": 0.01702127659574468
+          },
+          "full": {
+            "matched": 35,
+            "reference": 4308,
+            "predicted": 3919,
+            "f1": 0.00850856934484016
+          }
+        },
+        "midi2score": {
+          "seconds": 87.847,
+          "xml_sha256": "de0635afc2691372a70b50a0f3603a60ec6fe984f25fd7b914bd0b23b5c65a7d",
+          "last_quarter": 641.0,
+          "opening_4_quarters": {
+            "matched": 7,
+            "reference": 36,
+            "predicted": 17,
+            "f1": 0.2641509433962264
+          },
+          "opening_16_quarters": {
+            "matched": 16,
+            "reference": 147,
+            "predicted": 66,
+            "f1": 0.15023474178403756
+          },
+          "full": {
+            "matched": 71,
+            "reference": 4308,
+            "predicted": 3681,
+            "f1": 0.01777443985480035
+          }
+        },
+        "nakamura-metrical128": {
+          "seconds": 28.302,
+          "last_quarter": 15.5,
+          "opening_4_quarters": {
+            "matched": 13,
+            "reference": 36,
+            "predicted": 33,
+            "f1": 0.37681159420289856
+          }
+        },
+        "blind_clock_consensus": {
+          "last_quarter": 687.0,
+          "opening_4_quarters": {
+            "matched": 7,
+            "reference": 36,
+            "predicted": 17,
+            "f1": 0.2641509433962264
+          },
+          "opening_16_quarters": {
+            "matched": 16,
+            "reference": 147,
+            "predicted": 66,
+            "f1": 0.15023474178403756
+          },
+          "full": {
+            "matched": 73,
+            "reference": 4308,
+            "predicted": 3919,
+            "f1": 0.017746444633523765
+          }
+        },
+        "independent_score_agreement": {
+          "selected": "release_blind",
+          "agreement": {
+            "matched": 46,
+            "reference": 3500,
+            "predicted": 3681,
+            "f1": 0.012811586130065451
+          },
+          "pitch_count_f1_vs_input": {
+            "midi2score": 0.9673684210526315,
+            "rubato": 0.9270791211753605
+          },
+          "rubato_xml_sha256": "e25af4c905d16a14f99336acfbe1c1bf8c3e7e8a4bdad0e5a58fcf6da4e42446",
+          "last_quarter": 687.0,
+          "opening_4_quarters": {
+            "matched": 7,
+            "reference": 36,
+            "predicted": 17,
+            "f1": 0.2641509433962264
+          },
+          "opening_16_quarters": {
+            "matched": 16,
+            "reference": 147,
+            "predicted": 66,
+            "f1": 0.15023474178403756
+          },
+          "full": {
+            "matched": 73,
+            "reference": 4308,
+            "predicted": 3919,
+            "f1": 0.017746444633523765
+          }
+        }
+      }
+    },
+    "navigation1": {
+      "recording": "Chopin_Op048No1_007_20100611-SMD",
+      "midi_sha256": "e2bbfa2996a8c6303fb71256456631307357fd47aa1455518e5fb3a01a57bd5b",
+      "wav_sha256": "85ff1b3beeb66d811462747967ef179b453debc75d7c7731ba6b6fc56fadb394",
+      "gold_sha256": "5b841c6060c8ae097f12dfa1d7ef8a3107741da4d8be2157b1b285ee8d54cdb1",
+      "blind_xml_sha256": "d68c202c39cab8ba3febec411811fe4c23b9c2241319452ed968a516e0cc3452",
+      "last_gold_quarter": 307.25,
+      "consensus": {
+        "scale": 1,
+        "audio_midi_ratio_p10_p50_p90": [
+          [
+            0.62356,
+            0.84873,
+            1.89316
+          ],
+          [
+            0.94666,
+            1.09194,
+            1.44812
+          ]
+        ]
+      },
+      "methods": {
+        "release_blind": {
+          "last_quarter": 342.0,
+          "opening_4_quarters": {
+            "matched": 12,
+            "reference": 12,
+            "predicted": 12,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 61,
+            "reference": 63,
+            "predicted": 62,
+            "f1": 0.976
+          },
+          "full": {
+            "matched": 540,
+            "reference": 3124,
+            "predicted": 2709,
+            "f1": 0.18515343733927653
+          }
+        },
+        "beat-this-small": {
+          "seconds": 5.375,
+          "beats": 379,
+          "downbeats": 224,
+          "last_quarter": 378.0,
+          "opening_4_quarters": {
+            "matched": 12,
+            "reference": 12,
+            "predicted": 20,
+            "f1": 0.75
+          },
+          "opening_16_quarters": {
+            "matched": 16,
+            "reference": 63,
+            "predicted": 75,
+            "f1": 0.2318840579710145
+          },
+          "full": {
+            "matched": 166,
+            "reference": 3124,
+            "predicted": 2709,
+            "f1": 0.05691753814503686
+          }
+        },
+        "beat-this-final": {
+          "seconds": 13.708,
+          "beats": 355,
+          "downbeats": 215,
+          "last_quarter": 354.0,
+          "opening_4_quarters": {
+            "matched": 2,
+            "reference": 12,
+            "predicted": 25,
+            "f1": 0.10810810810810811
+          },
+          "opening_16_quarters": {
+            "matched": 4,
+            "reference": 63,
+            "predicted": 110,
+            "f1": 0.046242774566473986
+          },
+          "full": {
+            "matched": 129,
+            "reference": 3124,
+            "predicted": 2709,
+            "f1": 0.04423109891993828
+          }
+        },
+        "pm2s": {
+          "seconds": 1.262,
+          "beats": 416,
+          "downbeats": 153,
+          "last_quarter": 416.125,
+          "opening_4_quarters": {
+            "matched": 12,
+            "reference": 12,
+            "predicted": 12,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 57,
+            "reference": 63,
+            "predicted": 62,
+            "f1": 0.912
+          },
+          "full": {
+            "matched": 250,
+            "reference": 3124,
+            "predicted": 2709,
+            "f1": 0.08571918395336876
+          }
+        },
+        "pm2s-native": {
+          "seconds": 2.717,
+          "last_quarter": 416.125,
+          "opening_4_quarters": {
+            "matched": 12,
+            "reference": 12,
+            "predicted": 12,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 54,
+            "reference": 63,
+            "predicted": 62,
+            "f1": 0.864
+          },
+          "full": {
+            "matched": 227,
+            "reference": 3124,
+            "predicted": 2709,
+            "f1": 0.07783301902965883
+          }
+        },
+        "nakamura-notehmm": {
+          "seconds": 1.976,
+          "last_quarter": 661.8333333333334,
+          "opening_4_quarters": {
+            "matched": 2,
+            "reference": 12,
+            "predicted": 6,
+            "f1": 0.2222222222222222
+          },
+          "opening_16_quarters": {
+            "matched": 2,
+            "reference": 63,
+            "predicted": 36,
+            "f1": 0.04040404040404041
+          },
+          "full": {
+            "matched": 57,
+            "reference": 3124,
+            "predicted": 2709,
+            "f1": 0.019543973941368076
+          }
+        },
+        "midi2score": {
+          "seconds": 57.238,
+          "xml_sha256": "9d41d676d4371f338306f3980767052500cf6e0962ca3345798dfbc73be890f2",
+          "last_quarter": 251.0,
+          "opening_4_quarters": {
+            "matched": 2,
+            "reference": 12,
+            "predicted": 20,
+            "f1": 0.125
+          },
+          "opening_16_quarters": {
+            "matched": 4,
+            "reference": 63,
+            "predicted": 121,
+            "f1": 0.043478260869565216
+          },
+          "full": {
+            "matched": 125,
+            "reference": 3124,
+            "predicted": 2624,
+            "f1": 0.04349338900487126
+          }
+        },
+        "nakamura-metrical128": {
+          "seconds": 29.234,
+          "last_quarter": 32.0,
+          "opening_4_quarters": {
+            "matched": 7,
+            "reference": 12,
+            "predicted": 12,
+            "f1": 0.5833333333333334
+          }
+        },
+        "blind_clock_consensus": {
+          "last_quarter": 342.0,
+          "opening_4_quarters": {
+            "matched": 12,
+            "reference": 12,
+            "predicted": 12,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 61,
+            "reference": 63,
+            "predicted": 62,
+            "f1": 0.976
+          },
+          "full": {
+            "matched": 540,
+            "reference": 3124,
+            "predicted": 2709,
+            "f1": 0.18515343733927653
+          }
+        },
+        "independent_score_agreement": {
+          "selected": "release_blind",
+          "agreement": {
+            "matched": 100,
+            "reference": 2772,
+            "predicted": 2624,
+            "f1": 0.037064492216456635
+          },
+          "pitch_count_f1_vs_input": {
+            "midi2score": 0.9818113632102007,
+            "rubato": 0.969531107462142
+          },
+          "rubato_xml_sha256": "81734755cdca90d1c6110f1f0f0e9424aecc2f2b9bfabdad23b12e66b421f5e3",
+          "last_quarter": 342.0,
+          "opening_4_quarters": {
+            "matched": 12,
+            "reference": 12,
+            "predicted": 12,
+            "f1": 1.0
+          },
+          "opening_16_quarters": {
+            "matched": 61,
+            "reference": 63,
+            "predicted": 62,
+            "f1": 0.976
+          },
+          "full": {
+            "matched": 540,
+            "reference": 3124,
+            "predicted": 2709,
+            "f1": 0.18515343733927653
+          }
+        }
+      }
+    },
+    "navigation2": {
+      "recording": "Brahms_Op010No1_003_20090916-SMD",
+      "midi_sha256": "5f5790312e1b6cca4753a9821e09e0b25b2d684b270a59588ea388bfeb6c8a36",
+      "wav_sha256": "2512bc5edbb66525889636fa85da0c948344d34e484467d31c101959e9b724a0",
+      "gold_sha256": "d354d1e49fca0ce88672263c7b6fadf3c311e50539fbd3b7cbcd2da24aa75640",
+      "blind_xml_sha256": "1731ea728ab7098180fac0521c9df36355be08f1ba35234b2c5f58ad407692fa",
+      "last_gold_quarter": 281.0,
+      "consensus": {
+        "scale": 1,
+        "audio_midi_ratio_p10_p50_p90": [
+          [
+            0.60036,
+            1.01355,
+            2.00083
+          ],
+          [
+            0.81232,
+            1.08322,
+            1.193
+          ]
+        ]
+      },
+      "methods": {
+        "release_blind": {
+          "last_quarter": 282.0,
+          "opening_4_quarters": {
+            "matched": 30,
+            "reference": 30,
+            "predicted": 34,
+            "f1": 0.9375
+          },
+          "opening_16_quarters": {
+            "matched": 72,
+            "reference": 92,
+            "predicted": 99,
+            "f1": 0.7539267015706806
+          },
+          "full": {
+            "matched": 232,
+            "reference": 1599,
+            "predicted": 1617,
+            "f1": 0.14427860696517414
+          }
+        },
+        "beat-this-small": {
+          "seconds": 4.41,
+          "beats": 433,
+          "downbeats": 239,
+          "last_quarter": 432.0,
+          "opening_4_quarters": {
+            "matched": 30,
+            "reference": 30,
+            "predicted": 34,
+            "f1": 0.9375
+          },
+          "opening_16_quarters": {
+            "matched": 75,
+            "reference": 92,
+            "predicted": 99,
+            "f1": 0.7853403141361257
+          },
+          "full": {
+            "matched": 172,
+            "reference": 1599,
+            "predicted": 1617,
+            "f1": 0.10696517412935323
+          }
+        },
+        "beat-this-final": {
+          "seconds": 10.314,
+          "beats": 362,
+          "downbeats": 214,
+          "last_quarter": 360.4166666666667,
+          "opening_4_quarters": {
+            "matched": 5,
+            "reference": 30,
+            "predicted": 34,
+            "f1": 0.15625
+          },
+          "opening_16_quarters": {
+            "matched": 5,
+            "reference": 92,
+            "predicted": 99,
+            "f1": 0.05235602094240838
+          },
+          "full": {
+            "matched": 9,
+            "reference": 1599,
+            "predicted": 1617,
+            "f1": 0.005597014925373134
+          }
+        },
+        "pm2s": {
+          "seconds": 0.739,
+          "beats": 294,
+          "downbeats": 145,
+          "last_quarter": 294.1875,
+          "opening_4_quarters": {
+            "matched": 20,
+            "reference": 30,
+            "predicted": 28,
+            "f1": 0.6896551724137931
+          },
+          "opening_16_quarters": {
+            "matched": 39,
+            "reference": 92,
+            "predicted": 87,
+            "f1": 0.43575418994413406
+          },
+          "full": {
+            "matched": 147,
+            "reference": 1599,
+            "predicted": 1617,
+            "f1": 0.0914179104477612
+          }
+        },
+        "pm2s-native": {
+          "seconds": 1.391,
+          "last_quarter": 294.1666666666667,
+          "opening_4_quarters": {
+            "matched": 20,
+            "reference": 30,
+            "predicted": 28,
+            "f1": 0.6896551724137931
+          },
+          "opening_16_quarters": {
+            "matched": 39,
+            "reference": 92,
+            "predicted": 87,
+            "f1": 0.43575418994413406
+          },
+          "full": {
+            "matched": 146,
+            "reference": 1599,
+            "predicted": 1617,
+            "f1": 0.09079601990049752
+          }
+        },
+        "nakamura-notehmm": {
+          "seconds": 1.099,
+          "last_quarter": 367.9166666666667,
+          "opening_4_quarters": {
+            "matched": 6,
+            "reference": 30,
+            "predicted": 28,
+            "f1": 0.20689655172413793
+          },
+          "opening_16_quarters": {
+            "matched": 6,
+            "reference": 92,
+            "predicted": 65,
+            "f1": 0.07643312101910828
+          },
+          "full": {
+            "matched": 21,
+            "reference": 1599,
+            "predicted": 1617,
+            "f1": 0.013059701492537313
+          }
+        },
+        "midi2score": {
+          "seconds": 22.385,
+          "xml_sha256": "e302f6ee6f4ee215142e9d869236836842a2b82b7806cc2da425398afa9905c3",
+          "last_quarter": 167.0,
+          "opening_4_quarters": {
+            "matched": 30,
+            "reference": 30,
+            "predicted": 34,
+            "f1": 0.9375
+          },
+          "opening_16_quarters": {
+            "matched": 62,
+            "reference": 92,
+            "predicted": 115,
+            "f1": 0.5990338164251208
+          },
+          "full": {
+            "matched": 116,
+            "reference": 1599,
+            "predicted": 1603,
+            "f1": 0.07245471580262336
+          }
+        },
+        "nakamura-metrical128": {
+          "seconds": 28.848,
+          "last_quarter": 58.0,
+          "opening_4_quarters": {
+            "matched": 13,
+            "reference": 30,
+            "predicted": 16,
+            "f1": 0.5652173913043478
+          }
+        },
+        "blind_clock_consensus": {
+          "last_quarter": 282.0,
+          "opening_4_quarters": {
+            "matched": 30,
+            "reference": 30,
+            "predicted": 34,
+            "f1": 0.9375
+          },
+          "opening_16_quarters": {
+            "matched": 72,
+            "reference": 92,
+            "predicted": 99,
+            "f1": 0.7539267015706806
+          },
+          "full": {
+            "matched": 232,
+            "reference": 1599,
+            "predicted": 1617,
+            "f1": 0.14427860696517414
+          }
+        },
+        "independent_score_agreement": {
+          "selected": "release_blind",
+          "agreement": {
+            "matched": 100,
+            "reference": 1629,
+            "predicted": 1603,
+            "f1": 0.06188118811881188
+          },
+          "pitch_count_f1_vs_input": {
+            "midi2score": 0.9944099378881988,
+            "rubato": 0.9722735674676525
+          },
+          "rubato_xml_sha256": "30182efdc88dac5495237d58f8fd37f77680953216db195a547ef94843215c5c",
+          "last_quarter": 282.0,
+          "opening_4_quarters": {
+            "matched": 30,
+            "reference": 30,
+            "predicted": 34,
+            "f1": 0.9375
+          },
+          "opening_16_quarters": {
+            "matched": 72,
+            "reference": 92,
+            "predicted": 99,
+            "f1": 0.7539267015706806
+          },
+          "full": {
+            "matched": 232,
+            "reference": 1599,
+            "predicted": 1617,
+            "f1": 0.14427860696517414
+          }
+        }
+      }
+    }
+  }
+}

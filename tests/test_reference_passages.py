@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 
 from piano_scribe.reference import Guide, align
+from piano_scribe.reference_passages import _unwritten_repeat
 from piano_scribe.score_grid import _TICKS, _Measure
 
 
@@ -24,6 +25,22 @@ def align_passages(guide, pitches, seconds):
 
 
 class TestReferencePassages(unittest.TestCase):
+    def test_one_written_phrase_has_two_performed_copies(self):
+        guide, pitches, seconds = performance()
+        # In a repeated passage a matcher can stretch the written clock to cover
+        # both copies. Finger jitter does not change the repeated pitch sequence.
+        start, stop = 50, 52
+        q = guide.onsets
+        order = np.r_[np.flatnonzero(q < stop), np.flatnonzero(q >= start)]
+        times = seconds[order].copy()
+        offset = np.count_nonzero(q < stop)
+        times[offset:] += (stop - start) * 0.55
+        times[offset:offset + 32] += np.linspace(0, 0.004, 32)
+        anchors = (np.array([0, 50, 54, 130]) * 0.55, np.array([0, 50, 52, 128]))
+        self.assertTrue(_unwritten_repeat(guide, pitches[order], times, np.arange(len(order)), anchors, 50, 52))
+        self.assertFalse(_unwritten_repeat(guide, pitches, seconds, np.arange(len(pitches)),
+                                           (np.array([0, 128]) * 0.55, np.array([0, 128])), 50, 52))
+
     def test_one_hand_variant_keeps_the_other_hands_clock(self):
         guide, pitches, seconds = performance()
         edited = (guide.onsets >= 49) & (guide.onsets < 54) & (guide.staves == 0)

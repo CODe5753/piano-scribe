@@ -1,0 +1,644 @@
+{
+  "rubato_engine_revision": "3aa170555dc36d6c6265a0a589e7ef3cd4f15773",
+  "rubato_weights_sha256": "131649ff95b80713bd327b63d37b2771e1175b3c1c9aa4242a783c67bf27b1fc",
+  "sync_toolbox_version": "1.4.2",
+  "notes": "All 13 recordings were available during development. The two audio/score alignment trials use the independently supplied ASAP edition as an input. Scoring takes a second edition. The selected Rubato comparison uses all 13 raw audio recordings, with a separately transcribed performance MIDI used only in fusion.",
+  "recordings": [
+    {
+      "key": "etude10-3",
+      "historical_eleven": true,
+      "wav_sha256": "090fd5c3d801929048c25893586eaa9da40a2a1fe1d36a98fee24c7b610cbe9a",
+      "detected_midi_sha256": "3b229f10bbc2044e0ad2e69b216d8d321f5eb0280576eb1dc4857591fd306021",
+      "edition_sha256": "a374d83beaf5353e851f2cb054655c015a382f1458b091c86ae93514eef155c9",
+      "direct_score_text_sha256": "0252b83cec2353ad9b4f05b394605f7ebfd74dd89d41c760edb1d1fe1d2f3b62",
+      "render": {
+        "predicted_bars": 117,
+        "stamps": 615,
+        "direct_pages": 4,
+        "max_bar_shift_quarters": 0.0,
+        "clock_seconds": [
+          2.2,
+          281.67
+        ],
+        "matched_to_prediction": 1720,
+        "transkun_notes": 1801,
+        "rubato_heads": 1767,
+        "fusion_pages": 4
+      },
+      "direct": {
+        "reference": 1925,
+        "predicted": 1767,
+        "matched": 102,
+        "precision": 0.0577,
+        "recall": 0.053,
+        "f1": 0.0553,
+        "pages": 4,
+        "xml_sha256": "0969556f3d35bae0009ef7e49a4fdffb6db4d8f70c795d0858722f03b1627554",
+        "pdf_sha256": "cb9a3ebbe89cbace03b48493b463cb29e29c5ab84d58d9d4102cf27bc4cb2a4a"
+      },
+      "fusion": {
+        "reference": 1925,
+        "predicted": 1801,
+        "matched": 107,
+        "precision": 0.0594,
+        "recall": 0.0556,
+        "f1": 0.0574,
+        "pages": 4,
+        "xml_sha256": "8ba29996576ac9f44618af973eb65782b06d87e7e4a458f649595821aae1596c",
+        "pdf_sha256": "3db7ce7404d45f8644cace1d45703fa85758846bfc97da6d5e2612af391f5a3f"
+      }
+    },
+    {
+      "key": "prelude28-4",
+      "historical_eleven": true,
+      "wav_sha256": "05ceb401b9311dfe13b4ac814f6ae3dda967bdd55b4386dd6362685a95edf478",
+      "detected_midi_sha256": "6f103dadc74c381865e92b02f4619661680ed6ac7c5cb3ff1ad7c3fe036127ca",
+      "edition_sha256": "1b206f9adbcb8f8b82219fb64ac0e79f8886d9e8be01bc5a69eb3784af21e011",
+      "direct_score_text_sha256": "bc25a671afbb237e488f3dce6ba5c9aa7826b5dd2e142de5e6458848fdc70c43",
+      "render": {
+        "predicted_bars": 25,
+        "stamps": 192,
+        "direct_pages": 1,
+        "max_bar_shift_quarters": 0.0,
+        "clock_seconds": [
+          0.63,
+          116.38
+        ],
+        "matched_to_prediction": 588,
+        "transkun_notes": 597,
+        "rubato_heads": 594,
+        "fusion_pages": 1
+      },
+      "direct": {
+        "reference": 598,
+        "predicted": 594,
+        "matched": 159,
+        "precision": 0.2677,
+        "recall": 0.2659,
+        "f1": 0.2668,
+        "pages": 1,
+        "xml_sha256": "d724bde9016d625dd8ee6cc8c91c6b2d7c7f7befc225c80a21c85082e39336dc",
+        "pdf_sha256": "665006478509fb5d73715327859a6d0b9a77f6187476d9e984664b27135cc380"
+      },
+      "fusion": {
+        "reference": 598,
+        "predicted": 597,
+        "matched": 154,
+        "precision": 0.258,
+        "recall": 0.2575,
+        "f1": 0.2577,
+        "pages": 1,
+        "xml_sha256": "6d9991e6226cf205800f9097cd7f429cd461051d095084b0b716445b05e79361",
+        "pdf_sha256": "b00be4568a26978780d36af2b97032be3913b70aa301df522e5ee4c2e7ea5e45"
+      }
+    },
+    {
+      "key": "bwv875",
+      "historical_eleven": true,
+      "wav_sha256": "b1a79b39f6e8b1b04daba9b19f6c4d15a99702a9bbaf309ebb8c2b46a2ae8b0a",
+      "detected_midi_sha256": "a9c4a95c2761bfd05fe7add48e902571c73d05a233aa4e60f11a399dd0764f7a",
+      "edition_sha256": "f38d1fdd5b0f1bb04f92a282be8b8a8e65bd4026461f26e214e653a4a3fc01c3",
+      "direct_score_text_sha256": "b59b750a5111ae94b0428a794d389dcb062b9b7bbe73f1b09b8c1345f1084896",
+      "render": {
+        "predicted_bars": 28,
+        "stamps": 492,
+        "direct_pages": 3,
+        "max_bar_shift_quarters": 0.0,
+        "clock_seconds": [
+          1.48,
+          117.82
+        ],
+        "matched_to_prediction": 772,
+        "transkun_notes": 802,
+        "rubato_heads": 784,
+        "fusion_pages": 2
+      },
+      "direct": {
+        "reference": 800,
+        "predicted": 784,
+        "matched": 769,
+        "precision": 0.9809,
+        "recall": 0.9613,
+        "f1": 0.971,
+        "pages": 3,
+        "xml_sha256": "b502f921d6986a0ee1f5805354b6c1aae2f4fe6352af92cc6540b71e9acf4551",
+        "pdf_sha256": "6db43c686c44550a899f9ab9266f9544d1744c41d13bc4f88165a75293500795"
+      },
+      "fusion": {
+        "reference": 800,
+        "predicted": 803,
+        "matched": 782,
+        "precision": 0.9738,
+        "recall": 0.9775,
+        "f1": 0.9757,
+        "pages": 2,
+        "xml_sha256": "bd4cfe3e314d591b00c361416ff0a1e62211ae9e1dcb60a3fa64bcc564d01fb0",
+        "pdf_sha256": "cc0d5020ae46d9ea64da859f0c5a01aba77ff330003f2ba81e19f0bdf38d9aa3"
+      }
+    },
+    {
+      "key": "beethoven17-2",
+      "historical_eleven": true,
+      "wav_sha256": "26d4c61d6bf3def9398365d1f968047bd52c2caf0f5cda0c1c6f20903376d241",
+      "detected_midi_sha256": "ac77d6649185f2b485fc2c13a3f076f6454e87e82f509b94d513c3bc318e14f8",
+      "edition_sha256": "4b68619c6fe12cbe27f30528a1b26e5a848ebc0dda6c1d096fc69cb6c95e0d78",
+      "direct_score_text_sha256": "73b0a7819b93bbe1eb2f0c33582387bbf80cf13564af113862feaafccec2010b",
+      "render": {
+        "predicted_bars": 107,
+        "stamps": 972,
+        "direct_pages": 5,
+        "max_bar_shift_quarters": 0.0,
+        "clock_seconds": [
+          1.88,
+          501.66
+        ],
+        "matched_to_prediction": 1561,
+        "transkun_notes": 1658,
+        "rubato_heads": 1601,
+        "fusion_pages": 6
+      },
+      "direct": {
+        "reference": 1599,
+        "predicted": 1601,
+        "matched": 74,
+        "precision": 0.0462,
+        "recall": 0.0463,
+        "f1": 0.0462,
+        "pages": 5,
+        "xml_sha256": "8cc106e3ffc40b0d12cfe33e130767e20566890665654b6afdb116dd3f74ed77",
+        "pdf_sha256": "9c30ee24eee4383aaed7ea4f90b927206cc4c0f91074d5f1e9f2edb9c916bba4"
+      },
+      "fusion": {
+        "reference": 1599,
+        "predicted": 1659,
+        "matched": 75,
+        "precision": 0.0452,
+        "recall": 0.0469,
+        "f1": 0.046,
+        "pages": 6,
+        "xml_sha256": "7d04b9c53c1b8a3b6ae3c87453b9a61d429e123719c142410b53f165f7c0d6fe",
+        "pdf_sha256": "e6cf7fa5c742079cd2badd43a8b86f27abd79dcdaa967fe9b33720a96d562dda"
+      }
+    },
+    {
+      "key": "mozart265",
+      "historical_eleven": true,
+      "wav_sha256": "4124a267f60fd57f10c8fea7a4da6995893b01c0c8713be1f446286544e12c37",
+      "detected_midi_sha256": "47433b54fa8ec775eba6c0c50780ed652bc37eeabb15ce31b9efb6f78cee4ac7",
+      "edition_sha256": "caa7a05e7c6127d329e596b1a0bca51b2d56a9729a719897c2466f64c832c608",
+      "direct_score_text_sha256": "0451d37736be7cd81022ddff4483526d71465ea2de89408b91a0cb26c780d55b",
+      "render": {
+        "predicted_bars": 356,
+        "stamps": 2667,
+        "direct_pages": 11,
+        "max_bar_shift_quarters": 0.0,
+        "clock_seconds": [
+          1.03,
+          477.08
+        ],
+        "matched_to_prediction": 3939,
+        "transkun_notes": 4172,
+        "rubato_heads": 3955,
+        "fusion_pages": 12
+      },
+      "direct": {
+        "reference": 3174,
+        "predicted": 3955,
+        "matched": 153,
+        "precision": 0.0387,
+        "recall": 0.0482,
+        "f1": 0.0429,
+        "pages": 11,
+        "xml_sha256": "e6ce3f8c3e176845eba0c40d501154e532380fde7afb20b2bca489d1332ce06a",
+        "pdf_sha256": "090343774a5ccffdc28ecd267717cd42f3a7ed295dfa0537230f76497e4d692e"
+      },
+      "fusion": {
+        "reference": 3174,
+        "predicted": 4172,
+        "matched": 158,
+        "precision": 0.0379,
+        "recall": 0.0498,
+        "f1": 0.043,
+        "pages": 12,
+        "xml_sha256": "d0d442e069cd6374e97f29b814d1f8e82665aff9a1982909a98013b72f970835",
+        "pdf_sha256": "086b67839433657aa536f767f9dec9d6fdd645b98f7cfee5068914d812273862"
+      }
+    },
+    {
+      "key": "polonaise26-1",
+      "historical_eleven": true,
+      "wav_sha256": "ef3f57c97d7edc1ee9a73e89f1d1bdc767c3cec79a3fe2d2e0a64b2aa5650b6c",
+      "detected_midi_sha256": "fd9a05d4bac042f0c2bb1402057edf9c40361780653634efcb7939089332e504",
+      "edition_sha256": "115d17475b6b074cf3389ca4921185df84836aaf4cff9dd8dbaf3703536b416d",
+      "direct_score_text_sha256": "8cee58773b8c46dee6c3cc985ba6c434d78044e1b69468241ffa2cc450c90414",
+      "render": {
+        "predicted_bars": 219,
+        "stamps": 1393,
+        "direct_pages": 8,
+        "max_bar_shift_quarters": 0.3000000000000682,
+        "clock_seconds": [
+          0.83,
+          461.19
+        ],
+        "matched_to_prediction": 3164,
+        "transkun_notes": 3543,
+        "rubato_heads": 3255,
+        "fusion_pages": 11
+      },
+      "direct": {
+        "reference": 1910,
+        "predicted": 3255,
+        "matched": 144,
+        "precision": 0.0442,
+        "recall": 0.0754,
+        "f1": 0.0558,
+        "pages": 8,
+        "xml_sha256": "8b2ae091d4a08c4223273d81ee918d93923ddd7274a675ba93b7dad1c8c01416",
+        "pdf_sha256": "e39aad0d6feb5ca8ee61267cb1889cbc58e989f8a5849ce2c6a8a879b4aa73a8"
+      },
+      "fusion": {
+        "reference": 1910,
+        "predicted": 3543,
+        "matched": 149,
+        "precision": 0.0421,
+        "recall": 0.078,
+        "f1": 0.0546,
+        "pages": 11,
+        "xml_sha256": "f577221f103f339e6cad1587cefc105112422f297ef8478fdc423a43bac732b5",
+        "pdf_sha256": "dd42589b4343a6d57befed43c31e10b0adbb164ef0a8a027733496af0ae6aadf"
+      }
+    },
+    {
+      "key": "haydn52",
+      "historical_eleven": true,
+      "wav_sha256": "9582374c41bfbb81e282e717767f682f9257eb8eccca48383b722a60f72e21ca",
+      "detected_midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+      "edition_sha256": "7596b0b004e63952659a5bb844ac5fa7a680949e078b078ddb324aea31175ca4",
+      "direct_score_text_sha256": "3280b6eff49eeaddd149add850e554c94bfe9ab5469efeba65d3d84924e3b9b0",
+      "render": {
+        "predicted_bars": 242,
+        "stamps": 2765,
+        "direct_pages": 12,
+        "max_bar_shift_quarters": 0.0,
+        "clock_seconds": [
+          0.84,
+          483.66
+        ],
+        "matched_to_prediction": 4323,
+        "transkun_notes": 4501,
+        "rubato_heads": 4375,
+        "fusion_pages": 14
+      },
+      "direct": {
+        "reference": 3311,
+        "predicted": 4375,
+        "matched": 29,
+        "precision": 0.0066,
+        "recall": 0.0088,
+        "f1": 0.0075,
+        "pages": 12,
+        "xml_sha256": "aeb63b4022341930e61aeba75398ce579466bab2225c630aae63ad00c3178b2f",
+        "pdf_sha256": "83f5296b4d3f5dfecf922d4d95429ef1c52dd8834fed92d3ab9a2f34c756d362"
+      },
+      "fusion": {
+        "reference": 3311,
+        "predicted": 4501,
+        "matched": 31,
+        "precision": 0.0069,
+        "recall": 0.0094,
+        "f1": 0.0079,
+        "pages": 14,
+        "xml_sha256": "c4700c6ca909dd0a87a5303a6de39000ed7a0cbec6fae966e7397afc3bec0108",
+        "pdf_sha256": "e4533c8d9a2aba78024f2ac11a93b86dda272cfa4c6b18d7ea38430e7a055b07"
+      }
+    },
+    {
+      "key": "bwv888",
+      "historical_eleven": true,
+      "wav_sha256": "17d6f1eea2d8044d2402a0a1467e1e529f98c0ca06f422317e5651ce9b85c4af",
+      "detected_midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+      "edition_sha256": "ac847c98ee384ebe5bcbb7eec94248d390c2086f0c7ee27680ec5b32c26b28be",
+      "direct_score_text_sha256": "b4a2bc8259da1fcaa5071e0694553dfdb9a3df72ecc475dcf46eba19611992b1",
+      "render": {
+        "predicted_bars": 30,
+        "stamps": 452,
+        "direct_pages": 2,
+        "max_bar_shift_quarters": 0.0,
+        "clock_seconds": [
+          1.7,
+          74.48
+        ],
+        "matched_to_prediction": 745,
+        "transkun_notes": 757,
+        "rubato_heads": 747,
+        "fusion_pages": 2
+      },
+      "direct": {
+        "reference": 753,
+        "predicted": 747,
+        "matched": 745,
+        "precision": 0.9973,
+        "recall": 0.9894,
+        "f1": 0.9933,
+        "pages": 2,
+        "xml_sha256": "30e56cb961be3df7efc4987a9cd7e89bc556e33eed7f6c7431a3be12a82eeb53",
+        "pdf_sha256": "4149624455ca127cac1aa628d03b912e5068da9596f2b2b56b491f0a03d95bd5"
+      },
+      "fusion": {
+        "reference": 753,
+        "predicted": 757,
+        "matched": 748,
+        "precision": 0.9881,
+        "recall": 0.9934,
+        "f1": 0.9907,
+        "pages": 2,
+        "xml_sha256": "57fc3aaa7895bc15951b60c5781ddba810e95098535a17e79abe0b37a90c6af3",
+        "pdf_sha256": "09a50b34726dfd9646a5eb9ba06199f8b06aaff3d4b1adfe7710b18205020be8"
+      }
+    },
+    {
+      "key": "jeux",
+      "historical_eleven": true,
+      "wav_sha256": "80c389f13d050397b733fd6154c4a27e88a749c38f26087bce13b41642f20182",
+      "detected_midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+      "edition_sha256": "e8f09cb4154df1d54e4a7bfca999539f59a020801156aad19f8837987b8e3187",
+      "direct_score_text_sha256": "f290f5a433a862c7156e5416051d833eee7fee946ed593c188b6aa8e98ebe705",
+      "render": {
+        "predicted_bars": 196,
+        "stamps": 2298,
+        "direct_pages": 11,
+        "max_bar_shift_quarters": 0.0,
+        "clock_seconds": [
+          1.08,
+          311.67
+        ],
+        "matched_to_prediction": 3157,
+        "transkun_notes": 3919,
+        "rubato_heads": 3500,
+        "fusion_pages": 17
+      },
+      "direct": {
+        "reference": 4308,
+        "predicted": 3500,
+        "matched": 175,
+        "precision": 0.05,
+        "recall": 0.0406,
+        "f1": 0.0448,
+        "pages": 11,
+        "xml_sha256": "e25af4c905d16a14f99336acfbe1c1bf8c3e7e8a4bdad0e5a58fcf6da4e42446",
+        "pdf_sha256": "bbae8c1d7d17b6ca0be3563fc02a3823da4305c3f8ab7aa686a3cd8fd7104a8a"
+      },
+      "fusion": {
+        "reference": 4308,
+        "predicted": 3925,
+        "matched": 181,
+        "precision": 0.0461,
+        "recall": 0.042,
+        "f1": 0.044,
+        "pages": 17,
+        "xml_sha256": "09045fed2d841b40aa6a590dc87c2bcc9dd86108a62e0bb925c5f176122bc065",
+        "pdf_sha256": "67300bebf39af248c70fc0b218c86b97f6d5965fa237d772e76661ca7a9f1cb8"
+      }
+    },
+    {
+      "key": "nocturne48-1",
+      "historical_eleven": true,
+      "wav_sha256": "85ff1b3beeb66d811462747967ef179b453debc75d7c7731ba6b6fc56fadb394",
+      "detected_midi_sha256": "e2bbfa2996a8c6303fb71256456631307357fd47aa1455518e5fb3a01a57bd5b",
+      "edition_sha256": "5b841c6060c8ae097f12dfa1d7ef8a3107741da4d8be2157b1b285ee8d54cdb1",
+      "direct_score_text_sha256": "4ca6ac9ed54abf33d0f61a5d57359ab58f8178d7fecc3ac42f4b670a1d3d5880",
+      "render": {
+        "predicted_bars": 146,
+        "stamps": 843,
+        "direct_pages": 6,
+        "max_bar_shift_quarters": 0.0,
+        "clock_seconds": [
+          0.75,
+          425.38
+        ],
+        "matched_to_prediction": 2474,
+        "transkun_notes": 2709,
+        "rubato_heads": 2772,
+        "fusion_pages": 7
+      },
+      "direct": {
+        "reference": 3124,
+        "predicted": 2772,
+        "matched": 108,
+        "precision": 0.039,
+        "recall": 0.0346,
+        "f1": 0.0366,
+        "pages": 6,
+        "xml_sha256": "81734755cdca90d1c6110f1f0f0e9424aecc2f2b9bfabdad23b12e66b421f5e3",
+        "pdf_sha256": "aab2103b9cb9355f40eeef35dc8fa209aa09117da266d443fb73f12de5d20388"
+      },
+      "fusion": {
+        "reference": 3124,
+        "predicted": 2710,
+        "matched": 112,
+        "precision": 0.0413,
+        "recall": 0.0359,
+        "f1": 0.0384,
+        "pages": 7,
+        "xml_sha256": "49458adcb9f058f7236e2efaff7242317d33af4ab223073333027505cc8c69be",
+        "pdf_sha256": "271513ed8c042e790f771cc8bb774fe6a57237712737d157850f59e8226756bd"
+      }
+    },
+    {
+      "key": "brahms10-1",
+      "historical_eleven": true,
+      "wav_sha256": "2512bc5edbb66525889636fa85da0c948344d34e484467d31c101959e9b724a0",
+      "detected_midi_sha256": "5f5790312e1b6cca4753a9821e09e0b25b2d684b270a59588ea388bfeb6c8a36",
+      "edition_sha256": "d354d1e49fca0ce88672263c7b6fadf3c311e50539fbd3b7cbcd2da24aa75640",
+      "direct_score_text_sha256": "5980dfeda7477524ec6f94035e4edb0e2e7f18c9feb74c7889fb74069c7dc3df",
+      "render": {
+        "predicted_bars": 116,
+        "stamps": 490,
+        "direct_pages": 4,
+        "max_bar_shift_quarters": 0.0,
+        "clock_seconds": [
+          2.17,
+          300.88
+        ],
+        "matched_to_prediction": 1564,
+        "transkun_notes": 1617,
+        "rubato_heads": 1629,
+        "fusion_pages": 4
+      },
+      "direct": {
+        "reference": 1599,
+        "predicted": 1629,
+        "matched": 101,
+        "precision": 0.062,
+        "recall": 0.0632,
+        "f1": 0.0626,
+        "pages": 4,
+        "xml_sha256": "30182efdc88dac5495237d58f8fd37f77680953216db195a547ef94843215c5c",
+        "pdf_sha256": "64c70e872b9a80d9b7b8fc5ca0a9a9060c0071034984df6824cbf4663adb8481"
+      },
+      "fusion": {
+        "reference": 1599,
+        "predicted": 1618,
+        "matched": 97,
+        "precision": 0.06,
+        "recall": 0.0607,
+        "f1": 0.0603,
+        "pages": 4,
+        "xml_sha256": "6caf8db9b17440845bda198e67f29f09f8e751bc7b43516a5a062969ca63d03a",
+        "pdf_sha256": "cf8433948db481b4464e78bf1b9027f535738c1eeb4a9796da2f3d1f69d33ecf"
+      }
+    },
+    {
+      "key": "etude10-4",
+      "historical_eleven": false,
+      "wav_sha256": "d721f66f9a7523153b7da1c71a63b2375ef77e9ece4621c9522f9c3d6520b846",
+      "detected_midi_sha256": "6b9d74ec7740aa023e667928c5474d564bad358c5de3050b52f7edd0794b2d06",
+      "edition_sha256": "d3ddbe6211ba4a21cafeedd5752f6c7bd703a81728e2816d9ae4b741b5a2a574",
+      "direct_score_text_sha256": "506da6248f6501577a3294721ddb429602ff9d75b3fc8c2ad72a9d9f93ad2aca",
+      "render": {
+        "predicted_bars": 83,
+        "stamps": 1255,
+        "direct_pages": 5,
+        "max_bar_shift_quarters": 0.0,
+        "clock_seconds": [
+          0.27,
+          129.87
+        ],
+        "matched_to_prediction": 2128,
+        "transkun_notes": 2177,
+        "rubato_heads": 2178,
+        "fusion_pages": 6
+      },
+      "direct": {
+        "reference": 2242,
+        "predicted": 2178,
+        "matched": 821,
+        "precision": 0.377,
+        "recall": 0.3662,
+        "f1": 0.3715,
+        "pages": 5,
+        "xml_sha256": "a0333e68456467c9d29fa9b457b461a74d59252272231e87827819cec33aa282",
+        "pdf_sha256": "13ee96461b0c5a153d7e795df0515c6343db6245d2c33b986332dbb2a955243e"
+      },
+      "fusion": {
+        "reference": 2242,
+        "predicted": 2177,
+        "matched": 819,
+        "precision": 0.3762,
+        "recall": 0.3653,
+        "f1": 0.3707,
+        "pages": 6,
+        "xml_sha256": "e62e790cbc7cd77878809dac37797167afc9a029c0677ccee09144fa8d0fe8c1",
+        "pdf_sha256": "8065ff47a7cf6d86286b14ed3f6badfda5d793fab305e1e916f7efc96dd99299"
+      },
+      "waveform_score_alignment": {
+        "pages": 6,
+        "matched_to_guide": 2144,
+        "attacks": 2177,
+        "score_heads": 2239,
+        "tuning_cents": 10,
+        "anchors": 6263,
+        "written": {
+          "reference": 2242,
+          "predicted": 2208,
+          "matched": 2157,
+          "precision": 0.9769,
+          "recall": 0.9621,
+          "f1": 0.9694,
+          "pages": 6
+        },
+        "xml_sha256": "4098811a47211111ca1a12f02747c3a6c0a84608a477c86d99e06d3fac0df825",
+        "pdf_sha256": "55c6810bd8da06933cc9d58eaf675672198c5fe5718ee0b67ed385181ecfd7f6"
+      }
+    },
+    {
+      "key": "chamayou",
+      "historical_eleven": false,
+      "wav_sha256": "1d887720731ae06513ef3f9fdd469473d10256abdbda88c61ad46f118c12c673",
+      "detected_midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df",
+      "edition_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "direct_score_text_sha256": "4d989ce8bcee8bce280e3c9388c2a2f323293e28d9c357f25640d6601eda1094",
+      "render": {
+        "predicted_bars": 189,
+        "stamps": 2793,
+        "direct_pages": 14,
+        "max_bar_shift_quarters": 0.0,
+        "clock_seconds": [
+          1.02,
+          380.66
+        ],
+        "matched_to_prediction": 4001,
+        "transkun_notes": 4592,
+        "rubato_heads": 4513,
+        "fusion_pages": 18
+      },
+      "direct": {
+        "reference": 5099,
+        "predicted": 4513,
+        "matched": 227,
+        "precision": 0.0503,
+        "recall": 0.0445,
+        "f1": 0.0472,
+        "pages": 14,
+        "xml_sha256": "18f6da4be797f85adbc1ec994d99067b9d489b1ed84fc7164bfd755333313637",
+        "pdf_sha256": "9c22c65151da24b2f2dd11064d8a12dc12748005d46f5a62b8809bf71f9a80b7"
+      },
+      "fusion": {
+        "reference": 5099,
+        "predicted": 4610,
+        "matched": 215,
+        "precision": 0.0466,
+        "recall": 0.0422,
+        "f1": 0.0443,
+        "pages": 18,
+        "xml_sha256": "931f77f9ff5dcda03d23adc8a04ca56886bcd4d9b38ef0cb8b4474f78e485feb",
+        "pdf_sha256": "eee6f3d4a8d5542215c18435512a2817bf3355b8d30445da17e602bfd10df7b7"
+      },
+      "waveform_score_alignment": {
+        "pages": 16,
+        "matched_to_guide": 4338,
+        "attacks": 4592,
+        "score_heads": 4955,
+        "tuning_cents": 11,
+        "anchors": 17053,
+        "written": {
+          "reference": 5099,
+          "predicted": 4610,
+          "matched": 1067,
+          "precision": 0.2315,
+          "recall": 0.2093,
+          "f1": 0.2198,
+          "pages": 16
+        },
+        "xml_sha256": "ec1138440e8ac0b00d4c8a950cd30c311be6cffa24ee03677669b25c202d05c8",
+        "pdf_sha256": "fa107d6556b1454f8144706f7c9b0609dec2d5913015cb1271bc1c16a6b9369e"
+      }
+    }
+  ],
+  "historical_eleven": {
+    "direct": {
+      "macro_f1": 0.23480397388192617,
+      "micro_f1": 0.10644758735440932,
+      "above_99": 1,
+      "predicted": 24979,
+      "reference": 23101,
+      "matched": 2559
+    },
+    "fusion": {
+      "macro_f1": 0.23417145540980877,
+      "micro_f1": 0.1054750238884258,
+      "above_99": 1,
+      "predicted": 26086,
+      "reference": 23101,
+      "matched": 2594
+    }
+  },
+  "ondine_two_edition_upper_bound": {
+    "edition_heads": [
+      5099,
+      4955
+    ],
+    "possible_shared_heads": 3229,
+    "mean_f1_upper_bound": 0.8482531414293923
+  }
+}

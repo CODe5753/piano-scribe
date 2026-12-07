@@ -1,0 +1,655 @@
+{
+  "commit": "76674ac",
+  "sources": {
+    "development_audio": "https://www.youtube.com/watch?v=h95vM_zxe2M",
+    "acoustic_midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df",
+    "asap_commit": "afc815c75c42e83a79c03feb6da8a35e77d4c6b8",
+    "asap_musicxml_sha256": "b5d4c208aa1824dceeea9e223d36a27a7dac347c1eeef338d31c9fe13b3fe143",
+    "independent_pdmx_5251622_first_movement_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71"
+  },
+  "metric": {
+    "matching": "one-to-one pitch and written onset after first note",
+    "tolerance_quarters": 0.0625,
+    "includes_graces": false
+  },
+  "chamayou_trials": {
+    "v033": {
+      "independent": {
+        "reference": 5099,
+        "predicted": 4592,
+        "matched": 232
+      },
+      "measures": 314,
+      "pages": 14
+    },
+    "single_gate_bypass": {
+      "independent": {
+        "reference": 5099,
+        "predicted": 4614,
+        "matched": 1769,
+        "precision": 0.3834,
+        "recall": 0.3469,
+        "f1": 0.3643
+      },
+      "own_edition": {
+        "reference": 4955,
+        "predicted": 4614,
+        "matched": 4470,
+        "precision": 0.9688,
+        "recall": 0.9021,
+        "f1": 0.9343
+      }
+    },
+    "vanilla_parangonar_dualdtw": {
+      "package": "parangonar==3.4.0",
+      "measured_alignment_seconds": 12.08,
+      "matches": 4381,
+      "ornaments": 49,
+      "independent": {
+        "reference": 5099,
+        "predicted": 4617,
+        "matched": 1755,
+        "precision": 0.3801,
+        "recall": 0.3442,
+        "f1": 0.3613
+      },
+      "own_edition": {
+        "reference": 4955,
+        "predicted": 4617,
+        "matched": 4457,
+        "precision": 0.9653,
+        "recall": 0.8995,
+        "f1": 0.9313
+      }
+    },
+    "default_catalogue": {
+      "independent": {
+        "reference": 5099,
+        "predicted": 4614,
+        "matched": 1769,
+        "precision": 0.3834,
+        "recall": 0.3469,
+        "f1": 0.3643
+      },
+      "own_edition": {
+        "reference": 4955,
+        "predicted": 4614,
+        "matched": 4463,
+        "precision": 0.9673,
+        "recall": 0.9007,
+        "f1": 0.9328
+      },
+      "input_attacks": 4592,
+      "matched_attacks": 4369,
+      "shared_key_heads": 69,
+      "grace_attacks": 47,
+      "measures": 95,
+      "pdf_pages": 16,
+      "output_xml_sha256": "9f70d45c58261124e540cb780c422a1fd619d91b3068d7b7e69a5dbad34b4b0c",
+      "output_pdf_sha256": "024ae8a5e2c8a50161032e246710870fa5064c1512c76b49869bb5d87817b315",
+      "passages": [
+        {
+          "start": 183.0,
+          "stop": 187.75,
+          "first_measure": 58,
+          "last_measure": 59,
+          "first_second": 204.39453124999983,
+          "last_second": 209.48229166666647,
+          "corroborated": 36,
+          "inferred": 43
+        }
+      ],
+      "changed_vs_single_gate_bypass": {
+        "only_in_uniform_window_edition": 19,
+        "only_in_local_edition": 19,
+        "range_q": [
+          183.0625,
+          186.75
+        ]
+      }
+    }
+  },
+  "actual_sensor_performances": [
+    {
+      "piece": "Liszt/Annees_de_pelerinage_2/1_Gondoliera",
+      "midi": "LeungM08M.mid",
+      "attacks": 2732,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Annees_de_pelerinage_2/1_Gondoliera",
+      "midi": "LeungM12M.mid",
+      "attacks": 2794,
+      "strict": false,
+      "relaxed_60": true,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Hungarian_Rhapsodies/6",
+      "midi": "KaiRuiR04.mid",
+      "attacks": 5247,
+      "strict": true,
+      "relaxed_60": true,
+      "local": true,
+      "matched": 4967,
+      "ornaments": 62,
+      "passages": [],
+      "annotated_downbeats": null
+    },
+    {
+      "piece": "Liszt/Hungarian_Rhapsodies/6",
+      "midi": "LiA09M.mid",
+      "attacks": 5337,
+      "strict": false,
+      "relaxed_60": true,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Hungarian_Rhapsodies/6",
+      "midi": "Ye04.mid",
+      "attacks": 4965,
+      "strict": true,
+      "relaxed_60": true,
+      "local": true,
+      "matched": 4555,
+      "ornaments": 34,
+      "passages": [],
+      "annotated_downbeats": null
+    },
+    {
+      "piece": "Liszt/Transcendental_Etudes/4",
+      "midi": "Cai03.mid",
+      "attacks": 7092,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Transcendental_Etudes/4",
+      "midi": "ChenC02.mid",
+      "attacks": 7313,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Transcendental_Etudes/4",
+      "midi": "Falzone02.mid",
+      "attacks": 7311,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Transcendental_Etudes/4",
+      "midi": "GuoE03M.mid",
+      "attacks": 7307,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Transcendental_Etudes/4",
+      "midi": "Huang15M.mid",
+      "attacks": 7158,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Transcendental_Etudes/4",
+      "midi": "LUO02.mid",
+      "attacks": 6704,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Transcendental_Etudes/4",
+      "midi": "LeeE04M.mid",
+      "attacks": 6933,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Transcendental_Etudes/4",
+      "midi": "LiuC04M.mid",
+      "attacks": 6604,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Transcendental_Etudes/4",
+      "midi": "Schmitt02.mid",
+      "attacks": 7509,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Transcendental_Etudes/4",
+      "midi": "Schneider03.mid",
+      "attacks": 7699,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Liszt/Transcendental_Etudes/4",
+      "midi": "Travinskyy03.mid",
+      "attacks": 7164,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Gaspard_de_la_Nuit/1_Ondine",
+      "midi": "Albright01.mid",
+      "attacks": 4422,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Gaspard_de_la_Nuit/1_Ondine",
+      "midi": "GarritsonL05.mid",
+      "attacks": 4323,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Gaspard_de_la_Nuit/1_Ondine",
+      "midi": "KharselM09.mid",
+      "attacks": 4716,
+      "strict": true,
+      "relaxed_60": true,
+      "local": true,
+      "matched": 4448,
+      "ornaments": 57,
+      "passages": [],
+      "annotated_downbeats": {
+        "paired": 93,
+        "annotated": 94,
+        "within_100ms": 81,
+        "median_abs_seconds": 0.0
+      }
+    },
+    {
+      "piece": "Ravel/Gaspard_de_la_Nuit/1_Ondine",
+      "midi": "KotysV11.mid",
+      "attacks": 4514,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Gaspard_de_la_Nuit/1_Ondine",
+      "midi": "Ladid03.mid",
+      "attacks": 4573,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Gaspard_de_la_Nuit/1_Ondine",
+      "midi": "LiYZ08.mid",
+      "attacks": 4637,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Gaspard_de_la_Nuit/1_Ondine",
+      "midi": "WangY09.mid",
+      "attacks": 4464,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/3_Une_Barque",
+      "midi": "DupreeF20.mid",
+      "attacks": 5116,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/3_Une_Barque",
+      "midi": "KimHJ08.mid",
+      "attacks": 4831,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/3_Une_Barque",
+      "midi": "ShevchenkoO07.mid",
+      "attacks": 4644,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/4_Alborada_del_gracioso",
+      "midi": "CHOE02.mid",
+      "attacks": 4211,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/4_Alborada_del_gracioso",
+      "midi": "Chan02.mid",
+      "attacks": 4125,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/4_Alborada_del_gracioso",
+      "midi": "DupreeF21.mid",
+      "attacks": 4361,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/4_Alborada_del_gracioso",
+      "midi": "HUAN_J07.mid",
+      "attacks": 4282,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/4_Alborada_del_gracioso",
+      "midi": "KimHJ09.mid",
+      "attacks": 4099,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/4_Alborada_del_gracioso",
+      "midi": "LeeN11.mid",
+      "attacks": 3865,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/4_Alborada_del_gracioso",
+      "midi": "Shamray04.mid",
+      "attacks": 4266,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/4_Alborada_del_gracioso",
+      "midi": "Shamray08.mid",
+      "attacks": 4239,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/4_Alborada_del_gracioso",
+      "midi": "ShevchenkoO08.mid",
+      "attacks": 4069,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Ravel/Miroirs/4_Alborada_del_gracioso",
+      "midi": "Zhdanov09.mid",
+      "attacks": 4196,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Scriabin/Sonatas/5",
+      "midi": "ChernovA06M.mid",
+      "attacks": 7656,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Scriabin/Sonatas/5",
+      "midi": "FALIKS06.mid",
+      "attacks": 7573,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Scriabin/Sonatas/5",
+      "midi": "FaB05M.mid",
+      "attacks": 7629,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Scriabin/Sonatas/5",
+      "midi": "GarritsonL06M.mid",
+      "attacks": 8071,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Scriabin/Sonatas/5",
+      "midi": "Ko07M.mid",
+      "attacks": 7891,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Scriabin/Sonatas/5",
+      "midi": "Na03.mid",
+      "attacks": 8088,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Scriabin/Sonatas/5",
+      "midi": "Na07M.mid",
+      "attacks": 7910,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Scriabin/Sonatas/5",
+      "midi": "TET02.mid",
+      "attacks": 7892,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Scriabin/Sonatas/5",
+      "midi": "Yeletskiy02.mid",
+      "attacks": 7631,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "piece": "Scriabin/Sonatas/5",
+      "midi": "Yeletskiy07M.mid",
+      "attacks": 7548,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    }
+  ],
+  "edits_of_kharsel_sensor_with_known_structure": [
+    {
+      "edit": "unedited",
+      "condition": "matching",
+      "attacks": 4716,
+      "strict": true,
+      "relaxed_60": true,
+      "local": true
+    },
+    {
+      "edit": "different composition",
+      "condition": "wrong",
+      "attacks": 4965,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "edit": "starts after eighth beat",
+      "condition": "cut",
+      "attacks": 4575,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "edit": "omits final eight beats",
+      "condition": "cut",
+      "attacks": 4594,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "edit": "excise 81–84",
+      "condition": "cut",
+      "attacks": 4648,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "edit": "repeat 81–84",
+      "condition": "repeat",
+      "attacks": 4784,
+      "strict": false,
+      "relaxed_60": true,
+      "local": false
+    },
+    {
+      "edit": "foreign passage 81–84",
+      "condition": "splice",
+      "attacks": 4745,
+      "strict": false,
+      "relaxed_60": true,
+      "local": false
+    },
+    {
+      "edit": "upper register variant 81–84",
+      "condition": "same continuing pulse",
+      "attacks": 4716,
+      "strict": false,
+      "relaxed_60": true,
+      "local": true
+    },
+    {
+      "edit": "excise 160–163",
+      "condition": "cut",
+      "attacks": 4658,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "edit": "repeat 160–163",
+      "condition": "repeat",
+      "attacks": 4774,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "edit": "foreign passage 160–163",
+      "condition": "splice",
+      "attacks": 4675,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "edit": "upper register variant 160–163",
+      "condition": "same continuing pulse",
+      "attacks": 4716,
+      "strict": true,
+      "relaxed_60": true,
+      "local": true
+    },
+    {
+      "edit": "excise 239–242",
+      "condition": "cut",
+      "attacks": 4627,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "edit": "repeat 239–242",
+      "condition": "repeat",
+      "attacks": 4805,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "edit": "foreign passage 239–242",
+      "condition": "splice",
+      "attacks": 4713,
+      "strict": false,
+      "relaxed_60": false,
+      "local": false
+    },
+    {
+      "edit": "upper register variant 239–242",
+      "condition": "same continuing pulse",
+      "attacks": 4716,
+      "strict": false,
+      "relaxed_60": true,
+      "local": true
+    }
+  ],
+  "additional_60_percent_control_normal_scores": {
+    "cases": [
+      {
+        "midi": "LiA09M.mid",
+        "measures": 257,
+        "matched": 4915,
+        "ornaments": 47,
+        "rendered": true
+      },
+      {
+        "midi": "LeungM12M.mid",
+        "measures": 125,
+        "matched": 2584,
+        "ornaments": 49,
+        "rendered": true
+      }
+    ],
+    "LiA09M_against_independent_noctave": {
+      "reference": 4659,
+      "predicted": 5337,
+      "matched": 813,
+      "precision": 0.1523,
+      "recall": 0.1745,
+      "f1": 0.1627
+    }
+  }
+}
