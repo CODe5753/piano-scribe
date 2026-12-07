@@ -2,7 +2,7 @@
 
 [![버전 0.6.0](https://img.shields.io/badge/version-0.6.0-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
 
-[English](README.md) · **한국어** · [简体中文](README.zh-CN.md) · [변경 이력](CHANGELOG.md) · [기여 안내](CONTRIBUTING.md)
+[English](README.md) · **한국어** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [변경 이력](CHANGELOG.md) · [기여 안내](CONTRIBUTING.md)
 
 피아노 독주를 **인쇄용 양손 악보(A4 PDF)**로 옮겨 주는 프로그램입니다. YouTube 링크나 컴퓨터에 저장한 음원·영상·연주 MIDI를 입력하세요. 같은 폴더에 편집용 MusicXML과 타건 시점·세기, 페달 움직임을 담은 MIDI도 저장합니다.
 

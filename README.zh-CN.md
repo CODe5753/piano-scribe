@@ -2,7 +2,7 @@
 
 [![Version 0.6.0](https://img.shields.io/badge/version-0.6.0-326B59)](pyproject.toml) [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](.python-version) [![PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-326B59)](LICENSE)
 
-[English](README.md) · [한국어](README.ko.md) · **简体中文** · [更新日志](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md)
+[English](README.md) · [한국어](README.ko.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [更新日志](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md)
 
 Piano Scribe 能把钢琴独奏转写成双行五线谱。输入 YouTube 链接或本地音频、视频、演奏 MIDI 文件，就能导出适合 A4 打印的 PDF、可编辑的 MusicXML，以及记录击键时刻、力度和踏板动作的演奏 MIDI。
 
