@@ -1,0 +1,561 @@
+{
+  "register_sha256": "e4e79089cd485342ecf85dbfe918c65ddcae2f3c0e3e7d45b6aeb79937676e86",
+  "recordings": [
+    {
+      "title": "Bertrand Chamayou - Ravel Ondine",
+      "source": "https://www.youtube.com/watch?v=h95vM_zxe2M",
+      "edition_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "score": {
+        "reference": 5099,
+        "predicted": 4614,
+        "matched": 1769,
+        "precision": 0.3834,
+        "recall": 0.3469,
+        "f1": 0.3643
+      },
+      "pages": 16,
+      "audio_seconds": 387.6933333333333,
+      "measures": 95,
+      "mode": "catalogue-assisted",
+      "version": "0.5.0",
+      "output": "outputs/accuracy-v05/youtube/Bertrand Chamayou - Ravel Ondine",
+      "catalogue_source": {
+        "collection": "ASAP",
+        "title": "Ravel/Gaspard de la Nuit/1 Ondine",
+        "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Ravel/Gaspard_de_la_Nuit/1_Ondine/xml_score.musicxml",
+        "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Ravel/Gaspard_de_la_Nuit/1_Ondine/xml_score.musicxml",
+        "sha256": "b5d4c208aa1824dceeea9e223d36a27a7dac347c1eeef338d31c9fe13b3fe143",
+        "license": "CC BY-NC-SA 4.0",
+        "credit": "ASAP v1.2 · F. Foscarin, A. McLeod, P. Rigaux, F. Jacquemard & M. Sakai"
+      },
+      "input_quality": {
+        "stream": {
+          "codec": "opus",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 48000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 19385,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 387.6735,
+          "cumulative_pts_minus_samples_seconds": 0.0005,
+          "cumulative_range_seconds": 0.0005,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0.0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 773,
+          "cancelling_windows": 0,
+          "coherent_windows": 0,
+          "mono_power_relative_to_louder_channel_db": -1.72
+        },
+        "levels": {
+          "decoded_samples": 17097276,
+          "pcm_sha256": "86fa3f8efb76867c398ed2b91ba049d938b8454c440cdcd856d69286ff1975a4",
+          "peak_dbfs": -2.29,
+          "rms_dbfs": -26.82,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": [],
+        "youtube_format": {
+          "id": "h95vM_zxe2M",
+          "format_id": "251",
+          "format_note": "medium",
+          "acodec": "opus",
+          "asr": 48000,
+          "audio_channels": 2,
+          "abr": 173.19,
+          "language": null,
+          "protocol": "https",
+          "duration": 388,
+          "retried_as_direct_file": false
+        }
+      },
+      "pdf_sha256": "f32929b03c1ef1f77664914f6aee9850bfe96d8d9de42a49711dc18ab07641c2",
+      "xml_sha256": "bac187896e9e65b0345be319cf8fe855b0ae187435c1914c64abf1dfd96bef9f",
+      "midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df"
+    },
+    {
+      "title": "Samson François - Ravel Ondine",
+      "source": "https://www.youtube.com/watch?v=NwMr_hVBQGQ",
+      "edition_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "score": {
+        "reference": 5099,
+        "predicted": 4568,
+        "matched": 1740,
+        "precision": 0.3809,
+        "recall": 0.3412,
+        "f1": 0.36
+      },
+      "pages": 16,
+      "audio_seconds": 440.2,
+      "measures": 95,
+      "mode": "catalogue-assisted",
+      "version": "0.5.0",
+      "output": "outputs/accuracy-v05/youtube/Samson François - Ravel Ondine",
+      "catalogue_source": {
+        "collection": "ASAP",
+        "title": "Ravel/Gaspard de la Nuit/1 Ondine",
+        "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Ravel/Gaspard_de_la_Nuit/1_Ondine/xml_score.musicxml",
+        "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Ravel/Gaspard_de_la_Nuit/1_Ondine/xml_score.musicxml",
+        "sha256": "b5d4c208aa1824dceeea9e223d36a27a7dac347c1eeef338d31c9fe13b3fe143",
+        "license": "CC BY-NC-SA 4.0",
+        "credit": "ASAP v1.2 · F. Foscarin, A. McLeod, P. Rigaux, F. Jacquemard & M. Sakai"
+      },
+      "input_quality": {
+        "stream": {
+          "codec": "opus",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 48000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 22011,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 440.1935,
+          "cumulative_pts_minus_samples_seconds": 0.0005,
+          "cumulative_range_seconds": 0.0005,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0.0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 874,
+          "cancelling_windows": 0,
+          "coherent_windows": 849,
+          "mono_power_relative_to_louder_channel_db": -0.17
+        },
+        "levels": {
+          "decoded_samples": 19412820,
+          "pcm_sha256": "c57a068af1bc32e4d21381293bc34b79d2fcea7a32c01421cf8a129deef038ab",
+          "peak_dbfs": -1.67,
+          "rms_dbfs": -24.14,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": [],
+        "youtube_format": {
+          "id": "NwMr_hVBQGQ",
+          "format_id": "251",
+          "format_note": "medium",
+          "acodec": "opus",
+          "asr": 48000,
+          "audio_channels": 2,
+          "abr": 147.874,
+          "language": null,
+          "protocol": "https",
+          "duration": 440,
+          "retried_as_direct_file": false
+        }
+      },
+      "pdf_sha256": "f0adbf744bcd1838e922c222d1e2d9a7fcb018d5c3ea3120d3799ee954d6d6e8",
+      "xml_sha256": "75a0a360f3b627e1dd376477f2cde19fe127eeb0f9a0ab49d71a5454090a71b9",
+      "midi_sha256": "ee658e93a76f046dafe3062e966a00455d2d67084b2954dbdbfe86d78c806295"
+    },
+    {
+      "title": "Martha Argerich - Ravel Ondine",
+      "source": "https://www.youtube.com/watch?v=LzYgGvq2I8Q",
+      "edition_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "score": {
+        "reference": 5099,
+        "predicted": 4455,
+        "matched": 1658,
+        "precision": 0.3722,
+        "recall": 0.3252,
+        "f1": 0.3471
+      },
+      "pages": 16,
+      "audio_seconds": 380.7733333333333,
+      "measures": 95,
+      "mode": "catalogue-assisted",
+      "version": "0.5.0",
+      "output": "outputs/accuracy-v05/youtube/Martha Argerich - Ravel Ondine",
+      "catalogue_source": {
+        "collection": "ASAP",
+        "title": "Ravel/Gaspard de la Nuit/1 Ondine",
+        "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Ravel/Gaspard_de_la_Nuit/1_Ondine/xml_score.musicxml",
+        "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Ravel/Gaspard_de_la_Nuit/1_Ondine/xml_score.musicxml",
+        "sha256": "b5d4c208aa1824dceeea9e223d36a27a7dac347c1eeef338d31c9fe13b3fe143",
+        "license": "CC BY-NC-SA 4.0",
+        "credit": "ASAP v1.2 · F. Foscarin, A. McLeod, P. Rigaux, F. Jacquemard & M. Sakai"
+      },
+      "input_quality": {
+        "stream": {
+          "codec": "opus",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 48000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 19039,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 380.7535,
+          "cumulative_pts_minus_samples_seconds": 0.0005,
+          "cumulative_range_seconds": 0.0005,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0.0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 743,
+          "cancelling_windows": 0,
+          "coherent_windows": 0,
+          "mono_power_relative_to_louder_channel_db": -1.31
+        },
+        "levels": {
+          "decoded_samples": 16792104,
+          "pcm_sha256": "18f57553c5a3bf531518cc196e1ddf4a0f99d125095c4be9081c4121d3683ff5",
+          "peak_dbfs": -1.68,
+          "rms_dbfs": -28.63,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": [],
+        "youtube_format": {
+          "id": "LzYgGvq2I8Q",
+          "format_id": "251",
+          "format_note": "medium",
+          "acodec": "opus",
+          "asr": 48000,
+          "audio_channels": 2,
+          "abr": 143.087,
+          "language": null,
+          "protocol": "https",
+          "duration": 381,
+          "retried_as_direct_file": false
+        }
+      },
+      "pdf_sha256": "7bc3212deca4a4eebdd2c19141a587a6c2e9830a557d3e2fe48afec828168ee8",
+      "xml_sha256": "65f1988b997d294ae44b827a1c01b98962246b60afac365e741e078596e15dd4",
+      "midi_sha256": "1ee44145a1594dddfa88ba62fde2b26254873b7d3a3847bcbc20fe72a3faabb7"
+    },
+    {
+      "title": "Bach - Goldberg Variation 1",
+      "source": "https://www.youtube.com/watch?v=8c8Bn0T4RFo",
+      "edition_sha256": "9750c1fee267637e2a0301441f7b3bf3e92d85063c347ba39603f1f272665ced",
+      "score": {
+        "reference": 1102,
+        "predicted": 1104,
+        "matched": 1099,
+        "precision": 0.9955,
+        "recall": 0.9973,
+        "f1": 0.9964
+      },
+      "pages": 3,
+      "audio_seconds": 111.01868480725624,
+      "measures": 64,
+      "mode": "catalogue-assisted",
+      "version": "0.5.0",
+      "output": "outputs/accuracy-v05/youtube/Bach - Goldberg Variation 1",
+      "catalogue_source": {
+        "collection": "Noctave",
+        "title": "Johann Sebastian Bach · Goldberg Variations, BWV 988 · Variation 1",
+        "page": "https://noctavepiano.com/en/sheet-music/bach-goldberg-variation-1/",
+        "url": "https://noctavepiano.com/partitions/bach-goldberg-variation-1/bach-goldberg-variation-1.mxl",
+        "sha256": "fda734ad516a755743ce8afb8a4e8b5500c56d6a220526ccfb393d577edf1123",
+        "license": "CC BY 4.0",
+        "credit": "Noctave edition, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribution: Noctave, d’après la saisie MuseScore d’OpenGoldberg (CC0) / jeu de données PDMX, CC BY 4.0. Composition: Johann Sebastian Bach (1685–1750), public domain. Source: Saisie MuseScore d'OpenGoldberg (n° 48072, jeu PDMX), relue sur la Bach-Gesellschaft (vol. 3, Carl Ferdinand Becker, 1853) https://musescore.com/user/9836/scores/48072. Made into this edition by Noctave (details: https://noctavepiano.com/partitions/bach-goldberg-variation-1/)."
+      },
+      "input_quality": {
+        "stream": {
+          "codec": "opus",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 48000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 5552,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 111.0135,
+          "cumulative_pts_minus_samples_seconds": 0.0005,
+          "cumulative_range_seconds": 0.0005,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0.0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 220,
+          "cancelling_windows": 0,
+          "coherent_windows": 60,
+          "mono_power_relative_to_louder_channel_db": -0.23
+        },
+        "levels": {
+          "decoded_samples": 4895924,
+          "pcm_sha256": "dfd4935533883e514ee7cbe0c223d56a6da56cb820e814aea225cb32e5f3d368",
+          "peak_dbfs": -0.21,
+          "rms_dbfs": -17.6,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": [],
+        "youtube_format": {
+          "id": "8c8Bn0T4RFo",
+          "format_id": "251",
+          "format_note": "medium",
+          "acodec": "opus",
+          "asr": 48000,
+          "audio_channels": 2,
+          "abr": 146.916,
+          "language": null,
+          "protocol": "https",
+          "duration": 111,
+          "retried_as_direct_file": false
+        }
+      },
+      "pdf_sha256": "5111d154263291f04c3ad7fccb54eceea7332508ae19d94c23b22ee0e7d261a5",
+      "xml_sha256": "b3686f6636e11e240fbcd6d3f0917e8d87c982d212ba5bc5b45fccf2a43ca5c4",
+      "midi_sha256": "3fa593110a911e15ccfe80719c87c61355248b3dbb08ca3f695af5ad56c55cc6",
+      "first_visit_practice": {
+        "score": {
+          "reference": 1102,
+          "predicted": 553,
+          "matched": 295,
+          "precision": 0.5335,
+          "recall": 0.2677,
+          "f1": 0.3565
+        },
+        "measures": 32,
+        "pages": 2,
+        "xml_sha256": "456ad80ccb10e703312c90bf4a616a1e8309eba20eeb5cd2ff332de83006e8d8",
+        "pdf_sha256": "0cd41f43c57a3795f2b3a8180098158a3357c05808b3412c66e82296fcd5bc72"
+      }
+    },
+    {
+      "title": "Chopin - Impromptu Op 29",
+      "source": "https://www.youtube.com/watch?v=I3NnueA2kWk",
+      "edition_sha256": "d44535e7a61267787233c804514c98eac1a9259e639a131c8f8a4319e740aba8",
+      "score": {
+        "reference": 2246,
+        "predicted": 2346,
+        "matched": 1810,
+        "precision": 0.7715,
+        "recall": 0.8059,
+        "f1": 0.7883
+      },
+      "pages": 8,
+      "audio_seconds": 254.02632653061224,
+      "measures": 127,
+      "mode": "catalogue-assisted",
+      "version": "0.5.0",
+      "output": "outputs/accuracy-v05/youtube/Chopin - Impromptu Op 29",
+      "catalogue_source": {
+        "collection": "Artform",
+        "title": "Impromptu No. 1 in A-flat major, Op. 29",
+        "page": "https://jamescarterpiano.com/notation/embed/?p=imslp-chopin-impromptu-1-op29&f=scores%2Fimslp%2Fchopin-impromptu-1-op29.mxl&t=Impromptu+No.+1+in+A-flat+major%2C+Op.+29",
+        "url": "https://jamescarterpiano.com/notation/scores/imslp/chopin-impromptu-1-op29.mxl",
+        "sha256": "064c0a8782ed5a78d544b042ac211cebe7dfcb0e81de19cb40cc9727aebf3a9b",
+        "license": "CC BY-SA 4.0",
+        "credit": "Edition: Edition by Knute Snortum, IMSLP · CC BY-SA 4.0 · imslp.org"
+      },
+      "input_quality": {
+        "stream": {
+          "codec": "opus",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 48000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 12702,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 254.0135,
+          "cumulative_pts_minus_samples_seconds": 0.0005,
+          "cumulative_range_seconds": 0.0005,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0.0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 501,
+          "cancelling_windows": 0,
+          "coherent_windows": 0,
+          "mono_power_relative_to_louder_channel_db": -1.06
+        },
+        "levels": {
+          "decoded_samples": 11202561,
+          "pcm_sha256": "7f50c36bf401ae7316ad797ae8ef39a706586b1df9baf0dd843031d420cbef35",
+          "peak_dbfs": -8.59,
+          "rms_dbfs": -27.62,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": [],
+        "youtube_format": {
+          "id": "I3NnueA2kWk",
+          "format_id": "251",
+          "format_note": "medium",
+          "acodec": "opus",
+          "asr": 48000,
+          "audio_channels": 2,
+          "abr": 153.981,
+          "language": null,
+          "protocol": "https",
+          "duration": 254,
+          "retried_as_direct_file": false
+        }
+      },
+      "pdf_sha256": "a43ceee992cee145455e5a87c680f35224c506032c000cf7ab6bfb4a11368884",
+      "xml_sha256": "bc38ce30870cc36b8fd4643ed218a65a2d8ea5fdefa781745711925d89a5a500",
+      "midi_sha256": "40f7569b8e39f911a9be8d494f405d69b70da54b3207b173a12e033f408377b3",
+      "playback_order": {
+        "reference": 2246,
+        "predicted": 2346,
+        "matched": 129,
+        "precision": 0.055,
+        "recall": 0.0574,
+        "f1": 0.0562
+      }
+    },
+    {
+      "title": "Bruce Liu - Chopin Etude Op. 10 No. 4",
+      "source": "https://www.youtube.com/watch?v=oOOFxDbq3RE",
+      "edition_sha256": "d3ddbe6211ba4a21cafeedd5752f6c7bd703a81728e2816d9ae4b741b5a2a574",
+      "score": {
+        "reference": 2242,
+        "predicted": 2154,
+        "matched": 2087,
+        "precision": 0.9689,
+        "recall": 0.9309,
+        "f1": 0.9495
+      },
+      "pages": 6,
+      "audio_seconds": 123.04256235827664,
+      "measures": 83,
+      "mode": "catalogue-assisted",
+      "version": "0.5.0",
+      "output": "outputs/accuracy-v05/youtube/Bruce Liu - Chopin Etude Op. 10 No. 4",
+      "catalogue_source": {
+        "collection": "ASAP",
+        "title": "Chopin/Etudes op 10/4",
+        "page": "https://github.com/fosfrancesco/asap-dataset/blob/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Chopin/Etudes_op_10/4/xml_score.musicxml",
+        "url": "https://raw.githubusercontent.com/fosfrancesco/asap-dataset/afc815c75c42e83a79c03feb6da8a35e77d4c6b8/Chopin/Etudes_op_10/4/xml_score.musicxml",
+        "sha256": "5e9416383318acabfa3086a9bc2f79756b31b1db797dfc23441a55b58de91504",
+        "license": "CC BY-NC-SA 4.0",
+        "credit": "ASAP v1.2 · F. Foscarin, A. McLeod, P. Rigaux, F. Jacquemard & M. Sakai"
+      },
+      "input_quality": {
+        "stream": {
+          "codec": "opus",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 48000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 6153,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 123.0335,
+          "cumulative_pts_minus_samples_seconds": 0.0005,
+          "cumulative_range_seconds": 0.0005,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0.0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 247,
+          "cancelling_windows": 0,
+          "coherent_windows": 0,
+          "mono_power_relative_to_louder_channel_db": -2.7
+        },
+        "levels": {
+          "decoded_samples": 5426177,
+          "pcm_sha256": "5e48d4e4ec5451c8ab653615599c168084ddbaa4ac8d10d4c0301fd6047175c8",
+          "peak_dbfs": -10.55,
+          "rms_dbfs": -28.42,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": [],
+        "youtube_format": {
+          "id": "oOOFxDbq3RE",
+          "format_id": "251",
+          "format_note": "medium",
+          "acodec": "opus",
+          "asr": 48000,
+          "audio_channels": 2,
+          "abr": 139.923,
+          "language": null,
+          "protocol": "https",
+          "duration": 123,
+          "retried_as_direct_file": false
+        }
+      },
+      "pdf_sha256": "f1ab8d96f3c040f6510f8dd8135e701bf92bd8028e48722960299e4f4de7a408",
+      "xml_sha256": "5564acd0aa9749566a857198108a8e57ad982fb3f8d319b8a0e49352341b0a9d",
+      "midi_sha256": "3e881e29ba39cad880d436138e094a34dcdbe23c25b7a09b36fc642a14fcc0dd",
+      "playback_order": {
+        "reference": 2242,
+        "predicted": 2154,
+        "matched": 2087,
+        "precision": 0.9689,
+        "recall": 0.9309,
+        "f1": 0.9495
+      }
+    }
+  ],
+  "historical_results_sha256": "d0ad857d5abcfae9a7d1658e8db83eaf02e8430331007ea8cab63e164e6f365b",
+  "macro_f1": 0.6342536723627866,
+  "pooled": {
+    "reference": 20887,
+    "predicted": 19241,
+    "matched": 10163,
+    "precision": 0.5282,
+    "recall": 0.4866,
+    "f1": 0.5065
+  }
+}

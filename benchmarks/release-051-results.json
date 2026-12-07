@@ -1,0 +1,3967 @@
+{
+  "work_weighting": "one vote per composition, first averaging the three Ondine performances with equal weight",
+  "scoring": "same fixed edition event list for both outputs and both readers; pitch and written onset within 1/16 quarter, one-to-one, first regular attacks aligned; published Goldberg uses the registered expanded Mutopia MIDI",
+  "scope": "primary full PDFs only, 0.4.1 compared with frozen 0.5.0 notation passed through the 0.5.1 production renderer",
+  "frozen_source_commits": {
+    "0.4.1": "85b4b0cd64b6c60157552c2eb4d4358a2c2fec85",
+    "0.5.0": "1f0d72b33093aa4330144e811a47f4b49dc04172",
+    "0.5.1": "34808f3dfbb1b2aa9f8592b6e8b18c13e71ebdda"
+  },
+  "published_primary_inputs": {
+    "broader_notation_results.json": "f8a3a65767a7be2233e985b489d09376d3a9fc8b6c48d1188ffb68f4a9443401",
+    "expanded-audio-results.json": "cb1db6778091baf65cbed7de446260e21e9476a428fd498311e49e6d00235534",
+    "field-ragtime-baseline.json": "8eca59e079c581ee270df0ebbb33a9e0304460a08ecd5a47c04409556e0f3177",
+    "field-ragtime-results.json": "ff04cc9dd43bca86256fb98890306032e9a3e280642ac649896948789add8050",
+    "field-ragtime-051-results.json": "7a3ef9364d7572fe500b3d5eebadd1e55e7e39d125a12696613b9519c0a58628",
+    "release-041-results.json": "d0ad857d5abcfae9a7d1658e8db83eaf02e8430331007ea8cab63e164e6f365b",
+    "field-historical-results.json": "4bb777d4d1b4324e92ef75100d597ae349e2cf598530a8c4054fce9a5294396f"
+  },
+  "historical_source_regression_sha256": "59ca2007ef174c2c5806a95b23fce161c0d9191503ecc1d624ade211dcd03ef7",
+  "comparison_script_sha256": "1b47910cb371029b89b7c291a5f36c616a0167f1b8808acb870c3fc4cdc85db3",
+  "versions": {
+    "music21": "9.9.2",
+    "verovio": "6.4.1",
+    "mir_eval": "0.8.2",
+    "pikepdf": "10.18.4"
+  },
+  "reader_build": "747eed4295caabd6918d64cc9f988e73277180543d21ac01fec751c213a4e6ea",
+  "summary": {
+    "work_count": 26,
+    "recording_count": 28,
+    "by_work": [
+      {
+        "work": "etude10-3",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.9504110315566163,
+          "verovio": 0.5351365685494563
+        },
+        "0.5.1": {
+          "music21": 0.9504110315566163,
+          "verovio": 0.950941394855476
+        }
+      },
+      {
+        "work": "prelude28-4",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.9673093042749371,
+          "verovio": 0.9673093042749371
+        },
+        "0.5.1": {
+          "music21": 0.9673093042749371,
+          "verovio": 0.9673093042749371
+        }
+      },
+      {
+        "work": "bwv875",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.995,
+          "verovio": 0.075
+        },
+        "0.5.1": {
+          "music21": 0.995,
+          "verovio": 0.075
+        }
+      },
+      {
+        "work": "beethoven17-2",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.949183862026486,
+          "verovio": 0.09054511857098861
+        },
+        "0.5.1": {
+          "music21": 0.949183862026486,
+          "verovio": 0.5174006775485063
+        }
+      },
+      {
+        "work": "mozart265",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.06279994515288632,
+          "verovio": 0.030440148087206912
+        },
+        "0.5.1": {
+          "music21": 0.06279994515288632,
+          "verovio": 0.04113533525298231
+        }
+      },
+      {
+        "work": "polonaise26-1",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.3319242786252527,
+          "verovio": 0.1190957544569013
+        },
+        "0.5.1": {
+          "music21": 0.3319242786252527,
+          "verovio": 0.12093365190222385
+        }
+      },
+      {
+        "work": "haydn52",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.026881720430107527,
+          "verovio": 0.027393753200204814
+        },
+        "0.5.1": {
+          "music21": 0.32970689875847947,
+          "verovio": 0.1587098425700755
+        }
+      },
+      {
+        "work": "bwv888",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.9940278699402787,
+          "verovio": 0.9940278699402787
+        },
+        "0.5.1": {
+          "music21": 0.9940278699402787,
+          "verovio": 0.9940278699402787
+        }
+      },
+      {
+        "work": "jeux",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.017746444633523765,
+          "verovio": 0.01726024067096147
+        },
+        "0.5.1": {
+          "music21": 0.017746444633523765,
+          "verovio": 0.018475750577367205
+        }
+      },
+      {
+        "work": "nocturne48-1",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.18515343733927653,
+          "verovio": 0.12480713183610492
+        },
+        "0.5.1": {
+          "music21": 0.3127912998446401,
+          "verovio": 0.10875194199896426
+        }
+      },
+      {
+        "work": "brahms10-1",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.9858801380608723,
+          "verovio": 0.34577973015374963
+        },
+        "0.5.1": {
+          "music21": 0.9858801380608723,
+          "verovio": 0.34577973015374963
+        }
+      },
+      {
+        "work": "prelude28-11",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.9138211382113821,
+          "verovio": 0.9138211382113821
+        },
+        "0.5.1": {
+          "music21": 0.9585406301824212,
+          "verovio": 0.9585406301824212
+        }
+      },
+      {
+        "work": "beethoven13-3",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.07402912621359223,
+          "verovio": 0.07402912621359223
+        },
+        "0.5.1": {
+          "music21": 0.8950879320800486,
+          "verovio": 0.27410551849605824
+        }
+      },
+      {
+        "work": "tableau39-1",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.2938611204293861,
+          "verovio": 0.047299563904729953
+        },
+        "0.5.1": {
+          "music21": 0.948073701842546,
+          "verovio": 0.087422542287724
+        }
+      },
+      {
+        "work": "J. S. Bach: Well-Tempered Clavier I, Prelude XIII in F-sharp major, BWV 858",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.9816849816849816,
+          "verovio": 0.9816849816849816
+        },
+        "0.5.1": {
+          "music21": 0.9816849816849816,
+          "verovio": 0.9816849816849816
+        }
+      },
+      {
+        "work": "W. A. Mozart: Piano Sonata in F major K.280, II Adagio, F minor",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.10375494071146245,
+          "verovio": 0.02766798418972332
+        },
+        "0.5.1": {
+          "music21": 0.3465595178302361,
+          "verovio": 0.3465595178302361
+        }
+      },
+      {
+        "work": "L. van Beethoven: Piano Sonata No. 10 in G major, Op. 14 No. 2, I Allegro",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.9889523809523809,
+          "verovio": 0.12761904761904763
+        },
+        "0.5.1": {
+          "music21": 0.9889523809523809,
+          "verovio": 0.13180952380952382
+        }
+      },
+      {
+        "work": "F. Chopin: Étude Op. 10 No. 12 in C minor",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.972168905950096,
+          "verovio": 0.5148752399232246
+        },
+        "0.5.1": {
+          "music21": 0.972168905950096,
+          "verovio": 0.6070057581573897
+        }
+      },
+      {
+        "work": "C. Debussy: Préludes I No. 6, Des pas sur la neige",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.7398692810457517,
+          "verovio": 0.7398692810457517
+        },
+        "0.5.1": {
+          "music21": 0.7398692810457517,
+          "verovio": 0.7398692810457517
+        }
+      },
+      {
+        "work": "D. Scarlatti: Sonata in D major, K.96 (L.465)",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.1936640765092648,
+          "verovio": 0.08607292289300658
+        },
+        "0.5.1": {
+          "music21": 0.1936640765092648,
+          "verovio": 0.12492528392109982
+        }
+      },
+      {
+        "work": "Joplin - Maple Leaf Rag",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.213530135301353,
+          "verovio": 0.1899138991389914
+        },
+        "0.5.1": {
+          "music21": 0.213530135301353,
+          "verovio": 0.213530135301353
+        }
+      },
+      {
+        "work": "Joplin - The Entertainer",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.040399239543726234,
+          "verovio": 0.040399239543726234
+        },
+        "0.5.1": {
+          "music21": 0.040399239543726234,
+          "verovio": 0.040399239543726234
+        }
+      },
+      {
+        "work": "Ravel - Ondine",
+        "recording_count": 3,
+        "0.4.1": {
+          "music21": 0.3571071454193761,
+          "verovio": 0.43602041153599264
+        },
+        "0.5.1": {
+          "music21": 0.3571071454193761,
+          "verovio": 0.43602041153599264
+        }
+      },
+      {
+        "work": "Bach - Goldberg Variation 1",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.9963735267452403,
+          "verovio": 0.9963735267452403
+        },
+        "0.5.1": {
+          "music21": 0.9963735267452403,
+          "verovio": 0.9963735267452403
+        }
+      },
+      {
+        "work": "Chopin - Impromptu Op 29",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.7883275261324042,
+          "verovio": 0.05662020905923345
+        },
+        "0.5.1": {
+          "music21": 0.7883275261324042,
+          "verovio": 0.06968641114982578
+        }
+      },
+      {
+        "work": "Bruce Liu - Chopin Etude Op. 10 No. 4",
+        "recording_count": 1,
+        "0.4.1": {
+          "music21": 0.9494995450409464,
+          "verovio": 0.9494995450409464
+        },
+        "0.5.1": {
+          "music21": 0.9494995450409464,
+          "verovio": 0.9494995450409464
+        }
+      }
+    ],
+    "0.4.1": {
+      "verified_pdfs": 28,
+      "verified_pages": 184,
+      "music21": {
+        "equally_weighted_work_macro_f1": 0.5797446577665992,
+        "works_at_least_99_percent": 3,
+        "equally_weighted_recording_macro_f1": 0.5638419783132262,
+        "pooled_recordings": {
+          "matched": 26512,
+          "reference": 59080,
+          "predicted": 63029,
+          "f1": 0.43423498677411165
+        }
+      },
+      "verovio": {
+        "equally_weighted_work_macro_f1": 0.3657139129419369,
+        "works_at_least_99_percent": 2,
+        "equally_weighted_recording_macro_f1": 0.37073580569865516,
+        "pooled_recordings": {
+          "matched": 16920,
+          "reference": 59080,
+          "predicted": 63029,
+          "f1": 0.2771294499176965
+        }
+      }
+    },
+    "0.5.1": {
+      "verified_pdfs": 28,
+      "verified_pages": 189,
+      "music21": {
+        "equally_weighted_work_macro_f1": 0.6641007538128748,
+        "works_at_least_99_percent": 3,
+        "equally_weighted_recording_macro_f1": 0.6421726389276249,
+        "pooled_recordings": {
+          "matched": 30940,
+          "reference": 59080,
+          "predicted": 62954,
+          "f1": 0.5070717996623891
+        }
+      },
+      "verovio": {
+        "equally_weighted_work_macro_f1": 0.4329191463771858,
+        "works_at_least_99_percent": 2,
+        "equally_weighted_recording_macro_f1": 0.4331406653171006,
+        "pooled_recordings": {
+          "matched": 19866,
+          "reference": 59080,
+          "predicted": 62955,
+          "f1": 0.3255787274142664
+        }
+      }
+    }
+  },
+  "by_group": {
+    "historical": {
+      "work_count": 14,
+      "recording_count": 14,
+      "by_work": [
+        {
+          "work": "etude10-3",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.9504110315566163,
+            "verovio": 0.5351365685494563
+          },
+          "0.5.1": {
+            "music21": 0.9504110315566163,
+            "verovio": 0.950941394855476
+          }
+        },
+        {
+          "work": "prelude28-4",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.9673093042749371,
+            "verovio": 0.9673093042749371
+          },
+          "0.5.1": {
+            "music21": 0.9673093042749371,
+            "verovio": 0.9673093042749371
+          }
+        },
+        {
+          "work": "bwv875",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.995,
+            "verovio": 0.075
+          },
+          "0.5.1": {
+            "music21": 0.995,
+            "verovio": 0.075
+          }
+        },
+        {
+          "work": "beethoven17-2",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.949183862026486,
+            "verovio": 0.09054511857098861
+          },
+          "0.5.1": {
+            "music21": 0.949183862026486,
+            "verovio": 0.5174006775485063
+          }
+        },
+        {
+          "work": "mozart265",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.06279994515288632,
+            "verovio": 0.030440148087206912
+          },
+          "0.5.1": {
+            "music21": 0.06279994515288632,
+            "verovio": 0.04113533525298231
+          }
+        },
+        {
+          "work": "polonaise26-1",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.3319242786252527,
+            "verovio": 0.1190957544569013
+          },
+          "0.5.1": {
+            "music21": 0.3319242786252527,
+            "verovio": 0.12093365190222385
+          }
+        },
+        {
+          "work": "haydn52",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.026881720430107527,
+            "verovio": 0.027393753200204814
+          },
+          "0.5.1": {
+            "music21": 0.32970689875847947,
+            "verovio": 0.1587098425700755
+          }
+        },
+        {
+          "work": "bwv888",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.9940278699402787,
+            "verovio": 0.9940278699402787
+          },
+          "0.5.1": {
+            "music21": 0.9940278699402787,
+            "verovio": 0.9940278699402787
+          }
+        },
+        {
+          "work": "jeux",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.017746444633523765,
+            "verovio": 0.01726024067096147
+          },
+          "0.5.1": {
+            "music21": 0.017746444633523765,
+            "verovio": 0.018475750577367205
+          }
+        },
+        {
+          "work": "nocturne48-1",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.18515343733927653,
+            "verovio": 0.12480713183610492
+          },
+          "0.5.1": {
+            "music21": 0.3127912998446401,
+            "verovio": 0.10875194199896426
+          }
+        },
+        {
+          "work": "brahms10-1",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.9858801380608723,
+            "verovio": 0.34577973015374963
+          },
+          "0.5.1": {
+            "music21": 0.9858801380608723,
+            "verovio": 0.34577973015374963
+          }
+        },
+        {
+          "work": "prelude28-11",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.9138211382113821,
+            "verovio": 0.9138211382113821
+          },
+          "0.5.1": {
+            "music21": 0.9585406301824212,
+            "verovio": 0.9585406301824212
+          }
+        },
+        {
+          "work": "beethoven13-3",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.07402912621359223,
+            "verovio": 0.07402912621359223
+          },
+          "0.5.1": {
+            "music21": 0.8950879320800486,
+            "verovio": 0.27410551849605824
+          }
+        },
+        {
+          "work": "tableau39-1",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.2938611204293861,
+            "verovio": 0.047299563904729953
+          },
+          "0.5.1": {
+            "music21": 0.948073701842546,
+            "verovio": 0.087422542287724
+          }
+        }
+      ],
+      "0.4.1": {
+        "verified_pdfs": 14,
+        "verified_pages": 83,
+        "music21": {
+          "equally_weighted_work_macro_f1": 0.5534306726353284,
+          "works_at_least_99_percent": 2,
+          "equally_weighted_recording_macro_f1": 0.5534306726353284,
+          "pooled_recordings": {
+            "matched": 10094,
+            "reference": 27233,
+            "predicted": 30103,
+            "f1": 0.35209990233012417
+          }
+        },
+        "verovio": {
+          "equally_weighted_work_macro_f1": 0.3115675320050353,
+          "works_at_least_99_percent": 1,
+          "equally_weighted_recording_macro_f1": 0.3115675320050353,
+          "pooled_recordings": {
+            "matched": 4553,
+            "reference": 27233,
+            "predicted": 30103,
+            "f1": 0.15881819450258128
+          }
+        }
+      },
+      "0.5.1": {
+        "verified_pdfs": 14,
+        "verified_pages": 88,
+        "music21": {
+          "equally_weighted_work_macro_f1": 0.6927488097842135,
+          "works_at_least_99_percent": 2,
+          "equally_weighted_recording_macro_f1": 0.6927488097842135,
+          "pooled_recordings": {
+            "matched": 14282,
+            "reference": 27233,
+            "predicted": 30061,
+            "f1": 0.49855133172758054
+          }
+        },
+        "verovio": {
+          "equally_weighted_work_macro_f1": 0.40132387071719744,
+          "works_at_least_99_percent": 1,
+          "equally_weighted_recording_macro_f1": 0.40132387071719744,
+          "pooled_recordings": {
+            "matched": 6836,
+            "reference": 27233,
+            "predicted": 30062,
+            "f1": 0.23862466183785672
+          }
+        }
+      }
+    },
+    "independent": {
+      "work_count": 6,
+      "recording_count": 6,
+      "by_work": [
+        {
+          "work": "J. S. Bach: Well-Tempered Clavier I, Prelude XIII in F-sharp major, BWV 858",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.9816849816849816,
+            "verovio": 0.9816849816849816
+          },
+          "0.5.1": {
+            "music21": 0.9816849816849816,
+            "verovio": 0.9816849816849816
+          }
+        },
+        {
+          "work": "W. A. Mozart: Piano Sonata in F major K.280, II Adagio, F minor",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.10375494071146245,
+            "verovio": 0.02766798418972332
+          },
+          "0.5.1": {
+            "music21": 0.3465595178302361,
+            "verovio": 0.3465595178302361
+          }
+        },
+        {
+          "work": "L. van Beethoven: Piano Sonata No. 10 in G major, Op. 14 No. 2, I Allegro",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.9889523809523809,
+            "verovio": 0.12761904761904763
+          },
+          "0.5.1": {
+            "music21": 0.9889523809523809,
+            "verovio": 0.13180952380952382
+          }
+        },
+        {
+          "work": "F. Chopin: Étude Op. 10 No. 12 in C minor",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.972168905950096,
+            "verovio": 0.5148752399232246
+          },
+          "0.5.1": {
+            "music21": 0.972168905950096,
+            "verovio": 0.6070057581573897
+          }
+        },
+        {
+          "work": "C. Debussy: Préludes I No. 6, Des pas sur la neige",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.7398692810457517,
+            "verovio": 0.7398692810457517
+          },
+          "0.5.1": {
+            "music21": 0.7398692810457517,
+            "verovio": 0.7398692810457517
+          }
+        },
+        {
+          "work": "D. Scarlatti: Sonata in D major, K.96 (L.465)",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.1936640765092648,
+            "verovio": 0.08607292289300658
+          },
+          "0.5.1": {
+            "music21": 0.1936640765092648,
+            "verovio": 0.12492528392109982
+          }
+        }
+      ],
+      "0.4.1": {
+        "verified_pdfs": 6,
+        "verified_pages": 25,
+        "music21": {
+          "equally_weighted_work_macro_f1": 0.6633490944756563,
+          "works_at_least_99_percent": 0,
+          "equally_weighted_recording_macro_f1": 0.6633490944756563,
+          "pooled_recordings": {
+            "matched": 5736,
+            "reference": 7899,
+            "predicted": 8473,
+            "f1": 0.7007085267529929
+          }
+        },
+        "verovio": {
+          "equally_weighted_work_macro_f1": 0.4129649095592892,
+          "works_at_least_99_percent": 0,
+          "equally_weighted_recording_macro_f1": 0.4129649095592892,
+          "pooled_recordings": {
+            "matched": 2265,
+            "reference": 7899,
+            "predicted": 8473,
+            "f1": 0.27669191302223306
+          }
+        }
+      },
+      "0.5.1": {
+        "verified_pdfs": 6,
+        "verified_pages": 25,
+        "music21": {
+          "equally_weighted_work_macro_f1": 0.7038165239954518,
+          "works_at_least_99_percent": 0,
+          "equally_weighted_recording_macro_f1": 0.7038165239954518,
+          "pooled_recordings": {
+            "matched": 5976,
+            "reference": 7899,
+            "predicted": 8440,
+            "f1": 0.7315013158700043
+          }
+        },
+        "verovio": {
+          "equally_weighted_work_macro_f1": 0.48864239107483043,
+          "works_at_least_99_percent": 0,
+          "equally_weighted_recording_macro_f1": 0.48864239107483043,
+          "pooled_recordings": {
+            "matched": 2850,
+            "reference": 7899,
+            "predicted": 8440,
+            "f1": 0.3488585592753535
+          }
+        }
+      }
+    },
+    "ragtime": {
+      "work_count": 2,
+      "recording_count": 2,
+      "by_work": [
+        {
+          "work": "Joplin - Maple Leaf Rag",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.213530135301353,
+            "verovio": 0.1899138991389914
+          },
+          "0.5.1": {
+            "music21": 0.213530135301353,
+            "verovio": 0.213530135301353
+          }
+        },
+        {
+          "work": "Joplin - The Entertainer",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.040399239543726234,
+            "verovio": 0.040399239543726234
+          },
+          "0.5.1": {
+            "music21": 0.040399239543726234,
+            "verovio": 0.040399239543726234
+          }
+        }
+      ],
+      "0.4.1": {
+        "verified_pdfs": 2,
+        "verified_pages": 11,
+        "music21": {
+          "equally_weighted_work_macro_f1": 0.12696468742253963,
+          "works_at_least_99_percent": 0,
+          "equally_weighted_recording_macro_f1": 0.12696468742253963,
+          "pooled_recordings": {
+            "matched": 519,
+            "reference": 3061,
+            "predicted": 5212,
+            "f1": 0.12546839115194006
+          }
+        },
+        "verovio": {
+          "equally_weighted_work_macro_f1": 0.11515656934135882,
+          "works_at_least_99_percent": 0,
+          "equally_weighted_recording_macro_f1": 0.11515656934135882,
+          "pooled_recordings": {
+            "matched": 471,
+            "reference": 3061,
+            "predicted": 5212,
+            "f1": 0.11386437809742536
+          }
+        }
+      },
+      "0.5.1": {
+        "verified_pdfs": 2,
+        "verified_pages": 11,
+        "music21": {
+          "equally_weighted_work_macro_f1": 0.12696468742253963,
+          "works_at_least_99_percent": 0,
+          "equally_weighted_recording_macro_f1": 0.12696468742253963,
+          "pooled_recordings": {
+            "matched": 519,
+            "reference": 3061,
+            "predicted": 5212,
+            "f1": 0.12546839115194006
+          }
+        },
+        "verovio": {
+          "equally_weighted_work_macro_f1": 0.12696468742253963,
+          "works_at_least_99_percent": 0,
+          "equally_weighted_recording_macro_f1": 0.12696468742253963,
+          "pooled_recordings": {
+            "matched": 519,
+            "reference": 3061,
+            "predicted": 5212,
+            "f1": 0.12546839115194006
+          }
+        }
+      }
+    },
+    "field": {
+      "work_count": 4,
+      "recording_count": 6,
+      "by_work": [
+        {
+          "work": "Ravel - Ondine",
+          "recording_count": 3,
+          "0.4.1": {
+            "music21": 0.3571071454193761,
+            "verovio": 0.43602041153599264
+          },
+          "0.5.1": {
+            "music21": 0.3571071454193761,
+            "verovio": 0.43602041153599264
+          }
+        },
+        {
+          "work": "Bach - Goldberg Variation 1",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.9963735267452403,
+            "verovio": 0.9963735267452403
+          },
+          "0.5.1": {
+            "music21": 0.9963735267452403,
+            "verovio": 0.9963735267452403
+          }
+        },
+        {
+          "work": "Chopin - Impromptu Op 29",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.7883275261324042,
+            "verovio": 0.05662020905923345
+          },
+          "0.5.1": {
+            "music21": 0.7883275261324042,
+            "verovio": 0.06968641114982578
+          }
+        },
+        {
+          "work": "Bruce Liu - Chopin Etude Op. 10 No. 4",
+          "recording_count": 1,
+          "0.4.1": {
+            "music21": 0.9494995450409464,
+            "verovio": 0.9494995450409464
+          },
+          "0.5.1": {
+            "music21": 0.9494995450409464,
+            "verovio": 0.9494995450409464
+          }
+        }
+      ],
+      "0.4.1": {
+        "verified_pdfs": 6,
+        "verified_pages": 65,
+        "music21": {
+          "equally_weighted_work_macro_f1": 0.7728269358344917,
+          "works_at_least_99_percent": 1,
+          "equally_weighted_recording_macro_f1": 0.6342536723627865,
+          "pooled_recordings": {
+            "matched": 10163,
+            "reference": 20887,
+            "predicted": 19241,
+            "f1": 0.5065291068580542
+          }
+        },
+        "verovio": {
+          "equally_weighted_work_macro_f1": 0.6096284230953531,
+          "works_at_least_99_percent": 1,
+          "equally_weighted_recording_macro_f1": 0.5517590859088997,
+          "pooled_recordings": {
+            "matched": 9631,
+            "reference": 20887,
+            "predicted": 19241,
+            "f1": 0.4800139553429027
+          }
+        }
+      },
+      "0.5.1": {
+        "verified_pdfs": 6,
+        "verified_pages": 65,
+        "music21": {
+          "equally_weighted_work_macro_f1": 0.7728269358344917,
+          "works_at_least_99_percent": 1,
+          "equally_weighted_recording_macro_f1": 0.6342536723627865,
+          "pooled_recordings": {
+            "matched": 10163,
+            "reference": 20887,
+            "predicted": 19241,
+            "f1": 0.5065291068580542
+          }
+        },
+        "verovio": {
+          "equally_weighted_work_macro_f1": 0.6128949736180013,
+          "works_at_least_99_percent": 1,
+          "equally_weighted_recording_macro_f1": 0.5539367862573318,
+          "pooled_recordings": {
+            "matched": 9661,
+            "reference": 20887,
+            "predicted": 19241,
+            "f1": 0.48150917065390747
+          }
+        }
+      }
+    }
+  },
+  "recordings": [
+    {
+      "group": "historical",
+      "name": "etude10-3",
+      "work": "etude10-3",
+      "edition": ".benchmark-cache/third-lockbox/g1.krn",
+      "edition_sha256": "a374d83beaf5353e851f2cb054655c015a382f1458b091c86ae93514eef155c9",
+      "reference_events_sha256": "bbcebc47d01ccdeb2d8ab473a7a0df14362d88b324e304fc287682d1743bc6a2",
+      "eligible_reference_events": 1925,
+      "0.4.1": {
+        "xml_sha256": "7a61a68b67fa8daf1768b0e156499acdd8dd8dae13a4bd8b90f177f0d858daad",
+        "music21": {
+          "reference": 1925,
+          "predicted": 1846,
+          "matched": 1792,
+          "precision": 0.9707,
+          "recall": 0.9309,
+          "f1": 0.9504
+        },
+        "verovio": {
+          "reference": 1925,
+          "predicted": 1846,
+          "matched": 1009,
+          "precision": 0.5466,
+          "recall": 0.5242,
+          "f1": 0.5351
+        },
+        "readers_against_each_other": {
+          "reference": 1846,
+          "predicted": 1846,
+          "matched": 1029,
+          "precision": 0.5574,
+          "recall": 0.5574,
+          "f1": 0.5574
+        },
+        "last_onset_quarters": {
+          "music21": 152.5,
+          "verovio": 152.8125
+        },
+        "xml": "outputs/accuracy-v041/historical/default/etude10-3/score.musicxml",
+        "pdf": "outputs/accuracy-v041/historical/default/etude10-3/score.pdf",
+        "pdf_sha256": "0d7da2ec3de8275cb6e14cdc3574d4897cd11b3e0f11ad3af7e19da9e394dcda",
+        "pdf_verified_pages": 4,
+        "detected_midi": "outputs/accuracy-v041/historical/default/etude10-3/performance.mid",
+        "midi_sha256": "3b229f10bbc2044e0ad2e69b216d8d321f5eb0280576eb1dc4857591fd306021",
+        "original_source_pdf_sha256": "0d7da2ec3de8275cb6e14cdc3574d4897cd11b3e0f11ad3af7e19da9e394dcda",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1792,
+          "reference": 1925,
+          "predicted": 1846
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "3d4dd23044213cdec92e58858d3a1e24cec4e0e3849986a7954a9a0f34ade8e2",
+        "music21": {
+          "reference": 1925,
+          "predicted": 1846,
+          "matched": 1792,
+          "precision": 0.9707,
+          "recall": 0.9309,
+          "f1": 0.9504
+        },
+        "verovio": {
+          "reference": 1925,
+          "predicted": 1846,
+          "matched": 1793,
+          "precision": 0.9713,
+          "recall": 0.9314,
+          "f1": 0.9509
+        },
+        "readers_against_each_other": {
+          "reference": 1846,
+          "predicted": 1846,
+          "matched": 1846,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 152.5,
+          "verovio": 152.5625
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/etude10-3/etude10-3/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/etude10-3/etude10-3/score.pdf",
+        "pdf_sha256": "8d24fcf5d81aaa2792104838a8080c00c93a1cc6734a8f60e0551e01902dce1a",
+        "pdf_verified_pages": 4,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/etude10-3/etude10-3/performance.mid",
+        "midi_sha256": "3b229f10bbc2044e0ad2e69b216d8d321f5eb0280576eb1dc4857591fd306021",
+        "original_source_pdf_sha256": "d487e21600037d6e6db35fd095594dff00a81d72614f91e3d55bbc490b5f1cf1",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1792,
+          "reference": 1925,
+          "predicted": 1846
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/etude10-3/etude10-3/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/etude10-3/etude10-3/score.musicxml",
+        "original_050_xml_sha256": "285ee9aa11bccc5b211a65d284048cf8d569f8556a19388b88761ec460eec468",
+        "tuplet_groups_completed": 9
+      }
+    },
+    {
+      "group": "historical",
+      "name": "prelude28-4",
+      "work": "prelude28-4",
+      "edition": ".benchmark-cache/third-lockbox/g2.krn",
+      "edition_sha256": "1b206f9adbcb8f8b82219fb64ac0e79f8886d9e8be01bc5a69eb3784af21e011",
+      "reference_events_sha256": "ac9368dfc1c12305717cbdde96cbf0e0deed656d2b0e679e9982f731e82745af",
+      "eligible_reference_events": 598,
+      "0.4.1": {
+        "xml_sha256": "447fb2919d798893c59d6e33771cc1f219e1e12f229f17e40123cf52b27e3e7b",
+        "music21": {
+          "reference": 598,
+          "predicted": 595,
+          "matched": 577,
+          "precision": 0.9697,
+          "recall": 0.9649,
+          "f1": 0.9673
+        },
+        "verovio": {
+          "reference": 598,
+          "predicted": 595,
+          "matched": 577,
+          "precision": 0.9697,
+          "recall": 0.9649,
+          "f1": 0.9673
+        },
+        "readers_against_each_other": {
+          "reference": 595,
+          "predicted": 595,
+          "matched": 595,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 97.0,
+          "verovio": 97.03125
+        },
+        "xml": "outputs/accuracy-v041/historical/default/prelude28-4/score.musicxml",
+        "pdf": "outputs/accuracy-v041/historical/default/prelude28-4/score.pdf",
+        "pdf_sha256": "1990f697fef76958dc4b1dcbe2acb1757680bfa1b8d81467b0705096880051ad",
+        "pdf_verified_pages": 1,
+        "detected_midi": "outputs/accuracy-v041/historical/default/prelude28-4/performance.mid",
+        "midi_sha256": "6f103dadc74c381865e92b02f4619661680ed6ac7c5cb3ff1ad7c3fe036127ca",
+        "original_source_pdf_sha256": "1990f697fef76958dc4b1dcbe2acb1757680bfa1b8d81467b0705096880051ad",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 577,
+          "reference": 598,
+          "predicted": 595
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "a35da51c477cbfe011fba356bf1d5192a1ba3136322334edfbf1e5cef5852cd7",
+        "music21": {
+          "reference": 598,
+          "predicted": 595,
+          "matched": 577,
+          "precision": 0.9697,
+          "recall": 0.9649,
+          "f1": 0.9673
+        },
+        "verovio": {
+          "reference": 598,
+          "predicted": 595,
+          "matched": 577,
+          "precision": 0.9697,
+          "recall": 0.9649,
+          "f1": 0.9673
+        },
+        "readers_against_each_other": {
+          "reference": 595,
+          "predicted": 595,
+          "matched": 595,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 97.0,
+          "verovio": 97.03125
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/prelude28-4/prelude28-4/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/prelude28-4/prelude28-4/score.pdf",
+        "pdf_sha256": "4d77c172b322a775f81e5f7e3b3408557176078612495d10bc335d2521e33c35",
+        "pdf_verified_pages": 1,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/prelude28-4/prelude28-4/performance.mid",
+        "midi_sha256": "6f103dadc74c381865e92b02f4619661680ed6ac7c5cb3ff1ad7c3fe036127ca",
+        "original_source_pdf_sha256": "3d71c5478ae2caa4b93e2820e886a5045b2fc1c44cd04dda8f6ecc256b8879a1",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 577,
+          "reference": 598,
+          "predicted": 595
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/prelude28-4/prelude28-4/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/prelude28-4/prelude28-4/score.musicxml",
+        "original_050_xml_sha256": "a35da51c477cbfe011fba356bf1d5192a1ba3136322334edfbf1e5cef5852cd7",
+        "tuplet_groups_completed": 0
+      }
+    },
+    {
+      "group": "historical",
+      "name": "bwv875",
+      "work": "bwv875",
+      "edition": ".benchmark-cache/third-lockbox/g3.mxl",
+      "edition_sha256": "f38d1fdd5b0f1bb04f92a282be8b8a8e65bd4026461f26e214e653a4a3fc01c3",
+      "reference_events_sha256": "a661ef903ff7ad5bf361cf0660a59326412a73535496773b8febaa91fb65a333",
+      "eligible_reference_events": 800,
+      "0.4.1": {
+        "xml_sha256": "7538819f2f766de2e23134c654c1b02acb6bb666ad1acc236bfd8d403858fb06",
+        "music21": {
+          "reference": 800,
+          "predicted": 800,
+          "matched": 796,
+          "precision": 0.995,
+          "recall": 0.995,
+          "f1": 0.995
+        },
+        "verovio": {
+          "reference": 800,
+          "predicted": 800,
+          "matched": 60,
+          "precision": 0.075,
+          "recall": 0.075,
+          "f1": 0.075
+        },
+        "readers_against_each_other": {
+          "reference": 800,
+          "predicted": 800,
+          "matched": 60,
+          "precision": 0.075,
+          "recall": 0.075,
+          "f1": 0.075
+        },
+        "last_onset_quarters": {
+          "music21": 106.0,
+          "verovio": 121.78125
+        },
+        "xml": "outputs/accuracy-v041/historical/default/bwv875/score.musicxml",
+        "pdf": "outputs/accuracy-v041/historical/default/bwv875/score.pdf",
+        "pdf_sha256": "baa2cf9ded5976a50e09503d088a0cfb236d2b5878ca47283fe2d89722a3ff5a",
+        "pdf_verified_pages": 2,
+        "detected_midi": "outputs/accuracy-v041/historical/default/bwv875/performance.mid",
+        "midi_sha256": "a9c4a95c2761bfd05fe7add48e902571c73d05a233aa4e60f11a399dd0764f7a",
+        "original_source_pdf_sha256": "baa2cf9ded5976a50e09503d088a0cfb236d2b5878ca47283fe2d89722a3ff5a",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 796,
+          "reference": 800,
+          "predicted": 800
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "8853a0601d2c614de298b3d80b7ab3fe13e588eba6a3d56545d9a3836a83b04f",
+        "music21": {
+          "reference": 800,
+          "predicted": 800,
+          "matched": 796,
+          "precision": 0.995,
+          "recall": 0.995,
+          "f1": 0.995
+        },
+        "verovio": {
+          "reference": 800,
+          "predicted": 800,
+          "matched": 60,
+          "precision": 0.075,
+          "recall": 0.075,
+          "f1": 0.075
+        },
+        "readers_against_each_other": {
+          "reference": 800,
+          "predicted": 800,
+          "matched": 60,
+          "precision": 0.075,
+          "recall": 0.075,
+          "f1": 0.075
+        },
+        "last_onset_quarters": {
+          "music21": 106.0,
+          "verovio": 121.5
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/bwv875/bwv875/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/bwv875/bwv875/score.pdf",
+        "pdf_sha256": "abfdaf961980437672a21242ed4aa9b3f09412d1ca1a27b7b25c5df457ef73f6",
+        "pdf_verified_pages": 2,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/bwv875/bwv875/performance.mid",
+        "midi_sha256": "a9c4a95c2761bfd05fe7add48e902571c73d05a233aa4e60f11a399dd0764f7a",
+        "original_source_pdf_sha256": "4ac7cd60caa6bed4604008c79483510dc078a65c89aa5e01e97fff80c7aca014",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 796,
+          "reference": 800,
+          "predicted": 800
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/bwv875/bwv875/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/bwv875/bwv875/score.musicxml",
+        "original_050_xml_sha256": "3ad9ac4317aa2eaf2ba1ea25a3967ec9dd1d9be99b902f8f2eed76dd1e5aa24d",
+        "tuplet_groups_completed": 4
+      }
+    },
+    {
+      "group": "historical",
+      "name": "beethoven17-2",
+      "work": "beethoven17-2",
+      "edition": ".benchmark-cache/third-lockbox/g4.tsv",
+      "edition_sha256": "4b68619c6fe12cbe27f30528a1b26e5a848ebc0dda6c1d096fc69cb6c95e0d78",
+      "reference_events_sha256": "dc15ed26523cd831fa28b903c796fbcc8bc83f2ceefbf37c064471598dfad4b4",
+      "eligible_reference_events": 1599,
+      "reference_measures_sha256": "101ccdf21556c1f6ffd7fe01239cf5b490de125ccc17f989a1a2fa2619ac4e61",
+      "0.4.1": {
+        "xml_sha256": "f2006d0943b29b57a3a14b256f358ef0620b64a5070b216ecfe27c63a20d0579",
+        "music21": {
+          "reference": 1599,
+          "predicted": 1648,
+          "matched": 1541,
+          "precision": 0.9351,
+          "recall": 0.9637,
+          "f1": 0.9492
+        },
+        "verovio": {
+          "reference": 1599,
+          "predicted": 1648,
+          "matched": 147,
+          "precision": 0.0892,
+          "recall": 0.0919,
+          "f1": 0.0905
+        },
+        "readers_against_each_other": {
+          "reference": 1648,
+          "predicted": 1648,
+          "matched": 164,
+          "precision": 0.0995,
+          "recall": 0.0995,
+          "f1": 0.0995
+        },
+        "last_onset_quarters": {
+          "music21": 308.5,
+          "verovio": 309.4375
+        },
+        "xml": "outputs/accuracy-v041/historical/default/beethoven17-2/score.musicxml",
+        "pdf": "outputs/accuracy-v041/historical/default/beethoven17-2/score.pdf",
+        "pdf_sha256": "33622b4a434aab6ed80d6aa428b66100814152eb02f4faa26b30e3ef2ef8ab46",
+        "pdf_verified_pages": 6,
+        "detected_midi": "outputs/accuracy-v041/historical/default/beethoven17-2/performance.mid",
+        "midi_sha256": "ac77d6649185f2b485fc2c13a3f076f6454e87e82f509b94d513c3bc318e14f8",
+        "original_source_pdf_sha256": "33622b4a434aab6ed80d6aa428b66100814152eb02f4faa26b30e3ef2ef8ab46",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1541,
+          "reference": 1599,
+          "predicted": 1648
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "6c5fcf965cf0f2969f2c248fde84ae552302b5433844693bdf2f9e35577d70cd",
+        "music21": {
+          "reference": 1599,
+          "predicted": 1648,
+          "matched": 1541,
+          "precision": 0.9351,
+          "recall": 0.9637,
+          "f1": 0.9492
+        },
+        "verovio": {
+          "reference": 1599,
+          "predicted": 1648,
+          "matched": 840,
+          "precision": 0.5097,
+          "recall": 0.5253,
+          "f1": 0.5174
+        },
+        "readers_against_each_other": {
+          "reference": 1648,
+          "predicted": 1648,
+          "matched": 914,
+          "precision": 0.5546,
+          "recall": 0.5546,
+          "f1": 0.5546
+        },
+        "last_onset_quarters": {
+          "music21": 308.5,
+          "verovio": 308.625
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/beethoven17-2/beethoven17-2/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/beethoven17-2/beethoven17-2/score.pdf",
+        "pdf_sha256": "7b4ae3ee106c206c2bde89f24ae927358262e2c2effae14e31de75baa85aad8e",
+        "pdf_verified_pages": 6,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/beethoven17-2/beethoven17-2/performance.mid",
+        "midi_sha256": "ac77d6649185f2b485fc2c13a3f076f6454e87e82f509b94d513c3bc318e14f8",
+        "original_source_pdf_sha256": "d0afb69940249b08581b066c9ec6a1c7e7961e9c6bb79cf0f5283c091509bf8d",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1541,
+          "reference": 1599,
+          "predicted": 1648
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/beethoven17-2/beethoven17-2/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/beethoven17-2/beethoven17-2/score.musicxml",
+        "original_050_xml_sha256": "6a5401cbc1a22077e5f41824dcc9e5f64e2e9afd060f9b4c07ce219b596d1e45",
+        "tuplet_groups_completed": 17
+      }
+    },
+    {
+      "group": "historical",
+      "name": "mozart265",
+      "work": "mozart265",
+      "edition": ".benchmark-cache/third-lockbox/g5.mxl",
+      "edition_sha256": "caa7a05e7c6127d329e596b1a0bca51b2d56a9729a719897c2466f64c832c608",
+      "reference_events_sha256": "d16ed2c51913b210756e5b3b943066a64c4b42617f06de368cbe528378d79039",
+      "eligible_reference_events": 3174,
+      "0.4.1": {
+        "xml_sha256": "b0fca67dea8f4f8c8dd26337a8a1a4815490e37b2f9fd6f20123f30a9933df8d",
+        "music21": {
+          "reference": 3174,
+          "predicted": 4119,
+          "matched": 229,
+          "precision": 0.0556,
+          "recall": 0.0721,
+          "f1": 0.0628
+        },
+        "verovio": {
+          "reference": 3174,
+          "predicted": 4119,
+          "matched": 111,
+          "precision": 0.0269,
+          "recall": 0.035,
+          "f1": 0.0304
+        },
+        "readers_against_each_other": {
+          "reference": 4119,
+          "predicted": 4119,
+          "matched": 287,
+          "precision": 0.0697,
+          "recall": 0.0697,
+          "f1": 0.0697
+        },
+        "last_onset_quarters": {
+          "music21": 894.0,
+          "verovio": 901.84375
+        },
+        "xml": "outputs/accuracy-v041/historical/default/mozart265/score.musicxml",
+        "pdf": "outputs/accuracy-v041/historical/default/mozart265/score.pdf",
+        "pdf_sha256": "bef1ce0500021b51074ca2b07e69cf68f30583a4f620d29dc2903c589b4e1a3e",
+        "pdf_verified_pages": 11,
+        "detected_midi": "outputs/accuracy-v041/historical/default/mozart265/performance.mid",
+        "midi_sha256": "47433b54fa8ec775eba6c0c50780ed652bc37eeabb15ce31b9efb6f78cee4ac7",
+        "original_source_pdf_sha256": "bef1ce0500021b51074ca2b07e69cf68f30583a4f620d29dc2903c589b4e1a3e",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 229,
+          "reference": 3174,
+          "predicted": 4119
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "b93c2be30f1105c780f42b70b18ab87f1e475bf6487b80bfab022c55a75ed884",
+        "music21": {
+          "reference": 3174,
+          "predicted": 4119,
+          "matched": 229,
+          "precision": 0.0556,
+          "recall": 0.0721,
+          "f1": 0.0628
+        },
+        "verovio": {
+          "reference": 3174,
+          "predicted": 4119,
+          "matched": 150,
+          "precision": 0.0364,
+          "recall": 0.0473,
+          "f1": 0.0411
+        },
+        "readers_against_each_other": {
+          "reference": 4119,
+          "predicted": 4119,
+          "matched": 891,
+          "precision": 0.2163,
+          "recall": 0.2163,
+          "f1": 0.2163
+        },
+        "last_onset_quarters": {
+          "music21": 894.0,
+          "verovio": 899.75
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/mozart265/mozart265/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/mozart265/mozart265/score.pdf",
+        "pdf_sha256": "6b8b14cb502760b74233d93bbd4632e46c3e5c4dbfd02c5e61d62a227f5fbd7a",
+        "pdf_verified_pages": 12,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/mozart265/mozart265/performance.mid",
+        "midi_sha256": "47433b54fa8ec775eba6c0c50780ed652bc37eeabb15ce31b9efb6f78cee4ac7",
+        "original_source_pdf_sha256": "1678facd12f0611074e5b4820c5553f433758a719ebd2ecd810ebc5af93d6cbb",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 229,
+          "reference": 3174,
+          "predicted": 4119
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/mozart265/mozart265/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/mozart265/mozart265/score.musicxml",
+        "original_050_xml_sha256": "d21dd952f0209da3bc51d02eca59b2de71222966f6d986a2691a3cd0e7355484",
+        "tuplet_groups_completed": 34
+      }
+    },
+    {
+      "group": "historical",
+      "name": "polonaise26-1",
+      "work": "polonaise26-1",
+      "edition": ".benchmark-cache/fourth-lockbox/f1.krn",
+      "edition_sha256": "115d17475b6b074cf3389ca4921185df84836aaf4cff9dd8dbaf3703536b416d",
+      "reference_events_sha256": "ef9de81659aa4d08348729d84f35cf1d67401e3bec29ca462ef1d6767801ab03",
+      "eligible_reference_events": 1910,
+      "0.4.1": {
+        "xml_sha256": "0014c03a0e0a6b7c70ac6e4669db43df0ed40af5ae3be859b1bf53d903512fcc",
+        "music21": {
+          "reference": 1910,
+          "predicted": 3531,
+          "matched": 903,
+          "precision": 0.2557,
+          "recall": 0.4728,
+          "f1": 0.3319
+        },
+        "verovio": {
+          "reference": 1910,
+          "predicted": 3531,
+          "matched": 324,
+          "precision": 0.0918,
+          "recall": 0.1696,
+          "f1": 0.1191
+        },
+        "readers_against_each_other": {
+          "reference": 3531,
+          "predicted": 3531,
+          "matched": 358,
+          "precision": 0.1014,
+          "recall": 0.1014,
+          "f1": 0.1014
+        },
+        "last_onset_quarters": {
+          "music21": 560.0,
+          "verovio": 586.8125
+        },
+        "xml": "outputs/accuracy-v041/historical/default/polonaise26-1/score.musicxml",
+        "pdf": "outputs/accuracy-v041/historical/default/polonaise26-1/score.pdf",
+        "pdf_sha256": "4f1897ccd305704150b2ff6964f6c199b607f011a1c2d24a500fcecfc7ebff59",
+        "pdf_verified_pages": 10,
+        "detected_midi": "outputs/accuracy-v041/historical/default/polonaise26-1/performance.mid",
+        "midi_sha256": "fd9a05d4bac042f0c2bb1402057edf9c40361780653634efcb7939089332e504",
+        "original_source_pdf_sha256": "4f1897ccd305704150b2ff6964f6c199b607f011a1c2d24a500fcecfc7ebff59",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 903,
+          "reference": 1910,
+          "predicted": 3531
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "af923433c4870da95bdfdbfe0a52e95e0c612ca7e6d90917adead0cd712b36d6",
+        "music21": {
+          "reference": 1910,
+          "predicted": 3531,
+          "matched": 903,
+          "precision": 0.2557,
+          "recall": 0.4728,
+          "f1": 0.3319
+        },
+        "verovio": {
+          "reference": 1910,
+          "predicted": 3531,
+          "matched": 329,
+          "precision": 0.0932,
+          "recall": 0.1723,
+          "f1": 0.1209
+        },
+        "readers_against_each_other": {
+          "reference": 3531,
+          "predicted": 3531,
+          "matched": 469,
+          "precision": 0.1328,
+          "recall": 0.1328,
+          "f1": 0.1328
+        },
+        "last_onset_quarters": {
+          "music21": 560.0,
+          "verovio": 586.03125
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/polonaise26-1/polonaise26-1/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/polonaise26-1/polonaise26-1/score.pdf",
+        "pdf_sha256": "e3a33d235ead07ff4b88fec14141ed5e15996fda6ad95b24e59043dadb621cb5",
+        "pdf_verified_pages": 10,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/polonaise26-1/polonaise26-1/performance.mid",
+        "midi_sha256": "fd9a05d4bac042f0c2bb1402057edf9c40361780653634efcb7939089332e504",
+        "original_source_pdf_sha256": "f14c838f3eb9255ba55f5e53e6a5149e4c02024025f065075f6e2579a09d5a4c",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 903,
+          "reference": 1910,
+          "predicted": 3531
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/polonaise26-1/polonaise26-1/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/polonaise26-1/polonaise26-1/score.musicxml",
+        "original_050_xml_sha256": "4f7516389ccbc97282f8545e7c9a7db8a859cc3da1fb54a02e9c8dff23f81f99",
+        "tuplet_groups_completed": 33
+      }
+    },
+    {
+      "group": "historical",
+      "name": "haydn52",
+      "work": "haydn52",
+      "edition": ".benchmark-cache/fourth-lockbox/f2.krn",
+      "edition_sha256": "7596b0b004e63952659a5bb844ac5fa7a680949e078b078ddb324aea31175ca4",
+      "reference_events_sha256": "6edd5393dc7ffcf441e7de6404cfd227124cd9aa4f831fa06cdf6dcd2351ab68",
+      "eligible_reference_events": 3311,
+      "0.4.1": {
+        "xml_sha256": "e4ebb4f9a6e6739fb748081184d63bfd815d3f2257a96949c006a8579d24cf02",
+        "music21": {
+          "reference": 3311,
+          "predicted": 4501,
+          "matched": 105,
+          "precision": 0.0233,
+          "recall": 0.0317,
+          "f1": 0.0269
+        },
+        "verovio": {
+          "reference": 3311,
+          "predicted": 4501,
+          "matched": 107,
+          "precision": 0.0238,
+          "recall": 0.0323,
+          "f1": 0.0274
+        },
+        "readers_against_each_other": {
+          "reference": 4501,
+          "predicted": 4501,
+          "matched": 550,
+          "precision": 0.1222,
+          "recall": 0.1222,
+          "f1": 0.1222
+        },
+        "last_onset_quarters": {
+          "music21": 1224.0,
+          "verovio": 1240.75
+        },
+        "xml": "outputs/accuracy-v041/historical/default/haydn52/score.musicxml",
+        "pdf": "outputs/accuracy-v041/historical/default/haydn52/score.pdf",
+        "pdf_sha256": "2a9fcf689befa414dff8d845f6c95599315c4e7156c95bac37eb7c87e88d2b01",
+        "pdf_verified_pages": 13,
+        "detected_midi": "outputs/accuracy-v041/historical/default/haydn52/performance.mid",
+        "midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+        "original_source_pdf_sha256": "2a9fcf689befa414dff8d845f6c95599315c4e7156c95bac37eb7c87e88d2b01",
+        "original_source_files_verified": true,
+        "mode": "blind",
+        "published_music21_counts": {
+          "matched": 105,
+          "reference": 3311,
+          "predicted": 4501
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "95afa5308a6f8261857fdbffc25c6c30c40f6dad61fea6386708045abcc87136",
+        "music21": {
+          "reference": 3311,
+          "predicted": 4502,
+          "matched": 1288,
+          "precision": 0.2861,
+          "recall": 0.389,
+          "f1": 0.3297
+        },
+        "verovio": {
+          "reference": 3311,
+          "predicted": 4502,
+          "matched": 620,
+          "precision": 0.1377,
+          "recall": 0.1873,
+          "f1": 0.1587
+        },
+        "readers_against_each_other": {
+          "reference": 4502,
+          "predicted": 4502,
+          "matched": 1388,
+          "precision": 0.3083,
+          "recall": 0.3083,
+          "f1": 0.3083
+        },
+        "last_onset_quarters": {
+          "music21": 634.0,
+          "verovio": 635.03125
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/haydn52/haydn52/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/haydn52/haydn52/score.pdf",
+        "pdf_sha256": "e1736732ef49d2aa90410a0e15ca8baf05ad3929febbb67f1e042630fe3471f4",
+        "pdf_verified_pages": 15,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/haydn52/haydn52/performance.mid",
+        "midi_sha256": "c0c16d864c9dd863eeadf5bebb7a3f766f4ea8e1f6f0b88df93c6c7606c73ae3",
+        "original_source_pdf_sha256": "5823ba96426856151e03dc14c5b9a2a6c3f7212fc44a2485eacab791ce4ea5d0",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1288,
+          "reference": 3311,
+          "predicted": 4502
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/haydn52/haydn52/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/haydn52/haydn52/score.musicxml",
+        "original_050_xml_sha256": "2045deafe466a2c472b8560b13b40b52c890e0a48ddc48bb2bc5f7b27dc0e178",
+        "tuplet_groups_completed": 26
+      }
+    },
+    {
+      "group": "historical",
+      "name": "bwv888",
+      "work": "bwv888",
+      "edition": ".benchmark-cache/fourth-lockbox/f3.mxl",
+      "edition_sha256": "ac847c98ee384ebe5bcbb7eec94248d390c2086f0c7ee27680ec5b32c26b28be",
+      "reference_events_sha256": "3ba9b0f9c440329f30cd9580745d9055f0010138c08e9daad1a1f6c255d7e2e2",
+      "eligible_reference_events": 753,
+      "0.4.1": {
+        "xml_sha256": "cb77cf9b3b59587ad7f1dc8bc99b8c2a2436e11ba73ffcf2676014117452cb92",
+        "music21": {
+          "reference": 753,
+          "predicted": 754,
+          "matched": 749,
+          "precision": 0.9934,
+          "recall": 0.9947,
+          "f1": 0.994
+        },
+        "verovio": {
+          "reference": 753,
+          "predicted": 754,
+          "matched": 749,
+          "precision": 0.9934,
+          "recall": 0.9947,
+          "f1": 0.994
+        },
+        "readers_against_each_other": {
+          "reference": 754,
+          "predicted": 754,
+          "matched": 754,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 113.5,
+          "verovio": 113.5
+        },
+        "xml": "outputs/accuracy-v041/historical/default/bwv888/score.musicxml",
+        "pdf": "outputs/accuracy-v041/historical/default/bwv888/score.pdf",
+        "pdf_sha256": "1c3d95403e48d912fee83575b523c8acbbf4838aad35d1395f16759805d2edc1",
+        "pdf_verified_pages": 2,
+        "detected_midi": "outputs/accuracy-v041/historical/default/bwv888/performance.mid",
+        "midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+        "original_source_pdf_sha256": "1c3d95403e48d912fee83575b523c8acbbf4838aad35d1395f16759805d2edc1",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 749,
+          "reference": 753,
+          "predicted": 754
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "e70f45252280acffcf917998ae31f5475e8e2ec07717e7f4b071802c4cd82342",
+        "music21": {
+          "reference": 753,
+          "predicted": 754,
+          "matched": 749,
+          "precision": 0.9934,
+          "recall": 0.9947,
+          "f1": 0.994
+        },
+        "verovio": {
+          "reference": 753,
+          "predicted": 754,
+          "matched": 749,
+          "precision": 0.9934,
+          "recall": 0.9947,
+          "f1": 0.994
+        },
+        "readers_against_each_other": {
+          "reference": 754,
+          "predicted": 754,
+          "matched": 754,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 113.5,
+          "verovio": 113.5
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/bwv888/bwv888/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/bwv888/bwv888/score.pdf",
+        "pdf_sha256": "0c1d533bea4a0c95fde1c306f5f74e4b0a2cd6877aae86035d413d20a418bd9f",
+        "pdf_verified_pages": 2,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/bwv888/bwv888/performance.mid",
+        "midi_sha256": "c5f8678b3747672022ce54a6caa654226aaa8d03ffcba166d9497c24469f587e",
+        "original_source_pdf_sha256": "93c7eb42994363989798d8b81de6b176f137859a599c521d10ce256b895024c2",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 749,
+          "reference": 753,
+          "predicted": 754
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/bwv888/bwv888/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/bwv888/bwv888/score.musicxml",
+        "original_050_xml_sha256": "e70f45252280acffcf917998ae31f5475e8e2ec07717e7f4b071802c4cd82342",
+        "tuplet_groups_completed": 0
+      }
+    },
+    {
+      "group": "historical",
+      "name": "jeux",
+      "work": "jeux",
+      "edition": ".benchmark-cache/fourth-lockbox/f4.mxl",
+      "edition_sha256": "e8f09cb4154df1d54e4a7bfca999539f59a020801156aad19f8837987b8e3187",
+      "reference_events_sha256": "9059ad15b5555716cd203ac01c0f6ebcd341c36f79a09ccd9e33402d1696de13",
+      "eligible_reference_events": 4308,
+      "0.4.1": {
+        "xml_sha256": "fda511d9bc49cea4f32af4358737856641a58ba31260f1a9fe5d85a328c07908",
+        "music21": {
+          "reference": 4308,
+          "predicted": 3919,
+          "matched": 73,
+          "precision": 0.0186,
+          "recall": 0.0169,
+          "f1": 0.0177
+        },
+        "verovio": {
+          "reference": 4308,
+          "predicted": 3919,
+          "matched": 71,
+          "precision": 0.0181,
+          "recall": 0.0165,
+          "f1": 0.0173
+        },
+        "readers_against_each_other": {
+          "reference": 3919,
+          "predicted": 3919,
+          "matched": 156,
+          "precision": 0.0398,
+          "recall": 0.0398,
+          "f1": 0.0398
+        },
+        "last_onset_quarters": {
+          "music21": 687.0,
+          "verovio": 761.9166666666666
+        },
+        "xml": "outputs/accuracy-v041/historical/default/jeux/score.musicxml",
+        "pdf": "outputs/accuracy-v041/historical/default/jeux/score.pdf",
+        "pdf_sha256": "9366d926b0086fd831909a159631673c94c6073ca1deaa33fd9897bb8a2b111f",
+        "pdf_verified_pages": 13,
+        "detected_midi": "outputs/accuracy-v041/historical/default/jeux/performance.mid",
+        "midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+        "original_source_pdf_sha256": "9366d926b0086fd831909a159631673c94c6073ca1deaa33fd9897bb8a2b111f",
+        "original_source_files_verified": true,
+        "mode": "blind",
+        "published_music21_counts": {
+          "matched": 73,
+          "reference": 4308,
+          "predicted": 3919
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "3f2b110efbd582afde3e0695df6120d567521a41c4bd8689ffc3647a8c5c4f86",
+        "music21": {
+          "reference": 4308,
+          "predicted": 3919,
+          "matched": 73,
+          "precision": 0.0186,
+          "recall": 0.0169,
+          "f1": 0.0177
+        },
+        "verovio": {
+          "reference": 4308,
+          "predicted": 3919,
+          "matched": 76,
+          "precision": 0.0194,
+          "recall": 0.0176,
+          "f1": 0.0185
+        },
+        "readers_against_each_other": {
+          "reference": 3919,
+          "predicted": 3919,
+          "matched": 167,
+          "precision": 0.0426,
+          "recall": 0.0426,
+          "f1": 0.0426
+        },
+        "last_onset_quarters": {
+          "music21": 687.0,
+          "verovio": 760.9166666666666
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/jeux/jeux/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/jeux/jeux/score.pdf",
+        "pdf_sha256": "d01f36b32c1d3c2a96498a95d379ad062130a9d759ee22edfadd629316110cff",
+        "pdf_verified_pages": 13,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/jeux/jeux/performance.mid",
+        "midi_sha256": "113e19c83d7264883fb814d40c52b8709dedba54e7f90370e39a5bb7dffa007d",
+        "original_source_pdf_sha256": "13e64451f876cfe0f214ebba61f7904de97a285172aa136f07b6287340580693",
+        "original_source_files_verified": true,
+        "mode": "blind",
+        "published_music21_counts": {
+          "matched": 73,
+          "reference": 4308,
+          "predicted": 3919
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/jeux/jeux/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/jeux/jeux/score.musicxml",
+        "original_050_xml_sha256": "8df0126b92dcdc71ae3bbdb98da3e159909f6e05a3c01762f89df32272f663df",
+        "tuplet_groups_completed": 22
+      }
+    },
+    {
+      "group": "historical",
+      "name": "nocturne48-1",
+      "work": "nocturne48-1",
+      "edition": ".benchmark-cache/fifth-lockbox/w1.krn",
+      "edition_sha256": "5b841c6060c8ae097f12dfa1d7ef8a3107741da4d8be2157b1b285ee8d54cdb1",
+      "reference_events_sha256": "e03055edef47173ef76407f63900c6424d07e6fdcdbc1b1dca0e8ccfae12d849",
+      "eligible_reference_events": 3124,
+      "0.4.1": {
+        "xml_sha256": "6f34a92691109f69d4b44b136bf0088fec6e89deba7ddebdb153a918ba7b082b",
+        "music21": {
+          "reference": 3124,
+          "predicted": 2709,
+          "matched": 540,
+          "precision": 0.1993,
+          "recall": 0.1729,
+          "f1": 0.1852
+        },
+        "verovio": {
+          "reference": 3124,
+          "predicted": 2709,
+          "matched": 364,
+          "precision": 0.1344,
+          "recall": 0.1165,
+          "f1": 0.1248
+        },
+        "readers_against_each_other": {
+          "reference": 2709,
+          "predicted": 2709,
+          "matched": 325,
+          "precision": 0.12,
+          "recall": 0.12,
+          "f1": 0.12
+        },
+        "last_onset_quarters": {
+          "music21": 342.0,
+          "verovio": 375.6875
+        },
+        "xml": "outputs/accuracy-v041/historical/default/nocturne48-1/score.musicxml",
+        "pdf": "outputs/accuracy-v041/historical/default/nocturne48-1/score.pdf",
+        "pdf_sha256": "da09cdb64aa29a2d3f3c0055c61dbf408079affd06d6fea375e8abde0a7e34ae",
+        "pdf_verified_pages": 6,
+        "detected_midi": "outputs/accuracy-v041/historical/default/nocturne48-1/performance.mid",
+        "midi_sha256": "e2bbfa2996a8c6303fb71256456631307357fd47aa1455518e5fb3a01a57bd5b",
+        "original_source_pdf_sha256": "da09cdb64aa29a2d3f3c0055c61dbf408079affd06d6fea375e8abde0a7e34ae",
+        "original_source_files_verified": true,
+        "mode": "blind",
+        "published_music21_counts": {
+          "matched": 540,
+          "reference": 3124,
+          "predicted": 2709
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "6d9bbfd65040b7dda0ef0e3157869a31acdeb435bdb7d76c8aad2275bc069029",
+        "music21": {
+          "reference": 3124,
+          "predicted": 2669,
+          "matched": 906,
+          "precision": 0.3395,
+          "recall": 0.29,
+          "f1": 0.3128
+        },
+        "verovio": {
+          "reference": 3124,
+          "predicted": 2669,
+          "matched": 315,
+          "precision": 0.118,
+          "recall": 0.1008,
+          "f1": 0.1088
+        },
+        "readers_against_each_other": {
+          "reference": 2669,
+          "predicted": 2669,
+          "matched": 259,
+          "precision": 0.097,
+          "recall": 0.097,
+          "f1": 0.097
+        },
+        "last_onset_quarters": {
+          "music21": 304.0,
+          "verovio": 354.5625
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/nocturne48-1/nocturne48-1/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/nocturne48-1/nocturne48-1/score.pdf",
+        "pdf_sha256": "34d63d40174c7883aafbf78c06730b769b783794db814b6bbe89c131a0154c4f",
+        "pdf_verified_pages": 6,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/nocturne48-1/nocturne48-1/performance.mid",
+        "midi_sha256": "e2bbfa2996a8c6303fb71256456631307357fd47aa1455518e5fb3a01a57bd5b",
+        "original_source_pdf_sha256": "1a62ace575c9986814923eedacab71d6d05b4963dd1a77f1af7bc4d847b75d24",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 906,
+          "reference": 3124,
+          "predicted": 2669
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/nocturne48-1/nocturne48-1/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/nocturne48-1/nocturne48-1/score.musicxml",
+        "original_050_xml_sha256": "a2d30be241a35860f1dad3d3a1bb64b68851244d9b26c4aa0a96a3af4149347f",
+        "tuplet_groups_completed": 5
+      }
+    },
+    {
+      "group": "historical",
+      "name": "brahms10-1",
+      "work": "brahms10-1",
+      "edition": ".benchmark-cache/fifth-lockbox/w2.mxl",
+      "edition_sha256": "d354d1e49fca0ce88672263c7b6fadf3c311e50539fbd3b7cbcd2da24aa75640",
+      "reference_events_sha256": "9b518c7d9f4d26ae49045913c3d13855d069885a44d240feb88bb975e6252102",
+      "eligible_reference_events": 1599,
+      "0.4.1": {
+        "xml_sha256": "2369f55f0007bdfaa1e37685d51477cf9f19636f38b37aba881dc9fa81b961cf",
+        "music21": {
+          "reference": 1599,
+          "predicted": 1588,
+          "matched": 1571,
+          "precision": 0.9893,
+          "recall": 0.9825,
+          "f1": 0.9859
+        },
+        "verovio": {
+          "reference": 1599,
+          "predicted": 1588,
+          "matched": 551,
+          "precision": 0.347,
+          "recall": 0.3446,
+          "f1": 0.3458
+        },
+        "readers_against_each_other": {
+          "reference": 1588,
+          "predicted": 1588,
+          "matched": 553,
+          "precision": 0.3482,
+          "recall": 0.3482,
+          "f1": 0.3482
+        },
+        "last_onset_quarters": {
+          "music21": 281.0,
+          "verovio": 302.0625
+        },
+        "xml": "outputs/accuracy-v041/historical/default/brahms10-1/score.musicxml",
+        "pdf": "outputs/accuracy-v041/historical/default/brahms10-1/score.pdf",
+        "pdf_sha256": "769171dc6d4f83846a16e4885d65bb9e370e73f6d79c51f8655ab5add4839a70",
+        "pdf_verified_pages": 4,
+        "detected_midi": "outputs/accuracy-v041/historical/default/brahms10-1/performance.mid",
+        "midi_sha256": "5f5790312e1b6cca4753a9821e09e0b25b2d684b270a59588ea388bfeb6c8a36",
+        "original_source_pdf_sha256": "769171dc6d4f83846a16e4885d65bb9e370e73f6d79c51f8655ab5add4839a70",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1571,
+          "reference": 1599,
+          "predicted": 1588
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "08636002f2b4f0b7de05d45224dd2ecd1ebf91a60caddfb05baf7554fdfd213e",
+        "music21": {
+          "reference": 1599,
+          "predicted": 1588,
+          "matched": 1571,
+          "precision": 0.9893,
+          "recall": 0.9825,
+          "f1": 0.9859
+        },
+        "verovio": {
+          "reference": 1599,
+          "predicted": 1588,
+          "matched": 551,
+          "precision": 0.347,
+          "recall": 0.3446,
+          "f1": 0.3458
+        },
+        "readers_against_each_other": {
+          "reference": 1588,
+          "predicted": 1588,
+          "matched": 553,
+          "precision": 0.3482,
+          "recall": 0.3482,
+          "f1": 0.3482
+        },
+        "last_onset_quarters": {
+          "music21": 281.0,
+          "verovio": 302.03125
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/brahms10-1/brahms10-1/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/brahms10-1/brahms10-1/score.pdf",
+        "pdf_sha256": "e51f7a3d537966164d9903a6528c4329a9dc244dbb677fa60a6f19dcab31233e",
+        "pdf_verified_pages": 4,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/brahms10-1/brahms10-1/performance.mid",
+        "midi_sha256": "5f5790312e1b6cca4753a9821e09e0b25b2d684b270a59588ea388bfeb6c8a36",
+        "original_source_pdf_sha256": "17a4f2c43e88fd723da4ffa894cce6e87cdd63820d3bdee19ee50f1d1663d70a",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1571,
+          "reference": 1599,
+          "predicted": 1588
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/brahms10-1/brahms10-1/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/brahms10-1/brahms10-1/score.musicxml",
+        "original_050_xml_sha256": "8af39fe935587d311c598c22ae390efbe8b0a4f41aa573b44ad9076a2103788f",
+        "tuplet_groups_completed": 1
+      }
+    },
+    {
+      "group": "historical",
+      "name": "prelude28-11",
+      "work": "prelude28-11",
+      "edition": ".benchmark-cache/sixth-lockbox/x1.krn",
+      "edition_sha256": "4522a0d7ca5a2cf4dc7ef723cb7082a22ede9f31d0ad4e3210938880f1af02ba",
+      "reference_events_sha256": "e92e3ad848e8ef5745a056ea338ab2c366931c83c1091f53265f2bb9b7b3628f",
+      "eligible_reference_events": 306,
+      "0.4.1": {
+        "xml_sha256": "4fc96600ff8d6f1aaf41936becc2b47004a20c3de98458171559006d1f0acde9",
+        "music21": {
+          "reference": 306,
+          "predicted": 309,
+          "matched": 281,
+          "precision": 0.9094,
+          "recall": 0.9183,
+          "f1": 0.9138
+        },
+        "verovio": {
+          "reference": 306,
+          "predicted": 309,
+          "matched": 281,
+          "precision": 0.9094,
+          "recall": 0.9183,
+          "f1": 0.9138
+        },
+        "readers_against_each_other": {
+          "reference": 309,
+          "predicted": 309,
+          "matched": 305,
+          "precision": 0.9871,
+          "recall": 0.9871,
+          "f1": 0.9871
+        },
+        "last_onset_quarters": {
+          "music21": 78.0,
+          "verovio": 78.0
+        },
+        "xml": "outputs/sixth-v041-default/Case 1/score.musicxml",
+        "pdf": "outputs/sixth-v041-default/Case 1/score.pdf",
+        "pdf_sha256": "404d50429243f195258070dd2d3e10cfa004cd23539d42aba09ca648d042d5e1",
+        "pdf_verified_pages": 1,
+        "detected_midi": "outputs/sixth-v041-default/Case 1/performance.mid",
+        "midi_sha256": "1ae8323db4c485b0966461835b5f90d1144b5058a1d05706a50b5edb509df24d",
+        "original_source_pdf_sha256": "404d50429243f195258070dd2d3e10cfa004cd23539d42aba09ca648d042d5e1",
+        "original_source_files_verified": true,
+        "mode": "blind",
+        "published_music21_counts": {
+          "matched": 281,
+          "reference": 306,
+          "predicted": 309
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "4583a071364485e5db959aa4625b6a9bc9809fcbb9bb98099dbedaa6e537dc83",
+        "music21": {
+          "reference": 306,
+          "predicted": 297,
+          "matched": 289,
+          "precision": 0.9731,
+          "recall": 0.9444,
+          "f1": 0.9585
+        },
+        "verovio": {
+          "reference": 306,
+          "predicted": 297,
+          "matched": 289,
+          "precision": 0.9731,
+          "recall": 0.9444,
+          "f1": 0.9585
+        },
+        "readers_against_each_other": {
+          "reference": 297,
+          "predicted": 297,
+          "matched": 297,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 78.0,
+          "verovio": 78.0
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/methods-1/Case 1/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/methods-1/Case 1/score.pdf",
+        "pdf_sha256": "16f7f22293dcf93e070896d4f3a34e625d1fd803fd604845998ddb2959959086",
+        "pdf_verified_pages": 1,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/methods-1/Case 1/performance.mid",
+        "midi_sha256": "1ae8323db4c485b0966461835b5f90d1144b5058a1d05706a50b5edb509df24d",
+        "original_source_pdf_sha256": "82961f2690bdfbc153060d213456f00cf0a49a3db4001b964094f19356629c9c",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 289,
+          "reference": 306,
+          "predicted": 297
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/methods-1/Case 1/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/methods-1/Case 1/score.musicxml",
+        "original_050_xml_sha256": "4583a071364485e5db959aa4625b6a9bc9809fcbb9bb98099dbedaa6e537dc83",
+        "tuplet_groups_completed": 0
+      }
+    },
+    {
+      "group": "historical",
+      "name": "beethoven13-3",
+      "work": "beethoven13-3",
+      "edition": ".benchmark-cache/sixth-lockbox/x2-corrected.tsv",
+      "edition_sha256": "a76c99c2b2fda2edc4d0bcc9d7904313d6b5539b6f25d162c4a417b70a91fb36",
+      "reference_events_sha256": "6090a111fee925306a25ee2ff30cf8ad34c49220fb34a8817ba69109e0954cf9",
+      "eligible_reference_events": 820,
+      "reference_measures_sha256": "e5bfe13894843bd1c2c682ecc512cb5912ed497ccbcffd1103a08e8c0edeac0d",
+      "0.4.1": {
+        "xml_sha256": "f9006d18f79dc47844dd3f58761295314da7851b0e0eed35c2a8644a22b28a96",
+        "music21": {
+          "reference": 820,
+          "predicted": 828,
+          "matched": 61,
+          "precision": 0.0737,
+          "recall": 0.0744,
+          "f1": 0.074
+        },
+        "verovio": {
+          "reference": 820,
+          "predicted": 828,
+          "matched": 61,
+          "precision": 0.0737,
+          "recall": 0.0744,
+          "f1": 0.074
+        },
+        "readers_against_each_other": {
+          "reference": 828,
+          "predicted": 828,
+          "matched": 643,
+          "precision": 0.7766,
+          "recall": 0.7766,
+          "f1": 0.7766
+        },
+        "last_onset_quarters": {
+          "music21": 163.0,
+          "verovio": 163.8333333333333
+        },
+        "xml": "outputs/sixth-v041-default/Case 2/score.musicxml",
+        "pdf": "outputs/sixth-v041-default/Case 2/score.pdf",
+        "pdf_sha256": "eabb7dfaa6b513c53522ef9f6c7fbb5b3d251a779c20ff598d853d9fd00eeea2",
+        "pdf_verified_pages": 2,
+        "detected_midi": "outputs/sixth-v041-default/Case 2/performance.mid",
+        "midi_sha256": "2ad015d497f90fd7d77e7a9e905fbe756d0c1c3719c2fcd3903caa4ccb8bb060",
+        "original_source_pdf_sha256": "eabb7dfaa6b513c53522ef9f6c7fbb5b3d251a779c20ff598d853d9fd00eeea2",
+        "original_source_files_verified": true,
+        "mode": "blind",
+        "published_music21_counts": {
+          "matched": 61,
+          "reference": 820,
+          "predicted": 828
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "474d5182eedfd3067891533513d53fbaab7b05f7a84e3e8ce5cb22e5de9777a7",
+        "music21": {
+          "reference": 820,
+          "predicted": 829,
+          "matched": 738,
+          "precision": 0.8902,
+          "recall": 0.9,
+          "f1": 0.8951
+        },
+        "verovio": {
+          "reference": 820,
+          "predicted": 829,
+          "matched": 226,
+          "precision": 0.2726,
+          "recall": 0.2756,
+          "f1": 0.2741
+        },
+        "readers_against_each_other": {
+          "reference": 829,
+          "predicted": 829,
+          "matched": 229,
+          "precision": 0.2762,
+          "recall": 0.2762,
+          "f1": 0.2762
+        },
+        "last_onset_quarters": {
+          "music21": 77.0,
+          "verovio": 87.96416330645161
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/methods-2/Case 2/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/methods-2/Case 2/score.pdf",
+        "pdf_sha256": "7ace5fe93be74e191156d3e284182a8afb4239a370fab12ee6455c238f90a377",
+        "pdf_verified_pages": 2,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/methods-2/Case 2/performance.mid",
+        "midi_sha256": "2ad015d497f90fd7d77e7a9e905fbe756d0c1c3719c2fcd3903caa4ccb8bb060",
+        "original_source_pdf_sha256": "9f39580855e762987e21887152c971c25cb6874da736889ed963eb3c91d203a0",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 738,
+          "reference": 820,
+          "predicted": 829
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/methods-2/Case 2/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/methods-2/Case 2/score.musicxml",
+        "original_050_xml_sha256": "6f9a0c225211c0ecc038bc7ef4cd420583206913fa29186c8c7f639ad8672bee",
+        "tuplet_groups_completed": 1
+      }
+    },
+    {
+      "group": "historical",
+      "name": "tableau39-1",
+      "work": "tableau39-1",
+      "edition": ".benchmark-cache/sixth-lockbox/x3.mxl",
+      "edition_sha256": "0df00b70712cc7f91fe081913f276060595662b135eec550eaeb64a52c6512db",
+      "reference_events_sha256": "3a3c3ae0efc4487793f0ec0a3df12bb9cc422d15c1ab51bba70ea1baf82963f2",
+      "eligible_reference_events": 3006,
+      "0.4.1": {
+        "xml_sha256": "d6e23aacdaff56f2cf5f1d11eb7711e7d2970c9ff7afc3692a1c32a2ded64c06",
+        "music21": {
+          "reference": 3006,
+          "predicted": 2956,
+          "matched": 876,
+          "precision": 0.2963,
+          "recall": 0.2914,
+          "f1": 0.2939
+        },
+        "verovio": {
+          "reference": 3006,
+          "predicted": 2956,
+          "matched": 141,
+          "precision": 0.0477,
+          "recall": 0.0469,
+          "f1": 0.0473
+        },
+        "readers_against_each_other": {
+          "reference": 2956,
+          "predicted": 2956,
+          "matched": 149,
+          "precision": 0.0504,
+          "recall": 0.0504,
+          "f1": 0.0504
+        },
+        "last_onset_quarters": {
+          "music21": 292.0,
+          "verovio": 310.1875
+        },
+        "xml": "outputs/sixth-v041-default/Case 3/score.musicxml",
+        "pdf": "outputs/sixth-v041-default/Case 3/score.pdf",
+        "pdf_sha256": "efb25754ef15fda72b8815e45e69e3158c98ddfd140a701d7b65a93d04643278",
+        "pdf_verified_pages": 8,
+        "detected_midi": "outputs/sixth-v041-default/Case 3/performance.mid",
+        "midi_sha256": "828a43d0d140d889e434ef4c845f4c0bbc67530db8a8952dd90b23a126f835b1",
+        "original_source_pdf_sha256": "efb25754ef15fda72b8815e45e69e3158c98ddfd140a701d7b65a93d04643278",
+        "original_source_files_verified": true,
+        "mode": "blind",
+        "published_music21_counts": {
+          "matched": 876,
+          "reference": 3006,
+          "predicted": 2956
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "d881b0d1d0591d31e02420a00988e522ded2c6389889cfd7e964465dbfbcfb71",
+        "music21": {
+          "reference": 3006,
+          "predicted": 2964,
+          "matched": 2830,
+          "precision": 0.9548,
+          "recall": 0.9415,
+          "f1": 0.9481
+        },
+        "verovio": {
+          "reference": 3006,
+          "predicted": 2965,
+          "matched": 261,
+          "precision": 0.088,
+          "recall": 0.0868,
+          "f1": 0.0874
+        },
+        "readers_against_each_other": {
+          "reference": 2964,
+          "predicted": 2965,
+          "matched": 263,
+          "precision": 0.0887,
+          "recall": 0.0887,
+          "f1": 0.0887
+        },
+        "last_onset_quarters": {
+          "music21": 290.0,
+          "verovio": 337.6953125
+        },
+        "xml": "outputs/accuracy-v051/engraving/historical/methods-3/Case 3/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/historical/methods-3/Case 3/score.pdf",
+        "pdf_sha256": "841e23d3833bedd2ad17bfa39ed5370674f2aea874bbacab524ee9af73f3b720",
+        "pdf_verified_pages": 10,
+        "detected_midi": "outputs/accuracy-v05/expanded/historical/methods-3/Case 3/performance.mid",
+        "midi_sha256": "828a43d0d140d889e434ef4c845f4c0bbc67530db8a8952dd90b23a126f835b1",
+        "original_source_pdf_sha256": "f33f3e4e71a6a12a82a7774719d60fb7611b0cfdf18c8523a58e6057945ec6a3",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 2830,
+          "reference": 3006,
+          "predicted": 2964
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/historical/methods-3/Case 3/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/historical/methods-3/Case 3/score.musicxml",
+        "original_050_xml_sha256": "c45271211a9c44880490984920e59448f34a4930c8a4ca9360a68dd0869dd4b7",
+        "tuplet_groups_completed": 42
+      }
+    },
+    {
+      "group": "independent",
+      "name": "Case 1",
+      "work": "J. S. Bach: Well-Tempered Clavier I, Prelude XIII in F-sharp major, BWV 858",
+      "edition": ".benchmark-cache/expanded-audio-lockbox/c1/score.krn",
+      "edition_sha256": "3bed05308ebca5c2af10cfde3d02a1505c132f8fc0e320282b8453b416d400b0",
+      "reference_events_sha256": "eb8e16b8cd5c20b32f71bda43d30158acd8df0a18d0a94c48b3b10a3488acec0",
+      "eligible_reference_events": 402,
+      "0.4.1": {
+        "xml_sha256": "ed8a4e27c3b5b69a7f3df107e901fd1388962bf6a2366079dbc0654732853d0d",
+        "music21": {
+          "reference": 402,
+          "predicted": 417,
+          "matched": 402,
+          "precision": 0.964,
+          "recall": 1.0,
+          "f1": 0.9817
+        },
+        "verovio": {
+          "reference": 402,
+          "predicted": 417,
+          "matched": 402,
+          "precision": 0.964,
+          "recall": 1.0,
+          "f1": 0.9817
+        },
+        "readers_against_each_other": {
+          "reference": 417,
+          "predicted": 417,
+          "matched": 417,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 89.25,
+          "verovio": 89.25
+        },
+        "xml": "outputs/accuracy-v05/expanded/v041/default/Case 1/score.musicxml",
+        "pdf": "outputs/accuracy-v05/expanded/v041/default/Case 1/score.pdf",
+        "pdf_sha256": "68fcc1ab0198c8b1a9bda38988965e7f56495c35b03d70fa5a86a0d01ed100ff",
+        "pdf_verified_pages": 2,
+        "detected_midi": "outputs/accuracy-v05/expanded/v041/default/Case 1/performance.mid",
+        "midi_sha256": "ee2af89dc8786a34253e28175f95f4507e320139c7ca7e805e3703d9dfe4d508",
+        "original_source_pdf_sha256": "68fcc1ab0198c8b1a9bda38988965e7f56495c35b03d70fa5a86a0d01ed100ff",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 402,
+          "reference": 402,
+          "predicted": 417
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "9b540d4082678aec352f60f4901e8b9b82bb1806a711b649d1f0fa52eaa93ebd",
+        "music21": {
+          "reference": 402,
+          "predicted": 417,
+          "matched": 402,
+          "precision": 0.964,
+          "recall": 1.0,
+          "f1": 0.9817
+        },
+        "verovio": {
+          "reference": 402,
+          "predicted": 417,
+          "matched": 402,
+          "precision": 0.964,
+          "recall": 1.0,
+          "f1": 0.9817
+        },
+        "readers_against_each_other": {
+          "reference": 417,
+          "predicted": 417,
+          "matched": 417,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 89.25,
+          "verovio": 89.25
+        },
+        "xml": "outputs/accuracy-v051/engraving/independent/Case 1/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/independent/Case 1/score.pdf",
+        "pdf_sha256": "b428d84feb9a842ddd96d6126382531b59fefd2e5d0cd2fabdba88f810f72cf4",
+        "pdf_verified_pages": 2,
+        "detected_midi": "outputs/accuracy-v05/expanded/v050/default/Case 1/performance.mid",
+        "midi_sha256": "ee2af89dc8786a34253e28175f95f4507e320139c7ca7e805e3703d9dfe4d508",
+        "original_source_pdf_sha256": "7347c03c050f38a84a97c237cf893a2d0488450b76706cbd81c3ae2c1ebc03d7",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 402,
+          "reference": 402,
+          "predicted": 417
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/independent/Case 1/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/v050/default/Case 1/score.musicxml",
+        "original_050_xml_sha256": "9b540d4082678aec352f60f4901e8b9b82bb1806a711b649d1f0fa52eaa93ebd",
+        "tuplet_groups_completed": 0
+      }
+    },
+    {
+      "group": "independent",
+      "name": "Case 2",
+      "work": "W. A. Mozart: Piano Sonata in F major K.280, II Adagio, F minor",
+      "edition": ".benchmark-cache/expanded-audio-lockbox/c2/score.musicxml",
+      "edition_sha256": "271930130bbc3e3646ce3541cd713bdc7bb66188bcc4c79492ef189e7a38e77e",
+      "reference_events_sha256": "688fabf3930be931f779f34c395877924b2cb02e5ca65544ca9d2e28e32cb201",
+      "eligible_reference_events": 804,
+      "0.4.1": {
+        "xml_sha256": "69b19a6b643dcb5448686a46ac20ae195e6448cbd4fac16ef76ca33da3992893",
+        "music21": {
+          "reference": 804,
+          "predicted": 1220,
+          "matched": 105,
+          "precision": 0.0861,
+          "recall": 0.1306,
+          "f1": 0.1038
+        },
+        "verovio": {
+          "reference": 804,
+          "predicted": 1220,
+          "matched": 28,
+          "precision": 0.023,
+          "recall": 0.0348,
+          "f1": 0.0277
+        },
+        "readers_against_each_other": {
+          "reference": 1220,
+          "predicted": 1220,
+          "matched": 31,
+          "precision": 0.0254,
+          "recall": 0.0254,
+          "f1": 0.0254
+        },
+        "last_onset_quarters": {
+          "music21": 292.5,
+          "verovio": 297.7708333333333
+        },
+        "xml": "outputs/accuracy-v05/expanded/v041/default/Case 2/score.musicxml",
+        "pdf": "outputs/accuracy-v05/expanded/v041/default/Case 2/score.pdf",
+        "pdf_sha256": "97bf1c06d503bb8a99531c94866149c3a17697c3b9d7f62354df4e30044e3d22",
+        "pdf_verified_pages": 4,
+        "detected_midi": "outputs/accuracy-v05/expanded/v041/default/Case 2/performance.mid",
+        "midi_sha256": "45d1875e5fbbd00a23ea1e736ccaf349496d8bdf651d7f3dfab9e6a7bbfb1044",
+        "original_source_pdf_sha256": "97bf1c06d503bb8a99531c94866149c3a17697c3b9d7f62354df4e30044e3d22",
+        "original_source_files_verified": true,
+        "mode": "blind",
+        "published_music21_counts": {
+          "matched": 105,
+          "reference": 804,
+          "predicted": 1220
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "92fdac78e38b7b54a4668bd15d206602b5e495143e030a807d3ac40b7ebc96ca",
+        "music21": {
+          "reference": 804,
+          "predicted": 1187,
+          "matched": 345,
+          "precision": 0.2906,
+          "recall": 0.4291,
+          "f1": 0.3466
+        },
+        "verovio": {
+          "reference": 804,
+          "predicted": 1187,
+          "matched": 345,
+          "precision": 0.2906,
+          "recall": 0.4291,
+          "f1": 0.3466
+        },
+        "readers_against_each_other": {
+          "reference": 1187,
+          "predicted": 1187,
+          "matched": 1187,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 250.5,
+          "verovio": 250.5
+        },
+        "xml": "outputs/accuracy-v051/engraving/independent/Case 2/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/independent/Case 2/score.pdf",
+        "pdf_sha256": "b408534f590189bf37a7753414ad8787a503a4ecfbc205e34d993d13107c52d5",
+        "pdf_verified_pages": 4,
+        "detected_midi": "outputs/accuracy-v05/expanded/v050/default/Case 2/performance.mid",
+        "midi_sha256": "45d1875e5fbbd00a23ea1e736ccaf349496d8bdf651d7f3dfab9e6a7bbfb1044",
+        "original_source_pdf_sha256": "eeb935228bcf2c3c553584e2cbe19483e6cc81650c3a49603a5ea3ca164347e5",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 345,
+          "reference": 804,
+          "predicted": 1187
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/independent/Case 2/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/v050/default/Case 2/score.musicxml",
+        "original_050_xml_sha256": "92fdac78e38b7b54a4668bd15d206602b5e495143e030a807d3ac40b7ebc96ca",
+        "tuplet_groups_completed": 0
+      }
+    },
+    {
+      "group": "independent",
+      "name": "Case 3",
+      "work": "L. van Beethoven: Piano Sonata No. 10 in G major, Op. 14 No. 2, I Allegro",
+      "edition": ".benchmark-cache/expanded-audio-lockbox/c3/score.tsv",
+      "edition_sha256": "7e10fa5cb1ee4056066bda42b4f387434ac1596bb0f9be094aa686f392854c7b",
+      "reference_events_sha256": "8a0890683a9ed373e04fc176cd1d7121a64b8f262935a018570a130902b0fe9f",
+      "eligible_reference_events": 2621,
+      "reference_measures_sha256": "79c6b4b9f0ccedabe27c33e397a1e5cd80e959d8f24fca526c9cf913a0f8c22f",
+      "0.4.1": {
+        "xml_sha256": "82ca60697454f3a307a565b8a17d7abafeb556e2281c31a59547ecf1d6a51409",
+        "music21": {
+          "reference": 2621,
+          "predicted": 2629,
+          "matched": 2596,
+          "precision": 0.9874,
+          "recall": 0.9905,
+          "f1": 0.989
+        },
+        "verovio": {
+          "reference": 2621,
+          "predicted": 2629,
+          "matched": 335,
+          "precision": 0.1274,
+          "recall": 0.1278,
+          "f1": 0.1276
+        },
+        "readers_against_each_other": {
+          "reference": 2629,
+          "predicted": 2629,
+          "matched": 336,
+          "precision": 0.1278,
+          "recall": 0.1278,
+          "f1": 0.1278
+        },
+        "last_onset_quarters": {
+          "music21": 398.75,
+          "verovio": 406.78125
+        },
+        "xml": "outputs/accuracy-v05/expanded/v041/default/Case 3/score.musicxml",
+        "pdf": "outputs/accuracy-v05/expanded/v041/default/Case 3/score.pdf",
+        "pdf_sha256": "ff29df02622b852849ca244ee4d6c86727ed41ce71c49ce5ff75d28ef119e425",
+        "pdf_verified_pages": 7,
+        "detected_midi": "outputs/accuracy-v05/expanded/v041/default/Case 3/performance.mid",
+        "midi_sha256": "ee4e670d5adcc8558bdabf4dd265a482d5372b9e95ee9b6185efe28fca059f85",
+        "original_source_pdf_sha256": "ff29df02622b852849ca244ee4d6c86727ed41ce71c49ce5ff75d28ef119e425",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 2596,
+          "reference": 2621,
+          "predicted": 2629
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "372e88d28734dc6486efc068cd6e0cd8e49f01619929150538d09dba56540c81",
+        "music21": {
+          "reference": 2621,
+          "predicted": 2629,
+          "matched": 2596,
+          "precision": 0.9874,
+          "recall": 0.9905,
+          "f1": 0.989
+        },
+        "verovio": {
+          "reference": 2621,
+          "predicted": 2629,
+          "matched": 346,
+          "precision": 0.1316,
+          "recall": 0.132,
+          "f1": 0.1318
+        },
+        "readers_against_each_other": {
+          "reference": 2629,
+          "predicted": 2629,
+          "matched": 347,
+          "precision": 0.132,
+          "recall": 0.132,
+          "f1": 0.132
+        },
+        "last_onset_quarters": {
+          "music21": 398.75,
+          "verovio": 406.71875
+        },
+        "xml": "outputs/accuracy-v051/engraving/independent/Case 3/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/independent/Case 3/score.pdf",
+        "pdf_sha256": "f423deeff080b1935d9e81a96355f2e5227b44a099d688107c206641f0478a17",
+        "pdf_verified_pages": 7,
+        "detected_midi": "outputs/accuracy-v05/expanded/v050/default/Case 3/performance.mid",
+        "midi_sha256": "ee4e670d5adcc8558bdabf4dd265a482d5372b9e95ee9b6185efe28fca059f85",
+        "original_source_pdf_sha256": "38a863dc99d750b97bfac2850c82e0f2e7e9b8d08eb4d67e5f2d95758dbc045b",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 2596,
+          "reference": 2621,
+          "predicted": 2629
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/independent/Case 3/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/v050/default/Case 3/score.musicxml",
+        "original_050_xml_sha256": "8e93d36aafda4409cafae049911fb0ff4ccb054948434c974931cc04ced378be",
+        "tuplet_groups_completed": 2
+      }
+    },
+    {
+      "group": "independent",
+      "name": "Case 4",
+      "work": "F. Chopin: Étude Op. 10 No. 12 in C minor",
+      "edition": ".benchmark-cache/expanded-audio-lockbox/c4/score.krn",
+      "edition_sha256": "f60f09972cba95d88d650bfdcd31846828112335a1d3a27a06d0489042425695",
+      "reference_events_sha256": "a00bc92bc70f1e498fa25d73364633a8ab409703db1bb750cdabc0571d9a2e0a",
+      "eligible_reference_events": 2085,
+      "0.4.1": {
+        "xml_sha256": "d19d2532c7923427ce42549e2e9f84c2db4e96662739eafd04bf25dfe283d03b",
+        "music21": {
+          "reference": 2085,
+          "predicted": 2083,
+          "matched": 2026,
+          "precision": 0.9726,
+          "recall": 0.9717,
+          "f1": 0.9722
+        },
+        "verovio": {
+          "reference": 2085,
+          "predicted": 2083,
+          "matched": 1073,
+          "precision": 0.5151,
+          "recall": 0.5146,
+          "f1": 0.5149
+        },
+        "readers_against_each_other": {
+          "reference": 2083,
+          "predicted": 2083,
+          "matched": 1101,
+          "precision": 0.5286,
+          "recall": 0.5286,
+          "f1": 0.5286
+        },
+        "last_onset_quarters": {
+          "music21": 333.0,
+          "verovio": 337.96875
+        },
+        "xml": "outputs/accuracy-v05/expanded/v041/default/Case 4/score.musicxml",
+        "pdf": "outputs/accuracy-v05/expanded/v041/default/Case 4/score.pdf",
+        "pdf_sha256": "3f4dcdfb256d061840eb87c2f6833ac964427e7d8f44080fa7c4b21c25234008",
+        "pdf_verified_pages": 6,
+        "detected_midi": "outputs/accuracy-v05/expanded/v041/default/Case 4/performance.mid",
+        "midi_sha256": "0e16817acca84452eaf004a8ecad77fb6aa3c0945078edf7602f108dfdb681e2",
+        "original_source_pdf_sha256": "3f4dcdfb256d061840eb87c2f6833ac964427e7d8f44080fa7c4b21c25234008",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 2026,
+          "reference": 2085,
+          "predicted": 2083
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "1d8f1220fe0af1d434d8b9dba049147d781bcab0c369081f658a4ece193cad6c",
+        "music21": {
+          "reference": 2085,
+          "predicted": 2083,
+          "matched": 2026,
+          "precision": 0.9726,
+          "recall": 0.9717,
+          "f1": 0.9722
+        },
+        "verovio": {
+          "reference": 2085,
+          "predicted": 2083,
+          "matched": 1265,
+          "precision": 0.6073,
+          "recall": 0.6067,
+          "f1": 0.607
+        },
+        "readers_against_each_other": {
+          "reference": 2083,
+          "predicted": 2083,
+          "matched": 1295,
+          "precision": 0.6217,
+          "recall": 0.6217,
+          "f1": 0.6217
+        },
+        "last_onset_quarters": {
+          "music21": 333.0,
+          "verovio": 337.8125
+        },
+        "xml": "outputs/accuracy-v051/engraving/independent/Case 4/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/independent/Case 4/score.pdf",
+        "pdf_sha256": "0692427eeb32ed6eb662eb7db82d38b311221f886f0bf022224664a2ece92080",
+        "pdf_verified_pages": 6,
+        "detected_midi": "outputs/accuracy-v05/expanded/v050/default/Case 4/performance.mid",
+        "midi_sha256": "0e16817acca84452eaf004a8ecad77fb6aa3c0945078edf7602f108dfdb681e2",
+        "original_source_pdf_sha256": "79061d44112c9828268cd71b588d69458035afa7fe192ef621242ede0d2dbbeb",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 2026,
+          "reference": 2085,
+          "predicted": 2083
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/independent/Case 4/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/v050/default/Case 4/score.musicxml",
+        "original_050_xml_sha256": "4310c1d8ae547a600ead614874d03d7b9416d05723b0d4db899c20fac68ea19e",
+        "tuplet_groups_completed": 5
+      }
+    },
+    {
+      "group": "independent",
+      "name": "Case 5",
+      "work": "C. Debussy: Préludes I No. 6, Des pas sur la neige",
+      "edition": ".benchmark-cache/expanded-audio-lockbox/c5/score.tsv",
+      "edition_sha256": "fa419e56507b3feae9ba183cbbed4a9dc9535012a58a787bccab6df3eb07525c",
+      "reference_events_sha256": "46e3ed5eddfb6f9f32032d91b3bc83ab788f7084e6d1c69c18ff959ead655ffd",
+      "eligible_reference_events": 391,
+      "reference_measures_sha256": "95a785d28d914f15e09a0be6c7fe4f0fcb6d67ae3f7808dfd8d91df037f66a05",
+      "0.4.1": {
+        "xml_sha256": "3208ca8ee3b310844a3fdd8cfa30536defe9064b0be6faf9fa82cddd13a85362",
+        "music21": {
+          "reference": 391,
+          "predicted": 374,
+          "matched": 283,
+          "precision": 0.7567,
+          "recall": 0.7238,
+          "f1": 0.7399
+        },
+        "verovio": {
+          "reference": 391,
+          "predicted": 374,
+          "matched": 283,
+          "precision": 0.7567,
+          "recall": 0.7238,
+          "f1": 0.7399
+        },
+        "readers_against_each_other": {
+          "reference": 374,
+          "predicted": 374,
+          "matched": 369,
+          "precision": 0.9866,
+          "recall": 0.9866,
+          "f1": 0.9866
+        },
+        "last_onset_quarters": {
+          "music21": 141.0,
+          "verovio": 141.0
+        },
+        "xml": "outputs/accuracy-v05/expanded/v041w/default/Case 5/score.musicxml",
+        "pdf": "outputs/accuracy-v05/expanded/v041w/default/Case 5/score.pdf",
+        "pdf_sha256": "cb581a054ba6d0183de13a4ae8b3928471ecf234b766451a9670b1569da8dfb0",
+        "pdf_verified_pages": 2,
+        "detected_midi": "outputs/accuracy-v05/expanded/v041w/default/Case 5/performance.mid",
+        "midi_sha256": "29d2038d3d030fa98b7275653982b4dc27d1be2e5b7928eb10a9606c54792c3c",
+        "original_source_pdf_sha256": "cb581a054ba6d0183de13a4ae8b3928471ecf234b766451a9670b1569da8dfb0",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 283,
+          "reference": 391,
+          "predicted": 374
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "d755abde1fab47032d8244c18dea7b1e52124c3a25dc837b239d234414bbd0e4",
+        "music21": {
+          "reference": 391,
+          "predicted": 374,
+          "matched": 283,
+          "precision": 0.7567,
+          "recall": 0.7238,
+          "f1": 0.7399
+        },
+        "verovio": {
+          "reference": 391,
+          "predicted": 374,
+          "matched": 283,
+          "precision": 0.7567,
+          "recall": 0.7238,
+          "f1": 0.7399
+        },
+        "readers_against_each_other": {
+          "reference": 374,
+          "predicted": 374,
+          "matched": 369,
+          "precision": 0.9866,
+          "recall": 0.9866,
+          "f1": 0.9866
+        },
+        "last_onset_quarters": {
+          "music21": 141.0,
+          "verovio": 141.0
+        },
+        "xml": "outputs/accuracy-v051/engraving/independent/Case 5/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/independent/Case 5/score.pdf",
+        "pdf_sha256": "982459781a94a024568e03e5e913d179ab219379317063e13a76307d528ae980",
+        "pdf_verified_pages": 2,
+        "detected_midi": "outputs/accuracy-v05/expanded/v050/default/Case 5/performance.mid",
+        "midi_sha256": "29d2038d3d030fa98b7275653982b4dc27d1be2e5b7928eb10a9606c54792c3c",
+        "original_source_pdf_sha256": "ef56c66f5563416b4b018df1a17a310ac9b7689da12be6fbfe4885f1bfa753ec",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 283,
+          "reference": 391,
+          "predicted": 374
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/independent/Case 5/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/v050/default/Case 5/score.musicxml",
+        "original_050_xml_sha256": "d755abde1fab47032d8244c18dea7b1e52124c3a25dc837b239d234414bbd0e4",
+        "tuplet_groups_completed": 0
+      }
+    },
+    {
+      "group": "independent",
+      "name": "Case 6",
+      "work": "D. Scarlatti: Sonata in D major, K.96 (L.465)",
+      "edition": ".benchmark-cache/expanded-audio-lockbox/c6/score.tsv",
+      "edition_sha256": "6b4a29a2d9a7edc669506af1933ea7568fbb9d50fee204134402753f721327c9",
+      "reference_events_sha256": "2a1f6844b082619c0414be1e10136495cc199576ad630512b8b9eacbde235429",
+      "eligible_reference_events": 1596,
+      "reference_measures_sha256": "759fb4741be039e8ce77f68361653c69187ff5b6e2687963934e1b293d296657",
+      "0.4.1": {
+        "xml_sha256": "29de286ae4a8100e4d010ccd316f392750126ad05afc297362a7fb72189aa9f7",
+        "music21": {
+          "reference": 1596,
+          "predicted": 1750,
+          "matched": 324,
+          "precision": 0.1851,
+          "recall": 0.203,
+          "f1": 0.1937
+        },
+        "verovio": {
+          "reference": 1596,
+          "predicted": 1750,
+          "matched": 144,
+          "precision": 0.0823,
+          "recall": 0.0902,
+          "f1": 0.0861
+        },
+        "readers_against_each_other": {
+          "reference": 1750,
+          "predicted": 1750,
+          "matched": 165,
+          "precision": 0.0943,
+          "recall": 0.0943,
+          "f1": 0.0943
+        },
+        "last_onset_quarters": {
+          "music21": 331.75,
+          "verovio": 346.0416666666667
+        },
+        "xml": "outputs/accuracy-v05/expanded/v041w/default/Case 6/score.musicxml",
+        "pdf": "outputs/accuracy-v05/expanded/v041w/default/Case 6/score.pdf",
+        "pdf_sha256": "5f7a484eeef54a968230d8ee740c6317dddb048f71a5460e56081a1f7fb942c9",
+        "pdf_verified_pages": 4,
+        "detected_midi": "outputs/accuracy-v05/expanded/v041w/default/Case 6/performance.mid",
+        "midi_sha256": "e5c77900457f9743e1b4816e957009acc2795da64eb02ca7f50ab66f00774de0",
+        "original_source_pdf_sha256": "5f7a484eeef54a968230d8ee740c6317dddb048f71a5460e56081a1f7fb942c9",
+        "original_source_files_verified": true,
+        "mode": "blind",
+        "published_music21_counts": {
+          "matched": 324,
+          "reference": 1596,
+          "predicted": 1750
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "fb09216ad227dc9b570f66e2ffb191fef2bb7dc3b2bdb998c5e3b6cfcf67eddd",
+        "music21": {
+          "reference": 1596,
+          "predicted": 1750,
+          "matched": 324,
+          "precision": 0.1851,
+          "recall": 0.203,
+          "f1": 0.1937
+        },
+        "verovio": {
+          "reference": 1596,
+          "predicted": 1750,
+          "matched": 209,
+          "precision": 0.1194,
+          "recall": 0.131,
+          "f1": 0.1249
+        },
+        "readers_against_each_other": {
+          "reference": 1750,
+          "predicted": 1750,
+          "matched": 189,
+          "precision": 0.108,
+          "recall": 0.108,
+          "f1": 0.108
+        },
+        "last_onset_quarters": {
+          "music21": 331.75,
+          "verovio": 345.5416666666667
+        },
+        "xml": "outputs/accuracy-v051/engraving/independent/Case 6/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/independent/Case 6/score.pdf",
+        "pdf_sha256": "1ad8ff20ed1e44f67a7ded41d6b215183433cfaa586a98417eef772b4361092c",
+        "pdf_verified_pages": 4,
+        "detected_midi": "outputs/accuracy-v05/expanded/v050/default/Case 6/performance.mid",
+        "midi_sha256": "e5c77900457f9743e1b4816e957009acc2795da64eb02ca7f50ab66f00774de0",
+        "original_source_pdf_sha256": "ecab707c83b525c096d872ea4966fadf9b44faa0a3bcc2a91a4c421abcf8d334",
+        "original_source_files_verified": true,
+        "mode": "blind",
+        "published_music21_counts": {
+          "matched": 324,
+          "reference": 1596,
+          "predicted": 1750
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/independent/Case 6/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/expanded/v050/default/Case 6/score.musicxml",
+        "original_050_xml_sha256": "61716a23277c143d36a84cc0ea441b52e26b0264f9ef7e49257d923ffebe04cf",
+        "tuplet_groups_completed": 3
+      }
+    },
+    {
+      "group": "ragtime",
+      "name": "Joplin - Maple Leaf Rag",
+      "work": "Joplin - Maple Leaf Rag",
+      "edition": ".benchmark-cache/input-study/mapleleaf.krn",
+      "edition_sha256": "7f6e1b6a9de6d8fec6d5b2863cd731c550e8d67de3ae4ad1d74eb96d88da236e",
+      "reference_events_sha256": "4489b71d241b89e3822a9a680ef47ff32c5faa2eb015ab67daddaa520bbf1205",
+      "eligible_reference_events": 1489,
+      "0.4.1": {
+        "xml_sha256": "10c228883b4d581d57c85f6737bbd9d718ccb676bba1d8a2a404091b9f11a731",
+        "music21": {
+          "reference": 1489,
+          "predicted": 2576,
+          "matched": 434,
+          "precision": 0.1685,
+          "recall": 0.2915,
+          "f1": 0.2135
+        },
+        "verovio": {
+          "reference": 1489,
+          "predicted": 2576,
+          "matched": 386,
+          "precision": 0.1498,
+          "recall": 0.2592,
+          "f1": 0.1899
+        },
+        "readers_against_each_other": {
+          "reference": 2576,
+          "predicted": 2576,
+          "matched": 953,
+          "precision": 0.37,
+          "recall": 0.37,
+          "f1": 0.37
+        },
+        "last_onset_quarters": {
+          "music21": 287.5,
+          "verovio": 287.84375
+        },
+        "xml": "outputs/accuracy-v05/field-baseline/Joplin - Maple Leaf Rag/score.musicxml",
+        "pdf": "outputs/accuracy-v05/field-baseline/Joplin - Maple Leaf Rag/score.pdf",
+        "pdf_sha256": "dfca979c2b1eeeb2785a7d1cb89d88713eb46e8447965251fe053f4c57769f88",
+        "pdf_verified_pages": 5,
+        "detected_midi": "outputs/accuracy-v05/field-baseline/Joplin - Maple Leaf Rag/performance.mid",
+        "midi_sha256": "99831e6f6999d916495ec98235b503c208e56b9351b858f1b42a3a53d4172dc8",
+        "original_source_pdf_sha256": "dfca979c2b1eeeb2785a7d1cb89d88713eb46e8447965251fe053f4c57769f88",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 434,
+          "reference": 1489,
+          "predicted": 2576
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "6092d4290d9b3a174911a15cf6b4dbf9972517b6309dbc52efa96533a78b2197",
+        "music21": {
+          "reference": 1489,
+          "predicted": 2576,
+          "matched": 434,
+          "precision": 0.1685,
+          "recall": 0.2915,
+          "f1": 0.2135
+        },
+        "verovio": {
+          "reference": 1489,
+          "predicted": 2576,
+          "matched": 434,
+          "precision": 0.1685,
+          "recall": 0.2915,
+          "f1": 0.2135
+        },
+        "readers_against_each_other": {
+          "reference": 2576,
+          "predicted": 2576,
+          "matched": 2576,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 287.5,
+          "verovio": 287.5
+        },
+        "xml": "outputs/accuracy-v051/engraving/ragtime/Joplin - Maple Leaf Rag/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/ragtime/Joplin - Maple Leaf Rag/score.pdf",
+        "pdf_sha256": "4a6b100dd4c1d268124d2866e5dcd0cfd88bf33e7c42e811951e4b451fd97754",
+        "pdf_verified_pages": 5,
+        "detected_midi": "outputs/accuracy-v05/ragtime/Joplin - Maple Leaf Rag/performance.mid",
+        "midi_sha256": "99831e6f6999d916495ec98235b503c208e56b9351b858f1b42a3a53d4172dc8",
+        "original_source_pdf_sha256": "d99d1120f8d22e41b30f7aeffcd8c22952f07335b33bb55262cf086fe4a566b5",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 434,
+          "reference": 1489,
+          "predicted": 2576
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/ragtime/Joplin - Maple Leaf Rag/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/ragtime/Joplin - Maple Leaf Rag/score.musicxml",
+        "original_050_xml_sha256": "da2d95518cf00b846d2bc2dc990dd38c2ae1d19f373001f3fcbbd78da03be223",
+        "tuplet_groups_completed": 11
+      },
+      "actual_051_audio_cli_control": {
+        "folder": "outputs/accuracy-v051/youtube/Joplin - Maple Leaf Rag",
+        "xml_sha256": "4051ed362c182cc09fdff23f7ac7f9ec9a929b747f81b98140e3d7745f14bb49",
+        "pdf_sha256": "accac55051bc49c4c7a9a5b6847112e845171794887dd4df5b8d159b6f90577d",
+        "pdf_verified_pages": 5,
+        "midi_sha256": "d8c5cb5a16b81f16588f1f7ee819e77665160c21a95195e6a33f35b7d5db1012",
+        "counts_equal_to_reengraving_for_both_readers": true,
+        "music21": {
+          "reference": 1489,
+          "predicted": 2576,
+          "matched": 434,
+          "precision": 0.1685,
+          "recall": 0.2915,
+          "f1": 0.2135
+        },
+        "verovio": {
+          "reference": 1489,
+          "predicted": 2576,
+          "matched": 434,
+          "precision": 0.1685,
+          "recall": 0.2915,
+          "f1": 0.2135
+        }
+      }
+    },
+    {
+      "group": "ragtime",
+      "name": "Joplin - The Entertainer",
+      "work": "Joplin - The Entertainer",
+      "edition": ".benchmark-cache/input-study/entertainer.krn",
+      "edition_sha256": "a9e35c08fc1c835a8bfa638732e5fb73b94d6e55cf72bb09e6c432a69121dd77",
+      "reference_events_sha256": "78e7af28b973f9b2388589319ffd81721fa2a95cb36210431fc30d9425fe58f3",
+      "eligible_reference_events": 1572,
+      "0.4.1": {
+        "xml_sha256": "a80630e497d07134e3c7beebd873b54f0c5876c71e5949cc62520d8cf38fa60e",
+        "music21": {
+          "reference": 1572,
+          "predicted": 2636,
+          "matched": 85,
+          "precision": 0.0322,
+          "recall": 0.0541,
+          "f1": 0.0404
+        },
+        "verovio": {
+          "reference": 1572,
+          "predicted": 2636,
+          "matched": 85,
+          "precision": 0.0322,
+          "recall": 0.0541,
+          "f1": 0.0404
+        },
+        "readers_against_each_other": {
+          "reference": 2636,
+          "predicted": 2636,
+          "matched": 1979,
+          "precision": 0.7508,
+          "recall": 0.7508,
+          "f1": 0.7508
+        },
+        "last_onset_quarters": {
+          "music21": 606.0,
+          "verovio": 608.5
+        },
+        "xml": "outputs/accuracy-v05/field-baseline/Joplin - The Entertainer/score.musicxml",
+        "pdf": "outputs/accuracy-v05/field-baseline/Joplin - The Entertainer/score.pdf",
+        "pdf_sha256": "1403dc521c84cc995aa8dfa01d63dbba6ca93f0e7b2abdde924d705be66bed75",
+        "pdf_verified_pages": 6,
+        "detected_midi": "outputs/accuracy-v05/field-baseline/Joplin - The Entertainer/performance.mid",
+        "midi_sha256": "eceac7733b57035748a2f581f36c06006050ef931f702bda802b672fce89851b",
+        "original_source_pdf_sha256": "1403dc521c84cc995aa8dfa01d63dbba6ca93f0e7b2abdde924d705be66bed75",
+        "original_source_files_verified": true,
+        "mode": "blind",
+        "published_music21_counts": {
+          "matched": 85,
+          "reference": 1572,
+          "predicted": 2636
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "db78c424b5ca32b6c8fb7c8ed65e573ba29a220ca1b3031fa25dd3b768b3f847",
+        "music21": {
+          "reference": 1572,
+          "predicted": 2636,
+          "matched": 85,
+          "precision": 0.0322,
+          "recall": 0.0541,
+          "f1": 0.0404
+        },
+        "verovio": {
+          "reference": 1572,
+          "predicted": 2636,
+          "matched": 85,
+          "precision": 0.0322,
+          "recall": 0.0541,
+          "f1": 0.0404
+        },
+        "readers_against_each_other": {
+          "reference": 2636,
+          "predicted": 2636,
+          "matched": 1980,
+          "precision": 0.7511,
+          "recall": 0.7511,
+          "f1": 0.7511
+        },
+        "last_onset_quarters": {
+          "music21": 606.0,
+          "verovio": 608.5
+        },
+        "xml": "outputs/accuracy-v051/engraving/ragtime/Joplin - The Entertainer/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/ragtime/Joplin - The Entertainer/score.pdf",
+        "pdf_sha256": "0e9622e0d717ea5fa5f89f92d28b56b0de782fa312553e614b8860f603c5c655",
+        "pdf_verified_pages": 6,
+        "detected_midi": "outputs/accuracy-v05/ragtime/Joplin - The Entertainer/performance.mid",
+        "midi_sha256": "eceac7733b57035748a2f581f36c06006050ef931f702bda802b672fce89851b",
+        "original_source_pdf_sha256": "fa09283d2b4e7e3290c9fcf5654a1dd2060a99dbbab3555c5440645753edc348",
+        "original_source_files_verified": true,
+        "mode": "blind",
+        "published_music21_counts": {
+          "matched": 85,
+          "reference": 1572,
+          "predicted": 2636
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/ragtime/Joplin - The Entertainer/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/ragtime/Joplin - The Entertainer/score.musicxml",
+        "original_050_xml_sha256": "172393e8509b40c3923ead12a1f1fd0b44b27b78a8845e251f70bc1fd55e139f",
+        "tuplet_groups_completed": 1
+      },
+      "actual_051_audio_cli_control": {
+        "folder": "outputs/accuracy-v051/youtube/Joplin - The Entertainer",
+        "xml_sha256": "c61b4eb869862ecfb096e62c6497683a41fe651ded7cb62cb56786e59ff01124",
+        "pdf_sha256": "1853ef7b46085f5a2ee4fc4305092f3888d3172dee4e7375e78a1146b92dc912",
+        "pdf_verified_pages": 6,
+        "midi_sha256": "35f2befd15cb8273eeaa00d31569337e44d15a12a458f81775ff31bb3bbb918a",
+        "counts_equal_to_reengraving_for_both_readers": true,
+        "music21": {
+          "reference": 1572,
+          "predicted": 2636,
+          "matched": 85,
+          "precision": 0.0322,
+          "recall": 0.0541,
+          "f1": 0.0404
+        },
+        "verovio": {
+          "reference": 1572,
+          "predicted": 2636,
+          "matched": 85,
+          "precision": 0.0322,
+          "recall": 0.0541,
+          "f1": 0.0404
+        }
+      }
+    },
+    {
+      "group": "field",
+      "name": "Bertrand Chamayou - Ravel Ondine",
+      "work": "Ravel - Ondine",
+      "edition": ".benchmark-cache/independent-editions/ravel-ondine-pdmx.musicxml",
+      "edition_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "reference_events_sha256": "9ea812570cba5dfb4f3d3b1a6c2880e96fda49c6ff71bca5fc0ee7d1f00499da",
+      "eligible_reference_events": 5099,
+      "0.4.1": {
+        "xml_sha256": "cbf4b6736dbbfb27d83dbf5869357ac17e2d23ae61742bbfd71b36f1bfa06b61",
+        "music21": {
+          "reference": 5099,
+          "predicted": 4614,
+          "matched": 1769,
+          "precision": 0.3834,
+          "recall": 0.3469,
+          "f1": 0.3643
+        },
+        "verovio": {
+          "reference": 5099,
+          "predicted": 4614,
+          "matched": 2172,
+          "precision": 0.4707,
+          "recall": 0.426,
+          "f1": 0.4472
+        },
+        "readers_against_each_other": {
+          "reference": 4614,
+          "predicted": 4614,
+          "matched": 1848,
+          "precision": 0.4005,
+          "recall": 0.4005,
+          "f1": 0.4005
+        },
+        "last_onset_quarters": {
+          "music21": 317.5,
+          "verovio": 317.7571614583333
+        },
+        "xml": "outputs/accuracy-v041/youtube/Bertrand Chamayou - Ravel Ondine/score.musicxml",
+        "pdf": "outputs/accuracy-v041/youtube/Bertrand Chamayou - Ravel Ondine/score.pdf",
+        "pdf_sha256": "0670f2e3d908c6c6694a9a7dbad7dff04b6c32ff6c4d5b3117829e6208ace997",
+        "pdf_verified_pages": 16,
+        "detected_midi": "outputs/accuracy-v041/youtube/Bertrand Chamayou - Ravel Ondine/performance.mid",
+        "midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df",
+        "original_source_pdf_sha256": "0670f2e3d908c6c6694a9a7dbad7dff04b6c32ff6c4d5b3117829e6208ace997",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1769,
+          "reference": 5099,
+          "predicted": 4614
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "bac187896e9e65b0345be319cf8fe855b0ae187435c1914c64abf1dfd96bef9f",
+        "music21": {
+          "reference": 5099,
+          "predicted": 4614,
+          "matched": 1769,
+          "precision": 0.3834,
+          "recall": 0.3469,
+          "f1": 0.3643
+        },
+        "verovio": {
+          "reference": 5099,
+          "predicted": 4614,
+          "matched": 2172,
+          "precision": 0.4707,
+          "recall": 0.426,
+          "f1": 0.4472
+        },
+        "readers_against_each_other": {
+          "reference": 4614,
+          "predicted": 4614,
+          "matched": 1848,
+          "precision": 0.4005,
+          "recall": 0.4005,
+          "f1": 0.4005
+        },
+        "last_onset_quarters": {
+          "music21": 317.5,
+          "verovio": 317.7571614583333
+        },
+        "xml": "outputs/accuracy-v051/engraving/field/Bertrand Chamayou - Ravel Ondine/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/field/Bertrand Chamayou - Ravel Ondine/score.pdf",
+        "pdf_sha256": "58a997875cea51d51fee4d529736173ffa6187a9883533ead96681cda6c2e936",
+        "pdf_verified_pages": 16,
+        "detected_midi": "outputs/accuracy-v05/youtube/Bertrand Chamayou - Ravel Ondine/performance.mid",
+        "midi_sha256": "9662a7eb284a4595a83b37fac291197b7115b3e756972c61229f6f9ca23744df",
+        "original_source_pdf_sha256": "f32929b03c1ef1f77664914f6aee9850bfe96d8d9de42a49711dc18ab07641c2",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1769,
+          "reference": 5099,
+          "predicted": 4614
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/field/Bertrand Chamayou - Ravel Ondine/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/youtube/Bertrand Chamayou - Ravel Ondine/score.musicxml",
+        "original_050_xml_sha256": "bac187896e9e65b0345be319cf8fe855b0ae187435c1914c64abf1dfd96bef9f",
+        "tuplet_groups_completed": 0
+      }
+    },
+    {
+      "group": "field",
+      "name": "Samson François - Ravel Ondine",
+      "work": "Ravel - Ondine",
+      "edition": ".benchmark-cache/independent-editions/ravel-ondine-pdmx.musicxml",
+      "edition_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "reference_events_sha256": "9ea812570cba5dfb4f3d3b1a6c2880e96fda49c6ff71bca5fc0ee7d1f00499da",
+      "eligible_reference_events": 5099,
+      "0.4.1": {
+        "xml_sha256": "769962235e1ce51966c0f7271da396ceacc8fd913c51d35cba4167bbba0a504a",
+        "music21": {
+          "reference": 5099,
+          "predicted": 4568,
+          "matched": 1740,
+          "precision": 0.3809,
+          "recall": 0.3412,
+          "f1": 0.36
+        },
+        "verovio": {
+          "reference": 5099,
+          "predicted": 4568,
+          "matched": 2638,
+          "precision": 0.5775,
+          "recall": 0.5174,
+          "f1": 0.5458
+        },
+        "readers_against_each_other": {
+          "reference": 4568,
+          "predicted": 4568,
+          "matched": 1726,
+          "precision": 0.3778,
+          "recall": 0.3778,
+          "f1": 0.3778
+        },
+        "last_onset_quarters": {
+          "music21": 317.5,
+          "verovio": 319.2942708333333
+        },
+        "xml": "outputs/accuracy-v041/youtube/Samson François - Ravel Ondine/score.musicxml",
+        "pdf": "outputs/accuracy-v041/youtube/Samson François - Ravel Ondine/score.pdf",
+        "pdf_sha256": "40c6dfa1e995c4ad6a829b5bf2fbf3429457ee7fa369ed9d9cce8618c3187ab4",
+        "pdf_verified_pages": 16,
+        "detected_midi": "outputs/accuracy-v041/youtube/Samson François - Ravel Ondine/performance.mid",
+        "midi_sha256": "3db72e3803cde4fb574a65bf1a542c62dad89c717a01f4323ba4987071fafebe",
+        "original_source_pdf_sha256": "40c6dfa1e995c4ad6a829b5bf2fbf3429457ee7fa369ed9d9cce8618c3187ab4",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1740,
+          "reference": 5099,
+          "predicted": 4568
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "75a0a360f3b627e1dd376477f2cde19fe127eeb0f9a0ab49d71a5454090a71b9",
+        "music21": {
+          "reference": 5099,
+          "predicted": 4568,
+          "matched": 1740,
+          "precision": 0.3809,
+          "recall": 0.3412,
+          "f1": 0.36
+        },
+        "verovio": {
+          "reference": 5099,
+          "predicted": 4568,
+          "matched": 2638,
+          "precision": 0.5775,
+          "recall": 0.5174,
+          "f1": 0.5458
+        },
+        "readers_against_each_other": {
+          "reference": 4568,
+          "predicted": 4568,
+          "matched": 1726,
+          "precision": 0.3778,
+          "recall": 0.3778,
+          "f1": 0.3778
+        },
+        "last_onset_quarters": {
+          "music21": 317.5,
+          "verovio": 319.2942708333333
+        },
+        "xml": "outputs/accuracy-v051/engraving/field/Samson François - Ravel Ondine/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/field/Samson François - Ravel Ondine/score.pdf",
+        "pdf_sha256": "d09a1e2044005a3b2505d6f3c97557417969e0cc49ea1d8dbe2d2536c9877833",
+        "pdf_verified_pages": 16,
+        "detected_midi": "outputs/accuracy-v05/youtube/Samson François - Ravel Ondine/performance.mid",
+        "midi_sha256": "ee658e93a76f046dafe3062e966a00455d2d67084b2954dbdbfe86d78c806295",
+        "original_source_pdf_sha256": "f0adbf744bcd1838e922c222d1e2d9a7fcb018d5c3ea3120d3799ee954d6d6e8",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1740,
+          "reference": 5099,
+          "predicted": 4568
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/field/Samson François - Ravel Ondine/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/youtube/Samson François - Ravel Ondine/score.musicxml",
+        "original_050_xml_sha256": "75a0a360f3b627e1dd376477f2cde19fe127eeb0f9a0ab49d71a5454090a71b9",
+        "tuplet_groups_completed": 0
+      }
+    },
+    {
+      "group": "field",
+      "name": "Martha Argerich - Ravel Ondine",
+      "work": "Ravel - Ondine",
+      "edition": ".benchmark-cache/independent-editions/ravel-ondine-pdmx.musicxml",
+      "edition_sha256": "ca2523ae124d11e4d7c8806102b1b32001f7bb78e2d4b0eef12698b6eabc3e71",
+      "reference_events_sha256": "9ea812570cba5dfb4f3d3b1a6c2880e96fda49c6ff71bca5fc0ee7d1f00499da",
+      "eligible_reference_events": 5099,
+      "0.4.1": {
+        "xml_sha256": "75beb3418a58424f7b9db8470d1aaffb0898245502c9cdd5b0aee5451535ae32",
+        "music21": {
+          "reference": 5099,
+          "predicted": 4455,
+          "matched": 1658,
+          "precision": 0.3722,
+          "recall": 0.3252,
+          "f1": 0.3471
+        },
+        "verovio": {
+          "reference": 5099,
+          "predicted": 4455,
+          "matched": 1505,
+          "precision": 0.3378,
+          "recall": 0.2952,
+          "f1": 0.3151
+        },
+        "readers_against_each_other": {
+          "reference": 4455,
+          "predicted": 4455,
+          "matched": 1109,
+          "precision": 0.2489,
+          "recall": 0.2489,
+          "f1": 0.2489
+        },
+        "last_onset_quarters": {
+          "music21": 317.5,
+          "verovio": 318.5442708333333
+        },
+        "xml": "outputs/accuracy-v041/youtube/Martha Argerich - Ravel Ondine/score.musicxml",
+        "pdf": "outputs/accuracy-v041/youtube/Martha Argerich - Ravel Ondine/score.pdf",
+        "pdf_sha256": "cdd45e41d6e5992a0b7d2c044aeece763561de9a10878b2562f2b0920e4ce917",
+        "pdf_verified_pages": 16,
+        "detected_midi": "outputs/accuracy-v041/youtube/Martha Argerich - Ravel Ondine/performance.mid",
+        "midi_sha256": "1ee44145a1594dddfa88ba62fde2b26254873b7d3a3847bcbc20fe72a3faabb7",
+        "original_source_pdf_sha256": "cdd45e41d6e5992a0b7d2c044aeece763561de9a10878b2562f2b0920e4ce917",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1658,
+          "reference": 5099,
+          "predicted": 4455
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "65f1988b997d294ae44b827a1c01b98962246b60afac365e741e078596e15dd4",
+        "music21": {
+          "reference": 5099,
+          "predicted": 4455,
+          "matched": 1658,
+          "precision": 0.3722,
+          "recall": 0.3252,
+          "f1": 0.3471
+        },
+        "verovio": {
+          "reference": 5099,
+          "predicted": 4455,
+          "matched": 1505,
+          "precision": 0.3378,
+          "recall": 0.2952,
+          "f1": 0.3151
+        },
+        "readers_against_each_other": {
+          "reference": 4455,
+          "predicted": 4455,
+          "matched": 1109,
+          "precision": 0.2489,
+          "recall": 0.2489,
+          "f1": 0.2489
+        },
+        "last_onset_quarters": {
+          "music21": 317.5,
+          "verovio": 318.5442708333333
+        },
+        "xml": "outputs/accuracy-v051/engraving/field/Martha Argerich - Ravel Ondine/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/field/Martha Argerich - Ravel Ondine/score.pdf",
+        "pdf_sha256": "2a8f28637fec58a160cfc2b4886728fd1225a627598d7f7435e8789de2000e66",
+        "pdf_verified_pages": 16,
+        "detected_midi": "outputs/accuracy-v05/youtube/Martha Argerich - Ravel Ondine/performance.mid",
+        "midi_sha256": "1ee44145a1594dddfa88ba62fde2b26254873b7d3a3847bcbc20fe72a3faabb7",
+        "original_source_pdf_sha256": "7bc3212deca4a4eebdd2c19141a587a6c2e9830a557d3e2fe48afec828168ee8",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1658,
+          "reference": 5099,
+          "predicted": 4455
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/field/Martha Argerich - Ravel Ondine/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/youtube/Martha Argerich - Ravel Ondine/score.musicxml",
+        "original_050_xml_sha256": "65f1988b997d294ae44b827a1c01b98962246b60afac365e741e078596e15dd4",
+        "tuplet_groups_completed": 0
+      }
+    },
+    {
+      "group": "field",
+      "name": "Bach - Goldberg Variation 1",
+      "work": "Bach - Goldberg Variation 1",
+      "edition": ".benchmark-cache/input-study/goldberg-mutopia.mid",
+      "edition_sha256": "9750c1fee267637e2a0301441f7b3bf3e92d85063c347ba39603f1f272665ced",
+      "reference_events_sha256": "7375a083c3aa25ee81b7cecf10e51754a3defe65664dc5b9081d3ba7411755ff",
+      "eligible_reference_events": 1102,
+      "0.4.1": {
+        "xml_sha256": "32fefa2d4c5dccafc3bcf2e47a93f3893b5bf447b54277aa369dfcbd08a3010a",
+        "music21": {
+          "reference": 1102,
+          "predicted": 1104,
+          "matched": 1099,
+          "precision": 0.9955,
+          "recall": 0.9973,
+          "f1": 0.9964
+        },
+        "verovio": {
+          "reference": 1102,
+          "predicted": 1104,
+          "matched": 1099,
+          "precision": 0.9955,
+          "recall": 0.9973,
+          "f1": 0.9964
+        },
+        "readers_against_each_other": {
+          "reference": 1104,
+          "predicted": 1104,
+          "matched": 1104,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 191.0,
+          "verovio": 191.0
+        },
+        "xml": "outputs/accuracy-v041/youtube/Bach - Goldberg Variation 1/score.musicxml",
+        "pdf": "outputs/accuracy-v041/youtube/Bach - Goldberg Variation 1/score.pdf",
+        "pdf_sha256": "21b87cad979180cfac3cd1b560df20615ce3f554ae5d2e4fd3b72632d7a84c0d",
+        "pdf_verified_pages": 3,
+        "detected_midi": "outputs/accuracy-v041/youtube/Bach - Goldberg Variation 1/performance.mid",
+        "midi_sha256": "3fa593110a911e15ccfe80719c87c61355248b3dbb08ca3f695af5ad56c55cc6",
+        "original_source_pdf_sha256": "21b87cad979180cfac3cd1b560df20615ce3f554ae5d2e4fd3b72632d7a84c0d",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1099,
+          "reference": 1102,
+          "predicted": 1104
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "b3686f6636e11e240fbcd6d3f0917e8d87c982d212ba5bc5b45fccf2a43ca5c4",
+        "music21": {
+          "reference": 1102,
+          "predicted": 1104,
+          "matched": 1099,
+          "precision": 0.9955,
+          "recall": 0.9973,
+          "f1": 0.9964
+        },
+        "verovio": {
+          "reference": 1102,
+          "predicted": 1104,
+          "matched": 1099,
+          "precision": 0.9955,
+          "recall": 0.9973,
+          "f1": 0.9964
+        },
+        "readers_against_each_other": {
+          "reference": 1104,
+          "predicted": 1104,
+          "matched": 1104,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 191.0,
+          "verovio": 191.0
+        },
+        "xml": "outputs/accuracy-v051/engraving/field/Bach - Goldberg Variation 1/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/field/Bach - Goldberg Variation 1/score.pdf",
+        "pdf_sha256": "c51d8dd8bf70c5074c37ea807fc50f83348758e256b447bf4d543ab510e9e73c",
+        "pdf_verified_pages": 3,
+        "detected_midi": "outputs/accuracy-v05/youtube/Bach - Goldberg Variation 1/performance.mid",
+        "midi_sha256": "3fa593110a911e15ccfe80719c87c61355248b3dbb08ca3f695af5ad56c55cc6",
+        "original_source_pdf_sha256": "5111d154263291f04c3ad7fccb54eceea7332508ae19d94c23b22ee0e7d261a5",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1099,
+          "reference": 1102,
+          "predicted": 1104
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/field/Bach - Goldberg Variation 1/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/youtube/Bach - Goldberg Variation 1/score.musicxml",
+        "original_050_xml_sha256": "b3686f6636e11e240fbcd6d3f0917e8d87c982d212ba5bc5b45fccf2a43ca5c4",
+        "tuplet_groups_completed": 0
+      }
+    },
+    {
+      "group": "field",
+      "name": "Chopin - Impromptu Op 29",
+      "work": "Chopin - Impromptu Op 29",
+      "edition": ".benchmark-cache/input-study/029-1a-Sm.krn",
+      "edition_sha256": "d44535e7a61267787233c804514c98eac1a9259e639a131c8f8a4319e740aba8",
+      "reference_events_sha256": "b40871327e92e99d950c5615a1a6b18f48c0ccb0e3a6dffdea90b49e21083c97",
+      "eligible_reference_events": 2246,
+      "0.4.1": {
+        "xml_sha256": "6cabfc084a9250d65525d03d92304697a8bbcb831b3c60dd01dc8a202cfff72f",
+        "music21": {
+          "reference": 2246,
+          "predicted": 2346,
+          "matched": 1810,
+          "precision": 0.7715,
+          "recall": 0.8059,
+          "f1": 0.7883
+        },
+        "verovio": {
+          "reference": 2246,
+          "predicted": 2346,
+          "matched": 130,
+          "precision": 0.0554,
+          "recall": 0.0579,
+          "f1": 0.0566
+        },
+        "readers_against_each_other": {
+          "reference": 2346,
+          "predicted": 2346,
+          "matched": 131,
+          "precision": 0.0558,
+          "recall": 0.0558,
+          "f1": 0.0558
+        },
+        "last_onset_quarters": {
+          "music21": 504.0,
+          "verovio": 582.78125
+        },
+        "xml": "outputs/accuracy-v041/youtube/Chopin - Impromptu Op 29/score.musicxml",
+        "pdf": "outputs/accuracy-v041/youtube/Chopin - Impromptu Op 29/score.pdf",
+        "pdf_sha256": "dd1947f407be2349ac27d0e01f6bdf83ad01b5c21217537d37baef8e89eb0ba6",
+        "pdf_verified_pages": 8,
+        "detected_midi": "outputs/accuracy-v041/youtube/Chopin - Impromptu Op 29/performance.mid",
+        "midi_sha256": "40f7569b8e39f911a9be8d494f405d69b70da54b3207b173a12e033f408377b3",
+        "original_source_pdf_sha256": "dd1947f407be2349ac27d0e01f6bdf83ad01b5c21217537d37baef8e89eb0ba6",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1810,
+          "reference": 2246,
+          "predicted": 2346
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "fd5ac0dbc6de6d6119f7e20187708ce907324eb3f2728f33b14554f660470407",
+        "music21": {
+          "reference": 2246,
+          "predicted": 2346,
+          "matched": 1810,
+          "precision": 0.7715,
+          "recall": 0.8059,
+          "f1": 0.7883
+        },
+        "verovio": {
+          "reference": 2246,
+          "predicted": 2346,
+          "matched": 160,
+          "precision": 0.0682,
+          "recall": 0.0712,
+          "f1": 0.0697
+        },
+        "readers_against_each_other": {
+          "reference": 2346,
+          "predicted": 2346,
+          "matched": 159,
+          "precision": 0.0678,
+          "recall": 0.0678,
+          "f1": 0.0678
+        },
+        "last_onset_quarters": {
+          "music21": 504.0,
+          "verovio": 582.5625
+        },
+        "xml": "outputs/accuracy-v051/engraving/field/Chopin - Impromptu Op 29/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/field/Chopin - Impromptu Op 29/score.pdf",
+        "pdf_sha256": "9387a91cd57d7466a57d27ac5ff88e79735f1bc8f3eae630ee0d24668eb7432b",
+        "pdf_verified_pages": 8,
+        "detected_midi": "outputs/accuracy-v05/youtube/Chopin - Impromptu Op 29/performance.mid",
+        "midi_sha256": "40f7569b8e39f911a9be8d494f405d69b70da54b3207b173a12e033f408377b3",
+        "original_source_pdf_sha256": "a43ceee992cee145455e5a87c680f35224c506032c000cf7ab6bfb4a11368884",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 1810,
+          "reference": 2246,
+          "predicted": 2346
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/field/Chopin - Impromptu Op 29/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/youtube/Chopin - Impromptu Op 29/score.musicxml",
+        "original_050_xml_sha256": "bc38ce30870cc36b8fd4643ed218a65a2d8ea5fdefa781745711925d89a5a500",
+        "tuplet_groups_completed": 25
+      }
+    },
+    {
+      "group": "field",
+      "name": "Bruce Liu - Chopin Etude Op. 10 No. 4",
+      "work": "Bruce Liu - Chopin Etude Op. 10 No. 4",
+      "edition": ".benchmark-cache/input-study/010-1b-Sm-004.krn",
+      "edition_sha256": "d3ddbe6211ba4a21cafeedd5752f6c7bd703a81728e2816d9ae4b741b5a2a574",
+      "reference_events_sha256": "557727e016c4e3cf745627e6a354171d4fa4fb55ca6c1f0ec4b24964f7babe96",
+      "eligible_reference_events": 2242,
+      "0.4.1": {
+        "xml_sha256": "42bc8e8db78e7c4265cdf6648133230962824a09535ffdc03487ee2a0127621f",
+        "music21": {
+          "reference": 2242,
+          "predicted": 2154,
+          "matched": 2087,
+          "precision": 0.9689,
+          "recall": 0.9309,
+          "f1": 0.9495
+        },
+        "verovio": {
+          "reference": 2242,
+          "predicted": 2154,
+          "matched": 2087,
+          "precision": 0.9689,
+          "recall": 0.9309,
+          "f1": 0.9495
+        },
+        "readers_against_each_other": {
+          "reference": 2154,
+          "predicted": 2154,
+          "matched": 2154,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 325.0,
+          "verovio": 325.0
+        },
+        "xml": "outputs/accuracy-v041/youtube/Bruce Liu - Chopin Etude Op. 10 No. 4/score.musicxml",
+        "pdf": "outputs/accuracy-v041/youtube/Bruce Liu - Chopin Etude Op. 10 No. 4/score.pdf",
+        "pdf_sha256": "1581b3e574b8481a914fcdd43580c925044f13b40e6662e8890e7901f9be4a4f",
+        "pdf_verified_pages": 6,
+        "detected_midi": "outputs/accuracy-v041/youtube/Bruce Liu - Chopin Etude Op. 10 No. 4/performance.mid",
+        "midi_sha256": "09de85b76992d6c411a2a86dd692b95da7ec0c096a7e98c29362890ccc2ca97c",
+        "original_source_pdf_sha256": "1581b3e574b8481a914fcdd43580c925044f13b40e6662e8890e7901f9be4a4f",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 2087,
+          "reference": 2242,
+          "predicted": 2154
+        }
+      },
+      "0.5.1": {
+        "xml_sha256": "5564acd0aa9749566a857198108a8e57ad982fb3f8d319b8a0e49352341b0a9d",
+        "music21": {
+          "reference": 2242,
+          "predicted": 2154,
+          "matched": 2087,
+          "precision": 0.9689,
+          "recall": 0.9309,
+          "f1": 0.9495
+        },
+        "verovio": {
+          "reference": 2242,
+          "predicted": 2154,
+          "matched": 2087,
+          "precision": 0.9689,
+          "recall": 0.9309,
+          "f1": 0.9495
+        },
+        "readers_against_each_other": {
+          "reference": 2154,
+          "predicted": 2154,
+          "matched": 2154,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "last_onset_quarters": {
+          "music21": 325.0,
+          "verovio": 325.0
+        },
+        "xml": "outputs/accuracy-v051/engraving/field/Bruce Liu - Chopin Etude Op. 10 No. 4/score.musicxml",
+        "pdf": "outputs/accuracy-v051/engraving/field/Bruce Liu - Chopin Etude Op. 10 No. 4/score.pdf",
+        "pdf_sha256": "7665275c087fac343aa0a0fda70b46639dd97a40809aa90ba2e6f028ec1cd23f",
+        "pdf_verified_pages": 6,
+        "detected_midi": "outputs/accuracy-v05/youtube/Bruce Liu - Chopin Etude Op. 10 No. 4/performance.mid",
+        "midi_sha256": "3e881e29ba39cad880d436138e094a34dcdbe23c25b7a09b36fc642a14fcc0dd",
+        "original_source_pdf_sha256": "f1ab8d96f3c040f6510f8dd8135e701bf92bd8028e48722960299e4f4de7a408",
+        "original_source_files_verified": true,
+        "mode": "catalogue-assisted",
+        "published_music21_counts": {
+          "matched": 2087,
+          "reference": 2242,
+          "predicted": 2154
+        }
+      },
+      "fixed_source": {
+        "receipt": "outputs/accuracy-v051/engraving/field/Bruce Liu - Chopin Etude Op. 10 No. 4/score.audit.json",
+        "engraver_sha256": "5ef9aea8a1e4e0f8fc238840df1c9dd5725221ddef8db8fd1aece816adb592d5",
+        "original_050_xml": "outputs/accuracy-v05/youtube/Bruce Liu - Chopin Etude Op. 10 No. 4/score.musicxml",
+        "original_050_xml_sha256": "5564acd0aa9749566a857198108a8e57ad982fb3f8d319b8a0e49352341b0a9d",
+        "tuplet_groups_completed": 0
+      }
+    }
+  ]
+}

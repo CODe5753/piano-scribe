@@ -8,6 +8,7 @@ from pathlib import Path
 from statistics import mean
 
 from catalogue_evaluation import gold_events, sha256
+from engraved_events import engraved_events
 from field_inputs import run_case
 from smd import metric_counts, performance_events, pitchwise_matching
 
@@ -16,6 +17,18 @@ from piano_scribe.source import youtube_url
 
 def f1(counts):
     return 2 * counts["matched"] / max(1, counts["reference"] + counts["predicted"])
+
+
+def engraver_grade(result, reference):
+    counts = metric_counts(len(reference), 0, 0)
+    if not result["pages"]:
+        return {"score": counts, "error": "no_valid_pdf"}
+    try:
+        engraved = engraved_events(Path(result["output"]) / "score.musicxml", playback=False)
+        hits = len(pitchwise_matching(reference, engraved, 1 / 16))
+        return {"score": metric_counts(len(reference), len(engraved), hits)}
+    except (OSError, ValueError, KeyError, IndexError, RuntimeError) as exc:
+        return {"score": counts, "error": str(exc)}
 
 
 def asset(directory, value, expected=None):
@@ -68,9 +81,12 @@ def compare(a, b):
     same_pcm = (old_pcm == new_pcm) if old_pcm and new_pcm else None
     if not b.get("source_sha256") and same_pcm is not True:
         return {"status": "decoded_input_changed" if same_pcm is False else "input_unverified", "same_decoded_pcm": same_pcm}
-    return {"status": "paired", "difference_percentage_points": 100 * (f1(b["score"]) - f1(a["score"])),
-            "same_decoded_pcm": same_pcm,
-            "source_verification": "file_sha256" if b.get("source_sha256") else "same_video_id_and_decoded_pcm"}
+    paired = {"status": "paired", "difference_percentage_points": 100 * (f1(b["score"]) - f1(a["score"])),
+              "same_decoded_pcm": same_pcm,
+              "source_verification": "file_sha256" if b.get("source_sha256") else "same_video_id_and_decoded_pcm"}
+    if a.get("engraver") and b.get("engraver"):
+        paired["engraver_difference_percentage_points"] = 100 * (f1(b["engraver"]["score"]) - f1(a["engraver"]["score"]))
+    return paired
 
 
 def paired_summary(rows, previous):
@@ -90,17 +106,17 @@ def evaluate(case, directory, output, no_reference):
     ident = case["id"]
     edition, edition_sha = asset(directory, case["edition"], case.get("edition_sha256"))
     notes = gold_events(edition, native_humdrum=edition.suffix.lower() == ".krn")
+    empty = metric_counts(len(notes), 0, 0)
+    failure = {"id": ident, "work": case["work"], "edition_sha256": edition_sha, "score": empty, "pages": 0,
+               "engraver": {"score": empty, "error": "no_valid_pdf"}}
     try:
         url = youtube_url(case["source"])
     except ValueError as exc:
-        return {"id": ident, "work": case["work"], "source": case["source"], "edition_sha256": edition_sha,
-                "score": metric_counts(len(notes), 0, 0), "pages": 0, "error": str(exc)}
+        return dict(failure, source=case["source"], error=str(exc))
     try:
         source, source_sha = (url, None) if url else asset(directory, case["source"], case.get("source_sha256"))
     except OSError as exc:
-        return {"id": ident, "work": case["work"], "source": str((directory / case["source"]).resolve()),
-                "edition_sha256": edition_sha, "score": metric_counts(len(notes), 0, 0), "pages": 0,
-                "error": str(exc)}
+        return dict(failure, source=str((directory / case["source"]).resolve()), error=str(exc))
     reference = sensor = None
     reference_sha = sensor_sha = None
     if case.get("timing_reference"):
@@ -113,6 +129,7 @@ def evaluate(case, directory, output, no_reference):
             raise ValueError(f"{ident}: a timing_reference recording is required to compare that sensor")
     row = run_case(output, ident, str(source), notes, edition, score_only=False,
                    timing_reference=reference, no_reference=no_reference)
+    row["engraver"] = engraver_grade(row, notes)
     selected = row.get("catalogue_source") or {}
     row.update(id=ident, work=case["work"], source_sha256=source_sha, timing_reference_sha256=reference_sha,
                selected_exact_scoring_file=selected.get("sha256") == edition_sha if selected else False)
@@ -149,19 +166,21 @@ def main():
         if row["id"] in previous:
             row["baseline_comparison"] = compare(previous[row["id"]], row)
         rows.append(row)
-        by_work[row["work"]].append(f1(row["score"]))
-        print(f"{row['id']}  F1 {f1(row['score']):.2%}  PDF {row['pages']}", flush=True)
+        by_work[row["work"]].append(row)
+        print(f"{row['id']}  written {f1(row['score']):.2%}  Verovio {f1(row['engraver']['score']):.2%}  PDF {row['pages']}", flush=True)
     scores = [r["score"] for r in rows]
     result = {"manifest_sha256": sha256(args.manifest), "public_catalogue_enabled": not args.no_reference,
               "works": len(by_work), "recording_count": len(rows), "failures": sum("error" in r for r in rows),
-              "work_macro_f1": mean(mean(values) for values in by_work.values()), "recording_macro_f1": mean(map(f1, scores)),
+              "work_macro_f1": mean(mean(f1(r["score"]) for r in group) for group in by_work.values()),
+              "engraver_work_macro_f1": mean(mean(f1(r["engraver"]["score"]) for r in group) for group in by_work.values()),
+              "engraver_failures": sum("error" in r["engraver"] for r in rows), "recording_macro_f1": mean(map(f1, scores)),
               "pooled": metric_counts(*(sum(s[k] for s in scores) for k in ("reference", "predicted", "matched"))),
               "recordings": rows}
     if args.baseline:
         result["same_recording_comparison"] = paired_summary(rows, previous)
     summary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(f"{len(by_work)} works, macro F1 {result['work_macro_f1']:.2%}  {summary}")
-    return int(bool(result["failures"]))
+    return int(bool(result["failures"] or result["engraver_failures"]))
 
 
 if __name__ == "__main__":

@@ -23,6 +23,7 @@ uv run --frozen piano-scribe 'https://youtu.be/8c8Bn0T4RFo' --open
 uv run --frozen piano-scribe '연주.m4a' --start 1:20 --duration 30 --title '빠른 악절'
 uv run --frozen piano-scribe 'performance.mid' --meter 3/4 --bpm 110
 uv run --frozen piano-scribe '연주.wav' --compare-rubato
+uv run --frozen piano-scribe 'https://youtu.be/T7J_MHLgRt4' --timing-reference '같은 테이크의 원본.flac'
 ```
 
 영상 주소는 단일 곡 전체를 가리킵니다. 재생목록이 붙은 링크도 선택한 영상 하나만 처리합니다. 필요한 구간은 `--start`와 `--duration`으로 정할 수 있습니다. 로컬 오디오·영상은 FFmpeg로 읽습니다. 스트리밍 중인 라이브나 접근이 제한된 영상은 다운로드에 실패할 수 있으며, 가지고 있는 녹음 파일을 입력할 수도 있습니다.
@@ -37,6 +38,14 @@ uv run --frozen piano-scribe '연주.wav' --compare-rubato
 | `performance.mid` | 모델이 검출한 타건·건반 해제·세기·페달 재생, 박자 설정을 바꿔 재채보 |
 | `report.json` | 원본 영상, 구간, 검출·표기 음 수, 박자, 사용한 엔진, 소요 시간 및 검토할 마디 |
 
+### 입력 녹음의 음질과 시간축
+
+같은 테이크의 무손실 원본이 있으면 FLAC이나 WAV를 직접 입력할 수 있습니다. YouTube에서는 사용 가능한 최상위 오디오 스트림을 선택합니다. 조각 다운로드에 실패하면 다시 시도하고, 필요할 때 완전한 단일 파일 형식으로 다시 받습니다. 선택된 형식과 코덱·원음 표본율·채널·디코딩한 PCM 해시는 `report.json`의 `input_quality`에 기록됩니다.
+
+좌우 채널을 합칠 때 같은 피아노 소리가 상쇄되면 소리가 살아 있는 한 채널을 사용합니다. 프레임에 기록된 재생 시각과 실제 샘플 수를 대조해 50ms 이상의 공백·겹침 및 점진적인 누적 차이도 검사합니다. 겹침이나 누적 차이가 없고 합계 5초 이내인 양의 공백은 무음으로 두어 뒤의 타건 시각을 보존합니다. 그 구간에서 사라진 연주는 복원할 수 없습니다. 빠르기가 변하는 연주는 원래 시각을 유지합니다.
+
+같은 연주의 다른 발매본이 있으면 `--timing-reference 파일`로 두 음원의 파형을 대조할 수 있습니다. 보고서에는 일치한 구간, 시작 시각 차이, 시간에 따라 누적되는 차이, 국소 편집 가능성이 표시됩니다. 차이의 부호는 입력에서 비교본의 시각을 뺀 값입니다. 비교본이 없으면 매끄럽게 편집된 음원과 연주자의 루바토를 한 음원만으로 구별하기 어렵습니다. [시간축 판정과 실연 대조](benchmarks/field-inputs.md)
+
 연주의 빠르기 변화는 맞지만 악보에 적힌 음가 전체가 절반으로 보인다면, 저장된 MIDI에 `--beat-scale 2`를 적용하면 됩니다. 예를 들어 `uv run --frozen piano-scribe 'performance.mid' --beat-scale 2 --meter 2/2`는 악보상의 간격과 음가를 두 배로 늘리고 재생 템포도 함께 바꿉니다. 반대 방향은 `1/2`, 겹박을 홑박의 셋잇단음으로 옮길 때는 `2/3`처럼 분수도 입력할 수 있습니다. 배율 범위는 1/16부터 16까지입니다. 결과 보고서에는 사용자가 박자나 배율을 지정한 실행이 `hinted`로 기록됩니다.
 
 긴 연주의 박자나 빠른 음형을 다른 모델로 비교하려면 `--compare-rubato`를 추가하세요. 같은 오디오에서 직접 추론한 `rubato.pdf`와 `rubato.musicxml`을 같은 폴더에 저장합니다. 첫 비교 때 816 MB 모델을 내려받아 SHA-256을 확인합니다. Rubato는 원음에서 직접 음표를 예측하므로 비교 악보와 `performance.mid`의 타건 수가 서로 다를 수 있습니다. [Rubato 코드·가중치 이용 조건(AGPL-3.0)](https://github.com/nctamer/rubato-transcription/releases/tag/v1) · [13곡 비교](benchmarks/methods-validation.md)
@@ -45,13 +54,13 @@ uv run --frozen piano-scribe '연주.wav' --compare-rubato
 
 연주한 건반의 순서로 Mac에서 후보 판본을 고르고, 필요한 악보 파일을 내려받아 녹음 전체와 대조합니다. 일치하는 판본이 있으면 거기에 연주자가 친 음을 배치합니다. 보관함과 공개 목록에 없는 자작곡·편곡은 연주에서 직접 박과 보표를 추정합니다. 음원과 MIDI는 Mac에서 처리합니다.
 
-2,441개 판본을 ASAP, Noctave, Artform, 케이프타운 대학교, MuseTrainer에서 색인했습니다. 다운로드한 파일은 SHA-256으로 확인해 `~/Library/Caches/Piano Scribe/scores`에 보관합니다. `report.json`에는 선택한 판본, 녹음에서만 들린 음, 판본에만 적힌 음을 기록합니다. [판본별 출처와 라이선스](licenses/Score-catalogue.md)
+현재 **3,735개 판본**을 검색합니다. ASAP·Noctave·Artform·케이프타운 대학교·MuseTrainer의 기존 2,441개에 ATEPP 292개, PDMX 977개, 하이든 소나타 25악장을 추가했습니다. 다운로드한 파일은 SHA-256으로 확인해 `~/Library/Caches/Piano Scribe/scores`에 보관합니다. 일부 판본은 앱에 들어 있어 오프라인에서도 검색·대조할 수 있습니다. `report.json`에는 선택한 판본, 녹음에서만 들린 음, 판본에만 적힌 음을 기록합니다. [판본별 출처와 라이선스](licenses/Score-catalogue.md)
 
 `--no-reference`를 주면 공개 검색과 로컬 보관함을 모두 끕니다. 이때 도입부가 중간부터 반박으로 밀리면 같은 주제의 재등장을 찾아 박을 복구합니다. 겹박으로 해석된 빠른 3연음 악절은 왼손이 한 박씩 걷는 구간, 반복되는 화음, 사라진 박 수가 서로 맞을 때 마디를 다시 구성합니다.
 
 ## 내 판본 사용
 
-같은 곡을 편집한 MusicXML 또는 MXL을 가지고 있다면, **음악 → Piano Scribe References** 폴더에 넣어 두세요. 다음부터 Finder 실행기에 링크만 붙여 넣으면 음높이의 순서와 곡 전체의 일치도를 검사해 그 악보를 찾습니다. 폴더나 파일 하나를 터미널에서 직접 지정할 수도 있습니다.
+같은 곡의 MusicXML, MXL 또는 Humdrum KERN(`.krn`) 파일을 **음악 → Piano Scribe References** 폴더에 넣어 두면, Finder 실행기에 링크를 붙여 넣을 때 연주한 음높이의 순서와 곡 전체의 일치도를 검사해 그 악보를 찾습니다. 폴더나 파일 하나를 터미널에서 직접 지정할 수도 있습니다.
 
 ```sh
 uv run --frozen piano-scribe '연주.m4a' --reference '내 악보.musicxml'
@@ -78,7 +87,7 @@ Transkun 코드의 MIT 고지를 저장소에 포함했습니다. 해당 저자 
 
 ## 실제 연주 검증
 
-현재 0.4.1에서 서로 다른 SMD 14작품의 주 PDF 기보 F1은 평균 **55.34%**, 99% 이상은 2곡입니다. 실제 YouTube 링크 6건의 녹음별 평균은 **63.43%**입니다. [입력·비교판·출력 검증](benchmarks/transfer-validation.md#전체-재측정)
+0.5.1에서 **26작품·28개 실제 녹음**을 검증했습니다. 기본 PDF와 함께 출력한 MusicXML을 music21로 읽었을 때 작품별 기보 F1은 **57.97% → 66.41%**였고 3작품이 99%에 도달했습니다. 기존 SMD 14작품은 **55.34% → 69.27%**, 개발 중 점수를 보지 않은 새 6작품은 **66.33% → 70.38%**, 추가한 래그타임 2작품은 **12.70%**였습니다. 첫 실음을 맞추고 원전 인쇄 순서에서 음높이와 시작 박을 대조했습니다. 같은 기준판에 대해 PDF 조판기 Verovio가 해석한 시작 박으로 채점하면 **36.57% → 43.29%**이며 2작품이 99%에 도달했습니다. [평가 범위와 버전별 결과](benchmarks/release-051.md) · [새 작품 평가 방법](benchmarks/README.md)
 
 0.4.1에서 라벨 〈물의 요정〉의 서로 다른 YouTube 녹음 세 개를 독립판과 대조했습니다. 베르트랑 샤마유 **36.43%**, 삼손 프랑수아 **36.00%**, 개발 후 새로 검증한 마르타 아르헤리치 **34.71%**입니다. 세 경우 모두 95마디·16쪽의 주 악보를 생성했습니다. [녹음과 0.4.1 측정](benchmarks/transfer-validation.md)
 

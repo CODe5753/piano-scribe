@@ -1,0 +1,208 @@
+{
+  "register_sha256": "e4e79089cd485342ecf85dbfe918c65ddcae2f3c0e3e7d45b6aeb79937676e86",
+  "recordings": [
+    {
+      "title": "Joplin - Maple Leaf Rag",
+      "source": "https://www.youtube.com/watch?v=Rad6UvoGHV8",
+      "edition_sha256": "7f6e1b6a9de6d8fec6d5b2863cd731c550e8d67de3ae4ad1d74eb96d88da236e",
+      "score": {
+        "reference": 1489,
+        "predicted": 2576,
+        "matched": 434,
+        "precision": 0.1685,
+        "recall": 0.2915,
+        "f1": 0.2135
+      },
+      "pages": 5,
+      "audio_seconds": 200.10666666666665,
+      "measures": 145,
+      "mode": "catalogue-assisted",
+      "version": "0.5.1",
+      "output": "/Users/seunghyeon/dev/piano-scribe/outputs/accuracy-v051/youtube/Joplin - Maple Leaf Rag",
+      "catalogue_source": {
+        "collection": "Noctave",
+        "title": "Scott Joplin · Maple Leaf Rag",
+        "page": "https://noctavepiano.com/en/sheet-music/joplin-maple-leaf-rag/",
+        "url": "https://noctavepiano.com/partitions/joplin-maple-leaf-rag/joplin-maple-leaf-rag.mxl",
+        "sha256": "c92e19ac849fe50fc526c9bdd580e599c30d0d012fe212179d067a3f7209ee7b",
+        "license": "public domain",
+        "credit": "Noctave edition, public domain. Composition: Scott Joplin (1868–1917), public domain. Source: Mutopia Project (Chris Sawer), d'après l'édition originale (John Stark & Son, 1899) https://www.mutopiaproject.org/ftp/JoplinS/maple/. Made into this edition by Noctave (details: https://noctavepiano.com/partitions/joplin-maple-leaf-rag/)."
+      },
+      "input_quality": {
+        "stream": {
+          "codec": "opus",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 48000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 10006,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 200.0935,
+          "cumulative_pts_minus_samples_seconds": 0.0005,
+          "cumulative_range_seconds": 0.0005,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0.0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 401,
+          "cancelling_windows": 0,
+          "coherent_windows": 0,
+          "mono_power_relative_to_louder_channel_db": -3.55
+        },
+        "levels": {
+          "decoded_samples": 8824704,
+          "pcm_sha256": "6becb1284596c50053b12bf0763c7a4b6da9ba2db6d9840949f0936e2d4cd9f7",
+          "peak_dbfs": -7.63,
+          "rms_dbfs": -26.07,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": [],
+        "youtube_format": {
+          "id": "Rad6UvoGHV8",
+          "format_id": "251",
+          "format_note": "medium",
+          "acodec": "opus",
+          "asr": 48000,
+          "audio_channels": 2,
+          "abr": 144.588,
+          "language": null,
+          "protocol": "https",
+          "duration": 200,
+          "retried_as_direct_file": false
+        }
+      },
+      "pdf_sha256": "accac55051bc49c4c7a9a5b6847112e845171794887dd4df5b8d159b6f90577d",
+      "xml_sha256": "4051ed362c182cc09fdff23f7ac7f9ec9a929b747f81b98140e3d7745f14bb49",
+      "midi_sha256": "d8c5cb5a16b81f16588f1f7ee819e77665160c21a95195e6a33f35b7d5db1012",
+      "first_visit_practice": {
+        "score": {
+          "reference": 1489,
+          "predicted": 1498,
+          "matched": 1477,
+          "precision": 0.986,
+          "recall": 0.9919,
+          "f1": 0.989
+        },
+        "measures": 85,
+        "pages": 3,
+        "xml_sha256": "459bc3002943629c2994f0f8ae4fe6124a8183739e006a4712c6b10a91ee0b47",
+        "pdf_sha256": "5a74b3fd5fac63c57ca903435fd30da65f3db5cd9666623805ab02ae8b563097"
+      },
+      "playback_order": {
+        "reference": 2568,
+        "predicted": 2576,
+        "matched": 2544,
+        "precision": 0.9876,
+        "recall": 0.9907,
+        "f1": 0.9891
+      }
+    },
+    {
+      "title": "Joplin - The Entertainer",
+      "source": "https://www.youtube.com/watch?v=3Hp1Y8R_dCw",
+      "edition_sha256": "a9e35c08fc1c835a8bfa638732e5fb73b94d6e55cf72bb09e6c432a69121dd77",
+      "score": {
+        "reference": 1572,
+        "predicted": 2636,
+        "matched": 85,
+        "precision": 0.0322,
+        "recall": 0.0541,
+        "f1": 0.0404
+      },
+      "pages": 6,
+      "audio_seconds": 304.8,
+      "measures": 152,
+      "mode": "blind",
+      "version": "0.5.1",
+      "output": "/Users/seunghyeon/dev/piano-scribe/outputs/accuracy-v051/youtube/Joplin - The Entertainer",
+      "catalogue_source": null,
+      "input_quality": {
+        "stream": {
+          "codec": "opus",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 48000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 15241,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 304.7935,
+          "cumulative_pts_minus_samples_seconds": 0.0005,
+          "cumulative_range_seconds": 0.0005,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0.0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 610,
+          "cancelling_windows": 0,
+          "coherent_windows": 0,
+          "mono_power_relative_to_louder_channel_db": -3.76
+        },
+        "levels": {
+          "decoded_samples": 13441680,
+          "pcm_sha256": "18092db2129f5f8b64b29a59207fa43fae454e8cc5217f7fad42153c9656a33c",
+          "peak_dbfs": -12.63,
+          "rms_dbfs": -32.01,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": [],
+        "youtube_format": {
+          "id": "3Hp1Y8R_dCw",
+          "format_id": "251",
+          "format_note": "medium",
+          "acodec": "opus",
+          "asr": 48000,
+          "audio_channels": 2,
+          "abr": 147.144,
+          "language": null,
+          "protocol": "https",
+          "duration": 305,
+          "retried_as_direct_file": false
+        }
+      },
+      "pdf_sha256": "1853ef7b46085f5a2ee4fc4305092f3888d3172dee4e7375e78a1146b92dc912",
+      "xml_sha256": "c61b4eb869862ecfb096e62c6497683a41fe651ded7cb62cb56786e59ff01124",
+      "midi_sha256": "35f2befd15cb8273eeaa00d31569337e44d15a12a458f81775ff31bb3bbb918a",
+      "playback_order": {
+        "reference": 2629,
+        "predicted": 2636,
+        "matched": 142,
+        "precision": 0.0539,
+        "recall": 0.054,
+        "f1": 0.0539
+      }
+    }
+  ],
+  "macro_f1": 0.12696468742253963,
+  "pooled": {
+    "reference": 3061,
+    "predicted": 5212,
+    "matched": 519,
+    "precision": 0.0996,
+    "recall": 0.1696,
+    "f1": 0.1255
+  }
+}

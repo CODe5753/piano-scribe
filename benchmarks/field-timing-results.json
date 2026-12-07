@@ -1,0 +1,1133 @@
+{
+  "register_sha256": "e4e79089cd485342ecf85dbfe918c65ddcae2f3c0e3e7d45b6aeb79937676e86",
+  "recordings": [
+    {
+      "title": "Goldberg - studio FLAC",
+      "source": "/Users/seunghyeon/dev/piano-scribe/.benchmark-cache/input-study/goldberg-master.flac",
+      "edition_sha256": "9750c1fee267637e2a0301441f7b3bf3e92d85063c347ba39603f1f272665ced",
+      "score": {
+        "reference": 1102,
+        "predicted": 1104,
+        "matched": 1102,
+        "precision": 0.9982,
+        "recall": 1.0,
+        "f1": 0.9991
+      },
+      "pages": 3,
+      "audio_seconds": 115.46666666666667,
+      "measures": 64,
+      "mode": "catalogue-assisted",
+      "version": "0.5.0",
+      "output": "/Users/seunghyeon/dev/piano-scribe/outputs/accuracy-v05/timing/Goldberg - studio FLAC",
+      "catalogue_source": {
+        "collection": "Noctave",
+        "title": "Johann Sebastian Bach · Goldberg Variations, BWV 988 · Variation 1",
+        "page": "https://noctavepiano.com/en/sheet-music/bach-goldberg-variation-1/",
+        "url": "https://noctavepiano.com/partitions/bach-goldberg-variation-1/bach-goldberg-variation-1.mxl",
+        "sha256": "fda734ad516a755743ce8afb8a4e8b5500c56d6a220526ccfb393d577edf1123",
+        "license": "CC BY 4.0",
+        "credit": "Noctave edition, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribution: Noctave, d’après la saisie MuseScore d’OpenGoldberg (CC0) / jeu de données PDMX, CC BY 4.0. Composition: Johann Sebastian Bach (1685–1750), public domain. Source: Saisie MuseScore d'OpenGoldberg (n° 48072, jeu PDMX), relue sur la Bach-Gesellschaft (vol. 3, Carl Ferdinand Becker, 1853) https://musescore.com/user/9836/scores/48072. Made into this edition by Noctave (details: https://noctavepiano.com/partitions/bach-goldberg-variation-1/)."
+      },
+      "input_quality": {
+        "stream": {
+          "codec": "flac",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 96000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 2707,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 115.456,
+          "cumulative_pts_minus_samples_seconds": 0.0,
+          "cumulative_range_seconds": 1e-06,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0.0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 231,
+          "cancelling_windows": 0,
+          "coherent_windows": 0,
+          "mono_power_relative_to_louder_channel_db": -2.39
+        },
+        "levels": {
+          "decoded_samples": 5092080,
+          "pcm_sha256": "cc6318ff48819034777f39d61294ec20cccaa9fc4817f6415b917258c241b42b",
+          "peak_dbfs": -3.57,
+          "rms_dbfs": -21.64,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": []
+      },
+      "pdf_sha256": "b72668d8045ac4e4dd47076875a7bf29d6cedbbf6e8cbd458759d3d2216eb339",
+      "xml_sha256": "d8510dd1073fea4e574f75897a3082c68c04e51b74a410966c513ce658da2ce4",
+      "midi_sha256": "692366210c6149daa3de5f933b69484c35dca7177bad4a390b98283b35d0f2a0",
+      "first_visit_practice": {
+        "score": {
+          "reference": 1102,
+          "predicted": 552,
+          "matched": 296,
+          "precision": 0.5362,
+          "recall": 0.2686,
+          "f1": 0.3579
+        },
+        "measures": 32,
+        "pages": 2,
+        "xml_sha256": "f58bca0a0fbddfa37ba2a09f7eee871b50f08b5d203b6c0898d5bf933412bafa",
+        "pdf_sha256": "7d4b9c02f5e7043c62309b22ca69c571a340f6a41b39c8f4c8dff51c9eb634d8"
+      }
+    },
+    {
+      "title": "Goldberg - studio YouTube",
+      "source": "https://www.youtube.com/watch?v=T7J_MHLgRt4",
+      "edition_sha256": "9750c1fee267637e2a0301441f7b3bf3e92d85063c347ba39603f1f272665ced",
+      "score": {
+        "reference": 1102,
+        "predicted": 1104,
+        "matched": 1102,
+        "precision": 0.9982,
+        "recall": 1.0,
+        "f1": 0.9991
+      },
+      "pages": 3,
+      "audio_seconds": 115.46666666666667,
+      "measures": 64,
+      "mode": "catalogue-assisted",
+      "version": "0.5.0",
+      "output": "/Users/seunghyeon/dev/piano-scribe/outputs/accuracy-v05/timing/Goldberg - studio YouTube",
+      "catalogue_source": {
+        "collection": "Noctave",
+        "title": "Johann Sebastian Bach · Goldberg Variations, BWV 988 · Variation 1",
+        "page": "https://noctavepiano.com/en/sheet-music/bach-goldberg-variation-1/",
+        "url": "https://noctavepiano.com/partitions/bach-goldberg-variation-1/bach-goldberg-variation-1.mxl",
+        "sha256": "fda734ad516a755743ce8afb8a4e8b5500c56d6a220526ccfb393d577edf1123",
+        "license": "CC BY 4.0",
+        "credit": "Noctave edition, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribution: Noctave, d’après la saisie MuseScore d’OpenGoldberg (CC0) / jeu de données PDMX, CC BY 4.0. Composition: Johann Sebastian Bach (1685–1750), public domain. Source: Saisie MuseScore d'OpenGoldberg (n° 48072, jeu PDMX), relue sur la Bach-Gesellschaft (vol. 3, Carl Ferdinand Becker, 1853) https://musescore.com/user/9836/scores/48072. Made into this edition by Noctave (details: https://noctavepiano.com/partitions/bach-goldberg-variation-1/)."
+      },
+      "input_quality": {
+        "stream": {
+          "codec": "opus",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 48000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 5774,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 115.4535,
+          "cumulative_pts_minus_samples_seconds": 0.0005,
+          "cumulative_range_seconds": 0.0005,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0.0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 231,
+          "cancelling_windows": 0,
+          "coherent_windows": 0,
+          "mono_power_relative_to_louder_channel_db": -2.39
+        },
+        "levels": {
+          "decoded_samples": 5092080,
+          "pcm_sha256": "424397f370674da6c0eae3c891cb8659363f1a7f308483625b3f899406a0c745",
+          "peak_dbfs": -3.53,
+          "rms_dbfs": -21.63,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": [],
+        "youtube_format": {
+          "id": "T7J_MHLgRt4",
+          "format_id": "251",
+          "format_note": "medium",
+          "acodec": "opus",
+          "asr": 48000,
+          "audio_channels": 2,
+          "abr": 151.46,
+          "language": null,
+          "protocol": "https",
+          "duration": 115,
+          "retried_as_direct_file": false
+        },
+        "recording_comparison": {
+          "status": "consistent",
+          "anchors": [
+            {
+              "input_seconds": 0.9,
+              "reference_seconds": 0.9,
+              "spectral_correlation": 0.995,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 6.57,
+              "reference_seconds": 6.57,
+              "spectral_correlation": 0.995,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 12.25,
+              "reference_seconds": 12.25,
+              "spectral_correlation": 0.998,
+              "waveform_correlation": 0.999
+            },
+            {
+              "input_seconds": 17.93,
+              "reference_seconds": 17.93,
+              "spectral_correlation": 0.995,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 23.61,
+              "reference_seconds": 23.61,
+              "spectral_correlation": 0.995,
+              "waveform_correlation": 0.997
+            },
+            {
+              "input_seconds": 29.29,
+              "reference_seconds": 29.29,
+              "spectral_correlation": 0.998,
+              "waveform_correlation": 0.999
+            },
+            {
+              "input_seconds": 34.97,
+              "reference_seconds": 34.97,
+              "spectral_correlation": 0.995,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 40.64,
+              "reference_seconds": 40.64,
+              "spectral_correlation": 0.998,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 46.32,
+              "reference_seconds": 46.32,
+              "spectral_correlation": 0.995,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 52.0,
+              "reference_seconds": 52.0,
+              "spectral_correlation": 0.996,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 57.68,
+              "reference_seconds": 57.68,
+              "spectral_correlation": 0.996,
+              "waveform_correlation": 0.997
+            },
+            {
+              "input_seconds": 63.36,
+              "reference_seconds": 63.36,
+              "spectral_correlation": 0.997,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 69.04,
+              "reference_seconds": 69.04,
+              "spectral_correlation": 0.993,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 74.72,
+              "reference_seconds": 74.72,
+              "spectral_correlation": 0.996,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 80.39,
+              "reference_seconds": 80.39,
+              "spectral_correlation": 0.998,
+              "waveform_correlation": 0.997
+            },
+            {
+              "input_seconds": 86.07,
+              "reference_seconds": 86.07,
+              "spectral_correlation": 0.996,
+              "waveform_correlation": 0.997
+            },
+            {
+              "input_seconds": 91.75,
+              "reference_seconds": 91.75,
+              "spectral_correlation": 0.996,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 97.43,
+              "reference_seconds": 97.43,
+              "spectral_correlation": 0.993,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 103.11,
+              "reference_seconds": 103.11,
+              "spectral_correlation": 0.997,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 108.79,
+              "reference_seconds": 108.79,
+              "spectral_correlation": 0.998,
+              "waveform_correlation": 0.998
+            },
+            {
+              "input_seconds": 114.47,
+              "reference_seconds": 114.47,
+              "spectral_correlation": 0.988,
+              "waveform_correlation": 0.997
+            }
+          ],
+          "offset_convention": "input_minus_reference",
+          "input_start_seconds": 0.0,
+          "reference_start_seconds": 0,
+          "eligible_windows": 21,
+          "observed_input_span_seconds": 113.57,
+          "offset_seconds": 0.0,
+          "rate_difference_ppm": 0.0,
+          "accumulated_difference_seconds": 0.0,
+          "residual_p90_seconds": 0.0,
+          "reference": "/Users/seunghyeon/dev/piano-scribe/.benchmark-cache/input-study/goldberg-master.flac"
+        }
+      },
+      "pdf_sha256": "aa0f0d7774643ac6191e3bc3f79460264b06c34ecb3e1f6d8f114512a9f67f82",
+      "xml_sha256": "e652ecc5d889f67773adc8db816ebc2c5f6a9fbb09b0ec75a1bbdec516df4b56",
+      "midi_sha256": "fcb6beed3ab05bf731ea96a2177c0cf65c96739602be6e77809c1d5426cca939",
+      "first_visit_practice": {
+        "score": {
+          "reference": 1102,
+          "predicted": 552,
+          "matched": 296,
+          "precision": 0.5362,
+          "recall": 0.2686,
+          "f1": 0.3579
+        },
+        "measures": 32,
+        "pages": 2,
+        "xml_sha256": "20776f2e553634161bc5060ef12feb10e448bd5fa1ebdc143e2b0c5cddb7854a",
+        "pdf_sha256": "e4bab90da727cceb8e2e421f6bbee7b542c43318ad62d8b462925e5a3e54f962"
+      }
+    },
+    {
+      "title": "Goldberg - earlier YouTube",
+      "source": "https://www.youtube.com/watch?v=8c8Bn0T4RFo",
+      "edition_sha256": "9750c1fee267637e2a0301441f7b3bf3e92d85063c347ba39603f1f272665ced",
+      "score": {
+        "reference": 1102,
+        "predicted": 1104,
+        "matched": 1099,
+        "precision": 0.9955,
+        "recall": 0.9973,
+        "f1": 0.9964
+      },
+      "pages": 3,
+      "audio_seconds": 111.01868480725624,
+      "measures": 64,
+      "mode": "catalogue-assisted",
+      "version": "0.5.0",
+      "output": "/Users/seunghyeon/dev/piano-scribe/outputs/accuracy-v05/timing/Goldberg - earlier YouTube",
+      "catalogue_source": {
+        "collection": "Noctave",
+        "title": "Johann Sebastian Bach · Goldberg Variations, BWV 988 · Variation 1",
+        "page": "https://noctavepiano.com/en/sheet-music/bach-goldberg-variation-1/",
+        "url": "https://noctavepiano.com/partitions/bach-goldberg-variation-1/bach-goldberg-variation-1.mxl",
+        "sha256": "fda734ad516a755743ce8afb8a4e8b5500c56d6a220526ccfb393d577edf1123",
+        "license": "CC BY 4.0",
+        "credit": "Noctave edition, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribution: Noctave, d’après la saisie MuseScore d’OpenGoldberg (CC0) / jeu de données PDMX, CC BY 4.0. Composition: Johann Sebastian Bach (1685–1750), public domain. Source: Saisie MuseScore d'OpenGoldberg (n° 48072, jeu PDMX), relue sur la Bach-Gesellschaft (vol. 3, Carl Ferdinand Becker, 1853) https://musescore.com/user/9836/scores/48072. Made into this edition by Noctave (details: https://noctavepiano.com/partitions/bach-goldberg-variation-1/)."
+      },
+      "input_quality": {
+        "stream": {
+          "codec": "opus",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 48000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 5552,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 111.0135,
+          "cumulative_pts_minus_samples_seconds": 0.0005,
+          "cumulative_range_seconds": 0.0005,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0.0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 220,
+          "cancelling_windows": 0,
+          "coherent_windows": 60,
+          "mono_power_relative_to_louder_channel_db": -0.23
+        },
+        "levels": {
+          "decoded_samples": 4895924,
+          "pcm_sha256": "dfd4935533883e514ee7cbe0c223d56a6da56cb820e814aea225cb32e5f3d368",
+          "peak_dbfs": -0.21,
+          "rms_dbfs": -17.6,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": [],
+        "youtube_format": {
+          "id": "8c8Bn0T4RFo",
+          "format_id": "251",
+          "format_note": "medium",
+          "acodec": "opus",
+          "asr": 48000,
+          "audio_channels": 2,
+          "abr": 146.916,
+          "language": null,
+          "protocol": "https",
+          "duration": 111,
+          "retried_as_direct_file": false
+        },
+        "recording_comparison": {
+          "status": "unverified",
+          "anchors": [],
+          "offset_convention": "input_minus_reference",
+          "input_start_seconds": 0.0,
+          "reference_start_seconds": 0,
+          "eligible_windows": 21,
+          "reference": "/Users/seunghyeon/dev/piano-scribe/.benchmark-cache/input-study/goldberg-master.flac"
+        }
+      },
+      "pdf_sha256": "6789562ea1a2e8e87531fcaae0b0547d5eeffe465155aa248edfbbe5f9f7b850",
+      "xml_sha256": "1630e155e0a1686ef39ee6016e32ec2ddf4f2783880cd5353177a430f90e6603",
+      "midi_sha256": "3fa593110a911e15ccfe80719c87c61355248b3dbb08ca3f695af5ad56c55cc6",
+      "first_visit_practice": {
+        "score": {
+          "reference": 1102,
+          "predicted": 553,
+          "matched": 295,
+          "precision": 0.5335,
+          "recall": 0.2677,
+          "f1": 0.3565
+        },
+        "measures": 32,
+        "pages": 2,
+        "xml_sha256": "fefbf3d2dbc56ec3032e190f549860063f571061266efcd1f70b3159dc0768f0",
+        "pdf_sha256": "99fbc3ba78d58f69bcf97eace3e497ef9b45dbcbfe2c083cc270f50dc4e3178e"
+      }
+    }
+  ],
+  "known_transforms": {
+    "start_1.37s": {
+      "status": "constant_offset",
+      "anchors": [
+        {
+          "input_seconds": 6.64,
+          "reference_seconds": 5.27,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 12.39,
+          "reference_seconds": 11.02,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 18.14,
+          "reference_seconds": 16.77,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 23.88,
+          "reference_seconds": 22.51,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 29.63,
+          "reference_seconds": 28.26,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 35.38,
+          "reference_seconds": 34.01,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 41.12,
+          "reference_seconds": 39.75,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 46.87,
+          "reference_seconds": 45.5,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 52.62,
+          "reference_seconds": 51.25,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 58.37,
+          "reference_seconds": 57.0,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 64.11,
+          "reference_seconds": 62.74,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 69.86,
+          "reference_seconds": 68.49,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 75.61,
+          "reference_seconds": 74.24,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 81.35,
+          "reference_seconds": 79.98,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 87.1,
+          "reference_seconds": 85.73,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 92.85,
+          "reference_seconds": 91.48,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 98.59,
+          "reference_seconds": 97.22,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 104.34,
+          "reference_seconds": 102.97,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 110.09,
+          "reference_seconds": 108.72,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 115.84,
+          "reference_seconds": 114.47,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 21,
+      "observed_input_span_seconds": 109.2,
+      "offset_seconds": 1.37,
+      "rate_difference_ppm": 0.0,
+      "accumulated_difference_seconds": 0.0,
+      "residual_p90_seconds": 0.0
+    },
+    "clock_rate_44320_over_44100": {
+      "status": "rate_difference",
+      "anchors": [
+        {
+          "input_seconds": 0.9,
+          "reference_seconds": 0.90225,
+          "spectral_correlation": 0.955,
+          "waveform_correlation": 0.823
+        },
+        {
+          "input_seconds": 6.54,
+          "reference_seconds": 6.573,
+          "spectral_correlation": 0.975,
+          "waveform_correlation": 0.763
+        },
+        {
+          "input_seconds": 12.19,
+          "reference_seconds": 12.25275,
+          "spectral_correlation": 0.981,
+          "waveform_correlation": 0.818
+        },
+        {
+          "input_seconds": 17.84,
+          "reference_seconds": 17.931,
+          "spectral_correlation": 0.984,
+          "waveform_correlation": 0.695
+        },
+        {
+          "input_seconds": 23.49,
+          "reference_seconds": 23.6065,
+          "spectral_correlation": 0.978,
+          "waveform_correlation": 0.745
+        },
+        {
+          "input_seconds": 29.14,
+          "reference_seconds": 29.28325,
+          "spectral_correlation": 0.958,
+          "waveform_correlation": 0.841
+        },
+        {
+          "input_seconds": 34.79,
+          "reference_seconds": 34.9615,
+          "spectral_correlation": 0.968,
+          "waveform_correlation": 0.85
+        },
+        {
+          "input_seconds": 40.44,
+          "reference_seconds": 40.64425,
+          "spectral_correlation": 0.977,
+          "waveform_correlation": 0.802
+        },
+        {
+          "input_seconds": 46.09,
+          "reference_seconds": 46.3235,
+          "spectral_correlation": 0.984,
+          "waveform_correlation": 0.746
+        },
+        {
+          "input_seconds": 51.74,
+          "reference_seconds": 52.0,
+          "spectral_correlation": 0.978,
+          "waveform_correlation": 0.756
+        },
+        {
+          "input_seconds": 57.39,
+          "reference_seconds": 57.6775,
+          "spectral_correlation": 0.967,
+          "waveform_correlation": 0.711
+        },
+        {
+          "input_seconds": 63.04,
+          "reference_seconds": 63.35525,
+          "spectral_correlation": 0.941,
+          "waveform_correlation": 0.769
+        },
+        {
+          "input_seconds": 68.69,
+          "reference_seconds": 69.03475,
+          "spectral_correlation": 0.965,
+          "waveform_correlation": 0.803
+        },
+        {
+          "input_seconds": 74.34,
+          "reference_seconds": 74.71025,
+          "spectral_correlation": 0.985,
+          "waveform_correlation": 0.799
+        },
+        {
+          "input_seconds": 85.64,
+          "reference_seconds": 86.07075,
+          "spectral_correlation": 0.974,
+          "waveform_correlation": 0.729
+        },
+        {
+          "input_seconds": 91.29,
+          "reference_seconds": 91.746,
+          "spectral_correlation": 0.953,
+          "waveform_correlation": 0.768
+        },
+        {
+          "input_seconds": 96.94,
+          "reference_seconds": 97.4255,
+          "spectral_correlation": 0.958,
+          "waveform_correlation": 0.827
+        },
+        {
+          "input_seconds": 102.59,
+          "reference_seconds": 103.101,
+          "spectral_correlation": 0.977,
+          "waveform_correlation": 0.81
+        },
+        {
+          "input_seconds": 108.24,
+          "reference_seconds": 108.78225,
+          "spectral_correlation": 0.986,
+          "waveform_correlation": 0.727
+        },
+        {
+          "input_seconds": 113.89,
+          "reference_seconds": 114.46,
+          "spectral_correlation": 0.969,
+          "waveform_correlation": 0.915
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 21,
+      "observed_input_span_seconds": 112.99,
+      "offset_seconds": -0.00045,
+      "rate_difference_ppm": -4976.3,
+      "accumulated_difference_seconds": -0.56509,
+      "residual_p90_seconds": 0.00271
+    },
+    "tempo_only_1.005": {
+      "status": "rate_difference",
+      "anchors": [
+        {
+          "input_seconds": 0.9,
+          "reference_seconds": 0.90325,
+          "spectral_correlation": 0.973,
+          "waveform_correlation": 0.956
+        },
+        {
+          "input_seconds": 6.55,
+          "reference_seconds": 6.572,
+          "spectral_correlation": 0.961,
+          "waveform_correlation": 0.984
+        },
+        {
+          "input_seconds": 12.2,
+          "reference_seconds": 12.2515,
+          "spectral_correlation": 0.951,
+          "waveform_correlation": 0.982
+        },
+        {
+          "input_seconds": 17.85,
+          "reference_seconds": 17.93275,
+          "spectral_correlation": 0.975,
+          "waveform_correlation": 0.911
+        },
+        {
+          "input_seconds": 23.5,
+          "reference_seconds": 23.60525,
+          "spectral_correlation": 0.952,
+          "waveform_correlation": 0.942
+        },
+        {
+          "input_seconds": 29.15,
+          "reference_seconds": 29.29475,
+          "spectral_correlation": 0.958,
+          "waveform_correlation": 0.97
+        },
+        {
+          "input_seconds": 34.8,
+          "reference_seconds": 34.965,
+          "spectral_correlation": 0.961,
+          "waveform_correlation": 0.983
+        },
+        {
+          "input_seconds": 40.45,
+          "reference_seconds": 40.642,
+          "spectral_correlation": 0.928,
+          "waveform_correlation": 0.985
+        },
+        {
+          "input_seconds": 46.1,
+          "reference_seconds": 46.32475,
+          "spectral_correlation": 0.963,
+          "waveform_correlation": 0.946
+        },
+        {
+          "input_seconds": 51.75,
+          "reference_seconds": 52.00425,
+          "spectral_correlation": 0.929,
+          "waveform_correlation": 0.949
+        },
+        {
+          "input_seconds": 57.4,
+          "reference_seconds": 57.6875,
+          "spectral_correlation": 0.983,
+          "waveform_correlation": 0.926
+        },
+        {
+          "input_seconds": 63.05,
+          "reference_seconds": 63.35875,
+          "spectral_correlation": 0.989,
+          "waveform_correlation": 0.972
+        },
+        {
+          "input_seconds": 68.7,
+          "reference_seconds": 69.039,
+          "spectral_correlation": 0.959,
+          "waveform_correlation": 0.947
+        },
+        {
+          "input_seconds": 74.35,
+          "reference_seconds": 74.716,
+          "spectral_correlation": 0.947,
+          "waveform_correlation": 0.953
+        },
+        {
+          "input_seconds": 80.0,
+          "reference_seconds": 80.39275,
+          "spectral_correlation": 0.984,
+          "waveform_correlation": 0.988
+        },
+        {
+          "input_seconds": 85.65,
+          "reference_seconds": 86.07475,
+          "spectral_correlation": 0.973,
+          "waveform_correlation": 0.956
+        },
+        {
+          "input_seconds": 91.3,
+          "reference_seconds": 91.754,
+          "spectral_correlation": 0.943,
+          "waveform_correlation": 0.974
+        },
+        {
+          "input_seconds": 96.95,
+          "reference_seconds": 97.4335,
+          "spectral_correlation": 0.937,
+          "waveform_correlation": 0.967
+        },
+        {
+          "input_seconds": 102.6,
+          "reference_seconds": 103.104,
+          "spectral_correlation": 0.941,
+          "waveform_correlation": 0.962
+        },
+        {
+          "input_seconds": 108.25,
+          "reference_seconds": 108.786,
+          "spectral_correlation": 0.954,
+          "waveform_correlation": 0.998
+        },
+        {
+          "input_seconds": 113.9,
+          "reference_seconds": 114.4665,
+          "spectral_correlation": 0.931,
+          "waveform_correlation": 0.982
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 21,
+      "observed_input_span_seconds": 113.0,
+      "offset_seconds": 0.00819,
+      "rate_difference_ppm": -5020.6,
+      "accumulated_difference_seconds": -0.57016,
+      "residual_p90_seconds": 0.00586
+    },
+    "insert_1s_at_55": {
+      "status": "local_timing_change",
+      "anchors": [
+        {
+          "input_seconds": 0.9,
+          "reference_seconds": 0.9,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 6.62,
+          "reference_seconds": 6.62,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 12.35,
+          "reference_seconds": 12.35,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 18.08,
+          "reference_seconds": 18.08,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 23.81,
+          "reference_seconds": 23.81,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 29.54,
+          "reference_seconds": 29.54,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 35.27,
+          "reference_seconds": 35.27,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 40.99,
+          "reference_seconds": 40.99,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 46.72,
+          "reference_seconds": 46.72,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 52.45,
+          "reference_seconds": 52.45,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 58.18,
+          "reference_seconds": 57.18,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 63.91,
+          "reference_seconds": 62.91,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 69.64,
+          "reference_seconds": 68.64,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 75.37,
+          "reference_seconds": 74.37,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 81.09,
+          "reference_seconds": 80.09,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 86.82,
+          "reference_seconds": 85.82,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 92.55,
+          "reference_seconds": 91.55,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 98.28,
+          "reference_seconds": 97.28,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 104.01,
+          "reference_seconds": 103.01,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 109.74,
+          "reference_seconds": 108.74,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 115.47,
+          "reference_seconds": 114.47,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 21,
+      "observed_input_span_seconds": 114.57
+    },
+    "cut_54_to_56": {
+      "status": "local_timing_change",
+      "anchors": [
+        {
+          "input_seconds": 0.9,
+          "reference_seconds": 0.9,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 6.47,
+          "reference_seconds": 6.47,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 12.05,
+          "reference_seconds": 12.05,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 17.63,
+          "reference_seconds": 17.63,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 23.21,
+          "reference_seconds": 23.21,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 28.79,
+          "reference_seconds": 28.79,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 34.36,
+          "reference_seconds": 34.36,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 39.94,
+          "reference_seconds": 39.94,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 45.52,
+          "reference_seconds": 45.52,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 51.1,
+          "reference_seconds": 51.1,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 56.68,
+          "reference_seconds": 58.68525,
+          "spectral_correlation": 0.959,
+          "waveform_correlation": 0.945
+        },
+        {
+          "input_seconds": 62.25,
+          "reference_seconds": 64.25525,
+          "spectral_correlation": 0.957,
+          "waveform_correlation": 0.972
+        },
+        {
+          "input_seconds": 67.83,
+          "reference_seconds": 69.83525,
+          "spectral_correlation": 0.956,
+          "waveform_correlation": 0.969
+        },
+        {
+          "input_seconds": 73.41,
+          "reference_seconds": 75.41525,
+          "spectral_correlation": 0.96,
+          "waveform_correlation": 0.942
+        },
+        {
+          "input_seconds": 78.99,
+          "reference_seconds": 80.99525,
+          "spectral_correlation": 0.964,
+          "waveform_correlation": 0.941
+        },
+        {
+          "input_seconds": 84.57,
+          "reference_seconds": 86.57525,
+          "spectral_correlation": 0.959,
+          "waveform_correlation": 0.946
+        },
+        {
+          "input_seconds": 90.14,
+          "reference_seconds": 92.14525,
+          "spectral_correlation": 0.957,
+          "waveform_correlation": 0.972
+        },
+        {
+          "input_seconds": 95.72,
+          "reference_seconds": 97.72525,
+          "spectral_correlation": 0.955,
+          "waveform_correlation": 0.97
+        },
+        {
+          "input_seconds": 101.3,
+          "reference_seconds": 103.30525,
+          "spectral_correlation": 0.959,
+          "waveform_correlation": 0.964
+        },
+        {
+          "input_seconds": 106.88,
+          "reference_seconds": 108.88525,
+          "spectral_correlation": 0.962,
+          "waveform_correlation": 0.934
+        },
+        {
+          "input_seconds": 112.46,
+          "reference_seconds": 114.46525,
+          "spectral_correlation": 0.936,
+          "waveform_correlation": 0.988
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 21,
+      "observed_input_span_seconds": 111.56
+    }
+  },
+  "macro_f1": 0.9981867633726201,
+  "pooled": {
+    "reference": 3306,
+    "predicted": 3312,
+    "matched": 3303,
+    "precision": 0.9973,
+    "recall": 0.9991,
+    "f1": 0.9982
+  }
+}

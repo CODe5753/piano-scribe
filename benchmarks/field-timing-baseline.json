@@ -1,0 +1,143 @@
+{
+  "version": "0.4.1",
+  "recordings": [
+    {
+      "title": "Goldberg - studio FLAC",
+      "source": "/Users/seunghyeon/dev/piano-scribe/.benchmark-cache/input-study/goldberg-master.flac",
+      "edition_sha256": "9750c1fee267637e2a0301441f7b3bf3e92d85063c347ba39603f1f272665ced",
+      "score": {
+        "reference": 1102,
+        "predicted": 1104,
+        "matched": 1102,
+        "precision": 0.9982,
+        "recall": 1.0,
+        "f1": 0.9991
+      },
+      "pages": 3,
+      "audio_seconds": 115.46666666666667,
+      "measures": 64,
+      "mode": "catalogue-assisted",
+      "version": "0.4.1",
+      "output": "outputs/accuracy-v05/field-baseline/Goldberg - studio FLAC",
+      "catalogue_source": {
+        "collection": "Noctave",
+        "title": "Johann Sebastian Bach · Goldberg Variations, BWV 988 · Variation 1",
+        "page": "https://noctavepiano.com/en/sheet-music/bach-goldberg-variation-1/",
+        "url": "https://noctavepiano.com/partitions/bach-goldberg-variation-1/bach-goldberg-variation-1.mxl",
+        "sha256": "fda734ad516a755743ce8afb8a4e8b5500c56d6a220526ccfb393d577edf1123",
+        "license": "CC BY 4.0",
+        "credit": "Noctave edition, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribution: Noctave, d’après la saisie MuseScore d’OpenGoldberg (CC0) / jeu de données PDMX, CC BY 4.0. Composition: Johann Sebastian Bach (1685–1750), public domain. Source: Saisie MuseScore d'OpenGoldberg (n° 48072, jeu PDMX), relue sur la Bach-Gesellschaft (vol. 3, Carl Ferdinand Becker, 1853) https://musescore.com/user/9836/scores/48072. Made into this edition by Noctave (details: https://noctavepiano.com/partitions/bach-goldberg-variation-1/)."
+      },
+      "input_quality": null,
+      "pdf_sha256": "aefa58adad9050713c58b4f2c4553fc7c41896e0e770cda39ef8299bba7654a6",
+      "xml_sha256": "2a03b8dd1adf18e848d098469512763ef9e658756bf1179199bdadb2513d73b9",
+      "midi_sha256": "1281efaef81e3535b1cb6bb0199d6a55fef3356f3715fa7a1b22923b031e53b7",
+      "first_visit_practice": {
+        "score": {
+          "reference": 1102,
+          "predicted": 552,
+          "matched": 296,
+          "precision": 0.5362,
+          "recall": 0.2686,
+          "f1": 0.3579
+        },
+        "measures": 32,
+        "pages": 2,
+        "xml_sha256": "a78520f57343b1edb53fcec36dacac17df696a4a201a5af083cbf52aebece092",
+        "pdf_sha256": "d5ddeb5b2d6f6835bb918688e4194ae66b44b39d7200db8cda25825c42307822"
+      }
+    },
+    {
+      "title": "Goldberg - studio YouTube",
+      "source": "https://www.youtube.com/watch?v=T7J_MHLgRt4",
+      "edition_sha256": "9750c1fee267637e2a0301441f7b3bf3e92d85063c347ba39603f1f272665ced",
+      "score": {
+        "reference": 1102,
+        "predicted": 1104,
+        "matched": 1102,
+        "precision": 0.9982,
+        "recall": 1.0,
+        "f1": 0.9991
+      },
+      "pages": 3,
+      "audio_seconds": 115.46666666666667,
+      "measures": 64,
+      "mode": "catalogue-assisted",
+      "version": "0.4.1",
+      "output": "outputs/accuracy-v05/field-baseline/Goldberg - studio YouTube",
+      "catalogue_source": {
+        "collection": "Noctave",
+        "title": "Johann Sebastian Bach · Goldberg Variations, BWV 988 · Variation 1",
+        "page": "https://noctavepiano.com/en/sheet-music/bach-goldberg-variation-1/",
+        "url": "https://noctavepiano.com/partitions/bach-goldberg-variation-1/bach-goldberg-variation-1.mxl",
+        "sha256": "fda734ad516a755743ce8afb8a4e8b5500c56d6a220526ccfb393d577edf1123",
+        "license": "CC BY 4.0",
+        "credit": "Noctave edition, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribution: Noctave, d’après la saisie MuseScore d’OpenGoldberg (CC0) / jeu de données PDMX, CC BY 4.0. Composition: Johann Sebastian Bach (1685–1750), public domain. Source: Saisie MuseScore d'OpenGoldberg (n° 48072, jeu PDMX), relue sur la Bach-Gesellschaft (vol. 3, Carl Ferdinand Becker, 1853) https://musescore.com/user/9836/scores/48072. Made into this edition by Noctave (details: https://noctavepiano.com/partitions/bach-goldberg-variation-1/)."
+      },
+      "input_quality": null,
+      "pdf_sha256": "5d6dc51200a67a70c942451a99683775517d39802806d5c976e6b77584a9a804",
+      "xml_sha256": "6d656bac5e0a546ab639cad80d5ea176dca72c55ea87443210a37cc714590824",
+      "midi_sha256": "fcb6beed3ab05bf731ea96a2177c0cf65c96739602be6e77809c1d5426cca939",
+      "first_visit_practice": {
+        "score": {
+          "reference": 1102,
+          "predicted": 552,
+          "matched": 296,
+          "precision": 0.5362,
+          "recall": 0.2686,
+          "f1": 0.3579
+        },
+        "measures": 32,
+        "pages": 2,
+        "xml_sha256": "a444d355f4501d1be01a29a4eaf03b3f2caa6456c62544b5a8dc36750d00fe78",
+        "pdf_sha256": "d6254aaebb02bb743ca34da5cbfaaa3ae6850562f8e0e86b765999d090364298"
+      }
+    },
+    {
+      "title": "Bach - Goldberg Variation 1",
+      "source": "https://www.youtube.com/watch?v=8c8Bn0T4RFo",
+      "edition_sha256": "9750c1fee267637e2a0301441f7b3bf3e92d85063c347ba39603f1f272665ced",
+      "score": {
+        "reference": 1102,
+        "predicted": 1104,
+        "matched": 1099,
+        "precision": 0.9955,
+        "recall": 0.9973,
+        "f1": 0.9964
+      },
+      "pages": 3,
+      "audio_seconds": 111.01868480725624,
+      "measures": 64,
+      "mode": "catalogue-assisted",
+      "version": "0.4.1",
+      "output": "outputs/accuracy-v041/youtube/Bach - Goldberg Variation 1",
+      "catalogue_source": {
+        "collection": "Noctave",
+        "title": "Johann Sebastian Bach · Goldberg Variations, BWV 988 · Variation 1",
+        "page": "https://noctavepiano.com/en/sheet-music/bach-goldberg-variation-1/",
+        "url": "https://noctavepiano.com/partitions/bach-goldberg-variation-1/bach-goldberg-variation-1.mxl",
+        "sha256": "fda734ad516a755743ce8afb8a4e8b5500c56d6a220526ccfb393d577edf1123",
+        "license": "CC BY 4.0",
+        "credit": "Noctave edition, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribution: Noctave, d’après la saisie MuseScore d’OpenGoldberg (CC0) / jeu de données PDMX, CC BY 4.0. Composition: Johann Sebastian Bach (1685–1750), public domain. Source: Saisie MuseScore d'OpenGoldberg (n° 48072, jeu PDMX), relue sur la Bach-Gesellschaft (vol. 3, Carl Ferdinand Becker, 1853) https://musescore.com/user/9836/scores/48072. Made into this edition by Noctave (details: https://noctavepiano.com/partitions/bach-goldberg-variation-1/)."
+      },
+      "input_quality": null,
+      "pdf_sha256": "21b87cad979180cfac3cd1b560df20615ce3f554ae5d2e4fd3b72632d7a84c0d",
+      "xml_sha256": "32fefa2d4c5dccafc3bcf2e47a93f3893b5bf447b54277aa369dfcbd08a3010a",
+      "midi_sha256": "3fa593110a911e15ccfe80719c87c61355248b3dbb08ca3f695af5ad56c55cc6",
+      "first_visit_practice": {
+        "score": {
+          "reference": 1102,
+          "predicted": 553,
+          "matched": 295,
+          "precision": 0.5335,
+          "recall": 0.2677,
+          "f1": 0.3565
+        },
+        "measures": 32,
+        "pages": 2,
+        "xml_sha256": "f13131039602a11bbe38f8877db50da2736dce83acbbb165d71a58c012cb56b9",
+        "pdf_sha256": "53b49b933e31383ff1e221a1de85ab1c445319a63bc94108b00715ba0fef7da3"
+      }
+    }
+  ]
+}
