@@ -78,6 +78,13 @@ def _draw_text(text, rect, font):
     label.drawWithRect_options_context_(rect, options, None)
 
 
+def write_generated_pdf(xml_path: Path, pdf_path: Path, *, title: str) -> int:
+    from .score_tuplets import complete_tuplet_boundaries
+
+    complete_tuplet_boundaries(xml_path)
+    return write_pdf(xml_path, pdf_path, title=title)
+
+
 def write_pdf(xml_path: Path, pdf_path: Path, *, title: str) -> int:
     toolkit = verovio.toolkit()
     toolkit.setOptions({

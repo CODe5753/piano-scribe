@@ -177,8 +177,8 @@ def _work(args) -> Path:
         timings["notation"] = perf_counter() - started
         print("[4/4] PDF를 조판합니다.", file=sys.stderr, flush=True)
         started = perf_counter()
-        from .render import write_pdf
-        pages = write_pdf(xml, result / "score.pdf", title=title)
+        from .render import write_generated_pdf
+        pages = write_generated_pdf(xml, result / "score.pdf", title=title)
         repeat_layout = diagnostics.get("repeat_layout")
         if repeat_layout and not repeat_layout["folded"]:
             from .practice import write_first_visits
@@ -188,7 +188,7 @@ def _work(args) -> Path:
             try:
                 practice = write_first_visits(xml, practice_xml, repeat_layout["measure_visits"], practice_title)
                 if practice:
-                    practice["pdf_pages"] = write_pdf(practice_xml, result / "practice.pdf", title=practice_title)
+                    practice["pdf_pages"] = write_generated_pdf(practice_xml, result / "practice.pdf", title=practice_title)
                     diagnostics["practice_score"] = practice
             except (ValueError, RuntimeError) as exc:
                 practice_xml.unlink(missing_ok=True)
@@ -205,7 +205,7 @@ def _work(args) -> Path:
             compare_title = f"{title} · Rubato"
             try:
                 comparison = write_audio_score(wav, extra_xml, compare_title)
-                comparison["pdf_pages"] = write_pdf(extra_xml, extra_pdf, title=compare_title)
+                comparison["pdf_pages"] = write_generated_pdf(extra_xml, extra_pdf, title=compare_title)
             except Exception as exc:  # noqa: BLE001 - comparison failure must preserve the primary PDF
                 extra_xml.unlink(missing_ok=True)
                 extra_pdf.unlink(missing_ok=True)

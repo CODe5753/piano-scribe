@@ -1,6 +1,6 @@
 [project]
 name = "piano-scribe"
-version = "0.5.0"
+version = "0.5.1"
 description = "Transcribe a solo piano performance from YouTube or a local recording into an editable score and a PDF."
 readme = "README.md"
 license-files = ["licenses/Transkun.txt", "licenses/Score-catalogue.md"]
@@ -9,6 +9,7 @@ dependencies = [
     "cairosvg>=2.8,<3",
     "duet-score @ git+https://github.com/wei-zeng98/DuET.git@ba5a21466fba4c70c60e851cff65ae47c96de963",
     "fonttools[woff]>=4.50,<5",
+    "lxml>=5,<7",
     "mido>=1.3,<2",
     "music21>=9.7,<10",
     "numpy>=1.26,<3",
