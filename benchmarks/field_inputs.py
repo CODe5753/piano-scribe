@@ -46,7 +46,7 @@ def artifact(cache, url, digest, name):
     return path
 
 
-def run_case(root, name, source, notes, edition, *, score_only, timing_reference=None):
+def run_case(root, name, source, notes, edition, *, score_only, timing_reference=None, no_reference=False):
     folder = root / name
     row = {"title": name, "source": source, "edition_sha256": sha256(edition)}
     try:
@@ -54,6 +54,8 @@ def run_case(root, name, source, notes, edition, *, score_only, timing_reference
             command = [sys.executable, str(HERE / "public_cli.py"), source, "--title", name, "-o", str(root)]
             if timing_reference:
                 command.extend(["--timing-reference", str(timing_reference)])
+            if no_reference:
+                command.append("--no-reference")
             run = subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE)
             folder = Path(run.stdout.strip().splitlines()[-1]).parent
         report = json.loads((folder / "report.json").read_text())
@@ -64,12 +66,23 @@ def run_case(root, name, source, notes, edition, *, score_only, timing_reference
             raise ValueError("Report and rendered page count differ")
         written = written_events(folder / "score.musicxml", full_edition=True)[0]
         count = len(pitchwise_matching(notes, written, 1/16))
-        row.update(score=metric_counts(len(notes), len(written), count), pages=pages,
+        row.update(score=metric_counts(len(notes), len(written), count), pages=pages, audio_seconds=report["audio_seconds"],
                    measures=report["notation"]["measures"], mode=report["notation"]["mode"],
                    version=report["versions"]["piano-scribe"], output=str(folder),
                    catalogue_source=(report["notation"].get("catalogue") or {}).get("source"),
                    input_quality=report.get("input_quality"), pdf_sha256=sha256(folder / "score.pdf"),
                    xml_sha256=sha256(folder / "score.musicxml"), midi_sha256=sha256(folder / "performance.mid"))
+        if "practice_score" in report["notation"]:
+            try:
+                practice_xml = folder / "practice.musicxml"
+                practice = written_events(practice_xml, full_edition=True)[0]
+                row["first_visit_practice"] = {
+                    "score": metric_counts(len(notes), len(practice), len(pitchwise_matching(notes, practice, 1 / 16))),
+                    "measures": report["notation"]["practice_score"]["measures"], "pages": verify_pdf(folder / "practice.pdf"),
+                    "xml_sha256": sha256(practice_xml), "pdf_sha256": sha256(folder / "practice.pdf"),
+                }
+            except (OSError, ValueError, pikepdf.PdfError) as exc:
+                row["practice_error"] = str(exc)
         if edition.suffix == ".krn":
             # The primary score above counts written bars. A secondary view lets
             # readers distinguish unfolded repeats from pitch or beat mistakes.

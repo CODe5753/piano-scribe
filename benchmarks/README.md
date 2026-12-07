@@ -1,5 +1,31 @@
 # 실제 피아노 녹음 검증
 
+## 새 레퍼토리로 반복 측정
+
+한 연주의 음원과 독립적으로 입력한 같은 악장의 MusicXML, MXL 또는 KERN 파일이 있으면 목록에 추가해 평가할 수 있다. 목록과 같은 폴더를 기준으로 상대 경로를 적는다. `source`에는 로컬 녹음 또는 YouTube 링크를 쓴다. `work`가 같은 여러 연주는 곡별 평균에서 합쳐 한 곡의 비중을 갖는다.
+
+```json
+{
+  "recordings": [
+    {
+      "id": "piano-take-01",
+      "work": "내가 평가할 작품과 악장",
+      "source": "recordings/take-01.flac",
+      "edition": "scores/independent.musicxml"
+    }
+  ]
+}
+```
+
+```sh
+uv run --frozen --with mir-eval==0.8.2 --with remotezip==0.12.3 python benchmarks/measure_repertoire.py repertoire.json --output outputs/measure/first
+uv run --frozen --with mir-eval==0.8.2 --with remotezip==0.12.3 python benchmarks/measure_repertoire.py repertoire.json --output outputs/measure/next --baseline outputs/measure/first/summary.json
+```
+
+각 실행은 전곡 주 PDF를 열어 확인하고 4분음표의 ±1/16에서 음높이·시작 박을 채점한다. 실패한 변환은 0점으로 남는다. 판본·로컬 음원·출력물의 SHA-256, 녹음별·작품별 평균, 음표 합산 성적이 `summary.json`에 들어간다. 버전 간 변화량은 기준판과 입력을 확인한 쌍에서 계산한다. 로컬 파일은 원음 바이트로, YouTube는 영상 ID와 디코딩한 PCM 해시로 동일성을 확인한다. 같은 영상 ID의 PCM이 달라졌거나 해시가 없으면 각 실행 성적은 남기고 짝비교에서 제외한다. 개인 판본 보관함은 평가에서 격리한다. `--no-reference`를 추가하면 공개 판본을 사용하는 효과도 별도로 비교할 수 있다. 서로 다른 파일이 같은 전사에서 파생됐는지는 판본 출처를 대조해야 한다.
+
+동시에 측정한 건반 센서가 있으면 `"sensor": "recordings/take-01.mid", "sensor_clock": "input"`을 추가한다. 센서가 별도 무손실 원본에 맞춰져 있으면 `"timing_reference": "recordings/master.flac", "sensor_clock": "timing_reference"`를 쓴다. 후자는 파형으로 확인한 구간에서 시작 시각과 시계 비율을 적용해 50ms 이내 타건을 센다. 서로 다른 테이크이거나 중간 편집으로 하나의 비율을 적용할 수 없으면 `clock_unverified`로 기록하고 악보는 그대로 채점한다. [입력 시계·YouTube 고정 시험](field-inputs.md) · [두 실연의 압축·시간축·채널 통제](input-stress.md)
+
 0.3.3에서 실제 전곡 11개의 기본 악보 F1은 곡별 평균 58.78%였다. 이 중 마지막 두 곡을 개발이 끝날 때까지 봉인했다. [11곡과 실제 YouTube 실행](accuracy-upgrade.md) · [마지막 두 곡의 독립 시험](navigation-validation.md) · [앞선 다섯 곡의 첫 시험](catalogue-validation.md) · [앞선 네 곡의 첫 시험](structure-validation.md)
 
 버전 0.2의 결과는 실제 독주 일곱 곡의 개발·독립 검증과 YouTube 링크 실험으로 확인할 수 있다. 아래에는 버전 0.1에서 비교한 모델과 초판 발췌 수치를 보관했다. [일곱 곡의 전곡 검증](score-validation.md) · [YouTube 전곡과 독립 참조 판본](recording-experiments.md)

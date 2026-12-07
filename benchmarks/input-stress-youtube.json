@@ -1,0 +1,4616 @@
+{
+  "scope": "delivery and waveform timing only",
+  "input_commit": "984e1ca84c7d5e1a7a00c711f538f9f6c41f6121",
+  "sources": {
+    "Nonesuch": {
+      "title": "Maple Leaf Rag",
+      "uploader": "Joshua Rifkin - Topic",
+      "channel": "Joshua Rifkin - Topic",
+      "channel_id": "UCSiKtMzmznj3JKiFsy1mj1g",
+      "upload_date": "20141108",
+      "release_date": null,
+      "artist": "Joshua Rifkin",
+      "album": "Scott Joplin Piano Rags",
+      "track": "Maple Leaf Rag",
+      "isrc": null,
+      "delivery_credit_lines": [
+        "Provided to YouTube by Nonesuch",
+        "Scott Joplin Piano Rags",
+        "℗ 1987 Nonesuch Records",
+        "Piano: Joshua Rifkin"
+      ],
+      "url": "https://www.youtube.com/watch?v=Rad6UvoGHV8",
+      "delivery": {
+        "id": "Rad6UvoGHV8",
+        "format_id": "251",
+        "format_note": "medium",
+        "acodec": "opus",
+        "asr": 48000,
+        "audio_channels": 2,
+        "abr": 144.588,
+        "language": null,
+        "protocol": "https",
+        "duration": 200,
+        "retried_as_direct_file": false
+      },
+      "seconds": 200.10666666666665,
+      "frames": 8824704,
+      "input_quality": {
+        "stream": {
+          "codec": "opus",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 48000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 10006,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 200.0935,
+          "cumulative_pts_minus_samples_seconds": 0.0005,
+          "cumulative_range_seconds": 0.0005,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 401,
+          "cancelling_windows": 0,
+          "coherent_windows": 0,
+          "mono_power_relative_to_louder_channel_db": -3.55
+        },
+        "levels": {
+          "decoded_samples": 8824704,
+          "pcm_sha256": "6becb1284596c50053b12bf0763c7a4b6da9ba2db6d9840949f0936e2d4cd9f7",
+          "peak_dbfs": -7.63,
+          "rms_dbfs": -26.07,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": []
+      },
+      "downloaded_sha256": "d898fa00ae5ea03482a4dee90e20b82ae3802782ff79519d03136f4152a4e837",
+      "decoded_wav_sha256": "0fe6e01f7d42ecadec24fead050022b2cd9025efa4045a7da49b4d151339b7f2",
+      "active_span_45db_s": [
+        0.0,
+        198.85
+      ]
+    },
+    "Warner": {
+      "title": "Maple Leaf Rag",
+      "uploader": "Joshua Rifkin - Topic",
+      "channel": "Joshua Rifkin - Topic",
+      "channel_id": "UCSiKtMzmznj3JKiFsy1mj1g",
+      "upload_date": "20141108",
+      "release_date": null,
+      "artist": "Joshua Rifkin",
+      "album": "American Classics: Scott Joplin",
+      "track": "Maple Leaf Rag",
+      "isrc": null,
+      "delivery_credit_lines": [
+        "Provided to YouTube by Warner Classics",
+        "℗ 1980 The copyright in this sound recording is owned by Angel Records.",
+        "Conductor, Producer: George Sponhaltz",
+        "Unknown, Piano, Vocals: Joshua Rifkin"
+      ],
+      "url": "https://www.youtube.com/watch?v=NCuRzlp4La4",
+      "delivery": {
+        "id": "NCuRzlp4La4",
+        "format_id": "251",
+        "format_note": "medium",
+        "acodec": "opus",
+        "asr": 48000,
+        "audio_channels": 2,
+        "abr": 147.021,
+        "language": null,
+        "protocol": "https",
+        "duration": 187,
+        "retried_as_direct_file": false
+      },
+      "seconds": 187.08,
+      "frames": 8250228,
+      "input_quality": {
+        "stream": {
+          "codec": "opus",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate_hz": 48000.0,
+          "audio_bit_rate_bps": null,
+          "stream_start_seconds": 0.0,
+          "container_start_seconds": 0.0
+        },
+        "presentation_clock": {
+          "status": "continuous",
+          "clock_divergence": false,
+          "frames_checked": 9355,
+          "gap_count": 0,
+          "overlap_count": 0,
+          "continuous_sample_span_seconds": 187.0735,
+          "cumulative_pts_minus_samples_seconds": 0.0005,
+          "cumulative_range_seconds": 0.0005,
+          "positive_gap_seconds": 0.0,
+          "largest_gap_seconds": 0.0,
+          "events": [],
+          "leading_audio_offset_seconds": 0.0,
+          "decoded_zero_source_seconds": 0,
+          "decode_policy": "sample_clock"
+        },
+        "stereo": {
+          "mode": "standard",
+          "active_windows": 370,
+          "cancelling_windows": 0,
+          "coherent_windows": 0,
+          "mono_power_relative_to_louder_channel_db": -1.94
+        },
+        "levels": {
+          "decoded_samples": 8250228,
+          "pcm_sha256": "7e9624fa964aa49f0e7f50b9433f7ba314ddde9a61507266878f6fe94f49d12d",
+          "peak_dbfs": -5.79,
+          "rms_dbfs": -25.18,
+          "full_scale_sample_fraction": 0.0
+        },
+        "warnings": []
+      },
+      "downloaded_sha256": "7ef69d1c3a9d567e0ff63defad777b07630148fd75743a66ce91502e7e3be29a",
+      "decoded_wav_sha256": "c36db322123064c3ce81a56aac00fc1f4fb4f5973e125c45013bd98709e94f9d",
+      "active_span_45db_s": [
+        0.45,
+        184.65
+      ]
+    }
+  },
+  "comparisons": {
+    "Warner_minus_Nonesuch": {
+      "status": "unverified",
+      "anchors": [],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 20
+    },
+    "Nonesuch_minus_Warner": {
+      "status": "unverified",
+      "anchors": [],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 21
+    }
+  },
+  "controls": {
+    "Nonesuch_self": {
+      "status": "consistent",
+      "anchors": [
+        {
+          "input_seconds": 0.9,
+          "reference_seconds": 0.9,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 10.81,
+          "reference_seconds": 10.81,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 20.72,
+          "reference_seconds": 20.72,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 30.63,
+          "reference_seconds": 30.63,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 40.54,
+          "reference_seconds": 40.54,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 50.45,
+          "reference_seconds": 50.45,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 60.36,
+          "reference_seconds": 60.36,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 70.27,
+          "reference_seconds": 70.27,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 80.18,
+          "reference_seconds": 80.18,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 90.09,
+          "reference_seconds": 90.09,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 100.0,
+          "reference_seconds": 100.0,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 109.91,
+          "reference_seconds": 109.91,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 119.82,
+          "reference_seconds": 119.82,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 129.73,
+          "reference_seconds": 129.73,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 139.64,
+          "reference_seconds": 139.64,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 149.55,
+          "reference_seconds": 149.55,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 159.46,
+          "reference_seconds": 159.46,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 169.37,
+          "reference_seconds": 169.37,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 179.28,
+          "reference_seconds": 179.28,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 189.19,
+          "reference_seconds": 189.19,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 199.11,
+          "reference_seconds": 199.11,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 0.998
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 21,
+      "observed_input_span_seconds": 198.21,
+      "offset_seconds": 0.0,
+      "rate_difference_ppm": 0.0,
+      "accumulated_difference_seconds": 0.0,
+      "residual_p90_seconds": 0.0
+    },
+    "Warner_self": {
+      "status": "unverified",
+      "anchors": [
+        {
+          "input_seconds": 10.15,
+          "reference_seconds": 10.15,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 65.71,
+          "reference_seconds": 65.71,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 20
+    },
+    "pitch_preserved": {
+      "filter": "atempo=0.9263263767",
+      "result": {
+        "status": "unverified",
+        "anchors": [],
+        "offset_convention": "input_minus_reference",
+        "input_start_seconds": 0,
+        "reference_start_seconds": 0,
+        "eligible_windows": 20
+      }
+    },
+    "tape_speed": {
+      "filter": "asetrate=40851,aresample=44100",
+      "result": {
+        "status": "unverified",
+        "anchors": [],
+        "offset_convention": "input_minus_reference",
+        "input_start_seconds": 0,
+        "reference_start_seconds": 0,
+        "eligible_windows": 20
+      }
+    },
+    "Nonesuch_second_aac128_plus_0s": {
+      "result": {
+        "status": "consistent",
+        "anchors": [
+          {
+            "input_seconds": 0.9,
+            "reference_seconds": 0.9,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 10.81,
+            "reference_seconds": 10.81,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 20.72,
+            "reference_seconds": 20.72,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 30.63,
+            "reference_seconds": 30.63,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 40.54,
+            "reference_seconds": 40.54,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 50.45,
+            "reference_seconds": 50.45,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 60.36,
+            "reference_seconds": 60.36,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 70.27,
+            "reference_seconds": 70.27,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 80.18,
+            "reference_seconds": 80.18,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 90.09,
+            "reference_seconds": 90.09,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 100.0,
+            "reference_seconds": 100.0,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 109.91,
+            "reference_seconds": 109.91,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 119.82,
+            "reference_seconds": 119.82,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 129.73,
+            "reference_seconds": 129.73,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 139.64,
+            "reference_seconds": 139.64,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 149.55,
+            "reference_seconds": 149.55,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 159.46,
+            "reference_seconds": 159.46,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 169.37,
+            "reference_seconds": 169.37,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 179.28,
+            "reference_seconds": 179.28,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 189.19,
+            "reference_seconds": 189.19,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 199.11,
+            "reference_seconds": 199.11,
+            "spectral_correlation": 0.969,
+            "waveform_correlation": 0.998
+          }
+        ],
+        "offset_convention": "input_minus_reference",
+        "input_start_seconds": 0,
+        "reference_start_seconds": 0,
+        "eligible_windows": 21,
+        "observed_input_span_seconds": 198.21,
+        "offset_seconds": 0.0,
+        "rate_difference_ppm": 0.0,
+        "accumulated_difference_seconds": 0.0,
+        "residual_p90_seconds": 0.0
+      },
+      "known_time_waveform": [
+        {
+          "reference_s": 4.0,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 14.0056,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99997
+        },
+        {
+          "reference_s": 24.0112,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 34.0169,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99997
+        },
+        {
+          "reference_s": 44.0225,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 54.0281,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 64.0337,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 74.0393,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 84.0449,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 94.0506,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99997
+        },
+        {
+          "reference_s": 104.0562,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 114.0618,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 124.0674,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 134.073,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 144.0787,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 154.0843,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 164.0899,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 174.0955,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 184.1011,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 194.1068,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99985
+        }
+      ]
+    },
+    "Nonesuch_second_aac128_plus_0.5s": {
+      "result": {
+        "status": "constant_offset",
+        "anchors": [
+          {
+            "input_seconds": 10.83,
+            "reference_seconds": 10.33,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 20.77,
+            "reference_seconds": 20.27,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 30.7,
+            "reference_seconds": 30.2,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 40.64,
+            "reference_seconds": 40.14,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 50.58,
+            "reference_seconds": 50.08,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 60.51,
+            "reference_seconds": 60.01,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 70.45,
+            "reference_seconds": 69.95,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 80.38,
+            "reference_seconds": 79.88,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 90.32,
+            "reference_seconds": 89.82,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 100.26,
+            "reference_seconds": 99.76,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 110.19,
+            "reference_seconds": 109.69,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 120.13,
+            "reference_seconds": 119.63,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 130.06,
+            "reference_seconds": 129.56,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 140.0,
+            "reference_seconds": 139.5,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 149.94,
+            "reference_seconds": 149.44,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 159.87,
+            "reference_seconds": 159.37,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 169.81,
+            "reference_seconds": 169.31,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 179.74,
+            "reference_seconds": 179.24,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 189.68,
+            "reference_seconds": 189.18,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          }
+        ],
+        "offset_convention": "input_minus_reference",
+        "input_start_seconds": 0,
+        "reference_start_seconds": 0,
+        "eligible_windows": 21,
+        "observed_input_span_seconds": 178.85,
+        "offset_seconds": 0.5,
+        "rate_difference_ppm": 0.0,
+        "accumulated_difference_seconds": 0.0,
+        "residual_p90_seconds": 0.0
+      },
+      "known_time_waveform": [
+        {
+          "reference_s": 4.0,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 14.0056,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99997
+        },
+        {
+          "reference_s": 24.0112,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 34.0169,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99997
+        },
+        {
+          "reference_s": 44.0225,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 54.0281,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 64.0337,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 74.0393,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 84.0449,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 94.0506,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99997
+        },
+        {
+          "reference_s": 104.0562,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 114.0618,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99998
+        },
+        {
+          "reference_s": 124.0674,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 134.073,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 144.0787,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99997
+        },
+        {
+          "reference_s": 154.0843,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 164.0899,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 174.0955,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 184.1011,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99998
+        },
+        {
+          "reference_s": 194.1068,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99986
+        }
+      ]
+    },
+    "Warner_second_aac128_plus_0s": {
+      "result": {
+        "status": "unverified",
+        "anchors": [
+          {
+            "input_seconds": 19.41,
+            "reference_seconds": 19.41,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 37.93,
+            "reference_seconds": 37.93,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 65.71,
+            "reference_seconds": 65.71,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 176.82,
+            "reference_seconds": 176.82,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          }
+        ],
+        "offset_convention": "input_minus_reference",
+        "input_start_seconds": 0,
+        "reference_start_seconds": 0,
+        "eligible_windows": 20
+      },
+      "known_time_waveform": [
+        {
+          "reference_s": 4.0,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 13.32,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99998
+        },
+        {
+          "reference_s": 22.64,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 31.96,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 41.28,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 50.6,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 59.92,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 69.24,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99998
+        },
+        {
+          "reference_s": 78.56,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 87.88,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99998
+        },
+        {
+          "reference_s": 97.2,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 106.52,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 115.84,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 125.16,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 134.48,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 143.8,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 153.12,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 162.44,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 171.76,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 181.08,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99997
+        }
+      ]
+    },
+    "Warner_second_aac128_plus_0.5s": {
+      "result": {
+        "status": "unverified",
+        "anchors": [
+          {
+            "input_seconds": 19.47,
+            "reference_seconds": 18.97,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 103.03,
+            "reference_seconds": 102.53,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 140.17,
+            "reference_seconds": 139.67,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 149.46,
+            "reference_seconds": 148.96,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 158.74,
+            "reference_seconds": 158.24,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 177.31,
+            "reference_seconds": 176.81,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          }
+        ],
+        "offset_convention": "input_minus_reference",
+        "input_start_seconds": 0,
+        "reference_start_seconds": 0,
+        "eligible_windows": 20
+      },
+      "known_time_waveform": [
+        {
+          "reference_s": 4.0,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 13.32,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99998
+        },
+        {
+          "reference_s": 22.64,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 31.96,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99998
+        },
+        {
+          "reference_s": 41.28,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 50.6,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 59.92,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 69.24,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99998
+        },
+        {
+          "reference_s": 78.56,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 87.88,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99998
+        },
+        {
+          "reference_s": 97.2,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 106.52,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 115.84,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 125.16,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 134.48,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 143.8,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 153.12,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 162.44,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 171.76,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99999
+        },
+        {
+          "reference_s": 181.08,
+          "measured_minus_expected_ms": 0.0,
+          "correlation": 0.99997
+        }
+      ]
+    }
+  },
+  "window_evidence": {
+    "Warner_minus_Warner": [
+      {
+        "input_window_s": 0.0,
+        "best_s": 184.99,
+        "next_s": 0.0,
+        "reference_energy": 1e-12,
+        "query_energy": 4877.6728515625,
+        "spectral": 1.20674,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 9.25,
+        "best_s": 9.25,
+        "next_s": 184.9,
+        "reference_energy": 4459.3196856975555,
+        "query_energy": 4459.3193359375,
+        "spectral": 1.0,
+        "next_spectral": 0.95665,
+        "waveform_correlation_before_veto": 0.99998,
+        "next_waveform": 0.0,
+        "decision": "pass"
+      },
+      {
+        "input_window_s": 18.51,
+        "best_s": 184.84,
+        "next_s": 18.51,
+        "reference_energy": 1e-12,
+        "query_energy": 3548.762451171875,
+        "spectral": 1.47197,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 1.0,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 27.77,
+        "best_s": 184.9,
+        "next_s": 27.77,
+        "reference_energy": 1e-12,
+        "query_energy": 2823.319091796875,
+        "spectral": 1.30184,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99997,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 37.03,
+        "best_s": 184.91,
+        "next_s": 37.03,
+        "reference_energy": 1e-12,
+        "query_energy": 3546.7451171875,
+        "spectral": 1.38015,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 1.0,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 46.29,
+        "best_s": 185.18,
+        "next_s": 46.29,
+        "reference_energy": 1e-12,
+        "query_energy": 2569.795166015625,
+        "spectral": 1.31639,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 55.55,
+        "best_s": 184.98,
+        "next_s": 55.55,
+        "reference_energy": 1e-12,
+        "query_energy": 4122.197265625,
+        "spectral": 1.24217,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 64.81,
+        "best_s": 64.81,
+        "next_s": 185.14,
+        "reference_energy": 3476.846313595772,
+        "query_energy": 3476.84619140625,
+        "spectral": 1.0,
+        "next_spectral": 0.72458,
+        "waveform_correlation_before_veto": 1.0,
+        "next_waveform": 0.0,
+        "decision": "pass"
+      },
+      {
+        "input_window_s": 74.07,
+        "best_s": 185.07,
+        "next_s": 74.07,
+        "reference_energy": 1e-12,
+        "query_energy": 3462.84912109375,
+        "spectral": 1.36911,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 83.33,
+        "best_s": 83.33,
+        "next_s": 185.1,
+        "reference_energy": 3037.875992536545,
+        "query_energy": 3037.8759765625,
+        "spectral": 1.0,
+        "next_spectral": 0.96895,
+        "waveform_correlation_before_veto": 1.0,
+        "next_waveform": 0.0,
+        "decision": "ambiguous"
+      },
+      {
+        "input_window_s": 92.59,
+        "best_s": 184.9,
+        "next_s": 92.59,
+        "reference_energy": 1e-12,
+        "query_energy": 3734.36083984375,
+        "spectral": 1.32339,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 101.84,
+        "best_s": 185.05,
+        "next_s": 101.84,
+        "reference_energy": 1e-12,
+        "query_energy": 3006.63037109375,
+        "spectral": 2.00732,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 111.1,
+        "best_s": 185.02,
+        "next_s": 111.1,
+        "reference_energy": 1e-12,
+        "query_energy": 2949.87939453125,
+        "spectral": 1.69689,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 1.0,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 120.36,
+        "best_s": 184.96,
+        "next_s": 120.36,
+        "reference_energy": 1e-12,
+        "query_energy": 3917.361572265625,
+        "spectral": 1.65617,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 1.0,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 129.62,
+        "best_s": 185.17,
+        "next_s": 129.62,
+        "reference_energy": 1e-12,
+        "query_energy": 2763.61376953125,
+        "spectral": 1.23843,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 1.0,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 138.88,
+        "best_s": 185.11,
+        "next_s": 138.88,
+        "reference_energy": 1e-12,
+        "query_energy": 3088.837890625,
+        "spectral": 1.19375,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 148.14,
+        "best_s": 185.18,
+        "next_s": 148.14,
+        "reference_energy": 1e-12,
+        "query_energy": 3507.18017578125,
+        "spectral": 1.83451,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 1.0,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 157.4,
+        "best_s": 185.16,
+        "next_s": 157.4,
+        "reference_energy": 1e-12,
+        "query_energy": 3206.228515625,
+        "spectral": 1.07072,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 166.66,
+        "best_s": 184.99,
+        "next_s": 166.66,
+        "reference_energy": 1e-12,
+        "query_energy": 2662.15576171875,
+        "spectral": 1.3801,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 175.92,
+        "best_s": 185.14,
+        "next_s": 175.92,
+        "reference_energy": 1e-12,
+        "query_energy": 2993.614501953125,
+        "spectral": 1.47994,
+        "next_spectral": 1.0,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 1.0,
+        "decision": "waveform"
+      }
+    ],
+    "Warner_minus_Nonesuch": [
+      {
+        "input_window_s": 0.0,
+        "best_s": 175.33,
+        "next_s": 2.43,
+        "reference_energy": 2695.0916982889175,
+        "query_energy": 4877.6728515625,
+        "spectral": 0.41896,
+        "next_spectral": 0.41336,
+        "waveform_correlation_before_veto": 0.37625,
+        "next_waveform": 0.46089,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 9.25,
+        "best_s": 187.02,
+        "next_s": 183.88,
+        "reference_energy": 2450.126395702362,
+        "query_energy": 4459.3193359375,
+        "spectral": 0.23043,
+        "next_spectral": 0.22579,
+        "waveform_correlation_before_veto": 0.21815,
+        "next_waveform": 0.14781,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 18.51,
+        "best_s": 186.75,
+        "next_s": 184.55,
+        "reference_energy": 2436.6760108470917,
+        "query_energy": 3548.762451171875,
+        "spectral": 0.31534,
+        "next_spectral": 0.25994,
+        "waveform_correlation_before_veto": 0.37236,
+        "next_waveform": 0.3355,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 27.77,
+        "best_s": 184.99,
+        "next_s": 188.46,
+        "reference_energy": 2460.2659873962402,
+        "query_energy": 2823.319091796875,
+        "spectral": 0.23183,
+        "next_spectral": 0.22099,
+        "waveform_correlation_before_veto": 0.23215,
+        "next_waveform": 0.28212,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 37.03,
+        "best_s": 185.97,
+        "next_s": 157.2,
+        "reference_energy": 2332.1666815280914,
+        "query_energy": 3546.7451171875,
+        "spectral": 0.35247,
+        "next_spectral": 0.32167,
+        "waveform_correlation_before_veto": 0.48031,
+        "next_waveform": 0.15994,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 46.29,
+        "best_s": 186.53,
+        "next_s": 188.43,
+        "reference_energy": 2442.647358894348,
+        "query_energy": 2569.795166015625,
+        "spectral": 0.24912,
+        "next_spectral": 0.22888,
+        "waveform_correlation_before_veto": 0.23892,
+        "next_waveform": 0.19354,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 55.55,
+        "best_s": 190.28,
+        "next_s": 187.77,
+        "reference_energy": 2423.252594232559,
+        "query_energy": 4122.197265625,
+        "spectral": 0.38134,
+        "next_spectral": 0.35707,
+        "waveform_correlation_before_veto": 0.14086,
+        "next_waveform": 0.14772,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 64.81,
+        "best_s": 186.98,
+        "next_s": 183.84,
+        "reference_energy": 2496.845501422882,
+        "query_energy": 3476.84619140625,
+        "spectral": 0.34843,
+        "next_spectral": 0.32425,
+        "waveform_correlation_before_veto": 0.14766,
+        "next_waveform": 0.1952,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 74.07,
+        "best_s": 58.02,
+        "next_s": 2.1,
+        "reference_energy": 3648.3272409439087,
+        "query_energy": 3462.84912109375,
+        "spectral": 0.40938,
+        "next_spectral": 0.38584,
+        "waveform_correlation_before_veto": 0.48375,
+        "next_waveform": 0.2496,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 83.33,
+        "best_s": 187.89,
+        "next_s": 186.01,
+        "reference_energy": 2306.475263237953,
+        "query_energy": 3037.8759765625,
+        "spectral": 0.34019,
+        "next_spectral": 0.31781,
+        "waveform_correlation_before_veto": 0.27815,
+        "next_waveform": 0.32291,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 92.59,
+        "best_s": 183.23,
+        "next_s": 67.74,
+        "reference_energy": 2865.1214385032654,
+        "query_energy": 3734.36083984375,
+        "spectral": 0.27472,
+        "next_spectral": 0.27299,
+        "waveform_correlation_before_veto": 0.18899,
+        "next_waveform": 0.21899,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 101.84,
+        "best_s": 187.33,
+        "next_s": 189.53,
+        "reference_energy": 2469.4209504127502,
+        "query_energy": 3006.63037109375,
+        "spectral": 0.34568,
+        "next_spectral": 0.33432,
+        "waveform_correlation_before_veto": 0.18995,
+        "next_waveform": 0.21583,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 111.1,
+        "best_s": 114.67,
+        "next_s": 186.66,
+        "reference_energy": 1948.6554210186005,
+        "query_energy": 2949.87939453125,
+        "spectral": 0.32824,
+        "next_spectral": 0.3192,
+        "waveform_correlation_before_veto": 0.18924,
+        "next_waveform": 0.22075,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 120.36,
+        "best_s": 182.83,
+        "next_s": 185.34,
+        "reference_energy": 2870.9610245227814,
+        "query_energy": 3917.361572265625,
+        "spectral": 0.34146,
+        "next_spectral": 0.33806,
+        "waveform_correlation_before_veto": 0.39884,
+        "next_waveform": 0.32133,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 129.62,
+        "best_s": 101.04,
+        "next_s": 186.2,
+        "reference_energy": 3321.4238982200623,
+        "query_energy": 2763.61376953125,
+        "spectral": 0.29903,
+        "next_spectral": 0.27928,
+        "waveform_correlation_before_veto": 0.27489,
+        "next_waveform": 0.26201,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 138.88,
+        "best_s": 190.47,
+        "next_s": 185.13,
+        "reference_energy": 2327.041515350342,
+        "query_energy": 3088.837890625,
+        "spectral": 0.21661,
+        "next_spectral": 0.20824,
+        "waveform_correlation_before_veto": 0.20298,
+        "next_waveform": 0.21796,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 148.14,
+        "best_s": 185.43,
+        "next_s": 179.03,
+        "reference_energy": 2405.568625688553,
+        "query_energy": 3507.18017578125,
+        "spectral": 0.42014,
+        "next_spectral": 0.38101,
+        "waveform_correlation_before_veto": 0.5906,
+        "next_waveform": 0.61885,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 157.4,
+        "best_s": 188.32,
+        "next_s": 185.8,
+        "reference_energy": 1967.9373923540115,
+        "query_energy": 3206.228515625,
+        "spectral": 0.33537,
+        "next_spectral": 0.31023,
+        "waveform_correlation_before_veto": 0.45157,
+        "next_waveform": 0.36414,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 166.66,
+        "best_s": 186.8,
+        "next_s": 182.38,
+        "reference_energy": 2481.021332502365,
+        "query_energy": 2662.15576171875,
+        "spectral": 0.43863,
+        "next_spectral": 0.33345,
+        "waveform_correlation_before_veto": 0.2105,
+        "next_waveform": 0.15979,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 175.92,
+        "best_s": 186.66,
+        "next_s": 183.52,
+        "reference_energy": 2485.4575519561768,
+        "query_energy": 2993.614501953125,
+        "spectral": 0.36638,
+        "next_spectral": 0.25304,
+        "waveform_correlation_before_veto": 0.57033,
+        "next_waveform": 0.25595,
+        "decision": "spectral"
+      }
+    ],
+    "Nonesuch_minus_Warner": [
+      {
+        "input_window_s": 0.0,
+        "best_s": 185.02,
+        "next_s": 0.3,
+        "reference_energy": 1e-12,
+        "query_energy": 4316.56884765625,
+        "spectral": 0.78964,
+        "next_spectral": 0.41628,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.45658,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 9.91,
+        "best_s": 184.92,
+        "next_s": 89.96,
+        "reference_energy": 1e-12,
+        "query_energy": 3695.7490234375,
+        "spectral": 0.87682,
+        "next_spectral": 0.25149,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.69163,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 19.82,
+        "best_s": 185.0,
+        "next_s": 160.73,
+        "reference_energy": 1e-12,
+        "query_energy": 2679.27197265625,
+        "spectral": 1.1713,
+        "next_spectral": 0.31969,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.28926,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 29.73,
+        "best_s": 184.98,
+        "next_s": 57.24,
+        "reference_energy": 1e-12,
+        "query_energy": 2300.63330078125,
+        "spectral": 1.10495,
+        "next_spectral": 0.21416,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.1361,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 39.64,
+        "best_s": 184.94,
+        "next_s": 10.7,
+        "reference_energy": 1e-12,
+        "query_energy": 3169.5224609375,
+        "spectral": 1.22146,
+        "next_spectral": 0.27385,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.20381,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 49.55,
+        "best_s": 184.83,
+        "next_s": 160.54,
+        "reference_energy": 1e-12,
+        "query_energy": 1925.191650390625,
+        "spectral": 0.97374,
+        "next_spectral": 0.29056,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.27085,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 59.46,
+        "best_s": 185.08,
+        "next_s": 161.16,
+        "reference_energy": 1e-12,
+        "query_energy": 2884.510986328125,
+        "spectral": 1.11749,
+        "next_spectral": 0.39212,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.11574,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 69.37,
+        "best_s": 185.04,
+        "next_s": 151.26,
+        "reference_energy": 1e-12,
+        "query_energy": 1651.63525390625,
+        "spectral": 0.88953,
+        "next_spectral": 0.31795,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.26574,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 79.28,
+        "best_s": 185.0,
+        "next_s": 57.24,
+        "reference_energy": 1e-12,
+        "query_energy": 2648.574462890625,
+        "spectral": 1.2176,
+        "next_spectral": 0.35231,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.15811,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 89.19,
+        "best_s": 184.92,
+        "next_s": 160.94,
+        "reference_energy": 1e-12,
+        "query_energy": 2306.193359375,
+        "spectral": 1.04537,
+        "next_spectral": 0.29759,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.23502,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 99.1,
+        "best_s": 185.14,
+        "next_s": 10.39,
+        "reference_energy": 1e-12,
+        "query_energy": 3115.077392578125,
+        "spectral": 0.83476,
+        "next_spectral": 0.24623,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.22076,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 109.01,
+        "best_s": 185.03,
+        "next_s": 161.14,
+        "reference_energy": 1e-12,
+        "query_energy": 2160.216796875,
+        "spectral": 1.43577,
+        "next_spectral": 0.38379,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.29968,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 118.92,
+        "best_s": 184.99,
+        "next_s": 57.26,
+        "reference_energy": 1e-12,
+        "query_energy": 1398.138427734375,
+        "spectral": 0.93042,
+        "next_spectral": 0.29453,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.35108,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 128.83,
+        "best_s": 184.9,
+        "next_s": 180.57,
+        "reference_energy": 1e-12,
+        "query_energy": 2667.661865234375,
+        "spectral": 0.97689,
+        "next_spectral": 0.34495,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.34728,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 138.74,
+        "best_s": 185.14,
+        "next_s": 161.6,
+        "reference_energy": 1e-12,
+        "query_energy": 1963.355224609375,
+        "spectral": 1.10886,
+        "next_spectral": 0.31003,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.29682,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 148.65,
+        "best_s": 185.13,
+        "next_s": 57.1,
+        "reference_energy": 1e-12,
+        "query_energy": 2432.08837890625,
+        "spectral": 1.20256,
+        "next_spectral": 0.38188,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.24948,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 158.56,
+        "best_s": 185.07,
+        "next_s": 57.61,
+        "reference_energy": 1e-12,
+        "query_energy": 2616.870361328125,
+        "spectral": 0.78548,
+        "next_spectral": 0.32351,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.17319,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 168.47,
+        "best_s": 184.99,
+        "next_s": 74.48,
+        "reference_energy": 1e-12,
+        "query_energy": 2102.65869140625,
+        "spectral": 1.26894,
+        "next_spectral": 0.33667,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.18824,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 178.38,
+        "best_s": 185.0,
+        "next_s": 167.81,
+        "reference_energy": 1e-12,
+        "query_energy": 2167.1044921875,
+        "spectral": 0.65556,
+        "next_spectral": 0.40156,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.52721,
+        "decision": "spectral"
+      },
+      {
+        "input_window_s": 188.29,
+        "best_s": 185.14,
+        "next_s": 157.37,
+        "reference_energy": 1e-12,
+        "query_energy": 1999.0428466796875,
+        "spectral": 0.98288,
+        "next_spectral": 0.33437,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.48265,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 198.21,
+        "best_s": 185.14,
+        "next_s": 51.04,
+        "reference_energy": 1e-12,
+        "query_energy": 1454.7265625,
+        "spectral": 0.51875,
+        "next_spectral": 0.14142,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.04564,
+        "decision": "spectral"
+      }
+    ],
+    "Warner_second_aac128_plus_0s": [
+      {
+        "input_window_s": 0.0,
+        "best_s": 185.0,
+        "next_s": 0.0,
+        "reference_energy": 1e-12,
+        "query_energy": 4914.5390625,
+        "spectral": 1.26533,
+        "next_spectral": 0.99825,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 9.25,
+        "best_s": 185.15,
+        "next_s": 9.25,
+        "reference_energy": 1e-12,
+        "query_energy": 4456.376953125,
+        "spectral": 1.15811,
+        "next_spectral": 0.99974,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99996,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 18.51,
+        "best_s": 18.51,
+        "next_s": 184.84,
+        "reference_energy": 3548.7626155614853,
+        "query_energy": 3557.349853515625,
+        "spectral": 0.99983,
+        "next_spectral": 0.87324,
+        "waveform_correlation_before_veto": 0.99998,
+        "next_waveform": 0.0,
+        "decision": "pass"
+      },
+      {
+        "input_window_s": 27.77,
+        "best_s": 184.87,
+        "next_s": 27.77,
+        "reference_energy": 1e-12,
+        "query_energy": 2827.230712890625,
+        "spectral": 1.03214,
+        "next_spectral": 0.99984,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.9999,
+        "decision": "ambiguous"
+      },
+      {
+        "input_window_s": 37.03,
+        "best_s": 37.03,
+        "next_s": 184.94,
+        "reference_energy": 3546.7452543973923,
+        "query_energy": 3553.57080078125,
+        "spectral": 0.99987,
+        "next_spectral": 0.77815,
+        "waveform_correlation_before_veto": 0.99998,
+        "next_waveform": 0.0,
+        "decision": "pass"
+      },
+      {
+        "input_window_s": 46.29,
+        "best_s": 184.9,
+        "next_s": 46.29,
+        "reference_energy": 1e-12,
+        "query_energy": 2579.705078125,
+        "spectral": 1.42401,
+        "next_spectral": 0.99994,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99997,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 55.55,
+        "best_s": 185.14,
+        "next_s": 55.55,
+        "reference_energy": 1e-12,
+        "query_energy": 4136.1044921875,
+        "spectral": 1.45519,
+        "next_spectral": 0.99991,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 64.81,
+        "best_s": 64.81,
+        "next_s": 185.01,
+        "reference_energy": 3476.846313595772,
+        "query_energy": 3481.894775390625,
+        "spectral": 0.99994,
+        "next_spectral": 0.93782,
+        "waveform_correlation_before_veto": 0.99998,
+        "next_waveform": 0.0,
+        "decision": "pass"
+      },
+      {
+        "input_window_s": 74.07,
+        "best_s": 184.91,
+        "next_s": 74.07,
+        "reference_energy": 1e-12,
+        "query_energy": 3470.658447265625,
+        "spectral": 1.32612,
+        "next_spectral": 0.99992,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99997,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 83.33,
+        "best_s": 184.98,
+        "next_s": 83.33,
+        "reference_energy": 1e-12,
+        "query_energy": 3045.7060546875,
+        "spectral": 1.46631,
+        "next_spectral": 0.99993,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 92.59,
+        "best_s": 184.89,
+        "next_s": 92.59,
+        "reference_energy": 1e-12,
+        "query_energy": 3742.28857421875,
+        "spectral": 1.08918,
+        "next_spectral": 0.99982,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99997,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 101.84,
+        "best_s": 185.06,
+        "next_s": 101.84,
+        "reference_energy": 1e-12,
+        "query_energy": 3015.162109375,
+        "spectral": 1.22061,
+        "next_spectral": 0.99994,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 111.1,
+        "best_s": 185.17,
+        "next_s": 111.1,
+        "reference_energy": 1e-12,
+        "query_energy": 2955.63330078125,
+        "spectral": 1.01322,
+        "next_spectral": 0.99996,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "ambiguous"
+      },
+      {
+        "input_window_s": 120.36,
+        "best_s": 185.1,
+        "next_s": 120.36,
+        "reference_energy": 1e-12,
+        "query_energy": 3934.023681640625,
+        "spectral": 1.03798,
+        "next_spectral": 0.99994,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 129.62,
+        "best_s": 184.91,
+        "next_s": 129.62,
+        "reference_energy": 1e-12,
+        "query_energy": 2773.7822265625,
+        "spectral": 1.19366,
+        "next_spectral": 0.99993,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 138.88,
+        "best_s": 185.05,
+        "next_s": 138.88,
+        "reference_energy": 1e-12,
+        "query_energy": 3092.83251953125,
+        "spectral": 1.11236,
+        "next_spectral": 0.99989,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 148.14,
+        "best_s": 185.05,
+        "next_s": 148.14,
+        "reference_energy": 1e-12,
+        "query_energy": 3515.262939453125,
+        "spectral": 1.17356,
+        "next_spectral": 0.99993,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 157.4,
+        "best_s": 185.16,
+        "next_s": 157.4,
+        "reference_energy": 1e-12,
+        "query_energy": 3212.984375,
+        "spectral": 1.0696,
+        "next_spectral": 0.99992,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 166.66,
+        "best_s": 185.14,
+        "next_s": 166.66,
+        "reference_energy": 1e-12,
+        "query_energy": 2669.549072265625,
+        "spectral": 1.28122,
+        "next_spectral": 0.99993,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 175.92,
+        "best_s": 175.92,
+        "next_s": 185.08,
+        "reference_energy": 2993.614547729492,
+        "query_energy": 3003.69775390625,
+        "spectral": 0.99994,
+        "next_spectral": 0.86865,
+        "waveform_correlation_before_veto": 0.99999,
+        "next_waveform": 0.0,
+        "decision": "pass"
+      }
+    ],
+    "Warner_second_aac128_plus_0.5s": [
+      {
+        "input_window_s": 0.0,
+        "best_s": 184.9,
+        "next_s": 2.06,
+        "reference_energy": 1e-12,
+        "query_energy": 3822.392578125,
+        "spectral": 0.82145,
+        "next_spectral": 0.43316,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.54534,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 9.28,
+        "best_s": 184.82,
+        "next_s": 8.78,
+        "reference_energy": 1e-12,
+        "query_energy": 3846.72900390625,
+        "spectral": 1.22519,
+        "next_spectral": 0.99974,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99996,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 18.57,
+        "best_s": 18.07,
+        "next_s": 185.09,
+        "reference_energy": 3167.2682361602783,
+        "query_energy": 3178.59228515625,
+        "spectral": 0.99983,
+        "next_spectral": 0.91659,
+        "waveform_correlation_before_veto": 0.99998,
+        "next_waveform": 0.0,
+        "decision": "pass"
+      },
+      {
+        "input_window_s": 27.85,
+        "best_s": 184.97,
+        "next_s": 27.35,
+        "reference_energy": 1e-12,
+        "query_energy": 2331.380859375,
+        "spectral": 1.18823,
+        "next_spectral": 0.99986,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99989,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 37.14,
+        "best_s": 185.04,
+        "next_s": 36.64,
+        "reference_energy": 1e-12,
+        "query_energy": 4245.130859375,
+        "spectral": 1.27401,
+        "next_spectral": 0.99988,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 46.42,
+        "best_s": 185.15,
+        "next_s": 45.92,
+        "reference_energy": 1e-12,
+        "query_energy": 2453.30712890625,
+        "spectral": 1.37141,
+        "next_spectral": 0.99995,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 55.71,
+        "best_s": 185.18,
+        "next_s": 55.21,
+        "reference_energy": 1e-12,
+        "query_energy": 4312.8623046875,
+        "spectral": 1.44365,
+        "next_spectral": 0.99994,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 64.99,
+        "best_s": 185.04,
+        "next_s": 64.49,
+        "reference_energy": 1e-12,
+        "query_energy": 3437.2314453125,
+        "spectral": 1.16946,
+        "next_spectral": 0.99994,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99997,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 74.28,
+        "best_s": 185.09,
+        "next_s": 73.78,
+        "reference_energy": 1e-12,
+        "query_energy": 3363.129150390625,
+        "spectral": 1.11649,
+        "next_spectral": 0.99992,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99997,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 83.56,
+        "best_s": 185.06,
+        "next_s": 83.06,
+        "reference_energy": 1e-12,
+        "query_energy": 3063.3525390625,
+        "spectral": 1.12298,
+        "next_spectral": 0.99991,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99997,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 92.85,
+        "best_s": 184.85,
+        "next_s": 92.35,
+        "reference_energy": 1e-12,
+        "query_energy": 3816.2578125,
+        "spectral": 1.17738,
+        "next_spectral": 0.99979,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 102.13,
+        "best_s": 101.63,
+        "next_s": 184.98,
+        "reference_energy": 2915.7729773521423,
+        "query_energy": 2925.28369140625,
+        "spectral": 0.99995,
+        "next_spectral": 0.91219,
+        "waveform_correlation_before_veto": 0.99999,
+        "next_waveform": 0.0,
+        "decision": "pass"
+      },
+      {
+        "input_window_s": 111.42,
+        "best_s": 184.88,
+        "next_s": 110.92,
+        "reference_energy": 1e-12,
+        "query_energy": 2808.61572265625,
+        "spectral": 1.22846,
+        "next_spectral": 0.99995,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 120.7,
+        "best_s": 185.07,
+        "next_s": 120.2,
+        "reference_energy": 1e-12,
+        "query_energy": 3726.161865234375,
+        "spectral": 1.06654,
+        "next_spectral": 0.99992,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 129.99,
+        "best_s": 185.06,
+        "next_s": 129.49,
+        "reference_energy": 1e-12,
+        "query_energy": 2466.43896484375,
+        "spectral": 1.29248,
+        "next_spectral": 0.99992,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99999,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 139.27,
+        "best_s": 138.77,
+        "next_s": 184.84,
+        "reference_energy": 3017.31565785408,
+        "query_energy": 3024.0849609375,
+        "spectral": 0.9999,
+        "next_spectral": 0.89532,
+        "waveform_correlation_before_veto": 0.99998,
+        "next_waveform": 0.0,
+        "decision": "pass"
+      },
+      {
+        "input_window_s": 148.56,
+        "best_s": 148.06,
+        "next_s": 185.09,
+        "reference_energy": 3267.1393178105354,
+        "query_energy": 3277.598388671875,
+        "spectral": 0.99992,
+        "next_spectral": 0.9595,
+        "waveform_correlation_before_veto": 0.99998,
+        "next_waveform": 0.0,
+        "decision": "pass"
+      },
+      {
+        "input_window_s": 157.84,
+        "best_s": 157.34,
+        "next_s": 184.82,
+        "reference_energy": 3607.4993034005165,
+        "query_energy": 3611.595947265625,
+        "spectral": 0.99994,
+        "next_spectral": 0.94114,
+        "waveform_correlation_before_veto": 0.99998,
+        "next_waveform": 0.0,
+        "decision": "pass"
+      },
+      {
+        "input_window_s": 167.13,
+        "best_s": 185.11,
+        "next_s": 166.63,
+        "reference_energy": 1e-12,
+        "query_energy": 2632.777587890625,
+        "spectral": 1.70759,
+        "next_spectral": 0.99993,
+        "waveform_correlation_before_veto": 0.0,
+        "next_waveform": 0.99998,
+        "decision": "waveform"
+      },
+      {
+        "input_window_s": 176.41,
+        "best_s": 175.91,
+        "next_s": 185.18,
+        "reference_energy": 2991.139757156372,
+        "query_energy": 3000.3798828125,
+        "spectral": 0.99994,
+        "next_spectral": 0.77628,
+        "waveform_correlation_before_veto": 0.99998,
+        "next_waveform": 0.0,
+        "decision": "pass"
+      }
+    ]
+  },
+  "reference_energy_control": {
+    "Warner_minus_Nonesuch": {
+      "status": "unverified",
+      "anchors": [],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 20
+    },
+    "Nonesuch_minus_Warner": {
+      "status": "unverified",
+      "anchors": [],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 21
+    },
+    "Warner_minus_Warner": {
+      "status": "consistent",
+      "anchors": [
+        {
+          "input_seconds": 0.9,
+          "reference_seconds": 0.9,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 10.15,
+          "reference_seconds": 10.15,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 19.41,
+          "reference_seconds": 19.41,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 28.67,
+          "reference_seconds": 28.67,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 37.93,
+          "reference_seconds": 37.93,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 47.19,
+          "reference_seconds": 47.19,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 56.45,
+          "reference_seconds": 56.45,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 65.71,
+          "reference_seconds": 65.71,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 74.97,
+          "reference_seconds": 74.97,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 84.23,
+          "reference_seconds": 84.23,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 93.49,
+          "reference_seconds": 93.49,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 102.74,
+          "reference_seconds": 102.74,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 112.0,
+          "reference_seconds": 112.0,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 121.26,
+          "reference_seconds": 121.26,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 130.52,
+          "reference_seconds": 130.52,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 139.78,
+          "reference_seconds": 139.78,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 149.04,
+          "reference_seconds": 149.04,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 158.3,
+          "reference_seconds": 158.3,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 167.56,
+          "reference_seconds": 167.56,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 176.82,
+          "reference_seconds": 176.82,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 20,
+      "observed_input_span_seconds": 175.92,
+      "offset_seconds": 0.0,
+      "rate_difference_ppm": 0.0,
+      "accumulated_difference_seconds": 0.0,
+      "residual_p90_seconds": 0.0
+    },
+    "Nonesuch_minus_Nonesuch": {
+      "status": "consistent",
+      "anchors": [
+        {
+          "input_seconds": 0.9,
+          "reference_seconds": 0.9,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 10.81,
+          "reference_seconds": 10.81,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 20.72,
+          "reference_seconds": 20.72,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 30.63,
+          "reference_seconds": 30.63,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 40.54,
+          "reference_seconds": 40.54,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 50.45,
+          "reference_seconds": 50.45,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 60.36,
+          "reference_seconds": 60.36,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 70.27,
+          "reference_seconds": 70.27,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 80.18,
+          "reference_seconds": 80.18,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 90.09,
+          "reference_seconds": 90.09,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 100.0,
+          "reference_seconds": 100.0,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 109.91,
+          "reference_seconds": 109.91,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 119.82,
+          "reference_seconds": 119.82,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 129.73,
+          "reference_seconds": 129.73,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 139.64,
+          "reference_seconds": 139.64,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 149.55,
+          "reference_seconds": 149.55,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 159.46,
+          "reference_seconds": 159.46,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 169.37,
+          "reference_seconds": 169.37,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 179.28,
+          "reference_seconds": 179.28,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 189.19,
+          "reference_seconds": 189.19,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 199.11,
+          "reference_seconds": 199.11,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 0.998
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 21,
+      "observed_input_span_seconds": 198.21,
+      "offset_seconds": 0.0,
+      "rate_difference_ppm": 0.0,
+      "accumulated_difference_seconds": 0.0,
+      "residual_p90_seconds": 0.0
+    },
+    "Nonesuch_second_aac128_plus_0s": {
+      "status": "consistent",
+      "anchors": [
+        {
+          "input_seconds": 0.9,
+          "reference_seconds": 0.9,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 10.81,
+          "reference_seconds": 10.81,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 20.72,
+          "reference_seconds": 20.72,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 30.63,
+          "reference_seconds": 30.63,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 40.54,
+          "reference_seconds": 40.54,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 50.45,
+          "reference_seconds": 50.45,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 60.36,
+          "reference_seconds": 60.36,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 70.27,
+          "reference_seconds": 70.27,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 80.18,
+          "reference_seconds": 80.18,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 90.09,
+          "reference_seconds": 90.09,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 100.0,
+          "reference_seconds": 100.0,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 109.91,
+          "reference_seconds": 109.91,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 119.82,
+          "reference_seconds": 119.82,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 129.73,
+          "reference_seconds": 129.73,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 139.64,
+          "reference_seconds": 139.64,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 149.55,
+          "reference_seconds": 149.55,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 159.46,
+          "reference_seconds": 159.46,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 169.37,
+          "reference_seconds": 169.37,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 179.28,
+          "reference_seconds": 179.28,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 189.19,
+          "reference_seconds": 189.19,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 199.11,
+          "reference_seconds": 199.11,
+          "spectral_correlation": 0.969,
+          "waveform_correlation": 0.998
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 21,
+      "observed_input_span_seconds": 198.21,
+      "offset_seconds": 0.0,
+      "rate_difference_ppm": 0.0,
+      "accumulated_difference_seconds": 0.0,
+      "residual_p90_seconds": 0.0
+    },
+    "Nonesuch_second_aac128_plus_0.5s": {
+      "status": "constant_offset",
+      "anchors": [
+        {
+          "input_seconds": 10.83,
+          "reference_seconds": 10.33,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 20.77,
+          "reference_seconds": 20.27,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 30.7,
+          "reference_seconds": 30.2,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 40.64,
+          "reference_seconds": 40.14,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 50.58,
+          "reference_seconds": 50.08,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 60.51,
+          "reference_seconds": 60.01,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 70.45,
+          "reference_seconds": 69.95,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 80.38,
+          "reference_seconds": 79.88,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 90.32,
+          "reference_seconds": 89.82,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 100.26,
+          "reference_seconds": 99.76,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 110.19,
+          "reference_seconds": 109.69,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 120.13,
+          "reference_seconds": 119.63,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 130.06,
+          "reference_seconds": 129.56,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 140.0,
+          "reference_seconds": 139.5,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 149.94,
+          "reference_seconds": 149.44,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 159.87,
+          "reference_seconds": 159.37,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 169.81,
+          "reference_seconds": 169.31,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 179.74,
+          "reference_seconds": 179.24,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 189.68,
+          "reference_seconds": 189.18,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 21,
+      "observed_input_span_seconds": 178.85,
+      "offset_seconds": 0.5,
+      "rate_difference_ppm": 0.0,
+      "accumulated_difference_seconds": 0.0,
+      "residual_p90_seconds": 0.0
+    },
+    "Warner_second_aac128_plus_0s": {
+      "status": "consistent",
+      "anchors": [
+        {
+          "input_seconds": 0.9,
+          "reference_seconds": 0.9,
+          "spectral_correlation": 0.998,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 10.15,
+          "reference_seconds": 10.15,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 19.41,
+          "reference_seconds": 19.41,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 28.67,
+          "reference_seconds": 28.67,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 37.93,
+          "reference_seconds": 37.93,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 47.19,
+          "reference_seconds": 47.19,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 56.45,
+          "reference_seconds": 56.45,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 65.71,
+          "reference_seconds": 65.71,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 74.97,
+          "reference_seconds": 74.97,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 84.23,
+          "reference_seconds": 84.23,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 93.49,
+          "reference_seconds": 93.49,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 102.74,
+          "reference_seconds": 102.74,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 112.0,
+          "reference_seconds": 112.0,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 121.26,
+          "reference_seconds": 121.26,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 130.52,
+          "reference_seconds": 130.52,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 139.78,
+          "reference_seconds": 139.78,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 149.04,
+          "reference_seconds": 149.04,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 158.3,
+          "reference_seconds": 158.3,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 167.56,
+          "reference_seconds": 167.56,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 176.82,
+          "reference_seconds": 176.82,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 20,
+      "observed_input_span_seconds": 175.92,
+      "offset_seconds": 0.0,
+      "rate_difference_ppm": 0.0,
+      "accumulated_difference_seconds": 0.0,
+      "residual_p90_seconds": 0.0
+    },
+    "Warner_second_aac128_plus_0.5s": {
+      "status": "constant_offset",
+      "anchors": [
+        {
+          "input_seconds": 10.18,
+          "reference_seconds": 9.68,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 19.47,
+          "reference_seconds": 18.97,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 28.75,
+          "reference_seconds": 28.25,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 38.04,
+          "reference_seconds": 37.54,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 47.32,
+          "reference_seconds": 46.82,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 56.61,
+          "reference_seconds": 56.11,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 65.89,
+          "reference_seconds": 65.39,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 75.18,
+          "reference_seconds": 74.68,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 84.46,
+          "reference_seconds": 83.96,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 93.75,
+          "reference_seconds": 93.25,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 103.03,
+          "reference_seconds": 102.53,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 112.32,
+          "reference_seconds": 111.82,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 121.6,
+          "reference_seconds": 121.1,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 130.89,
+          "reference_seconds": 130.39,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 140.17,
+          "reference_seconds": 139.67,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 149.46,
+          "reference_seconds": 148.96,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 158.74,
+          "reference_seconds": 158.24,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 168.03,
+          "reference_seconds": 167.53,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        },
+        {
+          "input_seconds": 177.31,
+          "reference_seconds": 176.81,
+          "spectral_correlation": 1.0,
+          "waveform_correlation": 1.0
+        }
+      ],
+      "offset_convention": "input_minus_reference",
+      "input_start_seconds": 0,
+      "reference_start_seconds": 0,
+      "eligible_windows": 20,
+      "observed_input_span_seconds": 167.13,
+      "offset_seconds": 0.5,
+      "rate_difference_ppm": 0.0,
+      "accumulated_difference_seconds": 0.0,
+      "residual_p90_seconds": 0.0
+    }
+  },
+  "final_product": {
+    "commit": "1f0d72b33093aa4330144e811a47f4b49dc04172",
+    "sources": {
+      "Nonesuch": {
+        "title": "Maple Leaf Rag",
+        "uploader": "Joshua Rifkin - Topic",
+        "channel": "Joshua Rifkin - Topic",
+        "channel_id": "UCSiKtMzmznj3JKiFsy1mj1g",
+        "upload_date": "20141108",
+        "release_date": null,
+        "artist": "Joshua Rifkin",
+        "album": "Scott Joplin Piano Rags",
+        "track": "Maple Leaf Rag",
+        "isrc": null,
+        "delivery_credit_lines": [
+          "Provided to YouTube by Nonesuch",
+          "Scott Joplin Piano Rags",
+          "℗ 1987 Nonesuch Records",
+          "Piano: Joshua Rifkin"
+        ],
+        "url": "https://www.youtube.com/watch?v=Rad6UvoGHV8",
+        "delivery": {
+          "id": "Rad6UvoGHV8",
+          "format_id": "251",
+          "format_note": "medium",
+          "acodec": "opus",
+          "asr": 48000,
+          "audio_channels": 2,
+          "abr": 144.588,
+          "language": null,
+          "protocol": "https",
+          "duration": 200,
+          "retried_as_direct_file": false
+        },
+        "seconds": 200.10666666666665,
+        "frames": 8824704,
+        "input_quality": {
+          "stream": {
+            "codec": "opus",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "sample_rate_hz": 48000.0,
+            "audio_bit_rate_bps": null,
+            "stream_start_seconds": 0.0,
+            "container_start_seconds": 0.0
+          },
+          "presentation_clock": {
+            "status": "continuous",
+            "clock_divergence": false,
+            "frames_checked": 10006,
+            "gap_count": 0,
+            "overlap_count": 0,
+            "continuous_sample_span_seconds": 200.0935,
+            "cumulative_pts_minus_samples_seconds": 0.0005,
+            "cumulative_range_seconds": 0.0005,
+            "positive_gap_seconds": 0.0,
+            "largest_gap_seconds": 0.0,
+            "events": [],
+            "leading_audio_offset_seconds": 0.0,
+            "decoded_zero_source_seconds": 0,
+            "decode_policy": "sample_clock"
+          },
+          "stereo": {
+            "mode": "standard",
+            "active_windows": 401,
+            "cancelling_windows": 0,
+            "coherent_windows": 0,
+            "mono_power_relative_to_louder_channel_db": -3.55
+          },
+          "levels": {
+            "decoded_samples": 8824704,
+            "pcm_sha256": "6becb1284596c50053b12bf0763c7a4b6da9ba2db6d9840949f0936e2d4cd9f7",
+            "peak_dbfs": -7.63,
+            "rms_dbfs": -26.07,
+            "full_scale_sample_fraction": 0.0
+          },
+          "warnings": []
+        },
+        "downloaded_sha256": "d898fa00ae5ea03482a4dee90e20b82ae3802782ff79519d03136f4152a4e837",
+        "decoded_wav_sha256": "0fe6e01f7d42ecadec24fead050022b2cd9025efa4045a7da49b4d151339b7f2",
+        "active_span_45db_s": [
+          0.0,
+          198.85
+        ]
+      },
+      "Warner": {
+        "title": "Maple Leaf Rag",
+        "uploader": "Joshua Rifkin - Topic",
+        "channel": "Joshua Rifkin - Topic",
+        "channel_id": "UCSiKtMzmznj3JKiFsy1mj1g",
+        "upload_date": "20141108",
+        "release_date": null,
+        "artist": "Joshua Rifkin",
+        "album": "American Classics: Scott Joplin",
+        "track": "Maple Leaf Rag",
+        "isrc": null,
+        "delivery_credit_lines": [
+          "Provided to YouTube by Warner Classics",
+          "℗ 1980 The copyright in this sound recording is owned by Angel Records.",
+          "Conductor, Producer: George Sponhaltz",
+          "Unknown, Piano, Vocals: Joshua Rifkin"
+        ],
+        "url": "https://www.youtube.com/watch?v=NCuRzlp4La4",
+        "delivery": {
+          "id": "NCuRzlp4La4",
+          "format_id": "251",
+          "format_note": "medium",
+          "acodec": "opus",
+          "asr": 48000,
+          "audio_channels": 2,
+          "abr": 147.021,
+          "language": null,
+          "protocol": "https",
+          "duration": 187,
+          "retried_as_direct_file": false
+        },
+        "seconds": 187.08,
+        "frames": 8250228,
+        "input_quality": {
+          "stream": {
+            "codec": "opus",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "sample_rate_hz": 48000.0,
+            "audio_bit_rate_bps": null,
+            "stream_start_seconds": 0.0,
+            "container_start_seconds": 0.0
+          },
+          "presentation_clock": {
+            "status": "continuous",
+            "clock_divergence": false,
+            "frames_checked": 9355,
+            "gap_count": 0,
+            "overlap_count": 0,
+            "continuous_sample_span_seconds": 187.0735,
+            "cumulative_pts_minus_samples_seconds": 0.0005,
+            "cumulative_range_seconds": 0.0005,
+            "positive_gap_seconds": 0.0,
+            "largest_gap_seconds": 0.0,
+            "events": [],
+            "leading_audio_offset_seconds": 0.0,
+            "decoded_zero_source_seconds": 0,
+            "decode_policy": "sample_clock"
+          },
+          "stereo": {
+            "mode": "standard",
+            "active_windows": 370,
+            "cancelling_windows": 0,
+            "coherent_windows": 0,
+            "mono_power_relative_to_louder_channel_db": -1.94
+          },
+          "levels": {
+            "decoded_samples": 8250228,
+            "pcm_sha256": "7e9624fa964aa49f0e7f50b9433f7ba314ddde9a61507266878f6fe94f49d12d",
+            "peak_dbfs": -5.79,
+            "rms_dbfs": -25.18,
+            "full_scale_sample_fraction": 0.0
+          },
+          "warnings": []
+        },
+        "downloaded_sha256": "7ef69d1c3a9d567e0ff63defad777b07630148fd75743a66ce91502e7e3be29a",
+        "decoded_wav_sha256": "c36db322123064c3ce81a56aac00fc1f4fb4f5973e125c45013bd98709e94f9d",
+        "active_span_45db_s": [
+          0.45,
+          184.65
+        ]
+      }
+    },
+    "comparisons": {
+      "Warner_minus_Nonesuch": {
+        "status": "unverified",
+        "anchors": [],
+        "offset_convention": "input_minus_reference",
+        "input_start_seconds": 0,
+        "reference_start_seconds": 0,
+        "eligible_windows": 20
+      },
+      "Nonesuch_minus_Warner": {
+        "status": "unverified",
+        "anchors": [],
+        "offset_convention": "input_minus_reference",
+        "input_start_seconds": 0,
+        "reference_start_seconds": 0,
+        "eligible_windows": 21
+      }
+    },
+    "controls": {
+      "Nonesuch_self": {
+        "status": "consistent",
+        "anchors": [
+          {
+            "input_seconds": 0.9,
+            "reference_seconds": 0.9,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 10.81,
+            "reference_seconds": 10.81,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 20.72,
+            "reference_seconds": 20.72,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 30.63,
+            "reference_seconds": 30.63,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 40.54,
+            "reference_seconds": 40.54,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 50.45,
+            "reference_seconds": 50.45,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 60.36,
+            "reference_seconds": 60.36,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 70.27,
+            "reference_seconds": 70.27,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 80.18,
+            "reference_seconds": 80.18,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 90.09,
+            "reference_seconds": 90.09,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 100.0,
+            "reference_seconds": 100.0,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 109.91,
+            "reference_seconds": 109.91,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 119.82,
+            "reference_seconds": 119.82,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 129.73,
+            "reference_seconds": 129.73,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 139.64,
+            "reference_seconds": 139.64,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 149.55,
+            "reference_seconds": 149.55,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 159.46,
+            "reference_seconds": 159.46,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 169.37,
+            "reference_seconds": 169.37,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 179.28,
+            "reference_seconds": 179.28,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 189.19,
+            "reference_seconds": 189.19,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 199.11,
+            "reference_seconds": 199.11,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 0.998
+          }
+        ],
+        "offset_convention": "input_minus_reference",
+        "input_start_seconds": 0,
+        "reference_start_seconds": 0,
+        "eligible_windows": 21,
+        "observed_input_span_seconds": 198.21,
+        "offset_seconds": 0.0,
+        "rate_difference_ppm": 0.0,
+        "accumulated_difference_seconds": 0.0,
+        "residual_p90_seconds": 0.0
+      },
+      "Warner_self": {
+        "status": "consistent",
+        "anchors": [
+          {
+            "input_seconds": 0.9,
+            "reference_seconds": 0.9,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 10.15,
+            "reference_seconds": 10.15,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 19.41,
+            "reference_seconds": 19.41,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 28.67,
+            "reference_seconds": 28.67,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 37.93,
+            "reference_seconds": 37.93,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 47.19,
+            "reference_seconds": 47.19,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 56.45,
+            "reference_seconds": 56.45,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 65.71,
+            "reference_seconds": 65.71,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 74.97,
+            "reference_seconds": 74.97,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 84.23,
+            "reference_seconds": 84.23,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 93.49,
+            "reference_seconds": 93.49,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 102.74,
+            "reference_seconds": 102.74,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 112.0,
+            "reference_seconds": 112.0,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 121.26,
+            "reference_seconds": 121.26,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 130.52,
+            "reference_seconds": 130.52,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 139.78,
+            "reference_seconds": 139.78,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 149.04,
+            "reference_seconds": 149.04,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 158.3,
+            "reference_seconds": 158.3,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 167.56,
+            "reference_seconds": 167.56,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          },
+          {
+            "input_seconds": 176.82,
+            "reference_seconds": 176.82,
+            "spectral_correlation": 1.0,
+            "waveform_correlation": 1.0
+          }
+        ],
+        "offset_convention": "input_minus_reference",
+        "input_start_seconds": 0,
+        "reference_start_seconds": 0,
+        "eligible_windows": 20,
+        "observed_input_span_seconds": 175.92,
+        "offset_seconds": 0.0,
+        "rate_difference_ppm": 0.0,
+        "accumulated_difference_seconds": 0.0,
+        "residual_p90_seconds": 0.0
+      },
+      "pitch_preserved": {
+        "filter": "atempo=0.9263263767",
+        "result": {
+          "status": "unverified",
+          "anchors": [],
+          "offset_convention": "input_minus_reference",
+          "input_start_seconds": 0,
+          "reference_start_seconds": 0,
+          "eligible_windows": 20
+        }
+      },
+      "tape_speed": {
+        "filter": "asetrate=40851,aresample=44100",
+        "result": {
+          "status": "unverified",
+          "anchors": [],
+          "offset_convention": "input_minus_reference",
+          "input_start_seconds": 0,
+          "reference_start_seconds": 0,
+          "eligible_windows": 20
+        }
+      },
+      "Nonesuch_second_aac128_plus_0s": {
+        "result": {
+          "status": "consistent",
+          "anchors": [
+            {
+              "input_seconds": 0.9,
+              "reference_seconds": 0.9,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 10.81,
+              "reference_seconds": 10.81,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 20.72,
+              "reference_seconds": 20.72,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 30.63,
+              "reference_seconds": 30.63,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 40.54,
+              "reference_seconds": 40.54,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 50.45,
+              "reference_seconds": 50.45,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 60.36,
+              "reference_seconds": 60.36,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 70.27,
+              "reference_seconds": 70.27,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 80.18,
+              "reference_seconds": 80.18,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 90.09,
+              "reference_seconds": 90.09,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 100.0,
+              "reference_seconds": 100.0,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 109.91,
+              "reference_seconds": 109.91,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 119.82,
+              "reference_seconds": 119.82,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 129.73,
+              "reference_seconds": 129.73,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 139.64,
+              "reference_seconds": 139.64,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 149.55,
+              "reference_seconds": 149.55,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 159.46,
+              "reference_seconds": 159.46,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 169.37,
+              "reference_seconds": 169.37,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 179.28,
+              "reference_seconds": 179.28,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 189.19,
+              "reference_seconds": 189.19,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 199.11,
+              "reference_seconds": 199.11,
+              "spectral_correlation": 0.969,
+              "waveform_correlation": 0.998
+            }
+          ],
+          "offset_convention": "input_minus_reference",
+          "input_start_seconds": 0,
+          "reference_start_seconds": 0,
+          "eligible_windows": 21,
+          "observed_input_span_seconds": 198.21,
+          "offset_seconds": 0.0,
+          "rate_difference_ppm": 0.0,
+          "accumulated_difference_seconds": 0.0,
+          "residual_p90_seconds": 0.0
+        },
+        "known_time_waveform": [
+          {
+            "reference_s": 4.0,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 14.0056,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99997
+          },
+          {
+            "reference_s": 24.0112,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 34.0169,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99997
+          },
+          {
+            "reference_s": 44.0225,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 54.0281,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 64.0337,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 74.0393,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 84.0449,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 94.0506,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99997
+          },
+          {
+            "reference_s": 104.0562,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 114.0618,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 124.0674,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 134.073,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 144.0787,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 154.0843,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 164.0899,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 174.0955,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 184.1011,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 194.1068,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99985
+          }
+        ]
+      },
+      "Nonesuch_second_aac128_plus_0.5s": {
+        "result": {
+          "status": "constant_offset",
+          "anchors": [
+            {
+              "input_seconds": 10.83,
+              "reference_seconds": 10.33,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 20.77,
+              "reference_seconds": 20.27,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 30.7,
+              "reference_seconds": 30.2,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 40.64,
+              "reference_seconds": 40.14,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 50.58,
+              "reference_seconds": 50.08,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 60.51,
+              "reference_seconds": 60.01,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 70.45,
+              "reference_seconds": 69.95,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 80.38,
+              "reference_seconds": 79.88,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 90.32,
+              "reference_seconds": 89.82,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 100.26,
+              "reference_seconds": 99.76,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 110.19,
+              "reference_seconds": 109.69,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 120.13,
+              "reference_seconds": 119.63,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 130.06,
+              "reference_seconds": 129.56,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 140.0,
+              "reference_seconds": 139.5,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 149.94,
+              "reference_seconds": 149.44,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 159.87,
+              "reference_seconds": 159.37,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 169.81,
+              "reference_seconds": 169.31,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 179.74,
+              "reference_seconds": 179.24,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 189.68,
+              "reference_seconds": 189.18,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            }
+          ],
+          "offset_convention": "input_minus_reference",
+          "input_start_seconds": 0,
+          "reference_start_seconds": 0,
+          "eligible_windows": 21,
+          "observed_input_span_seconds": 178.85,
+          "offset_seconds": 0.5,
+          "rate_difference_ppm": 0.0,
+          "accumulated_difference_seconds": 0.0,
+          "residual_p90_seconds": 0.0
+        },
+        "known_time_waveform": [
+          {
+            "reference_s": 4.0,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 14.0056,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99997
+          },
+          {
+            "reference_s": 24.0112,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 34.0169,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99997
+          },
+          {
+            "reference_s": 44.0225,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 54.0281,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 64.0337,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 74.0393,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 84.0449,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 94.0506,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99997
+          },
+          {
+            "reference_s": 104.0562,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 114.0618,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99998
+          },
+          {
+            "reference_s": 124.0674,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 134.073,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 144.0787,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99997
+          },
+          {
+            "reference_s": 154.0843,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 164.0899,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 174.0955,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 184.1011,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99998
+          },
+          {
+            "reference_s": 194.1068,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99986
+          }
+        ]
+      },
+      "Warner_second_aac128_plus_0s": {
+        "result": {
+          "status": "consistent",
+          "anchors": [
+            {
+              "input_seconds": 0.9,
+              "reference_seconds": 0.9,
+              "spectral_correlation": 0.998,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 10.15,
+              "reference_seconds": 10.15,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 19.41,
+              "reference_seconds": 19.41,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 28.67,
+              "reference_seconds": 28.67,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 37.93,
+              "reference_seconds": 37.93,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 47.19,
+              "reference_seconds": 47.19,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 56.45,
+              "reference_seconds": 56.45,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 65.71,
+              "reference_seconds": 65.71,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 74.97,
+              "reference_seconds": 74.97,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 84.23,
+              "reference_seconds": 84.23,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 93.49,
+              "reference_seconds": 93.49,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 102.74,
+              "reference_seconds": 102.74,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 112.0,
+              "reference_seconds": 112.0,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 121.26,
+              "reference_seconds": 121.26,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 130.52,
+              "reference_seconds": 130.52,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 139.78,
+              "reference_seconds": 139.78,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 149.04,
+              "reference_seconds": 149.04,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 158.3,
+              "reference_seconds": 158.3,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 167.56,
+              "reference_seconds": 167.56,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 176.82,
+              "reference_seconds": 176.82,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            }
+          ],
+          "offset_convention": "input_minus_reference",
+          "input_start_seconds": 0,
+          "reference_start_seconds": 0,
+          "eligible_windows": 20,
+          "observed_input_span_seconds": 175.92,
+          "offset_seconds": 0.0,
+          "rate_difference_ppm": 0.0,
+          "accumulated_difference_seconds": 0.0,
+          "residual_p90_seconds": 0.0
+        },
+        "known_time_waveform": [
+          {
+            "reference_s": 4.0,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 13.32,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99998
+          },
+          {
+            "reference_s": 22.64,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 31.96,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 41.28,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 50.6,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 59.92,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 69.24,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99998
+          },
+          {
+            "reference_s": 78.56,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 87.88,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99998
+          },
+          {
+            "reference_s": 97.2,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 106.52,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 115.84,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 125.16,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 134.48,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 143.8,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 153.12,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 162.44,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 171.76,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 181.08,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99997
+          }
+        ]
+      },
+      "Warner_second_aac128_plus_0.5s": {
+        "result": {
+          "status": "constant_offset",
+          "anchors": [
+            {
+              "input_seconds": 10.18,
+              "reference_seconds": 9.68,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 19.47,
+              "reference_seconds": 18.97,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 28.75,
+              "reference_seconds": 28.25,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 38.04,
+              "reference_seconds": 37.54,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 47.32,
+              "reference_seconds": 46.82,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 56.61,
+              "reference_seconds": 56.11,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 65.89,
+              "reference_seconds": 65.39,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 75.18,
+              "reference_seconds": 74.68,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 84.46,
+              "reference_seconds": 83.96,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 93.75,
+              "reference_seconds": 93.25,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 103.03,
+              "reference_seconds": 102.53,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 112.32,
+              "reference_seconds": 111.82,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 121.6,
+              "reference_seconds": 121.1,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 130.89,
+              "reference_seconds": 130.39,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 140.17,
+              "reference_seconds": 139.67,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 149.46,
+              "reference_seconds": 148.96,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 158.74,
+              "reference_seconds": 158.24,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 168.03,
+              "reference_seconds": 167.53,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            },
+            {
+              "input_seconds": 177.31,
+              "reference_seconds": 176.81,
+              "spectral_correlation": 1.0,
+              "waveform_correlation": 1.0
+            }
+          ],
+          "offset_convention": "input_minus_reference",
+          "input_start_seconds": 0,
+          "reference_start_seconds": 0,
+          "eligible_windows": 20,
+          "observed_input_span_seconds": 167.13,
+          "offset_seconds": 0.5,
+          "rate_difference_ppm": 0.0,
+          "accumulated_difference_seconds": 0.0,
+          "residual_p90_seconds": 0.0
+        },
+        "known_time_waveform": [
+          {
+            "reference_s": 4.0,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 13.32,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99998
+          },
+          {
+            "reference_s": 22.64,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 31.96,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99998
+          },
+          {
+            "reference_s": 41.28,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 50.6,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 59.92,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 69.24,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99998
+          },
+          {
+            "reference_s": 78.56,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 87.88,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99998
+          },
+          {
+            "reference_s": 97.2,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 106.52,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 115.84,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 125.16,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 134.48,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 143.8,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 153.12,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 162.44,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 171.76,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99999
+          },
+          {
+            "reference_s": 181.08,
+            "measured_minus_expected_ms": 0.0,
+            "correlation": 0.99997
+          }
+        ]
+      }
+    },
+    "downloaded_waveforms_same_as_before": {
+      "Nonesuch": true,
+      "Warner": true
+    }
+  }
+}
