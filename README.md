@@ -8,9 +8,11 @@ Transcribe solo piano from a YouTube link or a local audio, video or MIDI file. 
 
 The three-page example follows Kimiko Ishizaka’s 2012 recording of Variation 1 from Bach’s *Goldberg Variations*. Piano Scribe used Noctave’s edition, based on the OpenGoldberg score. The example PDF is licensed under CC BY 4.0. [View the example PDF](docs/examples/goldberg-variation-1.pdf) · [Recording, edition and credits](docs/examples/README.md)
 
+For a transcription from audio alone, compare the opening 40 seconds of Kevin MacLeod’s *Promises to Keep* with the PDF. Piano Scribe generated it with the score catalogue switched off. [Listen to the excerpt](docs/examples/promises-to-keep.mp3?raw=true) · [Open the unedited score](docs/examples/promises-to-keep.pdf) · [Credits and reproduction steps](docs/examples/README.md#promises-to-keep)
+
 ## Installation
 
-The CLI runs on Apple Silicon Macs, Linux (x86-64 and ARM64) and Windows x64. The YouTube example below produced a three-page PDF on macOS and Debian 12 ARM64. Tests on Ubuntu 24.04 x86-64 and Windows Server 2022 x64 generate PDFs from local files. [Platform checks](https://github.com/CODe5753/piano-scribe/actions/workflows/platform-check.yml)
+The CLI runs on Apple Silicon Macs, Linux (x86-64 and ARM64) and Windows x64. Processing the Bach recording from YouTube produced a three-page PDF on macOS and Debian 12 ARM64. Tests on Ubuntu 24.04 x86-64 and Windows Server 2022 x64 generate PDFs from local files. [Platform checks](https://github.com/CODe5753/piano-scribe/actions/workflows/platform-check.yml)
 
 Install the tools for your system first. Git downloads the project, uv sets up Python 3.11, FFmpeg decodes recordings and Deno runs JavaScript for YouTube downloads.
 
@@ -45,13 +47,18 @@ winget install -e --id DenoLand.Deno
 git clone https://github.com/CODe5753/piano-scribe.git
 cd piano-scribe
 uv sync --frozen
-uv run --frozen piano-scribe 'https://youtu.be/T7J_MHLgRt4'
 ```
 
-For a local recording, replace `recital.wav` with the path to your file.
+Save the FLAC of Variation 1 in the cloned folder as `goldberg-variation-1.flac`. Kimiko Ishizaka released the recording into the public domain. [Download the FLAC](https://archive.org/download/OpenGoldbergVariations/Kimiko%20Ishizaka%20-%20J.S.%20Bach-%20-Open-%20Goldberg%20Variations%2C%20BWV%20988%20%28Piano%29%20-%2002%20Variatio%201%20a%201%20Clav..flac) · [Listen on YouTube](https://youtu.be/T7J_MHLgRt4) · [Recording project](https://opengoldbergvariations.org/)
 
 ```sh
-uv run --frozen piano-scribe 'recital.wav'
+uv run --frozen piano-scribe 'goldberg-variation-1.flac'
+```
+
+For a YouTube input, replace `YOUTUBE_URL` with the video link. Check that the download and your use of the music are permitted under the platform’s terms and the rights holder’s terms. [YouTube Terms of Service](https://www.youtube.com/static?template=terms)
+
+```sh
+uv run --frozen piano-scribe 'YOUTUBE_URL'
 ```
 
 The CLI prints the PDF path. It saves each run in your Music folder under `Piano Scribe/<title>/`, numbering folders when titles repeat. Use `-o` for a different parent directory or `--open` to open the PDF. On macOS, you can also double-click **Piano Scribe.command** in Finder.
@@ -100,19 +107,19 @@ If there’s no match, as with many original pieces and arrangements, DuET estim
 
 ## Reviewing your score
 
-The right pitches can still land on the wrong beats. When playing from the PDF, check fast inner voices, tuplets and rubato passages against the recording. You can correct rhythms and bar lines in `score.musicxml`.
+The transcription may miss notes in fast passages or place them on the wrong beats in tuplets and passages with rubato. Listen to those bars alongside the PDF and correct pitches, rhythms or bar lines in `score.musicxml`.
 
 A pianist may vary the ornaments or notes on a repeat. The full score follows the performance in order, so its bar numbers can differ from a printed edition. The benchmarks measure keystroke detection and agreement with a reference score separately. [Evaluation methods and results](benchmarks/README.md)
 
 ## Licence and components
 
-Piano Scribe’s original code and documentation are source-available under **PolyForm Noncommercial 1.0.0**. You can use, modify and redistribute them for noncommercial purposes. The listed institutions may use them regardless of funding. A paid transcription service requires separate permission. Rights in a generated score depend on the music and source edition. [Licence](LICENSE) · [Scope and third-party notices](licenses/Scope.md)
+Piano Scribe’s original code and documentation are source-available under **PolyForm Noncommercial 1.0.0**. You can use, modify and redistribute them for noncommercial purposes. The listed institutions may use them regardless of funding. A paid transcription service requires separate permission. When sharing a score, check the rights in the music and any edition used to prepare it. [Licence](LICENSE) · [Scope and third-party notices](licenses/Scope.md)
 
 yt-dlp downloads recordings and FFmpeg decodes them. Transkun detects notes, DuET and music21 handle notation, and Verovio lays out the pages. Cairo and Quartz render the PDF on macOS. Linux and Windows use the bundled Typst engine. [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [Transkun](https://github.com/Yujia-Yan/Transkun) · [DuET](https://github.com/wei-zeng98/DuET) · [music21](https://github.com/cuthbertLab/music21) · [Verovio](https://github.com/rism-digital/verovio)
 
 - **Transkun V2** has MIT-licensed code. The 2.0.1 package includes the model weights without a separate licence for them. [MIT notice](licenses/Transkun.txt) · [Upstream package](https://pypi.org/project/transkun/2.0.1/)
 - **DuET** has MIT-licensed code and **CC BY-NC 4.0** model weights. Commercial use of the weights requires separate permission. [Code licence](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE) · [Model licence](https://github.com/wei-zeng98/DuET/blob/ba5a21466fba4c70c60e851cff65ae47c96de963/LICENSE-MODEL)
 - **Rubato** is optional. The first time you use `--compare-rubato`, uv sets up the pinned CLI separately and downloads about 816 MB of weights. Rubato generates a second score directly from the audio. Its code and weights are licensed under AGPL-3.0. [Rubato release](https://github.com/nctamer/rubato-transcription/releases/tag/v1) · [Distribution scope](licenses/Scope.md)
-- **Editions and annotations** have their own terms. The *Ondine* timing data comes from ASAP and is licensed under CC BY-NC-SA 4.0. Edition credits appear in the report and in the MusicXML and PDF metadata. The sample PDF and its cover excerpt are licensed under CC BY 4.0. [Catalogue notices](licenses/Score-catalogue.md) · [Example credits](docs/examples/README.md)
+- **Editions and annotations** have their own terms. The *Ondine* timing data comes from ASAP and is licensed under CC BY-NC-SA 4.0. Edition credits appear in the report and in the MusicXML and PDF metadata. The Goldberg PDF and its cover excerpt are licensed under CC BY 4.0. [Catalogue notices](licenses/Score-catalogue.md) · [Example credits](docs/examples/README.md)
 
 Run the regression suite with `uv run --frozen pytest -q`.
