@@ -51,6 +51,31 @@ def test_known_packet_gap_preserves_elapsed_time_in_whole_file_and_excerpt(tmp_p
             assert report["levels"]["peak_dbfs"] is None
 
 
+def test_rate_error_in_frame_timestamps_is_distinct_from_a_missing_packet(tmp_path):
+    source = tmp_path / "slow-clock.mka"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=400:duration=20",
+                    "-af", "asetnsamples=n=441,asetpts=PTS*1.005", "-c:a", "pcm_s16le", str(source)], check=True)
+    report = {}
+    assert decode_audio(source, tmp_path / "model.wav", 0, None, quality=report) == pytest.approx(20, abs=0.002)
+    clock = report["presentation_clock"]
+    assert clock["status"] == "clock_divergence" and clock["gap_count"] == 0
+    assert clock["cumulative_pts_minus_samples_seconds"] == pytest.approx(0.1, abs=0.002)
+    assert clock["decode_policy"] == "sample_clock"
+
+
+def test_channel_polarity_can_change_during_a_dual_mono_edit(tmp_path):
+    t = np.arange(88200) / 22050
+    left = (4000 * np.sin(2 * np.pi * 440 * t)).astype("<i2")
+    right = left.copy()
+    right[44100:] *= -1
+    source = tmp_path / "switch.wav"
+    write_audio(source, np.column_stack((left, right)), 22050)
+    report = {}
+    decode_audio(source, tmp_path / "model.wav", 0, None, quality=report)
+    assert report["stereo"]["mode"] in ("left", "right")
+    assert report["levels"]["rms_dbfs"] == pytest.approx(-21.28, abs=0.1)
+
+
 def test_recording_clock_requires_same_waveform_and_keeps_excerpt_origin(tmp_path):
     rate = 8000
     rng = np.random.default_rng(427)

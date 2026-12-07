@@ -128,7 +128,8 @@ def decode_audio(source: Path, wav_path: Path, start: float, duration: float | N
     elif mix.get("cancelling_windows", 0) >= 2:
         warnings.append("일부 구간에서 좌우 채널을 합칠 때 소리가 약해집니다.")
     clock["decode_policy"] = "sample_clock"
-    if clock.get("gap_count") and not clock["overlap_count"] and clock["positive_gap_seconds"] <= 5:
+    if (clock.get("gap_count") and not clock["overlap_count"] and not clock["clock_divergence"]
+            and clock["positive_gap_seconds"] <= 5):
         # Limit padding for damaged files. Soft time stretching is disabled.
         # On a seek inside a known gap, the first decoded sample may start later.
         pad_start = any(e["at_source_seconds"] <= start < e["at_source_seconds"] + e["delta_seconds"]
@@ -138,7 +139,9 @@ def decode_audio(source: Path, wav_path: Path, start: float, duration: float | N
         clock["decode_policy"] = "fill_timestamp_gaps"
         warnings.append(f"오디오 타임스탬프의 빈 구간 {clock['gap_count']}곳을 무음으로 두어 이후 타건 시각을 보존했습니다.")
     elif clock["status"] == "discontinuities":
-        warnings.append("오디오 타임스탬프에 큰 공백 또는 겹침이 있습니다. 검토할 원본 시각을 보고서에 기록했습니다.")
+        warnings.append("오디오 타임스탬프가 불연속입니다. 재생 시각과 샘플 시각을 대조할 위치를 보고서에 기록했습니다.")
+    if clock.get("clock_divergence"):
+        warnings.append("연속된 프레임의 재생 시각과 샘플 수 사이에 누적 차이가 있습니다. 채보에는 샘플 시각을 사용했습니다.")
     if filters:
         command.extend(["-af", ",".join(filters)])
     command.extend(["-map", "0:a:0", "-vn", "-ac", "1", "-ar", str(SAMPLE_RATE),

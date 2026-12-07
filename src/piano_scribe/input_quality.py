@@ -62,10 +62,11 @@ def presentation_clock(source: Path, stream: dict, start: float, duration: float
         read_to = "" if duration is None else str(end + 5.1)
         command.extend(["-read_intervals", f"{read_from}%{read_to}"])
     command.append(str(source))
-    previous_end = None
+    previous_end = previous_pts = None
     events = []
     gaps = overlaps = frames = 0
     gap_seconds = longest_gap = 0.
+    sample_span = accumulated = low = high = 0.
     with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True) as process:
         for line in process.stdout:
             values = dict(v.split("=", 1) for v in line.strip().split("|") if "=" in v)
@@ -88,11 +89,20 @@ def presentation_clock(source: Path, stream: dict, start: float, duration: float
                     if len(events) < 32:
                         events.append({"at_source_seconds": round(previous_end - origin, 6),
                                        "delta_seconds": round(delta, 6)})
-            previous_end = frame_end
+                elif previous_pts >= begin and pts < end:
+                    sample_span += previous_end - previous_pts
+                    accumulated += delta
+                    low, high = min(low, accumulated), max(high, accumulated)
+            previous_pts, previous_end = pts, frame_end
         if process.wait() or (frames < 2 and not gaps):
             return {"status": "unavailable", "frames_checked": frames}
-    return {"status": "discontinuities" if gaps or overlaps else "continuous",
+    divergence = sample_span >= 5 and high - low >= 0.050
+    status = "clock_divergence" if divergence else "continuous"
+    return {"status": "discontinuities" if gaps or overlaps else status, "clock_divergence": divergence,
             "frames_checked": frames, "gap_count": gaps, "overlap_count": overlaps,
+            "continuous_sample_span_seconds": round(sample_span, 6),
+            "cumulative_pts_minus_samples_seconds": round(accumulated, 6),
+            "cumulative_range_seconds": round(high - low, 6),
             "positive_gap_seconds": round(gap_seconds, 6), "largest_gap_seconds": round(longest_gap, 6),
             "events": events}
 
@@ -104,7 +114,7 @@ def _db(ratio):
 def stereo_mix(input_command: list[str]) -> dict:
     """Use a single channel only when coherent, opposite-polarity channels cancel sustained music."""
     command = [*input_command, "-map", "0:a:0", "-vn", "-ar", "12000", "-c:a", "pcm_f32le", "-f", "f32le", "-"]
-    active = cancelled = 0
+    active = cancelled = coherent = 0
     left_power = right_power = sum_power = 0.
     with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
         while raw := process.stdout.read(12_000 * 2 * 4 // 2):
@@ -117,15 +127,21 @@ def stereo_mix(input_command: list[str]) -> dict:
             mid = max(0., (l2 + r2 + 2 * cross) / 4)
             active += 1
             cancelled += bool(cross < -0.94 * math.sqrt(l2 * r2) and mid < 0.032 * max(l2, r2))
+            coherent += bool(abs(cross) > 0.97 * math.sqrt(l2 * r2) and min(l2, r2) > 0.75 * max(l2, r2))
             left_power += l2 * len(left)
             right_power += r2 * len(left)
             sum_power += mid * len(left)
         if process.wait():
             return {"mode": "standard", "analysis": "unavailable"}
-    report = {"mode": "standard", "active_windows": active, "cancelling_windows": cancelled}
+    report = {"mode": "standard", "active_windows": active, "cancelling_windows": cancelled,
+              "coherent_windows": coherent}
     if active:
         report["mono_power_relative_to_louder_channel_db"] = _db(sum_power / max(left_power, right_power))
-    if active >= 1 and cancelled >= 0.90 * active and sum_power < 0.032 * max(left_power, right_power):
+    sustained = active and cancelled >= 0.90 * active and sum_power < 0.032 * max(left_power, right_power)
+    # Some dual-mono edits change polarity mid-recording. Keeping one channel
+    # retains both sections when nearly all active windows carry the same signal.
+    dual_mono_edit = cancelled >= 2 and cancelled >= 0.10 * active and coherent >= 0.98 * active
+    if sustained or dual_mono_edit:
         report["mode"] = "left" if left_power >= right_power else "right"
     return report
 
