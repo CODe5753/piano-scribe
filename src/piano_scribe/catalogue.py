@@ -12,7 +12,9 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 from zipfile import BadZipFile, ZipFile
 
-DEFAULT_CACHE = Path.home() / "Library" / "Caches" / "Piano Scribe" / "scores"
+from .paths import CACHE
+
+DEFAULT_CACHE = CACHE / "scores"
 MAX_SCORE_BYTES = 24 * 1024 * 1024
 
 

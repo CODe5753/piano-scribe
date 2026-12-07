@@ -112,7 +112,7 @@ def decode_audio(source: Path, wav_path: Path, start: float, duration: float | N
         raise ValueError("구간 길이는 0초보다 커야 합니다.")
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
-        raise RuntimeError("FFmpeg를 찾을 수 없습니다. brew install ffmpeg 로 설치하세요.")
+        raise RuntimeError("FFmpeg를 찾을 수 없습니다. FFmpeg를 설치하고 ffmpeg 실행 파일이 PATH에 있는지 확인하세요.")
     command = [ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error"]
     if start:
         command.extend(["-ss", str(start)])

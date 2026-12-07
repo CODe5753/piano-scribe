@@ -1,10 +1,11 @@
-"""Engrave an A4 vector PDF with Verovio and the macOS print graphics stack."""
+"""Engrave Verovio's score pages as a vector A4 PDF."""
 
 import base64
 import os
 import re
 import shutil
 import subprocess
+import sys
 from contextlib import contextmanager
 from ctypes.util import find_library
 from io import BytesIO
@@ -12,13 +13,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
 
-import AppKit
-import CoreText
-import objc
 import pikepdf
-import Quartz
 import verovio
 from fontTools.ttLib import woff2
+
+if sys.platform == "darwin":
+    import AppKit
+    import CoreText
+    import objc
+    import Quartz
 
 A4_WIDTH = 210 * 72 / 25.4
 A4_HEIGHT = 297 * 72 / 25.4
@@ -47,26 +50,29 @@ def _cairo_svg():
             os.environ["DYLD_FALLBACK_LIBRARY_PATH"] = original
 
 
-cairosvg = _cairo_svg()
+if sys.platform == "darwin":
+    cairosvg = _cairo_svg()
+
+
+def _extract_music_font(toolkit, directory):
+    # Embedded music symbols inside text need the same font as the engraving.
+    css = (Path(toolkit.getResourcePath()) / "Leipzig.css").read_text(encoding="utf-8")
+    encoded = re.search(r"base64,([^)]*)", css).group(1)
+    path = directory / "Leipzig.ttf"
+    woff2.decompress(BytesIO(base64.b64decode(encoded)), str(path))
+    return path
 
 
 @contextmanager
-def _music_font(toolkit):
-    # Cairo's SVG reader ignores CSS web fonts. Register Verovio's matching
-    # SMuFL font with CoreText in this process so tempo/pedal text prints too.
-    css = (Path(toolkit.getResourcePath()) / "Leipzig.css").read_text(encoding="utf-8")
-    encoded = re.search(r"base64,([^)]*)", css).group(1)
-    with TemporaryDirectory(prefix="piano-font-") as directory:
-        path = Path(directory) / "Leipzig.ttf"
-        woff2.decompress(BytesIO(base64.b64decode(encoded)), str(path))
-        url = AppKit.NSURL.fileURLWithPath_(str(path))
-        scope = CoreText.kCTFontManagerScopeProcess
-        registered, _ = CoreText.CTFontManagerRegisterFontsForURL(url, scope, None)
-        try:
-            yield
-        finally:
-            if registered:
-                CoreText.CTFontManagerUnregisterFontsForURL(url, scope, None)
+def _mac_music_font(path):
+    url = AppKit.NSURL.fileURLWithPath_(str(path))
+    scope = CoreText.kCTFontManagerScopeProcess
+    registered, _ = CoreText.CTFontManagerRegisterFontsForURL(url, scope, None)
+    try:
+        yield
+    finally:
+        if registered:
+            CoreText.CTFontManagerUnregisterFontsForURL(url, scope, None)
 
 
 def _draw_text(text, rect, font):
@@ -108,9 +114,15 @@ def write_pdf(xml_path: Path, pdf_path: Path, *, title: str) -> int:
     rights = [el.text for el in score.findall("identification/rights") if el.text]
     source = score.findtext("identification/source")
     with TemporaryDirectory(prefix=".piano-pdf-", dir=pdf_path.parent) as directory:
-        native = Path(directory) / "quartz.pdf"
-        normalized = Path(directory) / "score.pdf"
-        _write_pages(toolkit, native, title, page_count, credit_line)
+        work = Path(directory)
+        native = work / "rendered.pdf"
+        normalized = work / "score.pdf"
+        font = _extract_music_font(toolkit, work)
+        if sys.platform == "darwin":
+            _write_mac_pages(toolkit, native, title, page_count, credit_line, font)
+        else:
+            from .render_portable import write_pages
+            write_pages(toolkit, native, title, page_count, credit_line, font)
         # Quartz can mark unused font objects as live at byte zero. Rebuild the
         # cross-reference table before publishing the document to other readers.
         with pikepdf.open(native) as document:
@@ -121,14 +133,14 @@ def write_pdf(xml_path: Path, pdf_path: Path, *, title: str) -> int:
     return page_count
 
 
-def _write_pages(toolkit, path, title, page_count, credit_line):
+def _write_mac_pages(toolkit, path, title, page_count, credit_line, font):
     url = AppKit.NSURL.fileURLWithPath_(str(path.resolve()))
     page_box = Quartz.CGRectMake(0, 0, A4_WIDTH, A4_HEIGHT)
     context = Quartz.CGPDFContextCreateWithURL(url, page_box, {Quartz.kCGPDFContextTitle: title})
     if context is None:
         raise OSError(f"PDF를 생성할 수 없습니다. {path}")
     try:
-        with _music_font(toolkit):
+        with _mac_music_font(font):
             for number in range(1, page_count + 1):
                 with objc.autorelease_pool():
                     _draw_page(toolkit, context, title, number, page_count, credit_line)

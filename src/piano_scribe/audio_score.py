@@ -13,6 +13,8 @@ from urllib.request import Request, urlopen
 
 from lxml import etree
 
+from .paths import CACHE
+
 RUBATO_VERSION = "0.3.1"
 RUBATO_REVISION = "3aa170555dc36d6c6265a0a589e7ef3cd4f15773"
 RUBATO_PACKAGE = f"rubato-transcription @ git+https://github.com/nctamer/rubato-transcription.git@{RUBATO_REVISION}"
@@ -50,8 +52,9 @@ def _run_tool(prefix, command, *args):
     # uv isolates the tools. An inherited PYTHONPATH would still be honored by
     # Python console scripts and could import packages from the host application.
     env = {key: val for key, val in os.environ.items() if key not in {"PYTHONPATH", "PYTHONHOME", "VIRTUAL_ENV"}}
+    env["PYTHONUTF8"] = "1"
     result = subprocess.run([*prefix, command, *args], env=env, stdout=subprocess.DEVNULL,
-                            stderr=subprocess.PIPE, text=True, check=False)
+                            stderr=subprocess.PIPE, encoding="utf-8", errors="replace", check=False)
     if result.returncode:
         diagnostic = result.stderr.strip()[-1800:]
         raise ValueError(f"{command} 종료 코드 {result.returncode}. {diagnostic}")
@@ -133,10 +136,12 @@ def write_audio_score(wav, xml, title):
     uv = shutil.which("uv")
     if not uv:
         raise ValueError("Rubato 비교 실행에는 uv가 필요합니다.")
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    device = "mps" if sys.platform == "darwin" and torch.backends.mps.is_available() else "cpu"
     prefix = [uv, "tool", "run", "--isolated", "--python", "3.11", "--from", RUBATO_PACKAGE,
               "--with", "torch==2.8.0", "--with", "numpy==2.4.6", "--with", "scipy==1.17.1"]
-    weights = _weights(Path.home() / "Library" / "Caches" / "Piano Scribe" / "models")
+    if sys.platform != "darwin":
+        prefix.extend(["--torch-backend", "cpu"])
+    weights = _weights(CACHE / "models")
     with TemporaryDirectory(prefix=".rubato-", dir=xml.parent) as temporary:
         scratch = Path(temporary).resolve()
         _run_tool(prefix, "rubato", weights, wav.resolve(), "--mode", "score", "--device", device,

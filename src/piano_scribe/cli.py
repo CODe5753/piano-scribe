@@ -1,8 +1,9 @@
-"""Command-line and Finder launcher entry point."""
+"""Command-line entry point for interactive and scripted transcription."""
 
 import argparse
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -10,14 +11,15 @@ import sys
 import unicodedata
 from fractions import Fraction
 from importlib.metadata import version
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
+from .paths import MUSIC
 from .source import acquire, decode_audio
 
-DEFAULT_OUTPUT = Path.home() / "Music" / "Piano Scribe"
-DEFAULT_REFERENCES = Path.home() / "Music" / "Piano Scribe References"
+DEFAULT_OUTPUT = MUSIC / "Piano Scribe"
+DEFAULT_REFERENCES = MUSIC / "Piano Scribe References"
 
 
 def _seconds(value: str) -> float:
@@ -46,12 +48,21 @@ def _beat_scale(value: str) -> float:
 def _publish(staging: Path, parent: Path, title: str) -> Path:
     # Leave headroom for the suffix on filesystems with a 255-byte name limit.
     name = re.sub(r'[/\\:\x00-\x1f\x7f]', " ", title)
+    if sys.platform == "win32":
+        name = re.sub(r'[<>"|?*]', " ", name)
     name = " ".join(name.split())
     name = unicodedata.normalize("NFC", name).encode()[:160].decode(errors="ignore").strip(" .") or "Piano"
+    if sys.platform == "win32" and PureWindowsPath(name).is_reserved():
+        name = "_" + name
     index = 1
     while True:
         dest = parent / (name if index == 1 else f"{name} ({index})")
         try:
+            # Windows rename fails atomically if another run already owns this name.
+            # POSIX rename may replace an empty directory, so reserve the name first.
+            if sys.platform == "win32":
+                staging.rename(dest)
+                return dest
             dest.mkdir()
             break
         except FileExistsError:
@@ -62,6 +73,17 @@ def _publish(staging: Path, parent: Path, title: str) -> Path:
         dest.rmdir()
         raise
     return dest
+
+
+def _open_pdf(pdf: Path) -> bool:
+    try:
+        if sys.platform == "win32":
+            os.startfile(pdf)
+            return True
+        opener = "/usr/bin/open" if sys.platform == "darwin" else "xdg-open"
+        return subprocess.run([opener, str(pdf)], check=False).returncode == 0
+    except OSError:
+        return False
 
 
 def _work(args) -> Path:
@@ -252,7 +274,7 @@ def _work(args) -> Path:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="YouTube 또는 로컬 피아노 독주를 PDF 악보로 변환합니다.")
     parser.add_argument("source", nargs="?", help="YouTube 영상 링크, 오디오·영상 또는 MIDI 파일")
-    parser.add_argument("-o", "--output", type=Path, default=DEFAULT_OUTPUT, help="곡별 폴더를 만들 위치 (기본값 ~/Music/Piano Scribe)")
+    parser.add_argument("-o", "--output", type=Path, default=DEFAULT_OUTPUT, help="곡별 폴더를 만들 위치 (기본값 %(default)s)")
     parser.add_argument("--title", help="악보 제목 (기본값은 영상 제목 또는 파일 이름)")
     parser.add_argument("--bpm", type=float, help="첫 음에서 시작하는 고정 템포, 4분음표 기준 BPM")
     parser.add_argument("--meter", help="박자표 (3/4 또는 6/8 등)")
@@ -266,7 +288,7 @@ def main(argv=None) -> int:
                         help="같은 테이크의 로컬 음원과 대조해 시작 시각·속도·구간별 차이를 보고")
     parser.add_argument("--compare-rubato", action="store_true",
                         help="같은 음원을 Rubato로도 채보해 비교용 rubato.pdf와 MusicXML 저장")
-    parser.add_argument("--open", action="store_true", help="완료 후 macOS에서 PDF 열기")
+    parser.add_argument("--open", action="store_true", help="완료 후 기본 PDF 뷰어로 열기")
     parser.add_argument("--debug", action="store_true", help="오류 발생 시 전체 진단 출력")
     args = parser.parse_args(argv)
     try:
@@ -286,8 +308,8 @@ def main(argv=None) -> int:
         print(f"오류 · {exc}", file=sys.stderr)
         return 1
     print(pdf, flush=True)
-    if args.open and subprocess.run(["/usr/bin/open", str(pdf)], check=False).returncode:
-        print(f"PDF를 저장했습니다. Finder에서 직접 열 수 있습니다. {pdf}", file=sys.stderr)
+    if args.open and not _open_pdf(pdf):
+        print(f"PDF를 저장했습니다. 기본 PDF 뷰어를 열 수 없어 파일 경로를 표시합니다. {pdf}", file=sys.stderr)
     return 0
 
 
