@@ -23,7 +23,7 @@ def test_studio_validates_requests_before_transcribing():
                     urlopen(request, timeout=5)
                 assert error.value.code == status
             with urlopen(Request(studio.origin + "/status", headers=headers), timeout=5) as response:
-                assert json.load(response)["status"] == "idle"
+                assert json.load(response)["status"] == "error"
             with urlopen(studio.origin, timeout=5) as response:
                 assert studio.token.encode() in response.read()
         finally:

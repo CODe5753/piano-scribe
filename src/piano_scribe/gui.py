@@ -85,8 +85,10 @@ class Studio(ThreadingHTTPServer):
         except (OSError, ValueError) as exc:
             self.state = {"status": "error", "message": str(exc)}
         finally:
-            scratch.cleanup()
-            self.busy.release()
+            try:
+                scratch.cleanup()
+            finally:
+                self.busy.release()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -148,14 +150,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(404)
         if not self.server.busy.acquire(blocking=False):
             return self.reply(409, b"A transcription is already running.", "text/plain")
-        scratch = tempfile.TemporaryDirectory(prefix="piano-scribe-upload-")
+        scratch = None
         try:
+            scratch = tempfile.TemporaryDirectory(prefix="piano-scribe-upload-")
             length = int(self.headers.get("Content-Length", 0))
             limit = 8192 if self.path == "/link" else 1024**3
             if not 0 < length <= limit:
                 raise ValueError("Enter a link or choose a nonempty file up to 1 GiB.")
             if self.path == "/link":
-                source = youtube_url(self.rfile.read(length).decode().strip())
+                try:
+                    source = youtube_url(self.rfile.read(length).decode().strip())
+                except ValueError as exc:
+                    raise ValueError("Enter a YouTube video link.") from exc
                 if not source:
                     raise ValueError("Enter a YouTube video link.")
             else:
@@ -179,9 +185,13 @@ class Handler(BaseHTTPRequestHandler):
                 source = str(path)
             self.server.state = {"status": "running", "step": 1}
             threading.Thread(target=self.server.convert, args=(source, scratch)).start()
-        except (OSError, ValueError) as exc:
-            scratch.cleanup()
-            self.server.busy.release()
+        except (OSError, ValueError, RuntimeError) as exc:
+            self.server.state = {"status": "error", "message": str(exc)}
+            try:
+                if scratch is not None:
+                    scratch.cleanup()
+            finally:
+                self.server.busy.release()
             return self.reply(400, str(exc).encode(), "text/plain; charset=utf-8")
         self.reply(202, b"{}", "application/json")
 
