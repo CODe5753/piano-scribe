@@ -6,6 +6,18 @@
 
 피아노 독주를 **인쇄용 양손 악보(A4 PDF)**로 옮겨 주는 프로그램입니다. YouTube 링크나 컴퓨터에 저장한 음원·영상·연주 MIDI를 입력하세요. 같은 폴더에 편집용 MusicXML과 타건 시점·세기, 페달 움직임을 담은 MIDI도 저장합니다.
 
+![내 컴퓨터에서 실행한 Piano Scribe 화면](docs/assets/gui-preview.png)
+
+[파일을 PDF로 만드는 과정 보기](docs/assets/gui-demo.gif) · [프로젝트 ZIP 다운로드](https://github.com/CODe5753/piano-scribe/archive/refs/heads/main.zip)
+
+## 브라우저에서 악보 만들기
+
+아래에서 운영체제에 맞는 도구를 설치하고 ZIP 압축을 푼 뒤 실행 파일을 여세요. 처음 실행할 때는 채보에 필요한 프로그램을 내려받으므로 인터넷 연결이 필요합니다.
+
+macOS에서는 `Open Piano Scribe.command`, Windows에서는 `Open Piano Scribe.cmd`를 더블 클릭하세요. Linux에서는 압축을 푼 폴더에서 `sh "Open Piano Scribe.sh"`를 실행하세요.
+
+브라우저에 YouTube 링크를 붙여 넣거나 연주 파일을 선택하세요. 채보가 끝날 때까지 실행 창을 열어 두면 PDF를 열거나 편집용 MusicXML을 저장할 수 있습니다. 먼저 들어 보고 시험하려면 압축을 푼 폴더에서 `docs/examples/promises-to-keep.mp3`를 선택하세요.
+
 예시 악보는 바흐 〈골드베르크 변주곡〉 제1변주입니다. 키미코 이시자카의 2012년 녹음을 Noctave의 OpenGoldberg 기반 판본과 대조해 세 쪽으로 채보했습니다. 이 악보는 CC BY 4.0으로 배포합니다. [예시 PDF](docs/examples/goldberg-variation-1.pdf) · [녹음·악보 출처와 이용 조건](docs/examples/README.md)
 
 참고 악보가 없을 때의 결과도 들어 보고 비교해 보세요. 케빈 매클라우드의 〈Promises to Keep〉 첫 40초를 음원만으로 채보했습니다. [40초 듣기](docs/examples/promises-to-keep.mp3?raw=true) · [수정 전 악보 PDF](docs/examples/promises-to-keep.pdf) · [출처와 재현 방법](docs/examples/README.md#promises-to-keep)

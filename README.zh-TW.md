@@ -6,6 +6,18 @@
 
 Piano Scribe 能把鋼琴獨奏轉寫成雙手鋼琴譜。輸入 YouTube 連結或本機音訊、影片、演奏 MIDI 檔案，就能匯出適合 A4 列印的 PDF、可編輯的 MusicXML，以及記錄觸鍵時刻、力道和踏板動作的演奏 MIDI。
 
+![在自己電腦上執行的 Piano Scribe](docs/assets/gui-preview.png)
+
+[觀看檔案轉成 PDF 的過程](docs/assets/gui-demo.gif) · [下載專案 ZIP](https://github.com/CODe5753/piano-scribe/archive/refs/heads/main.zip)
+
+## 用瀏覽器製作樂譜
+
+請先依下方說明安裝作業系統所需的工具，再解壓縮 ZIP 並開啟啟動檔。第一次執行時需要連上網路，下載轉譜所需的軟體。
+
+在 macOS 上按兩下 `Open Piano Scribe.command`，在 Windows 上按兩下 `Open Piano Scribe.cmd`。在 Linux 上，請在解壓縮後的資料夾執行 `sh "Open Piano Scribe.sh"`。
+
+貼上 YouTube 連結或選擇錄音檔。轉譜期間請保持啟動視窗開啟，完成後即可開啟 PDF 或儲存可編輯的 MusicXML。想先試一小段錄音，可以選擇解壓縮資料夾中的 `docs/examples/promises-to-keep.mp3`。
+
 範例曲目是巴哈《郭德堡變奏曲》第一變奏。Piano Scribe 根據 Kimiko Ishizaka 2012 年的錄音，參照 Noctave 以 OpenGoldberg 為底本編訂的樂譜，自動產生了這份三頁的 PDF。範例採用 CC BY 4.0 授權。[檢視範例樂譜](docs/examples/goldberg-variation-1.pdf) · [錄音、譜本與署名](docs/examples/README.md)
 
 想看看沒有參考譜時的效果，可以聽聽 Kevin MacLeod 的《Promises to Keep》開頭 40 秒，再對照程式僅憑這段錄音產生的樂譜。[試聽片段](docs/examples/promises-to-keep.mp3?raw=true) · [檢視未經人工修改的樂譜](docs/examples/promises-to-keep.pdf) · [錄音來源與重現步驟](docs/examples/README.md#promises-to-keep)

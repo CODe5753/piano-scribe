@@ -6,6 +6,18 @@
 
 Transcribe solo piano from a YouTube link or a local audio, video or MIDI file. Piano Scribe produces a two-staff A4 PDF, an editable MusicXML score and a performance MIDI file with notes, velocities and pedal changes.
 
+![Piano Scribe running on a local computer](docs/assets/gui-preview.png)
+
+[Watch a file become a PDF](docs/assets/gui-demo.gif) · [Download the project ZIP](https://github.com/CODe5753/piano-scribe/archive/refs/heads/main.zip)
+
+## Use Piano Scribe in your browser
+
+Install the tools for your operating system below, extract the ZIP, then open the launcher for your system. The first launch sets up the transcription software and needs an internet connection.
+
+On macOS, double-click `Open Piano Scribe.command`. On Windows, double-click `Open Piano Scribe.cmd`. On Linux, run `sh "Open Piano Scribe.sh"` from the extracted folder.
+
+Paste a YouTube link or choose a recording. Keep the launcher open while Piano Scribe works, then open the PDF or save the editable MusicXML. To try it with a short recording, choose `docs/examples/promises-to-keep.mp3` from the extracted folder.
+
 The three-page example follows Kimiko Ishizaka’s 2012 recording of Variation 1 from Bach’s *Goldberg Variations*. Piano Scribe used Noctave’s edition, based on the OpenGoldberg score. The example PDF is licensed under CC BY 4.0. [View the example PDF](docs/examples/goldberg-variation-1.pdf) · [Recording, edition and credits](docs/examples/README.md)
 
 For a transcription from audio alone, compare the opening 40 seconds of Kevin MacLeod’s *Promises to Keep* with the PDF. Piano Scribe generated it with the score catalogue switched off. [Listen to the excerpt](docs/examples/promises-to-keep.mp3?raw=true) · [Open the unedited score](docs/examples/promises-to-keep.pdf) · [Credits and reproduction steps](docs/examples/README.md#promises-to-keep)
