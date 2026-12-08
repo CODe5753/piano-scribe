@@ -67,3 +67,22 @@ def test_uploaded_midi_produces_downloadable_score(tmp_path, monkeypatch):
         finally:
             studio.shutdown()
             thread.join()
+
+
+def test_desktop_launcher_starts_installed_gui(tmp_path):
+    import shutil
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    if not shutil.which("uv"):
+        pytest.skip("The source-checkout launchers require uv")
+    root = Path(__file__).resolve().parents[1]
+    if sys.platform == "win32":
+        command = ["cmd.exe", "/d", "/c", "call", str(root / "Open Piano Scribe.cmd"), "--help"]
+    else:
+        extension = "command" if sys.platform == "darwin" else "sh"
+        command = ["/bin/sh", str(root / f"Open Piano Scribe.{extension}"), "--help"]
+    result = subprocess.run(command, cwd=tmp_path, input=b"", capture_output=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    assert b"--no-browser" in result.stdout
