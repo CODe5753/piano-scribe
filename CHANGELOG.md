@@ -4,6 +4,8 @@ This history follows the Python package versions. Versions 0.1.0 through 0.5.2 w
 
 ## Unreleased
 
+Added a local browser interface for YouTube links and file uploads, with progress and links to the generated score. macOS, Windows and Linux launchers are included in the source checkout.
+
 Added a [Simplified Chinese README](README.zh-CN.md) with installation instructions and examples for local recordings and YouTube inputs.
 
 ## 0.6.0 · 2026-12-07
